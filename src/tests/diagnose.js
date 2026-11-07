@@ -32,6 +32,15 @@ const TERMS=[
  ['qa:tel:en','Jaki masz numer telefon?','','^case$','telefon is the nominative.*genitive: numer telefonu'],
  ['cl:14','Do widzenie','','^case$','widzenie is the nominative.*do.*genitive'],
  ['cl:5','Prosze mowić wolniej','','accents','ę, not e'],
+ /* lesson 2 */
+ ['zg:fk','polski tradycja','tradycja','^gender$','polski is masculine; it agrees with tradycja, which is feminine → polska'],
+ ['zg:n','nowy okno','okno','^gender$','nowy is masculine; it agrees with okno, which is neuter → nowe'],
+ ['zg:fk','polski restauracja','włoska','different word','polski means “Polish”; here you need włoska'],
+ ['jk:f','Jaki to rzeka?','rzeka','^gender$','Jaki is masculine; it agrees with rzeka, which is feminine → Jaka'],
+ ['op:ona','Ona jest wysoki i ładna.','wysoka i ładna','^gender$','wysoki is masculine; here it has to be feminine: wysoka'],
+ ['tj:pl','To jest okulary.','okulary','verb number','jest.*są'],
+ ['vs:20','Czy rozumiem po polsku?','','verb person','ja-form rozumiem.*ty-form'],
+ ['n:15','pietnascie','','accents','piętnaście']
 ];
 /* 2. one or more wrong answers for every grammatical feature, on made-up questions */
 const SYN=[

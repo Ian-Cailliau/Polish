@@ -1,4 +1,4 @@
-"""Build the standalone (GitHub Pages) version of the Polski Test 1 app from the artifact page."""
+"""Build the standalone (GitHub Pages) version of the Polski study app (Hurra po polsku, lessons 0–2) from the artifact page."""
 import json, sys, re, os
 from PIL import Image
 HERE=os.path.dirname(os.path.abspath(__file__))+'/'
@@ -173,7 +173,7 @@ open(OUT+'index.html','w').write(head+body+tail)
 im=Image.open(HERE+'icon.png').convert('RGB')
 for n,sz in [('apple-touch-icon.png',180),('icon-192.png',192),('icon-512.png',512)]:
     im.resize((sz,sz),Image.LANCZOS).save(OUT+n,optimize=True)
-json.dump({"name":"Polski · Test 1","short_name":"Polski","start_url":"./","scope":"./","display":"standalone",
+json.dump({"name":"Polski · Hurra po polsku","short_name":"Polski","start_url":"./","scope":"./","display":"standalone",
  "background_color":"#F2EDE5","theme_color":"#3B4A79",
  "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]},
  open(OUT+'manifest.webmanifest','w'),ensure_ascii=False,indent=1)

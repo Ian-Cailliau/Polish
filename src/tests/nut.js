@@ -79,7 +79,7 @@ const ids=JSON.parse(fs.readFileSync(__dirname+'/terms-fixture.json','utf8')).id
  for(let k=0;k<120&&!(await p.$('.score'));k++){const k2=await answer('right');if(k2==='type')await nextQ()}
  const fin=await p.evaluate(()=>({r:S._r,acc:S._acc||null,more:document.getElementById('more').textContent,lede:document.querySelector('.lede').textContent}));
  F(fin.r===8&&!fin.acc,`it counts as a round (round ${fin.r}) and leaves the new-term budget alone`);
- F(/Następny orzech/.test(fin.more)&&/Readiness for the test: \d+% → \d+%/.test(fin.lede),`results: readiness before → after (“${(fin.lede.match(/Readiness[^.]*/)||[''])[0]}”)`);
+ F(/Następny orzech/.test(fin.more)&&/Readiness for the next lesson: \d+% → \d+%/.test(fin.lede),`results: readiness before → after (“${(fin.lede.match(/Readiness[^.]*/)||[''])[0]}”)`);
  await p.screenshot({path:'/tmp/nut-results.png',fullPage:true});
  // 8. new terms: nothing under the bar → new terms come in; nothing met → the round teaches new terms
  const nw=await p.evaluate(()=>{const keep=JSON.stringify(S);
