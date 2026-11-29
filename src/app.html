@@ -279,6 +279,7 @@ p.diff{font-size:21px;font-weight:600;letter-spacing:.01em;line-height:1.5;overf
 .hidl summary{cursor:pointer;color:var(--muted);font-size:15px;padding:6px 0}
 .hidrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.hidrow .ghost{text-align:left}
 .hidebtn{align-self:center;font-size:13.5px;padding:6px 10px}
+.introacts{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start}
 
 #go-nut{border-color:var(--ink);color:var(--ink);background:var(--card)}
 
@@ -2532,6 +2533,9 @@ function ask(){hideTip();sheetOff();delete app.dataset.mode;
 
  if(q.kind==='intro'){
   const inBlank=q.prompt.includes('___');
+  /* the Polish word or sentence to copy if you want to write it 3 times before practising it (not for sums) */
+  let w3=q.reveal?(q.say?q.prompt:null):(q.mcAnswer||q.answer);
+  if(w3){if(/[.!?…] \/ /.test(w3))w3=w3.split(' / ')[0];w3=w3.replace(/pan \/ pani/g,'pani');if(/^\d+$/.test(w3)||/^For example/.test(w3))w3=null}
   app.innerHTML=`${topBar(cur)}
   <article class="card intro">${H.html}
    ${inBlank?`<div class="prow">${promptHTML(q,q.answer,1)}${spkBtn(q.sayAns)}</div>`
@@ -2541,12 +2545,16 @@ function ask(){hideTip();sheetOff();delete app.dataset.mode;
    ${q.also?`<p class="note"><b>${L('Każda z tych odpowiedzi jest dobra:','any of these works:','każda = each (feminine, agrees with odpowiedź)')}</b> ${gl(q.also)}</p>`:''}
   </article>
   <div class="two"><button class="check" id="got">${L('Mam!','got it','lit. “I have (it)” · mieć, ja-form')}</button><button class="next" id="knowit" style="background:var(--blue-soft);color:var(--blue)">${L('Znam to · sprawdź później','I know this · test me later','znać = to know · sprawdzić = to check, imperative')}</button></div>
-  <button class="ghost ov" id="hideit">${L('Ukryj · nie teraz','hide · not now','ukryć (to hide), imperative')}</button>`;
+  <div class="introacts">${w3?`<button class="ghost" id="write3">✎ ${L('Napisz 3×','write it 3 times first','napisać, imperative · 3× = trzy razy (three times)')}</button>`:''}<button class="ghost" id="hideit">${L('Ukryj · nie teraz','hide · not now','ukryć (to hide), imperative')}</button></div>
+  <div id="fb"></div>`;
   $('#qx').onclick=home;
   if(autoAudio)say(q.sayAns);
   $('#knowit').onclick=()=>{S[cur.it.id]={b:1,n:0,w:0,due:round()+2,f:dayKey()};AL.add({term:cur.it.id,ev:'known',sid:sess.sid,mode:sess.mode});save();sess.fresh++;sess.put({it:cur.it,st:'write',slot:'new'},3);next()};
   $('#hideit').onclick=()=>hideAndSkip(cur.it.id);
-  $('#got').onclick=()=>{(sess.introduced=sess.introduced||new Set()).add(cur.it.id);S[cur.it.id]={b:0,n:0,w:0,due:round(),f:dayKey()};AL.add({term:cur.it.id,ev:'seen',sid:sess.sid,mode:sess.mode});save();sess.fresh++;sess.put({it:cur.it,st:'pick',slot:'new'},3);next()};
+  /* Mam! and Napisz 3× both meet the word the same way; the copy drill then moves on by itself (Przerwij skips the rest) */
+  const meet=()=>{(sess.introduced=sess.introduced||new Set()).add(cur.it.id);S[cur.it.id]={b:0,n:0,w:0,due:round(),f:dayKey()};AL.add({term:cur.it.id,ev:'seen',sid:sess.sid,mode:sess.mode});save();sess.fresh++;sess.put({it:cur.it,st:'pick',slot:'new'},3)};
+  $('#got').onclick=()=>{meet();next()};
+  const w3b=$('#write3');if(w3b)w3b.onclick=()=>{meet();app.querySelectorAll('.two,.introacts').forEach(x=>x.remove());drill(w3,q.reveal?{...q,sayAns:q.say}:q,'')};
   $('#got').focus({preventScroll:true});
   return;
  }
@@ -2717,6 +2725,8 @@ function drill(t,q,given){sheetOff();let n=0;const fb=$('#fb');
     <button class="check" type="submit">${L('Sprawdź','check','sprawdzić, imperative')}</button></form>
    ${msg?`<p class="note">${msg}</p>`:''}
    <button class="ghost ov" id="dskip">${L('Przerwij','stop and continue','przerwać (to interrupt), imperative')} →</button></div>`;
+  /* from a new-word card: the word on the card is hidden for the last, from-memory copy (the meaning stays) */
+  const icw=app.querySelector('.card.intro .prow');if(icw)icw.style.visibility=n<2?'':'hidden';
   const di=$('#di'),mir=fb.querySelector('.mir'),live=n<2&&S.size;di.focus();
   const paint=()=>{if(!live)return;mir.innerHTML=typedMarks(di.value,tw,S);mir.scrollLeft=di.scrollLeft};
   di.addEventListener('input',paint);di.addEventListener('scroll',paint);di.addEventListener('keyup',paint);
