@@ -304,8 +304,8 @@ p.diff{font-size:21px;font-weight:600;letter-spacing:.01em;line-height:1.5;overf
 .introacts{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start}
 .card.intro{position:relative}.card.intro>.hideic+*{padding-right:34px}.hideic{position:absolute;top:12px;right:8px;width:40px;height:40px;border:0;background:none;color:var(--muted);opacity:.7;display:grid;place-items:center;padding:0}.hideic svg{width:19px;height:19px}
 .pltag{display:inline-flex;gap:5px;align-items:baseline;border:1px solid var(--line);border-radius:8px;padding:2px 8px;color:var(--muted);font:400 14px var(--f-body);vertical-align:middle;margin-left:8px;letter-spacing:0}.pltag b{font-style:italic;color:var(--ink)}
-.cbtiles{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 6px}
-.tl{flex:1 1 0;min-width:42px;max-width:84px;height:70px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:background .15s,border-color .15s,transform .15s;position:relative}
+.cbtiles{display:flex;gap:6px;flex-wrap:nowrap;margin:4px 0 6px}.cbtiles.many .tl{height:62px;border-radius:12px}.cbtiles.many .tl b{font-size:21px}.cbtiles.many .tl small{font-size:12px}
+.tl{flex:1 1 0;min-width:0;max-width:84px;height:70px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:background .15s,border-color .15s,transform .15s;position:relative}
 .tl b{font-family:var(--f-display);font-size:26px;line-height:1;color:var(--ink)}.tl small{font-size:13.5px;font-weight:700;color:var(--muted)}
 .tl.on,.tl.lit{background:var(--pen-soft);border-color:var(--pen)}.tl.lit{transform:translateY(-5px)}
 .tl.lit::after{content:'';position:absolute;bottom:-13px;width:24px;height:24px;border-radius:50%;background:var(--pen) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12c3-3 6-4 9-2 3-2 6-1 9 2-3 4-6 5-9 5s-6-1-9-5z'/%3E%3Cpath d='M3 12h18'/%3E%3C/svg%3E") center/15px no-repeat}
@@ -322,6 +322,7 @@ p.diff{font-size:21px;font-weight:600;letter-spacing:.01em;line-height:1.5;overf
 .cbl input{flex:1;min-width:0;height:42px;border:0;border-bottom:2px solid var(--blue);border-radius:0;background:transparent;font:inherit;font-size:23px;font-weight:600;color:var(--ink);padding:0 2px}.cbl input:focus{outline:none}
 .cbw{flex:1;min-width:0;font-family:var(--f-hand);font-size:30px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cbw.ok{color:var(--blue)}.cbw.no{color:var(--pen)}
 .cbm{font-size:20px;font-weight:700}.cbm.ok{color:var(--ok)}.cbm.no{color:var(--pen)}
+.cbsnd{flex:none;width:52px;border:0;border-radius:13px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;padding:0}.cbsnd svg{width:22px;height:22px}
 .cbstop{flex:1;border:0;border-radius:13px;padding:14px 8px;background:var(--blue-soft);color:var(--blue);font-weight:700;font-size:18px}
 .mark.cbok{color:var(--ok)}.mark.cbno{color:var(--pen)}
 .tiw{position:relative}.tiw input{padding-right:64px}
@@ -2694,7 +2695,7 @@ function ask(){hideTip();sheetOff();delete app.dataset.mode;
   if(w3){if(/[.!?…] \/ /.test(w3))w3=w3.split(' / ')[0];w3=w3.replace(/pan \/ pani/g,'pani');if(/^\d+$/.test(w3)||/^For example/.test(w3))w3=null}
   const qq=q.reveal?{...q,sayAns:q.say}:q,sayW=qq.sayAns;
   /* one word: its sound blocks (d · rz · w · i), which light up while it is said */
-  const one=w3&&!/\s/.test(w3.trim()),B=one?soundBlocks(w3):[],tiles=B.length>1&&B.length<=12?B:[];
+  const one=w3&&!/\s/.test(w3.trim()),B=one?soundBlocks(w3):[],tiles=B.length>1&&B.length<=10?B:[];
   const pl=one&&PLURAL_ONLY.includes(norm(w3))?` <span class="pltag" title="only plural: To są ${esc(w3)}"><b>pl</b>only plural</span>`:'';
   const IC2=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const EYE=IC2('<path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><path d="M4 4l16 16"/>'),SPK=IC2('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 9a4 4 0 0 1 0 6"/>'),
@@ -2704,7 +2705,7 @@ function ask(){hideTip();sheetOff();delete app.dataset.mode;
    ${inBlank?`<div class="prow iw">${promptHTML(q,q.answer,1)}${spkBtn(q.sayAns)}</div>`
      :q.reveal?`<div class="prow iw"><h2 class="prompt">${gl(q.prompt)}${pl}</h2>${spkBtn(q.say)}</div><p class="meaning">${esc(q.answer)}</p>`
      :`<p class="meaning">${q.say?gl(q.prompt):esc(q.prompt)}${sub?' · '+esc(sub):''}</p><div class="prow iw"><h2 class="prompt">${gl(q.mcAnswer||q.answer)}${pl}</h2>${spkBtn(q.sayAns)}</div>`}
-   ${tiles.length?`<div class="cbtiles iw" aria-hidden="true">${tiles.map(b=>`<span class="tl"><b>${esc(b.g)}</b><small>“${esc(b.s)}”</small></span>`).join('')}</div>`:''}
+   ${tiles.length?`<div class="cbtiles iw${tiles.length>6?' many':''}" aria-hidden="true">${tiles.map(b=>`<span class="tl"><b>${esc(b.g)}</b><small>“${esc(b.s)}”</small></span>`).join('')}</div>`:''}
    ${q.note&&!(pl&&/plural only/i.test(q.note))?`<p class="note">${esc(q.note)}</p>`:''}
    ${hookHTML(cur.it.id)}
    ${q.also?`<p class="note"><b>${L('Każda z tych odpowiedzi jest dobra:','any of these works:','każda = each (feminine, agrees with odpowiedź)')}</b> ${gl(q.also)}</p>`:''}
@@ -2893,6 +2894,23 @@ function typedMarks(v,t,S){const a=[...String(v)],b=[...lo(t)];if(!a.length)retu
 /* the copybook (after a miss, after “Nie wiem”, and for a new word): line 1 is copied with the answer in view (its underline
    turns green while what you type is right, red when it goes off); then the answer hides and lines 2 and 3 are written from
    memory, checked on Sprawdź. Then it moves on by itself (Przerwij skips the rest). Research: recalling beats copying, so only one copy */
+const SPK_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 9a4 4 0 0 1 0 6"/></svg>';
+function soundView(t,q,id,onWrite,onStop){const fb=$('#fb'),one=!/\s/.test(t.trim()),B=one?soundBlocks(t):[],tiles=B.length>1&&B.length<=10?B:[];
+ app.querySelectorAll('.card.intro .iw').forEach(x=>x.hidden=true);
+ const PEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>';
+ fb.innerHTML=`<div class="fb cbox"><div class="ansline"><p>${glQ(t,q)}</p>${spkBtn(q.sayAns)}</div>
+  ${tiles.length?`<div class="cbtiles${tiles.length>6?' many':''}" aria-hidden="true">${tiles.map(b=>`<span class="tl"><b>${esc(b.g)}</b><small>“${esc(b.s)}”</small></span>`).join('')}</div>`:''}${hookHTML(id)}
+  <div class="jb"><button class="jbig" id="listen2"><span class="ji">${SPK_IC}</span><span><b>${L('Posłuchaj','listen','posłuchać, imperative')}</b><small id="lsub2">${L('całe słowo','the whole word')}</small></span></button>
+  <div class="jrow"><button id="napisz2">${PEN}${L('Napisz','write it from memory','napisać, imperative')}</button><span></span><button id="stop2">${L('Przerwij','stop and continue','przerwać (to interrupt), imperative')}</button></div></div></div>`;
+ const tl=[...fb.querySelectorAll('.tl')],all=on=>tl.forEach(x=>x.classList.toggle('on',on));let T=[],n=0;const stop=()=>{T.forEach(clearTimeout);T=[]};
+ const write=()=>{stop();onWrite()};
+ $('#listen2').onclick=()=>{n++;stop();tl.forEach(x=>x.classList.remove('lit','on'));
+  if(n%2===1){say(q.sayAns);all(true);T.push(setTimeout(()=>all(false),900));$('#lsub2').innerHTML=L('po kawałku → napisz','part by part, then write it');return}
+  const k=Math.max(1,tl.length),step=Math.max(380,Math.min(700,3600/k));say(q.sayAns,.5);
+  tl.forEach((x,j)=>T.push(setTimeout(()=>{tl.forEach(y=>y.classList.remove('lit'));x.classList.add('lit')},j*step)));
+  const end=(tl.length?k*step:1600)+350;T.push(setTimeout(()=>{tl.forEach(y=>y.classList.remove('lit'));all(true);say(q.sayAns)},end));T.push(setTimeout(()=>{all(false);write()},end+1400))};
+ $('#napisz2').onclick=write;$('#stop2').onclick=()=>{stop();onStop()};
+ fb.scrollIntoView({block:'nearest',behavior:'smooth'})}
 const OGON_KEYS=()=>'ąćęłńóśźż'.split('').map(c=>`<button type="button" data-k="${c}">${c}</button>`).join('');
 function drill(t,q,given,opt){opt=opt||{};sheetOff();const fb=$('#fb'),done=opt.onDone||next;let line=0;const vals=[],res=[];
  const id=sess&&sess.queue[sess.i]?sess.queue[sess.i].it.id:'',intro=!!app.querySelector('.card.intro');
@@ -2906,13 +2924,17 @@ function drill(t,q,given,opt){opt=opt||{};sheetOff();const fb=$('#fb'),done=opt.
   fb.innerHTML=`<div class="fb cbox">${line===0&&!intro?`<div class="ansline"><p>${glQ(t,q)}</p>${spkBtn(q.sayAns)}</div>${hookHTML(id)}`:''}
    <div class="cb" data-t="${esc(t)}">${rows}</div>
    ${fin?`<p class="mark ${all?'cbok':'cbno'}">${all?'Gotowe!':L('Wróci później','it comes back later','wrócić = to come back')}</p>`
-    :`<form id="df" class="typed cbf"><div class="keys k1">${OGON_KEYS()}</div><div class="two2"><button class="check" type="submit">${L('Sprawdź','check','sprawdzić, imperative')}</button><button type="button" class="cbstop" id="dskip">${L('Przerwij','stop and continue','przerwać (to interrupt), imperative')}</button></div></form>`}</div>`;
+    :`<form id="df" class="typed cbf"><div class="keys k1">${OGON_KEYS()}</div><div class="two2"><button type="button" class="cbsnd" id="dsnd" aria-label="Posłuchaj: back to the sounds">${SPK_IC}</button><button class="check" type="submit">${L('Sprawdź','check','sprawdzić, imperative')}</button><button type="button" class="cbstop" id="dskip">${L('Przerwij','stop and continue','przerwać (to interrupt), imperative')}</button></div></form>`}</div>`;
   if(fin){if(autoAudio)say(q.sayAns);setTimeout(done,all?1000:1600);return}
   const di=$('#di');di.focus({preventScroll:true});
   if(line===0)di.addEventListener('input',()=>{const v=norm(di.value);di.style.borderBottomColor=!v?'':norm(t).startsWith(v)?'var(--ok)':'var(--pen)'});
   fb.querySelectorAll('.keys button').forEach(k=>k.onclick=()=>{const s0=di.selectionStart??di.value.length,e0=di.selectionEnd??s0;di.value=di.value.slice(0,s0)+k.dataset.k+di.value.slice(e0);di.focus();di.setSelectionRange(s0+1,s0+1);di.dispatchEvent(new Event('input'))});
   $('#dskip').onclick=done;
-  $('#df').onsubmit=e=>{e.preventDefault();if(!di.value.trim())return;vals[line]=di.value.trim();res[line]=norm(di.value)===norm(t);line++;if(line===1)hideAnswer();draw()};
+  /* back to the sounds: listen again, then the copybook starts over (you have just seen the word) */
+  $('#dsnd').onclick=()=>soundView(t,q,id,()=>{line=0;vals.length=0;res.length=0;draw()},done);
+  const submit=()=>{if(!di.value.trim())return;vals[line]=di.value.trim();res[line]=norm(di.value)===norm(t);line++;if(line===1)hideAnswer();draw()};
+  $('#df').onsubmit=e=>{e.preventDefault();submit()};
+  di.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit()}});
   fb.scrollIntoView({block:'nearest',behavior:'smooth'})};
  draw()}
 
