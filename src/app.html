@@ -308,6 +308,7 @@ p.diff{font-size:21px;font-weight:600;letter-spacing:.01em;line-height:1.5;overf
 .rtiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.rtile{display:flex;align-items:center;gap:10px;background:var(--paper);border-radius:12px;padding:8px 10px}.rtile.wide{grid-column:1/-1}
 .rtpic{width:34px;height:34px;flex:none;border-radius:10px;background:var(--card);color:var(--blue);display:grid;place-items:center}.rtpic svg{width:20px;height:20px}
 .rtile b{font-family:var(--f-display);font-size:17px}.rtile p{margin:0;font-size:13px;color:var(--muted);line-height:1.3}
+.cbtgt{background:var(--pen-soft);color:var(--pen);border-radius:5px;padding:0 3px}
 .cbsnd{flex:none;width:52px;border:0;border-radius:13px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;padding:0}.cbsnd svg{width:22px;height:22px}
 .cbstop{flex:1;border:0;border-radius:13px;padding:14px 8px;background:var(--blue-soft);color:var(--blue);font-weight:700;font-size:18px}
 .mark.cbok{color:var(--ok)}.mark.cbno{color:var(--pen)}
@@ -2911,7 +2912,19 @@ function soundView(t,q,id,onWrite,onStop){const fb=$('#fb'),one=!/\s/.test(t.tri
  $('#napisz2').onclick=write;$('#stop2').onclick=()=>{stop();onStop()};
  fb.scrollIntoView({block:'nearest',behavior:'smooth'})}
 const OGON_KEYS=()=>'ąćęłńóśźż'.split('').map(c=>`<button type="button" data-k="${c}">${c}</button>`).join('');
-function drill(t,q,given,opt){opt=opt||{};sheetOff();const fb=$('#fb'),done=opt.onDone||next;let line=0;const vals=[],res=[];
+/* the words of the answer that were typed wrong: a word-level match (longest common subsequence) between what was typed and the answer */
+function wrongWords(t,given){const a=norm(t).split(' '),g=norm(given||'').split(' ').filter(Boolean);if(!g.length)return a.map((w,i)=>i);
+ const n=a.length,m=g.length,D=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)D[i][j]=a[i]===g[j]?D[i+1][j+1]+1:Math.max(D[i+1][j],D[i][j+1]);
+ const ok=new Set();let i=0,j=0;while(i<n&&j<m){if(a[i]===g[j]){ok.add(i);i++;j++}else if(D[i+1][j]>=D[i][j+1])i++;else j++}
+ return a.map((w,k)=>k).filter(k=>!ok.has(k))}
+function drill(t,q,given,opt){opt=opt||{};
+ /* a sentence with only a word or two wrong: copy just those words, one after the other, with the sentence above for context */
+ if(!opt.ctx&&given&&norm(t).includes(' ')){const words=norm(t).split(' '),bad=wrongWords(t,given),raw=t.split(/\s+/);
+  if(bad.length&&bad.length<=2&&bad.length<words.length&&raw.length===words.length){const ws=bad.map(k=>raw[k].replace(/^[„"«(]+|[.,!?;:…"»)]+$/g,''));
+   const step=k=>k<ws.length?drill(ws[k],q,'',{...opt,ctx:t,onDone:()=>step(k+1)}):(opt.onDone||next)();return step(0)}}
+ drill0(t,q,given,opt)}
+function drill0(t,q,given,opt){opt=opt||{};sheetOff();const fb=$('#fb'),done=opt.onDone||next;let line=0;const vals=[],res=[];
  const id=sess&&sess.queue[sess.i]?sess.queue[sess.i].it.id:'',intro=!!app.querySelector('.card.intro');
  const hideAnswer=()=>{app.querySelectorAll('.card.intro .iw').forEach(x=>x.hidden=true);
   const pe=app.querySelector('.card:not(.intro) .prompt');if(pe&&q.prompt.includes('___'))pe.outerHTML=promptHTML(q)};
@@ -2920,11 +2933,12 @@ function drill(t,q,given,opt){opt=opt||{};sheetOff();const fb=$('#fb'),done=opt.
    if(k<line)return `<div class="cbl">${n}<span class="cbw ${res[k]?'ok':'no'}">${esc(vals[k])}</span><span class="cbm ${res[k]?'ok':'no'}" aria-label="${res[k]?'right':'wrong'}">${res[k]?'✓':'✗'}</span></div>`;
    if(k===line)return `<div class="cbl">${n}<input id="di" type="text" lang="pl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${k?'Write it from memory':'Copy it'}"${k?'':` placeholder="${esc(t)}"`}></div>`;
    return `<div class="cbl">${n}</div>`}).join('');
-  fb.innerHTML=`<div class="fb cbox">${line===0&&!intro?`<div class="ansline"><p>${glQ(t,q)}</p>${spkBtn(q.sayAns)}</div>${hookHTML(id)}`:''}
+  fb.innerHTML=`<div class="fb cbox">${line===0&&!intro?`<div class="ansline"><p>${glQ(opt.ctx||t,q)}</p>${spkBtn(q.sayAns)}</div>${opt.ctx?'':hookHTML(id)}`:''}
    <div class="cb" data-t="${esc(t)}">${rows}</div>
    ${fin?`<p class="mark ${all?'cbok':'cbno'}">${all?'Gotowe!':L('Wróci później','it comes back later','wrócić = to come back')}</p>`
     :`<form id="df" class="typed cbf"><div class="keys k1">${OGON_KEYS()}</div><div class="two2"><button type="button" class="cbsnd" id="dsnd" aria-label="Posłuchaj: back to the sounds">${SPK_IC}</button><button class="check" type="submit">${L('Sprawdź','check','sprawdzić, imperative')}</button><button type="button" class="cbstop" id="dskip">${L('Przerwij','stop and continue','przerwać (to interrupt), imperative')}</button></div></form>`}</div>`;
-  if(fin){if(autoAudio)say(q.sayAns);setTimeout(done,all?1000:1600);return}
+  if(opt.ctx)fb.querySelectorAll('.ansline .gw').forEach(g=>{if(norm(g.textContent)===norm(t))g.classList.add('cbtgt')});
+  if(fin){if(autoAudio&&!opt.ctx)say(q.sayAns);setTimeout(done,all?1000:1600);return}
   const di=$('#di');di.focus({preventScroll:true});
   if(line===0)di.addEventListener('input',()=>{const v=norm(di.value);di.style.borderBottomColor=!v?'':norm(t).startsWith(v)?'var(--ok)':'var(--pen)'});
   fb.querySelectorAll('.keys button').forEach(k=>k.onclick=()=>{const s0=di.selectionStart??di.value.length,e0=di.selectionEnd??s0;di.value=di.value.slice(0,s0)+k.dataset.k+di.value.slice(e0);di.focus();di.setSelectionRange(s0+1,s0+1);di.dispatchEvent(new Event('input'))});
