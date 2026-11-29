@@ -302,6 +302,7 @@ p.diff{font-size:21px;font-weight:600;letter-spacing:.01em;line-height:1.5;overf
 .hidrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.hidrow .ghost{text-align:left}
 .hidebtn{align-self:center;font-size:13.5px;padding:6px 10px}
 .introacts{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start}
+.hook{margin:0;font-size:15.5px;line-height:1.4;background:var(--blue-soft);color:var(--ink);border-radius:10px;padding:8px 12px}.hook b{color:var(--blue);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;margin-right:4px}
 
 #go-nut{border-color:var(--ink);color:var(--ink);background:var(--card)}
 
@@ -1596,6 +1597,59 @@ PHR.forEach(([pl,en],i)=>add('klasa',`fr:${i}`,st=>(st==='write'||Math.random()<
  ?{eyebrow:'Say it in Polish',prompt:en,en,answer:pl,accept:acceptOf(pl),options:mc(pl,PHR.map(c=>c[0])),sayAns:sp(pl)}
  :{eyebrow:'What does it mean?',prompt:pl,say:sp(pl),answer:en,reveal:1,options:mc(en,PHR.map(c=>c[1])),sayAns:sp(pl)}));
 
+/* memory hooks for lesson 2 words that are not near-English: s = the word's real story, p = a picture to remember it by (made up) */
+const HOOKS={
+ 'stół':['p','A table with a stool tucked under it: stół ~ stool.'],
+ 'krzesło':['p','A chair with a crest carved on its back: krz-esło, the crest-chair.'],
+ 'okno':['s','From oko, eye: the window is the eye of the house.'],
+ 'gazeta':['s','Same word as gazette.'],
+ 'słońce':['s','Same ancient root as sun and solar (sol).'],
+ 'dom':['s','Same root as domestic and domicile (Latin domus, house).'],
+ 'książka':['s','Small form of księga, an old word for a big book. Picture a kiosk (ksi-) full of books.'],
+ 'długopis':['s','długi (long) + pisać (to write): the long writer.'],
+ 'kino':['s','From kinematograf, like cinema.'],
+ 'kawa':['s','From Turkish kahve, like café and coffee: k-a-w-a.'],
+ 'samochód':['s','sam (self) + chód (going): a self-goer, exactly like auto-mobile.'],
+ 'komórka':['s','Literally a cell (also in biology): the cellphone.'],
+ 'mleko':['s','Related to milk and German Milch: ml-k in all three.'],
+ 'rzeka':['p','A river rushing over stones going “zh-zh”: rz-eka.'],
+ 'drzwi':['s','Same root as door (and German Tür); always plural, like double doors.'],
+ 'okulary':['s','From Latin oculus, eye, like ocular.'],
+ 'dżinsy':['s','Just jeans, spelled the Polish way: dż = j.'],
+ 'spodnie':['s','From spód, bottom: the lower clothes.'],
+ 'mężczyzna':['s','From mąż, husband, man. Ends in -a but is a man.'],
+ 'kobieta':['p','A woman waving bye-bye at the station: ko-BYE-ta.'],
+ 'chłopak':['s','chłop (a guy, a farmer) + -ak: a lad.'],
+ 'dziewczyna':['s','From old dziewa, maiden.'],
+ 'dziecko':['p','A child on a swing shouting “djets-ko!”. Plural: dzieci.'],
+ 'lektor':['s','A lector reads aloud: in Poland also the voice over foreign films on TV.'],
+ 'bibliotekarka':['s','biblioteka (library, as in French bibliothèque) + -arka for a woman.'],
+ 'kolega':['s','Same word as colleague. Ends in -a but is a man.'],
+ 'koleżanka':['s','kolega + -anka for a woman (g → ż).'],
+ 'wysoki':['p','wy-SO-ki: so high, so tall.'],
+ 'niski':['p','Knee-ski: only knee-high, short.'],
+ 'średniego wzrostu':['s','średni (middle, as in środa, the middle of the week) + wzrost (growth, from rosnąć, to grow).'],
+ 'gruby':['p','Too much grub: gruby.'],
+ 'szczupły':['p','So slim he squeezes through a shh-crack: szczu-pły.'],
+ 'stary':['p','An old man counting the stars: stary.'],
+ 'młody':['p','A moody young teenager: młody.'],
+ 'w średnim wieku':['s','w średnim (in the middle) + wiek (age; also century).'],
+ 'chory':['p','A whole chorus of coughing: everyone is chory.'],
+ 'zdrowy':['s','Na zdrowie! = to (your) health. zdrowy = healthy.'],
+ 'wysportowany':['s','The word sport is inside it.'],
+ 'wesoły':['s','Same root as wesele, a wedding party: cheerful.'],
+ 'smutny':['p','Mascara smudged from crying: smut-ny, sad.'],
+ 'przystojny':['s','From przystoi, it suits: he looks just right.'],
+ 'ładny':['s','From ład, order, harmony: pretty = well put together.'],
+ 'brzydki':['p','So ugly it makes you go brr: brzyd-ki.'],
+ 'miły':['s','As in Miło mi, nice to meet you.'],
+ 'niemiły':['s','nie + miły: not nice.'],
+ 'niemiecki':['s','From niemy, mute: the neighbours who “could not speak” (Slavic).'],
+ 'elegancki':['s','Just elegant, with the Polish -cki ending.'],
+ 'włoski':['p','Włochy (Italy) + -ski. Picture Italians with great hair: włosy.']
+};
+const hookOf=id=>{const m=/^(rz|os|cz|na):(.+)$/.exec(id||'');return m&&HOOKS[m[2]]?HOOKS[m[2]]:null};
+const hookHTML=id=>{const h=hookOf(id);return h?`<p class="hook"><b>${h[0]==='s'?'Word story':'Picture it'}</b> ${esc(h[1])}</p>`:''};
 /* words that look like English (lesson 2), taught as one set per topic */
 const LIKE_EN=/^(rz|os):(radio|film|komputer|muzeum|lampa|dialog|restauracja|centrum|grupa|klasa|fotografia|autobus|muzyka|telefon|student|profesor|aktor|optymista|dentysta|artysta|policjant)$/;
 /* blocks: things taught together */
@@ -2581,6 +2635,7 @@ function ask(){hideTip();sheetOff();delete app.dataset.mode;
      :q.reveal?`<div class="prow"><h2 class="prompt">${gl(q.prompt)}</h2>${spkBtn(q.say)}</div><p class="meaning">${esc(q.answer)}</p>`
      :`<p class="meaning">${q.say?gl(q.prompt):esc(q.prompt)}${sub?' · '+esc(sub):''}</p><div class="prow"><h2 class="prompt">${gl(q.mcAnswer||q.answer)}</h2>${spkBtn(q.sayAns)}</div>`}
    ${q.note?`<p class="note">${esc(q.note)}</p>`:''}
+   ${hookHTML(cur.it.id)}
    ${q.also?`<p class="note"><b>${L('Każda z tych odpowiedzi jest dobra:','any of these works:','każda = each (feminine, agrees with odpowiedź)')}</b> ${gl(q.also)}</p>`:''}
   </article>
   <div class="two"><button class="check" id="got">${L('Mam!','got it','lit. “I have (it)” · mieć, ja-form')}</button><button class="next" id="knowit" style="background:var(--blue-soft);color:var(--blue)">${L('Znam to · sprawdź później','I know this · test me later','znać = to know · sprawdzić = to check, imperative')}</button></div>
@@ -2694,6 +2749,7 @@ function finish(res,given,msg,quick){
   ${q.table?'':`<div class="ansline"><p>${ansHTML}</p>${spkBtn(q.sayAns)}</div>`}
   ${rows.length?`<div class="yb"><div class="box">${rows.map(([l,h])=>`<div class="yr">${l?`<small>${l}</small>`:''}${h}</div>`).join('')}</div></div>`:''}
   ${notes.map(n=>`<p class="note">${n}</p>`).join('')}
+  ${res!=='right'&&res!=='hint'?hookHTML(id):''}
   <button class="next" id="nx">${L('Dalej','next','lit. “further”')} →</button>
   ${acts.length?`<div class="acts" style="--n:${acts.length}">${acts.join('')}</div>`:''}</div><div class="fbpad" aria-hidden="true"></div>`;
  $('#nx').onclick=next;const hb2=$('#hideit');if(hb2)hb2.onclick=()=>hideAndSkip(id);
@@ -2763,7 +2819,7 @@ function drill(t,q,given){sheetOff();let n=0;const fb=$('#fb');
  const gap=()=>{let k=0;return String(t).split(PL_LETTER).map((p,i)=>i%2?(k++===one.k?'<span class="blank"></span>':esc(p)):esc(p)).join('')};
  const draw=msg=>{
   fb.innerHTML=`<div class="fb"><p class="eyebrow">${L('Napisz 3 razy','write it 3 times')}${one?' · '+L('tylko to słowo','just this word','słowo = word'):''} · ${n}/3</p>
-   ${n<2?`<div class="ansline"><p>${glQ(t,q,mk)}</p>${spkBtn(q.sayAns)}</div>`
+   ${n<2?`<div class="ansline"><p>${glQ(t,q,mk)}</p>${spkBtn(q.sayAns)}</div>${!app.querySelector('.card.intro')&&sess&&sess.queue[sess.i]?hookHTML(sess.queue[sess.i].it.id):''}`
      :`<p class="note">Last one: from memory.</p>${one?`<p class="dgap">${gap()}</p>`:''}<div class="ansline" id="pk" hidden><p>${glQ(t,q,mk)}</p></div><button type="button" class="ghost ov" id="peek">Show it</button>`}
    <form class="typed" id="df"><div class="mirw${n<2&&S.size?' on':''}"><div class="mir" aria-hidden="true"></div><input id="di" type="text" lang="pl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Write the answer" placeholder="${one?'Write the word…':'Write it…'}"></div>
     <div class="keys">${'ąćęłńóśźż'.split('').map(c=>`<button type="button" data-k="${c}">${c}</button>`).join('')}</div>
