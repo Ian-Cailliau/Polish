@@ -1596,6 +1596,8 @@ PHR.forEach(([pl,en],i)=>add('klasa',`fr:${i}`,st=>(st==='write'||Math.random()<
  ?{eyebrow:'Say it in Polish',prompt:en,en,answer:pl,accept:acceptOf(pl),options:mc(pl,PHR.map(c=>c[0])),sayAns:sp(pl)}
  :{eyebrow:'What does it mean?',prompt:pl,say:sp(pl),answer:en,reveal:1,options:mc(en,PHR.map(c=>c[1])),sayAns:sp(pl)}));
 
+/* words that look like English (lesson 2), taught as one set per topic */
+const LIKE_EN=/^(rz|os):(radio|film|komputer|muzeum|lampa|dialog|restauracja|centrum|grupa|klasa|fotografia|autobus|muzyka|telefon|student|profesor|aktor|optymista|dentysta|artysta|policjant)$/;
 /* blocks: things taught together */
 /* only grammar sets are taught as groups: verb forms, pronouns, numbers */
 const CL_GROUPS={};
@@ -1619,6 +1621,8 @@ ITEMS.forEach(it=>{let m;
  if(/^fem:/.test(it.id)){it.pattern=1;it.block='cf:ka'}
  if(/^(zg|jk):/.test(it.id)){it.pattern=1;it.block='cf:zg'}
  if(/^op:/.test(it.id)){it.pattern=1;it.block='cf:opis'}
+ /* words that are (almost) English: one card for the set, then straight to writing (no own card, no warm-up) */
+ if((m=it.id.match(LIKE_EN))){it.pattern=1;it.member=1;it.block='like:'+m[1]}
  it.kind=it.pattern?'pattern':it.group?'set':'word'});
 
 /* ---------- the learning path: small steps, in this order ---------- */
@@ -2434,6 +2438,8 @@ const BLOCKS={
  'num:21-23':{eyebrow:'Liczby',title:'21 to 23',html:()=>numRows([21,22,23],'Two words, as in English: <b>dwadzieścia</b> + 1, 2, 3.')},
  ile2:{eyebrow:'Ile jest…? · one idea',title:'Sums up to 20',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Ile jest dziewięć plus dziewięć?','osiemnaście','9 + 9 = 18'],['Ile jest osiem plus pięć?','trzynaście','8 + 5 = 13']].map(([q,a,m])=>ROWSAY(q+' '+a,`${esc(q)} <span class="muted">· ${m}</span>`,`<b class="end">${a}</b>`)).join('')}</tbody></table></div><div class="fam"><p>The same <b>Ile jest … plus …?</b>, now with answers from 11 to 20. Write the answer as a word.</p></div>`},
  'cf:tj':{eyebrow:'Pattern · Co to jest? Kto to jest?',title:'To jest … · To są …',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Co to jest?','To jest lampa.','a thing'],['Kto to jest?','To jest kobieta.','a person'],['Co to jest?','To są okulary.','plural only'],['Czy to jest stół?','Nie, to nie jest stół. To jest krzesło.','no']].map(([q,a,m])=>ROWSAY(a,`${esc(q)} <span class="muted">· ${m}</span>`,`<b class="end">${esc(a)}</b>`)).join('')}</tbody></table></div><div class="fam"><p><b>Co</b> (what) for things, <b>kto</b> (who) for people. The answer is <b>To jest</b> + the word in its dictionary form.</p><p><b>drzwi, okulary, dżinsy, spodnie</b> exist only in the plural: always <b>To są …</b>, even for one door. To say no: <b>Nie, to nie jest …</b></p></div>`},
+ 'like:rz':{eyebrow:'Prawie jak po angielsku · rzeczy',title:'You know these already',concept:1,html:()=>likeRows('rz',THINGS,'Only the spelling is Polish: <b>c → k</b> (komputer), <b>ph → f</b> (fotografia, telefon), <b>-um</b> stays (muzeum, centrum). Each one is written next, straight away.')},
+ 'like:os':{eyebrow:'Prawie jak po angielsku · ludzie',title:'You know these already',concept:1,html:()=>likeRows('os',PEOPLE2,'<b>-ist → -ysta</b> (artysta, dentysta, optymista): they end in -a but are men. <b>c → k</b> (aktor). Each one is written next, straight away.')},
  'cf:ka':{eyebrow:'Pattern · the word for a woman',title:'student → studentka',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>a man</th><th>a woman</th></tr></thead><tbody>${FEM.map(([m,f])=>ROWSAY(f,esc(m),`<b class="end">${esc(f)}</b>`)).join('')}</tbody></table></div><div class="fam"><p>Add <b>-ka</b>: student → studentka. Words in -a drop the -a first: artysta → artystka.</p><p>artysta, dentysta, optymista (and mężczyzna, kolega) end in -a but are <b>masculine</b>: they are men.</p></div>`},
  'cf:zg':{eyebrow:'Pattern · adjectives',title:'jaki? jaka? jakie?',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>masculine · jaki?</th><th>feminine · jaka?</th><th>neuter · jakie?</th></tr></thead><tbody>${[['nowy dom','nowa lampa','nowe okno'],['stary samochód','stara fotografia','stare kino'],['polski samochód','polska tradycja','polskie imię'],['drogi telefon','droga kawa','drogie wino']].map(r=>`<tr class="sayrow" data-say="${esc(r.join(', '))}">${r.map(c=>`<td>${esc(c.split(' ')[0].replace(/(y|i|a|e|ie)$/,''))}<b class="end">${esc(c.split(' ')[0].match(/(ie|y|i|a|e)$/)[0])}</b> ${esc(c.split(' ')[1])}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="fam"><p>The adjective takes the gender of its noun: <b>-y</b> masculine, <b>-a</b> feminine, <b>-e</b> neuter. After k and g: <b>-i</b>, -a, <b>-ie</b> (polski, polska, polskie).</p><p>The gender is in the noun’s ending: a consonant = masculine (dom), -a = feminine (lampa), -o, -e, -ę, -um = neuter (okno, słońce, imię, muzeum). Men in -a are masculine (mężczyzna).</p><p>The question word agrees the same way: <b>Jaki</b> to samochód? <b>Jaka</b> to rzeka? <b>Jakie</b> to nazwisko?</p></div>`},
  'cf:opis':{eyebrow:'Pattern · describing people',title:'Jaki on jest? Jaka ona jest?',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['On jest wysoki i przystojny.','He is tall and handsome.'],['Ona jest wysoka i ładna.','She is tall and pretty.'],['Nie jestem ani stary, ani smutny.','I am neither old nor sad.']].map(([a,e])=>ROWSAY(a,`${esc(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>After <b>jest</b> the adjective agrees with the person: <b>-y / -i</b> for him (wysoki, szczupły), <b>-a</b> for her (wysoka, szczupła).</p><p><b>nie … ani …, ani …</b> = neither … nor …</p></div>`},
@@ -2450,6 +2456,7 @@ const BLOCKS={
  miasta:{eyebrow:'Gdzie? · the pattern',title:'w + locative',html:()=>`<p class="note">“In” a place is <b>w</b>, and w changes the city into the <b>locative</b>:</p><div class="tw"><table class="btab"><thead><tr><th>city</th><th>in…</th><th>pattern</th></tr></thead><tbody>
   ${[['Gandawa','w Gandawie','-a → -ie'],['Warszawa','w Warszawie','-a → -ie'],['Bruksela','w Brukseli','-la → -li'],['Kraków','w Krakowie','+ -ie, ó → o'],['Gdańsk','w Gdańsku','+ -u after k'],['Poznań','w Poznaniu','-ń → -niu'],['Wrocław','we Wrocławiu','we before w-, f- clusters']].map(r=>`<tr class="sayrow" data-say="${esc(r[1])}"><td>${esc(r[0])}</td><td><b class="end">${esc(r[1])}</b></td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>`}
 };
+const likeRows=(p,list,note)=>`<div class="tw"><table class="btab"><thead><tr><th>English</th><th>po polsku</th></tr></thead><tbody>${list.filter(([pl])=>LIKE_EN.test(p+':'+pl)).map(([pl,en])=>ROWSAY(pl,esc(en.replace(/ \(a man\)$/,'')),`<b class="end">${esc(pl)}</b>`)).join('')}</tbody></table></div><div class="fam"><p>${note}</p></div>`;
 const numRows=(ns,note)=>`<div class="tw"><table class="btab"><tbody>${ns.map(n=>{const w=NUMS2.find(x=>x[0]===n)[1];return ROWSAY(w,String(n),`<b class="end">${w}</b>`)}).join('')}</tbody></table></div><div class="fam"><p>${note}</p></div>`;
 const krRows=(g,note)=>`<div class="tw"><table class="btab"><thead><tr><th>country</th><th>from…</th></tr></thead><tbody>${KR_GROUPS[g].map(n=>{const c=COUNTRIES.find(c=>c[1].split(' · ')[0]===n);return `<tr class="sayrow" data-say="${esc(c[2])}"><td>${esc(n)} <span class="muted">· ${esc(c[0])}</span></td><td>z <b class="end">${esc(c[2].replace(/^ze? /,''))}</b></td></tr>`}).join('')}</tbody></table></div><div class="fam"><p>${esc(note)}</p></div>`;
 const clRows=ix=>`<div class="tw"><table class="btab"><tbody>${ix.map(i=>ROWSAY(sp(CLASS[i][0]),esc(CLASS[i][1]),`<b class="end">${esc(CLASS[i][0])}</b>`)).join('')}</tbody></table></div>${ix.includes(5)?'<div class="fam"><p><b>Proszę + infinitive</b> is a polite request; the verb stays in its dictionary form.</p></div>':''}`;
@@ -2466,6 +2473,8 @@ function showBlock(cur,name){
  const concept=!!(BLOCKS[name]&&BLOCKS[name].concept);
  $('#got').onclick=()=>{mark(concept?1:0,round());
   if(isMem){const fresh=shuffle(mem.filter(it=>S[it.id]&&S[it.id].n===0));
+   /* near-English sets: the words already planned later in this round are written now instead, so they don't come up twice */
+   if(name.startsWith('like:')){const F=new Set(fresh);for(let k=sess.queue.length-1;k>sess.i;k--)if(F.has(sess.queue[k].it)&&!sess.queue[k].burst)sess.queue.splice(k,1)}
    if(concept)fresh.forEach((it,k)=>sess.put({it,st:'write',slot:'new',burst:{name:B.title,k:k+1,n:fresh.length}},1+k));
    else fresh.forEach((it,k)=>sess.put({it,st:'pick',slot:'new'},2+k*2));next()}
   else ask()};
