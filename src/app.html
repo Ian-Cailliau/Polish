@@ -309,6 +309,9 @@ p.diff{font-size:21px;font-weight:600;letter-spacing:.01em;line-height:1.5;overf
 .go2 b{font-family:var(--f-display);font-weight:800;font-size:26px;line-height:1.1}.go2 .sub{font-size:14px;opacity:.9;color:inherit}
 .mixrow2{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.mixrow2 i{font-style:normal;font-size:11.5px;font-weight:700;border-radius:99px;padding:3px 8px;background:rgba(255,255,255,.18);white-space:nowrap}
 .newr{align-self:center;margin-top:-6px;font-size:14px}
+.focus2{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
+.focus2 button{background:none;border:0;border-radius:9px;padding:8px 6px;font-size:14.5px;font-weight:600;color:var(--muted)}
+.focus2 button[aria-pressed="true"]{background:var(--blue-soft);color:var(--blue)}
 .tiles2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .tile2{border:0;border-radius:16px;padding:14px 12px;min-height:104px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;text-align:left;font-weight:700;font-size:14.5px;line-height:1.2;color:var(--ink)}
 .tile2 .ti{width:32px;height:32px}
@@ -2140,7 +2143,10 @@ let sess=null;
 /* terms you chose to hide (and city-by-city locatives, hidden by default) stay out of rounds and counts */
 const DEFAULT_HIDE=/^city:/;
 const hidden=it=>{const id=it.id||it;return !!((S._hide&&S._hide[id])||(DEFAULT_HIDE.test(id)&&!(S._show&&S._show[id])))};
-const vis=()=>ITEMS.filter(it=>!hidden(it));
+/* lesson focus (this device only): with lesson 2 chosen, every round, Twardy orzech, the test and the counts on the home screen use lesson 2 only */
+const focusL=()=>{try{return localStorage.getItem('pl-focus')||''}catch(e){return ''}};
+const inFocus=it=>{const f=focusL();if(!f)return true;const st=STAGES[it.stage];return !!st&&String(st.les||'')===f};
+const vis=()=>ITEMS.filter(it=>!hidden(it)&&inFocus(it));
 function hideTerm(id){S._hide={...(S._hide||{}),[id]:1};if(S._show)delete S._show[id];save()}
 function showTerm(id){if(S._hide)delete S._hide[id];S._show={...(S._show||{}),[id]:1};save()}
 function today(){if(!S._t||S._t.d!==dayKey()){S._t={d:dayKey(),u0:ORDER.filter(it=>!S[it.id]&&!hidden(it)).length,r:0};save()}return S._t}
@@ -2273,11 +2279,12 @@ function home(){sheetOff();delete app.dataset.mode;
   L(`${P.revSel.length} ${plN(P.revSel.length,'powtórka','powtórki','powtórek')}`,`${P.revSel.length} review${P.revSel.length===1?'':'s'}`,'powtórka (review): 2–4 powtórki, 5+ powtórek')];
  app.innerHTML=`
  <header class="hd2"><div class="t">
-   <p class="eyebrow">${L('Lekcje 0–2 · '+EXAM.what[0],'lessons 0–2 · '+EXAM.what[1],'lekcje = plural of lekcja (lesson)')}</p>
+   <p class="eyebrow">${focusL()?L('Lekcja 2 · '+EXAM.what[0],'lesson 2 · '+EXAM.what[1]):L('Lekcje 0–2 · '+EXAM.what[0],'lessons 0–2 · '+EXAM.what[1],'lekcje = plural of lekcja (lesson)')}</p>
    <h1>${L(EXAM.pl,EXAM.en,'pon. = poniedziałek (Monday)')}</h1>
    <p class="when2">${when}</p></div>
   <button class="grade-wrap" id="gradeb"><span class="grade">${g.n}</span><span class="grade-lbl">${L(g.name,`${GRADE_EN[g.name]} · grade ${g.n} of 6`,'Polish school grades run 1 (fail) to 6 (excellent)','Forecast from how many terms you know: known = right twice in a row, the last time written without a hint; a recent mistake counts half.')}</span></button></header>
  ${(()=>{let ok=false;try{ok=localStorage.getItem('pl-hint1')==='1'}catch(e){}return ok?'':'<p class="hint1" id="hint1">Tap a Polish word, or hold a button, to see what it means. <button class="sy-link" id="hint1x">OK</button></p>'})()}
+ <div class="focus2" role="group" aria-label="Lessons">${[['','Lekcje 0–2','everything'],['2','Tylko lekcja 2','only lesson 2']].map(([f,pl,en])=>`<button type="button" data-f="${f}" aria-pressed="${focusL()===f}">${L(pl,en)}</button>`).join('')}</div>
  <section class="today2">
   <svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" class="r0"/><circle cx="18" cy="18" r="15" class="r1" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-frac)).toFixed(1)}" transform="rotate(-90 18 18)"/></svg>
   <div class="tx"><b>${met} / ${goal}</b>${L('nowych słów dziś','new words today','nowe słowa (new words) in the genitive plural, after a number',`${T.r} ${T.r===1?'round':'rounds'} done today · about ${rl} ${rl===1?'round':'rounds'} left in total · ${fixN} terms to fix`)}</div>
@@ -2298,6 +2305,7 @@ function home(){sheetOff();delete app.dataset.mode;
    return `<button class="pill3" data-deck="${k}">${ic(DECK_IC[k],'pi')}${L(d.pl,d.en)}<span class="pc">${dm}%</span><span class="pb"><i style="width:${dm}%"></i></span></button>`}).join('')}</div>`;
  const hx=$('#hint1x');if(hx)hx.onclick=()=>{try{localStorage.setItem('pl-hint1','1')}catch(e){}const h1=$('#hint1');if(h1)h1.remove()};
  $('#gradeb').onclick=()=>showTip(app.querySelector('#gradeb .gx'));
+ app.querySelectorAll('.focus2 button').forEach(b=>b.onclick=()=>{try{b.dataset.f?localStorage.setItem('pl-focus',b.dataset.f):localStorage.removeItem('pl-focus')}catch(e){}home()});
  $('#go-learn').onclick=()=>{const r=buildRound(vis());start(r.queue,'Nauka',false)};
  const rs=$('#go-resume');if(rs)rs.onclick=()=>{if(!resumeSess())home()};
  $('#go-nut').onclick=startNut;
