@@ -322,6 +322,14 @@ p.diff{font-size:21px;font-weight:600;letter-spacing:.01em;line-height:1.5;overf
 .cbl input{flex:1;min-width:0;height:42px;border:0;border-bottom:2px solid var(--blue);border-radius:0;background:transparent;font:inherit;font-size:23px;font-weight:600;color:var(--ink);padding:0 2px}.cbl input:focus{outline:none}
 .cbw{flex:1;min-width:0;font-family:var(--f-hand);font-size:30px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cbw.ok{color:var(--blue)}.cbw.no{color:var(--pen)}
 .cbm{font-size:20px;font-weight:700}.cbm.ok{color:var(--ok)}.cbm.no{color:var(--pen)}
+.prows{display:flex;flex-direction:column}
+.prw{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.prw:first-child{border-top:0}
+.prpic{width:56px;height:56px;flex:none;border-radius:14px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center}.prpic svg{width:34px;height:34px}
+.prt{flex:1;min-width:0}.prq{margin:0;font-size:14px;color:var(--muted)}.pra{margin:1px 0 0;font-size:17.5px;font-weight:700;color:var(--blue)}
+.prp{display:flex;gap:6px;flex:none}.prb{width:40px;height:40px;border-radius:50%;border:0;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;padding:0}.prb svg{width:18px;height:18px}
+.rtiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.rtile{display:flex;align-items:center;gap:10px;background:var(--paper);border-radius:12px;padding:8px 10px}.rtile.wide{grid-column:1/-1}
+.rtpic{width:34px;height:34px;flex:none;border-radius:10px;background:var(--card);color:var(--blue);display:grid;place-items:center}.rtpic svg{width:20px;height:20px}
+.rtile b{font-family:var(--f-display);font-size:17px}.rtile p{margin:0;font-size:13px;color:var(--muted);line-height:1.3}
 .cbsnd{flex:none;width:52px;border:0;border-radius:13px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;padding:0}.cbsnd svg{width:22px;height:22px}
 .cbstop{flex:1;border:0;border-radius:13px;padding:14px 8px;background:var(--blue-soft);color:var(--blue);font-weight:700;font-size:18px}
 .mark.cbok{color:var(--ok)}.mark.cbno{color:var(--pen)}
@@ -2545,6 +2553,18 @@ function verbBlock(name){const [inf,half]=name.split(':'),v=VERBS[inf],idx=half=
   html:`<div class="tw"><table class="btab"><tbody>${idx.map(i=>ROWSAY(PERS[i][0]+' '+v.f[i],esc(PERS_LBL[i]),form(v.f[i]))).join('')}</tbody></table></div>
   <div class="fam">${v.fam==='em'?`<p><b>Family: -em / -esz.</b> Endings -em, -esz, -e, -emy, -ecie, -eją on the stem <b>${esc(v.stem)}-</b>. Like -am / -asz, with e instead of a.</p>`:inf==='wiedzieć'?`<p><b>Irregular,</b> but close to the -m / -sz verbs: only the oni-form (${esc(v.f[5])}) is really different.</p><p>wiedzieć = to know a fact (Nie wiem, gdzie to jest). Knowing a person or a language is znać.</p>`:v.fam==='am'?`<p><b>Family: -am / -asz.</b> Endings ${AM_END}${v.stem?` on the stem <b>${esc(v.stem)}-</b>`:''}.</p><p>Same pattern: ${AM_FAM.filter(x=>x!==inf).map(x=>`<b>${esc(x)}</b>`).join(', ')}${inf==='mieć'?'':', and mieć (mam, masz…)'}.</p>`:`<p><b>Irregular.</b> No family to copy from, so learn the six forms together.</p>`}
   <p>${half==='sg'?'pan / pani take the on / ona form. The plural (my, wy, oni) comes in a later round.':'państwo takes the oni form. Singular: '+v.f.slice(0,3).join(', ')+'.'}</p></div>`}}
+/* pattern cards with pictures: each example with a line drawing, the question small, the answer big, play and play slowly;
+   the rules as tiles with an icon (Polish in big type, a short gloss under it) */
+const PICS={lamp:'<path d="M8 3h8l3 8H5z"/><path d="M12 11v8"/><path d="M8 21h8"/>',woman:'<circle cx="12" cy="5.5" r="3"/><path d="M12 9 6 21h12z"/>',
+ person:'<circle cx="12" cy="6" r="3"/><path d="M6 21v-5a6 6 0 0 1 12 0v5"/>',glasses:'<circle cx="7" cy="14" r="4"/><circle cx="17" cy="14" r="4"/><path d="M11 14h2"/><path d="M3 13 2 9M21 13l1-4"/>',
+ table:'<path d="M3 9h18"/><path d="M5 9v11M19 9v11"/><path d="M5 13h14"/>',chair:'<path d="M7 3v18"/><path d="M7 13h10v8"/><path d="M7 7h8"/>',
+ thing:'<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>',door:'<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M12 3v18"/><circle cx="10" cy="12" r=".6"/><circle cx="14" cy="12" r=".6"/>',
+ no:'<path d="M6 6l12 12M18 6 6 18"/>'};
+const picSvg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PICS[k]}</svg>`;
+const TURTLE_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15c0-4 3.6-7 8-7s8 3 8 7z"/><path d="M20 15h1.5a1.5 1.5 0 0 0 0-3H20"/><path d="M7 15l-1 3M17 15l1 3"/><path d="M9.5 8.5 11 11h2l1.5-2.5"/></svg>';
+const picRows=rows=>`<div class="prows">${rows.map(([k,q,a])=>`<div class="prw"><span class="prpic">${picSvg(k)}</span><div class="prt"><p class="prq">${gl(q)}</p><p class="pra">${gl(a)}</p></div>
+ <span class="prp"><button type="button" class="prb" data-say="${esc(a)}" aria-label="Play">${SPK_IC}</button><button type="button" class="prb" data-slow="${esc(a)}" aria-label="Play slowly">${TURTLE_IC}</button></span></div>`).join('')}</div>`;
+const ruleTiles=ts=>`<div class="rtiles">${ts.map(([k,big,small,wide])=>`<div class="rtile${wide?' wide':''}"><span class="rtpic">${picSvg(k)}</span><div><b>${gl(big)}</b><p>${esc(small)}</p></div></div>`).join('')}</div>`;
 const BLOCKS={
  'pron:sg':{eyebrow:'Zaimki · singular',title:'I, you, he, she, it',html:()=>`<div class="tw"><table class="btab"><tbody>${PRON_CORE.slice(0,5).map(([en,pl])=>ROWSAY(pl,esc(en),`<b class="end">${esc(pl)}</b>`)).join('')}</tbody></table></div><div class="fam"><p><b>ono</b> is for neuter nouns, like dziecko (child).</p></div>`},
  'pron:pl':{eyebrow:'Zaimki · plural',title:'we, you, they',html:()=>`<div class="tw"><table class="btab"><tbody>${PRON_CORE.slice(5).map(([en,pl])=>ROWSAY(pl,esc(en),`<b class="end">${esc(pl)}</b>`)).join('')}</tbody></table></div><div class="fam"><p><b>oni</b> as soon as at least one man is in the group; <b>one</b> for groups with no men.</p></div>`},
@@ -2555,7 +2575,8 @@ const BLOCKS={
  'num:16-20':{eyebrow:'Liczby · -naście',title:'16 to 20',html:()=>numRows([16,17,18,19,20],'sześć → szesnaście (ść becomes s), dziewięć → dziewiętnaście (ć becomes t). 20 is <b>dwadzieścia</b>.')},
  'num:21-23':{eyebrow:'Liczby',title:'21 to 23',html:()=>numRows([21,22,23],'Two words, as in English: <b>dwadzieścia</b> + 1, 2, 3.')},
  ile2:{eyebrow:'Ile jest…? · one idea',title:'Sums up to 20',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Ile jest dziewięć plus dziewięć?','osiemnaście','9 + 9 = 18'],['Ile jest osiem plus pięć?','trzynaście','8 + 5 = 13']].map(([q,a,m])=>ROWSAY(q+' '+a,`${esc(q)} <span class="muted">· ${m}</span>`,`<b class="end">${a}</b>`)).join('')}</tbody></table></div><div class="fam"><p>The same <b>Ile jest … plus …?</b>, now with answers from 11 to 20. Write the answer as a word.</p></div>`},
- 'cf:tj':{eyebrow:'Pattern · Co to jest? Kto to jest?',title:'To jest … · To są …',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Co to jest?','To jest lampa.','a thing'],['Kto to jest?','To jest kobieta.','a person'],['Co to jest?','To są okulary.','plural only'],['Czy to jest stół?','Nie, to nie jest stół. To jest krzesło.','no']].map(([q,a,m])=>ROWSAY(a,`${esc(q)} <span class="muted">· ${m}</span>`,`<b class="end">${esc(a)}</b>`)).join('')}</tbody></table></div><div class="fam"><p><b>Co</b> (what) for things, <b>kto</b> (who) for people. The answer is <b>To jest</b> + the word in its dictionary form.</p><p><b>drzwi, okulary, dżinsy, spodnie</b> exist only in the plural: always <b>To są …</b>, even for one door. To say no: <b>Nie, to nie jest …</b></p></div>`},
+ 'cf:tj':{eyebrow:'Pattern · Co to jest? Kto to jest?',title:'To jest … · To są …',concept:1,plain:1,html:()=>picRows([['lamp','Co to jest?','To jest lampa.'],['woman','Kto to jest?','To jest kobieta.'],['glasses','Co to jest?','To są okulary.'],['chair','Czy to jest stół?','Nie, to nie jest stół. To jest krzesło.']])
+  +ruleTiles([['thing','Co?','what · things'],['person','Kto?','who · people'],['lamp','To jest …','one thing or person'],['door','To są …','pl: drzwi, okulary, dżinsy, spodnie'],['no','Nie, to nie jest …','no, it isn’t …',1]])},
  'like:rz':{eyebrow:'Prawie jak po angielsku · rzeczy',title:'You know these already',concept:1,html:()=>likeRows('rz',THINGS,'Only the spelling is Polish: <b>c → k</b> (komputer), <b>ph → f</b> (fotografia, telefon), <b>-um</b> stays (muzeum, centrum). Each one is written next, straight away.')},
  'like:os':{eyebrow:'Prawie jak po angielsku · ludzie',title:'You know these already',concept:1,html:()=>likeRows('os',PEOPLE2,'<b>-ist → -ysta</b> (artysta, dentysta, optymista): they end in -a but are men. <b>c → k</b> (aktor). Each one is written next, straight away.')},
  'cf:ka':{eyebrow:'Pattern · the word for a woman',title:'student → studentka',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>a man</th><th>a woman</th></tr></thead><tbody>${FEM.map(([m,f])=>ROWSAY(f,esc(m),`<b class="end">${esc(f)}</b>`)).join('')}</tbody></table></div><div class="fam"><p>Add <b>-ka</b>: student → studentka. Words in -a drop the -a first: artysta → artystka.</p><p>artysta, dentysta, optymista (and mężczyzna, kolega) end in -a but are <b>masculine</b>: they are men.</p></div>`},
@@ -2584,7 +2605,7 @@ function showBlock(cur,name){
  const B=blockDef(name),mem=ITEMS.filter(it=>it.block===name&&it.member),isMem=cur.it.member;
  app.innerHTML=`${topBar(cur)}
  <article class="card intro"><p class="eyebrow">${eyeb(B.eyebrow)}<span class="tag">nowe</span></p><h2 class="prompt">${esc(B.title)}</h2>${B.html}
-  <p class="note">${canSpeak?'Tap a row to hear it. ':''}${mem.length?`${mem.length} new terms, practised one at a time.`:'The words below use this pattern one by one.'}</p></article>
+  ${B.plain?'':`<p class="note">${canSpeak&&!B.plain?'Tap a row to hear it. ':''}${mem.length?`${mem.length} new terms, practised one at a time.`:'The words below use this pattern one by one.'}</p>`}</article>
  <div class="two"><button class="check" id="got">${L('Mam!','got it','lit. “I have (it)” · mieć, ja-form')}</button>${mem.length?'<button class="next" id="knowit" style="background:var(--blue-soft);color:var(--blue)">'+L('Znam to · sprawdź później','I know this · test me later','znać = to know · sprawdzić = to check, imperative')+'</button>':''}</div>`;
  $('#qx').onclick=home;
  const mark=(bx,due,ev)=>{S._bk={...(S._bk||{}),[name]:1};let n=0;mem.forEach(it=>{if(!S[it.id]){S[it.id]={b:bx,n:0,w:0,due,f:dayKey()};(sess.introduced=sess.introduced||new Set()).add(it.id);AL.add({term:it.id,ev:ev||'seen',sid:sess.sid,mode:sess.mode});n++}});sess.fresh+=n;save()};
@@ -3094,7 +3115,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){kbuf='';show();return}
  if(e.key.length===1&&/[\p{L}\p{N} ,.!?'-]/u.test(e.key)){e.preventDefault();kbuf+=e.key;show()}
 });
-document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b&&!e.target.closest('.gw'))say(b.dataset.say)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b&&!e.target.closest('.gw'))say(b.dataset.say);const sl=e.target.closest('[data-slow]');if(sl)say(sl.dataset.slow,.5)});
 drawNav();$('#t-home').onclick=()=>home();$('#t-sheet').onclick=sheet;$('#t-set').onclick=()=>settingsView();
 /* progress from before the answer log: one seed per term, once (and again for terms another device adds) */
 AL.seedFrom(S);
