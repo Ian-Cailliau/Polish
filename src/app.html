@@ -2585,7 +2585,8 @@ function ask(){hideTip();sheetOff();delete app.dataset.mode;
   :q.kind==='reveal'?`<button class="check" id="rv">${L('Pokaż znaczenie','show the meaning','pokazać, imperative · znaczenie = meaning')}</button>`
   :`<form class="typed" id="tf"><input id="ti" type="text" lang="pl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer" placeholder="Napisz po polsku…">
      <div class="keys">${'ąćęłńóśźż'.split('').map(c=>`<button type="button" data-k="${c}">${c}</button>`).join('')}</div>
-     <div class="two"><button class="check" type="submit">${L('Sprawdź','check','sprawdzić, imperative')}</button>${canHint?'<button class="next alt" type="button" id="hb">'+hintLbl(0,hints.length)+'</button>':''}</div></form>`}
+     <div class="two"><button class="check" type="submit">${L('Sprawdź','check','sprawdzić, imperative')}</button>${canHint?'<button class="next alt" type="button" id="hb">'+hintLbl(0,hints.length)+'</button>':''}</div>
+     <button type="button" class="ghost ov" id="dunno">${L('Nie wiem','I don’t know','wiedzieć (to know): nie wiem = I don’t know',sess.test?'Counts as wrong and shows the answer.':'Counts as wrong (it comes back later), then you copy the answer 3 times.')}</button></form>`}
  <div id="fb"></div>`;
  $('#qx').onclick=home;
  if(q.kind==='mc'){const right=q.mcAnswer||q.answer;app.querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>{if(btn.classList.contains('done'))return;
@@ -2605,7 +2606,9 @@ function ask(){hideTip();sheetOff();delete app.dataset.mode;
      const g=norm(ti.value);let r;
      if(q.check)r=q.check(g);else{const acc=q.accept.map(norm);r={res:acc.includes(g)?'right':acc.map(strip).includes(strip(g))?'accent':'wrong'}}
      if(usedHint&&r.res==='right')r.res='hint';
-     ti.readOnly=true;app.querySelector('.keys').hidden=true;app.querySelector('#tf .two').hidden=true;finish(r.res,ti.value,r.msg)}}
+     ti.readOnly=true;app.querySelector('.keys').hidden=true;app.querySelector('#tf .two').hidden=true;$('#dunno').hidden=true;finish(r.res,ti.value,r.msg)};
+   /* “Nie wiem”: a miss, then straight into writing the answer 3 times (in the practice test: the result sheet) */
+   $('#dunno').onclick=()=>{if(ti.readOnly)return;ti.readOnly=true;const f=$('#tf');if(f)f.hidden=true;finish('wrong','',null,'dunno')}}
 }
 
 const MARKS={hint:['Dobrze, z podpowiedzią.'],right:['Dobrze!','Bardzo dobrze!','Świetnie!','Brawo!'],accent:['Prawie! Uwaga na ogonki.'],wrong:['Niestety…','Jeszcze nie.']};
@@ -2620,7 +2623,10 @@ function finish(res,given,msg,quick){
  if(!cur.it.tmp){const ev=AL.add({term:id,ev:'answer',kind:q.table?'table':q.kind,res,sid:sess.sid,att:AL.answersIn(sess.sid,id)+1,mode:sess.mode,...(res==='hint'&&cur.hintN?{x:{h:cur.hintN}}:{})});if(ev)entry.eid=ev.id}
  const placed=requeueAfter(cur,res,warmup);
  sess.answeredAt=sess.i;saveSess();
- if(quick)return next();
+ if(quick===true)return next();
+ if(quick==='dunno'&&!sess.test){let t=q.kind==='type'&&q.accept?q.accept[0]:(q.mcAnswer||q.answer);
+  if(t){if(/[.!?…] \/ /.test(t))t=t.split(' / ')[0];t=t.replace(/pan \/ pani/g,'pani');if(/^\d+$/.test(t)||/^For example/.test(t))t=null}
+  if(t)return drill(t,q,'')}
  let shown=q.kind==='mc'?(q.mcAnswer||q.answer):q.answer;
  if(q.open&&res==='right')shown=given;else if(q.open&&q.kind==='mc'){const vo=q.options.find(o=>q.valid.includes(o));if(vo)shown=vo}
  let tgt=q.table||(q.reveal&&q.kind!=='type')?null:(q.kind==='type'&&q.accept?q.accept[0]:(q.mcAnswer||q.answer));
@@ -2629,7 +2635,7 @@ function finish(res,given,msg,quick){
  if(pe&&!q.table&&(q.say||q.prompt.includes('___')))pe.outerHTML=promptHTML(q,q.prompt.includes('___')?(q.mcAnswer||q.answer):null,1);
  const cls=res==='right'||res==='hint'?'r':res==='accent'?'a':'w';
  /* the result sheet: the correct answer (what you missed in green), what you actually said, why, then Dalej */
- const typedMiss=res!=='right'&&res!=='hint'&&q.kind==='type';
+ const typedMiss=res!=='right'&&res!=='hint'&&q.kind==='type'&&!!String(given||'').trim();
  /* your answer is a phrase that exists but means something else (Jak on ma na imię? for Jak on się nazywa?):
     “You said” gives its meaning, and the word-by-word notes are left out */
  const conf0=typedMiss&&norm(given).includes(' ')?confusedWith(given,{...q,id:id}):null,conf=conf0&&conf0.en?conf0:null,confEn=conf&&(conf.en||String(conf.mean||'').replace(/ \(word by word\)$/,''));
