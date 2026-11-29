@@ -1603,7 +1603,7 @@ const HOOKS={
  'krzesło':['p','A chair with a crest carved on its back: krz-esło, the crest-chair.'],
  'okno':['s','From oko, eye: the window is the eye of the house.'],
  'gazeta':['s','Same word as gazette.'],
- 'słońce':['s','Same ancient root as sun and solar (sol).'],
+ 'słońce':['p','słoń is an elephant: picture an elephant sunbathing. słoń + ce = the sun.'],
  'dom':['s','Same root as domestic and domicile (Latin domus, house).'],
  'książka':['s','Small form of księga, an old word for a big book. Picture a kiosk (ksi-) full of books.'],
  'długopis':['s','długi (long) + pisać (to write): the long writer.'],
@@ -1613,7 +1613,7 @@ const HOOKS={
  'komórka':['s','Literally a cell (also in biology): the cellphone.'],
  'mleko':['s','Related to milk and German Milch: ml-k in all three.'],
  'rzeka':['p','A river rushing over stones going “zh-zh”: rz-eka.'],
- 'drzwi':['s','Same root as door (and German Tür); always plural, like double doors.'],
+ 'drzwi':['p','Polish counts a door as two panels, so the word is plural: To są drzwi (these are), never To jest. Say it as one sound chain: d-zh-vee, like a creaking door.'],
  'okulary':['s','From Latin oculus, eye, like ocular.'],
  'dżinsy':['s','Just jeans, spelled the Polish way: dż = j.'],
  'spodnie':['s','From spód, bottom: the lower clothes.'],
@@ -2027,7 +2027,7 @@ function wsample(items,n){const pool=items.map(it=>({it,w:weight(it.id)}));const
 const LESSONS=[[2026,10,9],[2026,10,16],[2026,10,23],[2026,10,30],[2026,11,7],[2026,11,14],[2027,0,4],[2027,0,11],[2027,0,18],[2027,0,25]];
 const MONTH_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const EXAM=(()=>{const now=Date.now(),all=LESSONS.map(([y,m,d])=>new Date(y,m,d,9,0)),x=all.find(t=>t.getTime()>now)||all[all.length-1];
- return {at:x.getTime(),pl:`pon. ${x.getDate()}.${x.getMonth()+1}`,en:`Monday ${x.getDate()} ${MONTH_EN[x.getMonth()]}`,what:['następna lekcja','the next lesson','następny (next) + lekcja (lesson)']}})();
+ return {at:x.getTime(),pl:`pon. ${x.getDate()}.${x.getMonth()+1}`,en:`Mon ${x.getDate()} ${MONTH_EN[x.getMonth()].slice(0,3)}`,what:['następna lekcja','the next lesson','następny (next) + lekcja (lesson)']}})();
 const daysLeft=()=>{const n=new Date(),x=new Date(EXAM.at);return Math.round((new Date(x.getFullYear(),x.getMonth(),x.getDate())-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)};
 function countdown(){const d=daysLeft();
  return d>1?`<b>in ${d} days</b>`:d===1?'<b>tomorrow</b>':d===0?'<b>today</b>':'done'}
@@ -2205,7 +2205,11 @@ const EYE={'Say it in Polish':['Powiedz po polsku','say it in Polish','powiedzie
  'Co to jest? Kto to jest?':['Co to jest? Kto to jest?','what is this? who is this?'],'irregular verb':['czasownik nieregularny','irregular verb'],'-ka → -ki and plurals':['-ka → -ki i liczba mnoga','-ka → -ki and plurals']};
 function eyeb(e){return String(e||'').split(' · ').map(part=>{const m=EYE[part]||EYE[part.replace(/ \(ty\)$/,'')];return m?L(...m):esc(part)}).join(' · ')}
 /* every Polish label carries its English: tap plain text, hold (or hover) on buttons */
-const L=(pl,en,gr,why)=>`<span class="gw gw-plain gx" data-g="${esc([en,gr,why].filter(Boolean).join('|'))}">${esc(pl)}</span>`;
+/* menu language (this device): Polish labels with the English on hold, or English labels with the Polish on hold */
+let UI_EN=(()=>{try{return localStorage.getItem('pl-ui')==='en'}catch(e){return false}})();
+const capAs=(pl,en)=>/^\p{Lu}/u.test(pl)&&en?en[0].toUpperCase()+en.slice(1):en;
+const L=(pl,en,gr,why)=>UI_EN&&en?`<span class="gw gw-plain gx" data-g="${esc([pl,gr,why].filter(Boolean).join('|'))}">${esc(capAs(pl,en))}</span>`
+ :`<span class="gw gw-plain gx" data-g="${esc([en,gr,why].filter(Boolean).join('|'))}">${esc(pl)}</span>`;
 const plN=(n,one,few,many)=>n===1?one:(n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14))?few:many;
 let lpT=null,lpFired=false;
 document.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('.gx');if(!g||!g.closest('button'))return;lpFired=false;clearTimeout(lpT);lpT=setTimeout(()=>{lpFired=true;showTip(g)},450)});
@@ -2362,7 +2366,7 @@ function home(){sheetOff();delete app.dataset.mode;
    <p class="eyebrow">${focusL()?L('Lekcja 2 · '+EXAM.what[0],'lesson 2 · '+EXAM.what[1]):L('Lekcje 0–2 · '+EXAM.what[0],'lessons 0–2 · '+EXAM.what[1],'lekcje = plural of lekcja (lesson)')}</p>
    <h1>${L(EXAM.pl,EXAM.en,'pon. = poniedziałek (Monday)')}</h1>
    <p class="when2">${when}</p></div>
-  <button class="grade-wrap" id="gradeb"><span class="grade">${g.n}</span><span class="grade-lbl">${L(g.name,`${GRADE_EN[g.name]} · grade ${g.n} of 6`,'Polish school grades run 1 (fail) to 6 (excellent)','Forecast from how many terms you know: known = right twice in a row, the last time written without a hint; a recent mistake counts half.')}</span></button></header>
+  <button class="grade-wrap" id="gradeb"><span class="grade">${g.n}</span><span class="grade-lbl">${L(g.name,GRADE_EN[g.name].replace(/ \(fail\)$/,''),`grade ${g.n} of 6 · Polish school grades run 1 (fail) to 6 (excellent)`,'Forecast from how many terms you know: known = right twice in a row, the last time written without a hint; a recent mistake counts half.')}</span></button></header>
  ${(()=>{let ok=false;try{ok=localStorage.getItem('pl-hint1')==='1'}catch(e){}return ok?'':'<p class="hint1" id="hint1">Tap a Polish word, or hold a button, to see what it means. <button class="sy-link" id="hint1x">OK</button></p>'})()}
  <div class="focus2" role="group" aria-label="Lessons">${[['','Lekcje 0–2','everything'],['2','Tylko lekcja 2','only lesson 2']].map(([f,pl,en])=>`<button type="button" data-f="${f}" aria-pressed="${focusL()===f}">${L(pl,en)}</button>`).join('')}</div>
  <section class="today2">
@@ -2376,12 +2380,12 @@ function home(){sheetOff();delete app.dataset.mode;
    <span class="mixrow2">${chips.map(c=>`<i>${c}</i>`).join('')}</span>`}</span></button>
  ${o?`<button class="sy-link newr" id="go-learn">${L('albo zacznij nową rundę','or start a new round','zacząć, imperative · nową rundę = nowa runda in the accusative')}</button>`:''}
  <div class="tiles2">
-  <button class="tile2 t-nut" id="go-nut">${ic('nut','ti')}<span class="tlab">${L('Twardy orzech','tough nut: a hard problem','twardy (hard) + orzech (nut)','A round of the terms you are most likely to get wrong on the test: drawn at random, weighted toward the weakest. A miss comes back until you get it right twice; it counts as a round.')}</span></button>
+  <button class="tile2 t-nut" id="go-nut">${ic('nut','ti')}<span class="tlab">${L('Twardy orzech','tough nut','twardy (hard) + orzech (nut): a hard problem','A round of the terms you are most likely to get wrong on the test: drawn at random, weighted toward the weakest. A miss comes back until you get it right twice; it counts as a round.')}</span></button>
   <button class="tile2 t-fix${fixN?'':' off'}" id="go-weak">${ic('fix','ti')}${L('Popraw błędy','fix the mistakes','poprawić (to correct), imperative · błędy = błąd (mistake), accusative plural',fixN?`A round with only the ${fixN} terms to fix.`:'Nothing to fix right now.')}</button>
   <button class="tile2 t-test" id="go-test">${ic('test','ti')}${L('Próbny test','practice test','próbny = trial, practice','20 written questions from everything you have met, no warm-ups or hints.')}</button>
  </div>
  <div class="sec2"><h2>${L('Tematy','topics','plural of temat')}</h2><span>${L(`${known} z ${vis().length} znanych`,`${known} of ${vis().length} known`,'z + genitive · znanych = genitive plural of znany (known)')}</span></div>
- <div class="pills">${Object.entries(DECKS).map(([k,d])=>{const its=vis().filter(i=>i.deck===k),dm=Math.round(mastery(its)*100);
+ <div class="pills">${Object.entries(DECKS).filter(([k])=>vis().some(i=>i.deck===k)).map(([k,d])=>{const its=vis().filter(i=>i.deck===k),dm=Math.round(mastery(its)*100);
    return `<button class="pill3" data-deck="${k}">${ic(DECK_IC[k],'pi')}${L(d.pl,d.en)}<span class="pc">${dm}%</span><span class="pb"><i style="width:${dm}%"></i></span></button>`}).join('')}</div>`;
  const hx=$('#hint1x');if(hx)hx.onclick=()=>{try{localStorage.setItem('pl-hint1','1')}catch(e){}const h1=$('#hint1');if(h1)h1.remove()};
  $('#gradeb').onclick=()=>showTip(app.querySelector('#gradeb .gx'));
@@ -2430,7 +2434,8 @@ function settingsView(){
  <section class="setc"><h2>${L('Mieszanka rundy','round mix','mieszanka = mixture · rundy = genitive of runda','Only written answers count. New terms are cut first when a round goes badly or mistakes pile up; a group card of k terms counts as 60% of k.')}</h2>
   <div class="mix">${[['n','nowe','new'],['m','do poprawy','to fix'],['c','powtórki','reviews']].map(([k,pl,en])=>`<span class="stp"><button data-k="${k}" data-d="-1" aria-label="fewer ${en}">−</button><b>${M[k]}</b><button data-k="${k}" data-d="1" aria-label="more ${en}">+</button><small>${L(pl,en)}</small></span>`).join('')}</div></section>
  ${canSpeak?`<section class="setc"><label class="toggle"><input type="checkbox" id="aud" ${autoAudio?'checked':''}> ${L('Czytaj odpowiedź na głos','read the answer aloud','czytać, imperative · na głos = aloud')}</label></section>`:''}
- <section class="setc"><h2>${L('Wygląd','look','wygląd = appearance')}</h2><div class="seg theme-seg" role="group" aria-label="Look">${[['light','Jasny','light'],['dark','Ciemny','dark'],['system','Systemowy','like the phone (system setting)']].map(([k,pl,en])=>`<button type="button" data-theme-k="${k}" aria-pressed="${themeGet()===k}">${L(pl,en)}</button>`).join('')}</div></section>
+ <section class="setc"><h2>${L('Wygląd','look','wygląd = appearance')}</h2><div class="seg theme-seg" role="group" aria-label="Look">${[['light','Jasny','light'],['dark','Ciemny','dark'],['system','Systemowy','like the phone']].map(([k,pl,en])=>`<button type="button" data-theme-k="${k}" aria-pressed="${themeGet()===k}">${L(pl,en)}</button>`).join('')}</div></section>
+ <section class="setc"><h2>${L('Język menu','menu language','język = language')}</h2><div class="seg theme-seg" role="group" aria-label="Menu language">${[['pl','Polski','Polish'],['en','English','English']].map(([k,pl,en])=>`<button type="button" data-ui-k="${k}" aria-pressed="${(UI_EN?'en':'pl')===k}">${esc(k==='en'?'English':'Polski')}</button>`).join('')}</div><p class="note">${UI_EN?'Buttons and labels in English; hold one to see the Polish. The words you learn stay Polish.':'Przyciski po polsku; przytrzymaj, żeby zobaczyć angielski. Buttons in Polish; hold one for the English.'}</p></section>
  <section class="setc"><h2>${L('Synchronizacja','sync between devices')}</h2><p class="note" id="sync"></p></section>
  ${hid.length?`<section class="setc"><details class="hidl"><summary>${L(`Ukryte słowa (${hid.length})`,`hidden terms (${hid.length})`,'ukryty = hidden','They stay out of your rounds and counts. Tap one to bring it back.')}</summary><div class="hidrow">${hid.map(it=>{const q=it.make();return `<button class="ghost" data-show="${esc(it.id)}">${esc((q.mcAnswer||q.answer||'').replace(/^For example: /,''))} <span class="muted">· ${esc(q.prompt.replace('___','…'))}</span></button>`}).join('')}</div></details></section>`:''}
  <section class="setc"><details class="hidl" id="modeld"><summary>${L('Model pamięci','memory model','pamięć = memory','How the app estimates your chance of getting each term right, and how well that estimate has held up.')}</summary><div id="model" class="model"></div></details></section>
@@ -2438,6 +2443,7 @@ function settingsView(){
  updSync();
  const a=$('#aud');if(a)a.onchange=()=>{autoAudio=a.checked;try{localStorage.setItem('pl-test1-audio',a.checked?'1':'0')}catch(e){}};
  app.querySelectorAll('[data-theme-k]').forEach(b=>b.onclick=()=>{themeSet(b.dataset.themeK);settingsView()});
+ app.querySelectorAll('[data-ui-k]').forEach(b=>b.onclick=()=>{UI_EN=b.dataset.uiK==='en';try{localStorage.setItem('pl-ui',UI_EN?'en':'pl')}catch(e){}drawNav();settingsView()});
  app.querySelectorAll('.stp button').forEach(b=>b.onclick=()=>{const M=mix(),k=b.dataset.k;M[k]=Math.max(0,Math.min(20,M[k]+ +b.dataset.d));if(M.n+M.m+M.c>0){S._mix=M;save()}settingsView()});
  app.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>{showTerm(b.dataset.show);settingsView()});
  drawModel();
