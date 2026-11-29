@@ -310,6 +310,7 @@ p.diff{font-size:21px;font-weight:600;letter-spacing:.01em;line-height:1.5;overf
 .rtile b{font-family:var(--f-display);font-size:17px}.rtile p{margin:0;font-size:13px;color:var(--muted);line-height:1.3}
 .card.intro .gw.on,.card.intro .gw.lit{background:var(--blue-soft);border-radius:5px}.card.intro .gw.lit{color:var(--blue)}
 .cbl.no .cbw{text-decoration:line-through;text-decoration-thickness:1.5px}.cbl.fix{border-top:0;padding-top:0}.cbl.fix .cbw{color:var(--ok)}.cbl.fix mark{background:var(--pen-soft);color:var(--pen);border-radius:3px;padding:0 1px}
+.cbhid{display:inline-block;height:14px;border-radius:7px;background:var(--line);vertical-align:middle}.cbl.shut .cbw{text-decoration:none}
 .cbtgt{background:var(--pen-soft);color:var(--pen);border-radius:5px;padding:0 3px}
 .cbsnd{flex:none;width:52px;border:0;border-radius:13px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;padding:0}.cbsnd svg{width:22px;height:22px}
 .cbstop{flex:1;border:0;border-radius:13px;padding:14px 8px;background:var(--blue-soft);color:var(--blue);font-weight:700;font-size:18px}
@@ -2965,8 +2966,10 @@ function drill0(t,q,given,opt){opt=opt||{};sheetOff();const fb=$('#fb'),done=opt
  const hideAnswer=()=>{app.querySelectorAll('.card.intro .iw').forEach(x=>x.hidden=true);
   const pe=app.querySelector('.card:not(.intro) .prompt');if(pe&&q.prompt.includes('___'))pe.outerHTML=promptHTML(q)};
  const draw=()=>{const fin=good>2;let n=0;
-  const past=rows.map(r=>r.ok?`<div class="cbl"><span class="cbn">${++n}</span><span class="cbw ok">${esc(r.v)}</span><span class="cbm ok" aria-label="right">✓</span></div>`
-   :`<div class="cbl no"><span class="cbn"></span><span class="cbw no">${esc(r.v)}</span><span class="cbm no" aria-label="wrong">✗</span></div><div class="cbl fix"><span class="cbn"></span><span class="cbw">${diffHTML(t,r.v)}</span></div>`).join('');
+  /* written lines are covered while you write the next one, so it really comes from memory; only the miss you are fixing right now stays open */
+  const open=k=>fin||(copy&&k===rows.length-1&&!rows[k].ok),bar=`<span class="cbhid" style="width:${Math.min(85,8+t.length*4)}%"></span>`;
+  const past=rows.map((r,k)=>r.ok?`<div class="cbl"><span class="cbn">${++n}</span><span class="cbw ok">${open(k)?esc(r.v):bar}</span><span class="cbm ok" aria-label="right">✓</span></div>`
+   :`<div class="cbl no${open(k)?'':' shut'}"><span class="cbn"></span><span class="cbw no">${open(k)?esc(r.v):bar}</span><span class="cbm no" aria-label="wrong">✗</span></div>${open(k)?`<div class="cbl fix"><span class="cbn"></span><span class="cbw">${diffHTML(t,r.v)}</span></div>`:''}`).join('');
   const now=fin?'':`<div class="cbl"><span class="cbn">${good+1}</span><input id="di" type="text" lang="pl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${copy?'Copy it':'Write it from memory'}"${copy?` placeholder="${esc(t)}"`:''}></div>`;
   const rest=[...Array(Math.max(0,2-good))].map((_,k)=>`<div class="cbl"><span class="cbn">${good+2+k}</span></div>`).join('');
   fb.innerHTML=`<div class="fb cbox">${!started&&!intro?`<div class="ansline"><p>${glQ(opt.ctx||t,q)}</p>${spkBtn(q.sayAns)}</div>${opt.ctx?'':hookHTML(id)}`:''}
