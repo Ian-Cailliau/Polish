@@ -2099,7 +2099,13 @@ const MEM=(()=>{
 
 /* ---------- speech (uses the phone's Polish voice when it has one) ---------- */
 const canSpeak='speechSynthesis' in window;let plVoice=null;
-function loadVoices(){try{const v=speechSynthesis.getVoices();plVoice=v.find(x=>/^pl/i.test(x.lang))||null}catch(e){}}
+/* the Polish voice: the one chosen in Ustawienia on this device, else the best one installed (Premium > Enhanced > Google > the rest) */
+let plVoices=[];
+const voiceRank=v=>{const s=(v.name+' '+v.voiceURI).toLowerCase();return s.includes('premium')?4:s.includes('enhanced')?3:s.includes('google')?2:1};
+function loadVoices(){try{plVoices=speechSynthesis.getVoices().filter(x=>/^pl/i.test(x.lang)).sort((a,b)=>voiceRank(b)-voiceRank(a));
+ let want='';try{want=localStorage.getItem('pl-voice')||''}catch(e){}
+ plVoice=plVoices.find(x=>x.voiceURI===want)||plVoices[0]||null;
+ const sel=document.getElementById('voicesel');if(sel&&!sel.dataset.filled&&plVoices.length)settingsView()}catch(e){}}
 if(canSpeak){loadVoices();try{speechSynthesis.onvoiceschanged=loadVoices}catch(e){}}
 function say(t){if(!canSpeak||!t)return;try{const u=new SpeechSynthesisUtterance(t);u.lang='pl-PL';if(plVoice)u.voice=plVoice;u.rate=.88;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
@@ -2411,6 +2417,7 @@ function settingsView(){
  <header class="row"><h1>${L('Ustawienia','settings')}</h1></header>
  <section class="setc"><h2>${L('Mieszanka rundy','round mix','mieszanka = mixture · rundy = genitive of runda','Only written answers count. New terms are cut first when a round goes badly or mistakes pile up; a group card of k terms counts as 60% of k.')}</h2>
   <div class="mix">${[['n','nowe','new'],['m','do poprawy','to fix'],['c','powtórki','reviews']].map(([k,pl,en])=>`<span class="stp"><button data-k="${k}" data-d="-1" aria-label="fewer ${en}">−</button><b>${M[k]}</b><button data-k="${k}" data-d="1" aria-label="more ${en}">+</button><small>${L(pl,en)}</small></span>`).join('')}</div></section>
+ ${canSpeak?`<section class="setc"><h2>${L('Głos','voice','głos = voice')}</h2>${plVoices.length?`<div style="display:flex;gap:8px;align-items:center"><select id="voicesel" data-filled="1" aria-label="Polish voice" style="flex:1;min-width:0;font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)">${plVoices.map(v=>`<option value="${esc(v.voiceURI)}" ${plVoice&&plVoice.voiceURI===v.voiceURI?'selected':''}>${esc(v.name)}${voiceRank(v)>=3?' ★':''}</option>`).join('')}</select><button class="ghost" id="voicetry" type="button">${L('Posłuchaj','listen','posłuchać, imperative')}</button></div>`:`<p class="note" id="voicesel">No Polish voice found on this device yet. Download one in Settings → Accessibility → Read &amp; Speak → Voices → Polish.</p>`}</section>`:''}
  ${canSpeak?`<section class="setc"><label class="toggle"><input type="checkbox" id="aud" ${autoAudio?'checked':''}> ${L('Czytaj odpowiedź na głos','read the answer aloud','czytać, imperative · na głos = aloud')}</label></section>`:''}
  <section class="setc"><h2>${L('Wygląd','look','wygląd = appearance')}</h2><div class="seg theme-seg" role="group" aria-label="Look">${[['light','Jasny','light'],['dark','Ciemny','dark'],['system','Systemowy','like the phone']].map(([k,pl,en])=>`<button type="button" data-theme-k="${k}" aria-pressed="${themeGet()===k}">${L(pl,en)}</button>`).join('')}</div></section>
  <section class="setc"><h2>${L('Język menu','menu language','język = language')}</h2><div class="seg theme-seg" role="group" aria-label="Menu language">${[['pl','Polski','Polish'],['en','English','English']].map(([k,pl,en])=>`<button type="button" data-ui-k="${k}" aria-pressed="${(UI_EN?'en':'pl')===k}">${esc(k==='en'?'English':'Polski')}</button>`).join('')}</div><p class="note">${UI_EN?'Buttons and labels in English; hold one to see the Polish. The words you learn stay Polish.':'Przyciski po polsku; przytrzymaj, żeby zobaczyć angielski. Buttons in Polish; hold one for the English.'}</p></section>
@@ -2421,6 +2428,8 @@ function settingsView(){
  updSync();
  const a=$('#aud');if(a)a.onchange=()=>{autoAudio=a.checked;try{localStorage.setItem('pl-test1-audio',a.checked?'1':'0')}catch(e){}};
  app.querySelectorAll('[data-theme-k]').forEach(b=>b.onclick=()=>{themeSet(b.dataset.themeK);settingsView()});
+ const vs=$('#voicesel');if(vs&&vs.tagName==='SELECT')vs.onchange=()=>{try{localStorage.setItem('pl-voice',vs.value)}catch(e){}loadVoices();say('Dzień dobry! Jak się masz?')};
+ const vt=$('#voicetry');if(vt)vt.onclick=()=>say('Dzień dobry! To jest książka, a to są drzwi.');
  app.querySelectorAll('[data-ui-k]').forEach(b=>b.onclick=()=>{UI_EN=b.dataset.uiK==='en';try{localStorage.setItem('pl-ui',UI_EN?'en':'pl')}catch(e){}drawNav();settingsView()});
  app.querySelectorAll('.stp button').forEach(b=>b.onclick=()=>{const M=mix(),k=b.dataset.k;M[k]=Math.max(0,Math.min(20,M[k]+ +b.dataset.d));if(M.n+M.m+M.c>0){S._mix=M;save()}settingsView()});
  app.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>{showTerm(b.dataset.show);settingsView()});
