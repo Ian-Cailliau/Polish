@@ -308,6 +308,7 @@ p.diff{font-size:21px;font-weight:600;letter-spacing:.01em;line-height:1.5;overf
 .rtiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.rtile{display:flex;align-items:center;gap:10px;background:var(--paper);border-radius:12px;padding:8px 10px}.rtile.wide{grid-column:1/-1}
 .rtpic{width:34px;height:34px;flex:none;border-radius:10px;background:var(--card);color:var(--blue);display:grid;place-items:center}.rtpic svg{width:20px;height:20px}
 .rtile b{font-family:var(--f-display);font-size:17px}.rtile p{margin:0;font-size:13px;color:var(--muted);line-height:1.3}
+.card.intro .gw.on,.card.intro .gw.lit{background:var(--blue-soft);border-radius:5px}.card.intro .gw.lit{color:var(--blue)}
 .cbtgt{background:var(--pen-soft);color:var(--pen);border-radius:5px;padding:0 3px}
 .cbsnd{flex:none;width:52px;border:0;border-radius:13px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;padding:0}.cbsnd svg{width:22px;height:22px}
 .cbstop{flex:1;border:0;border-radius:13px;padding:14px 8px;background:var(--blue-soft);color:var(--blue);font-weight:700;font-size:18px}
@@ -2720,12 +2721,12 @@ function ask(){hideTip();sheetOff();delete app.dataset.mode;
   /* meeting the word: after the copybook it comes back later as a written question (no multiple-choice warm-up) */
   const meet=st=>{(sess.introduced=sess.introduced||new Set()).add(cur.it.id);S[cur.it.id]={b:0,n:0,w:0,due:round(),f:dayKey()};AL.add({term:cur.it.id,ev:'seen',sid:sess.sid,mode:sess.mode});save();sess.fresh++;sess.put({it:cur.it,st,slot:'new'},3)};
   let T=[];function stop(){T.forEach(clearTimeout);T=[]}
-  const tl=[...app.querySelectorAll('.tl')],all=on=>tl.forEach(x=>x.classList.toggle('on',on));
+  const tl=[...app.querySelectorAll('.tl')].length?[...app.querySelectorAll('.tl')]:[...app.querySelectorAll('.card.intro .iw .prompt .gw')],all=on=>tl.forEach(x=>x.classList.toggle('on',on));
   const write=()=>{stop();if(!w3){meet('pick');return next()}const jb=$('#jb');if(jb)jb.remove();tl.forEach(x=>x.classList.remove('on','lit'));
    drill(w3,qq,'',{onDone:()=>{meet('write');next()}})};
   /* Posłuchaj: the 1st press says the word; the 2nd says it slowly with the blocks lighting up one by one, then once more at normal speed, and goes on to writing */
   let presses=0;
-  $('#listen').onclick=()=>{presses++;stop();tl.forEach(x=>x.classList.remove('lit','on'));
+  $('#listen').onclick=()=>{if(presses>=2)return;presses++;stop();tl.forEach(x=>x.classList.remove('lit','on'));
    if(presses%2===1){say(sayW);all(true);T.push(setTimeout(()=>all(false),900));$('#lsub').innerHTML=L('po kawałku → napisz','part by part, then write it');return}
    const n=Math.max(1,tl.length),step=Math.max(380,Math.min(700,3600/n));say(sayW,.5);
    tl.forEach((x,k)=>T.push(setTimeout(()=>{tl.forEach(y=>y.classList.remove('lit'));x.classList.add('lit')},k*step)));
@@ -2904,7 +2905,7 @@ function soundView(t,q,id,onWrite,onStop){const fb=$('#fb'),one=!/\s/.test(t.tri
   <div class="jrow"><button id="napisz2">${PEN}${L('Napisz','write it from memory','napisać, imperative')}</button><span></span><button id="stop2">${L('Przerwij','stop and continue','przerwać (to interrupt), imperative')}</button></div></div></div>`;
  const tl=[...fb.querySelectorAll('.tl')],all=on=>tl.forEach(x=>x.classList.toggle('on',on));let T=[],n=0;const stop=()=>{T.forEach(clearTimeout);T=[]};
  const write=()=>{stop();onWrite()};
- $('#listen2').onclick=()=>{n++;stop();tl.forEach(x=>x.classList.remove('lit','on'));
+ $('#listen2').onclick=()=>{if(n>=2)return;n++;stop();tl.forEach(x=>x.classList.remove('lit','on'));
   if(n%2===1){say(q.sayAns);all(true);T.push(setTimeout(()=>all(false),900));$('#lsub2').innerHTML=L('po kawałku → napisz','part by part, then write it');return}
   const k=Math.max(1,tl.length),step=Math.max(380,Math.min(700,3600/k));say(q.sayAns,.5);
   tl.forEach((x,j)=>T.push(setTimeout(()=>{tl.forEach(y=>y.classList.remove('lit'));x.classList.add('lit')},j*step)));
@@ -3095,6 +3096,8 @@ function meaningOf(opt,q){if(q.mean&&q.mean[opt])return q.mean[opt];if(/^\d+$/.t
 /* keyboard for multiple choice: 1–4 picks; typing letters highlights the matching option, Enter picks it */
 let kbuf='';
 document.addEventListener('keydown',e=>{
+ /* Enter on a new word = press Posłuchaj, wherever the focus is (Safari does not focus buttons on click) */
+ if(sess&&e.key==='Enter'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))){const lb=document.getElementById('listen2')||document.getElementById('listen');if(lb){e.preventDefault();if(!e.repeat)lb.click();return}}
  if(!sess||e.metaKey||e.ctrlKey||e.altKey||document.getElementById('review'))return;const opts=[...document.querySelectorAll('.opts .opt')];
  if(opts.length&&opts[0].classList.contains('done')&&e.key==='Enter'){const nx=document.getElementById('nx');if(nx){e.preventDefault();nx.click()}return}
  if(!opts.length||opts[0].classList.contains('done'))return;if(document.activeElement&&document.activeElement.tagName==='INPUT')return;
