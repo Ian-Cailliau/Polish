@@ -280,6 +280,15 @@ p.diff{font-size:21px;font-weight:600;letter-spacing:.01em;line-height:1.5;overf
 .hidrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.hidrow .ghost{text-align:left}
 .hidebtn{align-self:center;font-size:13.5px;padding:6px 10px}
 .introacts{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start}
+.tiw{position:relative}.tiw input{padding-right:64px}
+.hbin{position:absolute;right:6px;top:50%;transform:translateY(-50%);height:44px;min-width:44px;border:0;border-radius:10px;background:none;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;gap:3px;padding:0 8px}
+.hbin svg{width:20px;height:20px}.hbin .hn{font-size:13px}
+.keys.k1{flex-wrap:nowrap;justify-content:space-between;gap:4px}.keys.k1 button{min-width:0;flex:1 1 0;max-width:42px;height:40px;font-size:18px;padding:0}
+.two2{display:flex;gap:10px}.two2 .check{flex:1.6;width:auto}.two2 .dunno{flex:1;border:0;border-radius:13px;padding:14px 8px;background:var(--pen-soft);color:var(--pen);font-weight:700;font-size:18px}
+.hboxes{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:4px}.hw{display:inline-flex;gap:4px}
+.hb2{min-width:32px;height:50px;padding:0 4px;box-sizing:border-box;border:1.5px dashed var(--line);border-radius:8px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--card);font-family:var(--f-body)}
+.hb2 b{font-family:var(--f-display);font-size:20px;line-height:1;min-height:20px;color:var(--ink)}.hb2 small{font-size:11.5px;font-weight:700;color:var(--pen);line-height:1}
+.hb2.f{border-style:solid;border-color:var(--blue);background:var(--blue-soft)}
 .hook{margin:0;display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.4;font-style:italic;color:var(--ink)}.hook .hk{flex:none;margin-top:1px;color:var(--blue)}
 
 #go-nut{border-color:var(--ink);color:var(--ink);background:var(--card)}
@@ -2324,6 +2333,22 @@ function planNut(rng){rng=rng||Math.random;MEM.ensure(true);
 function currentStage(){const it=ORDER.find(it=>!hidden(it)&&(!S[it.id]||S[it.id].b<2));return it?it.stage:STAGES.length-1}
 const hintOf=q=>{const a=q.accept?q.accept[0]:(q.mcAnswer||q.answer);const w=a.replace(/[.!?]$/,'').split(' ');
  return w.length>2?w.slice(0,Math.ceil(w.length/2)).join(' ')+' …':w.length===2?w[0]+' …':a.slice(0,Math.max(1,Math.ceil(a.length/2)))+'…'};
+/* sound blocks: the letters that make one sound (rz, cz, sz, ch, dz, dź, dż …) with how they sound; rz after k, p, t, ch sounds like sz */
+const SND_DIG=['dzi','ch','cz','dz','dź','dż','rz','sz'];
+const SND={a:'a',ą:'on',b:'b',c:'ts',ć:'ch',d:'d',e:'e',ę:'en',f:'f',g:'g',h:'h',i:'ee',j:'y',k:'k',l:'l',ł:'w',m:'m',n:'n',ń:'ny',o:'o',ó:'u',p:'p',r:'r',s:'s',ś:'sh',t:'t',u:'u',w:'v',y:'i',z:'z',ź:'zh',ż:'zh',dzi:'jee',ch:'h',cz:'ch',dz:'dz',dź:'j',dż:'j',rz:'zh',sz:'sh'};
+function soundBlocks(word){const w=String(word).toLowerCase().replace(/[^a-ząćęłńóśźż]/g,''),out=[];let i=0;
+ while(i<w.length){const d=SND_DIG.find(x=>w.startsWith(x,i)),g=d||w[i];i+=g.length;let s=SND[g]||g;if(g==='rz'&&out.length&&/^(k|p|t|ch)$/.test(out[out.length-1].g))s='sh';out.push({g,s})}return out}
+/* hints: at most 2. Words: 1 = a box per sound with the sound under it, 2 = the letters too, all but the last sound of each word.
+   Verb forms keep their first hint (which verb, its meaning) and then get the boxes with letters */
+const HINTS_N=2;
+const BULB='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>';
+function hintTarget(q){let t=q.kind==='type'&&q.accept?q.accept[0]:(q.mcAnswer||q.answer);t=String(t||'');if(/[.!?…] \/ /.test(t))t=t.split(' / ')[0];
+ const shown=String(q.mcAnswer||q.answer||'');if(norm(shown)===norm(t))t=shown;return t.replace(/pan \/ pani/g,'pani')}
+function hintBoxes(t,letters){return `<div class="hboxes" aria-label="${letters?'Most of the letters':'One box per sound'}">${t.split(/\s+/).filter(Boolean).map(w=>{const B=soundBlocks(w);
+ return B.length?`<span class="hw">${B.map((b,k)=>{const f=letters&&k<B.length-1;return `<span class="hb2${f?' f':''}"><b>${f?esc(b.g):''}</b><small>${esc(b.s)}</small></span>`}).join('')}</span>`:''}).join('')}</div>`}
+function visualHint(q,n){const t=hintTarget(q);
+ if(q.hints&&q.hints.length)return `<p>${esc(q.hints[0]).replace(/-(?=\p{L})/gu,'\u2011')}</p>${n>=2?hintBoxes(t,true):''}`;
+ return hintBoxes(t,n>=2)}
 /* the hint button: with several hints it shows which one comes next (Podpowiedź 1/3, 2/3 …) */
 const hintLbl=(k,n)=>n>1?L(`Podpowiedź ${k+1}/${n}`,k?'next hint':'hint: the smallest help first'):L('Podpowiedź','hint');
 
@@ -2654,10 +2679,9 @@ function ask(){hideTip();sheetOff();delete app.dataset.mode;
  ${q.kind==='mc'
   ?`<div class="opts">${q.options.map((o,i)=>`<button class="opt" data-i="${i}"><kbd class="kn">${i+1}</kbd><span class="ot">${esc(o)}</span></button>`).join('')}</div><p class="ktyped" id="ktyped" hidden></p>`
   :q.kind==='reveal'?`<button class="check" id="rv">${L('Pokaż znaczenie','show the meaning','pokazać, imperative · znaczenie = meaning')}</button>`
-  :`<form class="typed" id="tf"><input id="ti" type="text" lang="pl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer" placeholder="Napisz po polsku…">
-     <div class="keys">${'ąćęłńóśźż'.split('').map(c=>`<button type="button" data-k="${c}">${c}</button>`).join('')}</div>
-     <div class="two"><button class="check" type="submit">${L('Sprawdź','check','sprawdzić, imperative')}</button>${canHint?'<button class="next alt" type="button" id="hb">'+hintLbl(0,hints.length)+'</button>':''}</div>
-     <button type="button" class="ghost ov" id="dunno">${L('Nie wiem','I don’t know','wiedzieć (to know): nie wiem = I don’t know',sess.test?'Counts as wrong and shows the answer.':'Counts as wrong (it comes back later), then you copy the answer 3 times.')}</button></form>`}
+  :`<form class="typed" id="tf"><div class="tiw"><input id="ti" type="text" lang="pl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer" placeholder="Napisz po polsku…">${canHint?`<button type="button" class="hbin" id="hb" aria-label="Podpowiedź (hint), ${HINTS_N} left">${BULB}<span class="hn">${HINTS_N}</span></button>`:''}</div>
+     <div class="keys k1">${'ąćęłńóśźż'.split('').map(c=>`<button type="button" data-k="${c}">${c}</button>`).join('')}</div>
+     <div class="two2"><button class="check" type="submit">${L('Sprawdź','check','sprawdzić, imperative')}</button><button type="button" class="dunno" id="dunno">${L('Nie wiem','I don’t know','wiedzieć (to know): nie wiem = I don’t know',sess.test?'Counts as wrong and shows the answer.':'Counts as wrong (it comes back later), then you copy the answer 3 times.')}</button></div></form>`}
  <div id="fb"></div>`;
  $('#qx').onclick=home;
  if(q.kind==='mc'){const right=q.mcAnswer||q.answer;app.querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>{if(btn.classList.contains('done'))return;
@@ -2671,13 +2695,13 @@ function ask(){hideTip();sheetOff();delete app.dataset.mode;
    $('#kn').onclick=()=>finish('right','',null,true);$('#dk').onclick=()=>finish('wrong','',null,true)}}
  else{const ti=$('#ti');ti.focus();
    app.querySelectorAll('.keys button').forEach(k=>k.onclick=()=>{const s=ti.selectionStart??ti.value.length,e=ti.selectionEnd??s;ti.value=ti.value.slice(0,s)+k.dataset.k+ti.value.slice(e);ti.focus();ti.setSelectionRange(s+1,s+1)});
-   const hb=$('#hb');if(hb)hb.onclick=()=>{usedHint=true;const hx=$('#hintx');hx.hidden=false;hx.insertAdjacentHTML('beforeend',`<p>${esc(hints[hintN]).replace(/-(?=\p{L})/gu,'\u2011')}</p>`);hintN++;cur.hintN=hintN;
-    if(hintN>=hints.length)hb.disabled=true;else hb.innerHTML=hintLbl(hintN,hints.length);ti.focus()};
+   const hb=$('#hb');if(hb)hb.onclick=()=>{usedHint=true;hintN=Math.min(HINTS_N,hintN+1);cur.hintN=hintN;const hx=$('#hintx');hx.hidden=false;hx.innerHTML=visualHint(q,hintN);
+    const left=HINTS_N-hintN;if(left<=0)hb.hidden=true;else{hb.querySelector('.hn').textContent=left;hb.setAttribute('aria-label',`Podpowiedź (hint), ${left} left`)}ti.focus()};
    $('#tf').onsubmit=e=>{e.preventDefault();if(ti.readOnly){next();return}if(!ti.value.trim())return;
      const g=norm(ti.value);let r;
      if(q.check)r=q.check(g);else{const acc=q.accept.map(norm);r={res:acc.includes(g)?'right':acc.map(strip).includes(strip(g))?'accent':'wrong'}}
      if(usedHint&&r.res==='right')r.res='hint';
-     ti.readOnly=true;app.querySelector('.keys').hidden=true;app.querySelector('#tf .two').hidden=true;$('#dunno').hidden=true;finish(r.res,ti.value,r.msg)};
+     ti.readOnly=true;app.querySelector('.keys').hidden=true;app.querySelector('#tf .two2').hidden=true;if(hb)hb.hidden=true;finish(r.res,ti.value,r.msg)};
    /* “Nie wiem”: a miss, then straight into writing the answer 3 times (in the practice test: the result sheet) */
    $('#dunno').onclick=()=>{if(ti.readOnly)return;ti.readOnly=true;const f=$('#tf');if(f)f.hidden=true;finish('wrong','',null,'dunno')}}
 }
