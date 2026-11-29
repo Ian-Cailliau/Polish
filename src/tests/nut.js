@@ -34,6 +34,7 @@ const ids=JSON.parse(fs.readFileSync(__dirname+'/terms-fixture.json','utf8')).id
  // play helpers
  const cur=()=>p.evaluate(()=>{const c=sess.queue[sess.i];return c?{id:c.it.id,i:sess.i,st:c.st,kind:c.q&&c.q.kind,retry:!!c.retry,confirm:!!c.confirm,tries:c.tries||1,len:sess.queue.length}:null});
  const answer=async mode=>{const c=await cur();
+  if(await p.$('#napisz')){await (async()=>{await p.click('#napisz');for(let k=0;k<3;k++){const t=await p.evaluate(()=>document.querySelector('.cb').dataset.t);await p.fill('#di',t);await p.click('#df .check')}await p.waitForTimeout(1300)})();return 'card'}
   if(await p.$('#got')){await p.click('#got');return 'card'}
   if(c.kind==='mc'){await p.evaluate(()=>{const q=sess.queue[sess.i].q,good=q.valid||[q.mcAnswer||q.answer];document.querySelectorAll('.opt')[q.options.findIndex(o=>good.includes(o))].click()});await p.click('#nx');return 'mc'}
   if(c.kind==='reveal'){await p.click('#rv');await p.click('#kn');return 'reveal'}

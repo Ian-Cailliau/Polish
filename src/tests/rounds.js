@@ -17,9 +17,9 @@ for(let r=0;r<14;r++){
   const st=await p.evaluate(()=>{const c=sess.queue[sess.i];const t=S[c.it.id];return {id:c.it.id,stEntry:c.st,kind:c.q?c.q.kind:null,eyebrow:c.q?c.q.eyebrow:'',reveal:!!(c.q&&c.q.reveal),practice:!!c.practice,retry:!!c.retry,
     t:t?{...t}:null,slot:c.slot,round:round(),pattern:!!c.it.pattern,card:!!document.querySelector('.btab')&&!!document.getElementById('got')}});
   if(st.card){await p.click('#got');continue}
-  if(await p.$('#got')){ // word intro card
+  if(await p.$('#got')||await p.$('#napisz')){ // word intro card: Znam to, or listen-and-write (the copybook), or Mam! when there is nothing to write
    if(wrote.has(st.id))v('1 card for written term',st.id);
-   if(rnd()<0.15)await p.click('#knowit');else await p.click('#got');continue}
+   if(rnd()<0.15)await p.click('#knowit');else if(await p.$('#napisz'))await (async()=>{await p.click('#napisz');for(let k=0;k<3;k++){const t=await p.evaluate(()=>document.querySelector('.cb').dataset.t);await p.fill('#di',t);await p.click('#df .check')}await p.waitForTimeout(1300)})();else await p.click('#got');continue}
   if(st.kind==='mc'){
    const t=st.t;if(wrote.has(st.id)&&!(t&&t.dr))v('2 warm-up for written term',`${st.id} ${JSON.stringify(t)}`);
    const right=rnd()<0.8;await p.evaluate(ok=>{const q=sess.queue[sess.i].q;const good=q.valid||[q.mcAnswer||q.answer];const j=q.options.findIndex(o=>ok?good.includes(o):!good.includes(o));document.querySelectorAll('.opt')[Math.max(0,j)].click()},right);

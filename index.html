@@ -302,6 +302,28 @@ p.diff{font-size:21px;font-weight:600;letter-spacing:.01em;line-height:1.5;overf
 .hidrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.hidrow .ghost{text-align:left}
 .hidebtn{align-self:center;font-size:13.5px;padding:6px 10px}
 .introacts{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start}
+.card.intro{position:relative}.card.intro>.hideic+*{padding-right:34px}.hideic{position:absolute;top:12px;right:8px;width:40px;height:40px;border:0;background:none;color:var(--muted);opacity:.7;display:grid;place-items:center;padding:0}.hideic svg{width:19px;height:19px}
+.pltag{display:inline-flex;gap:5px;align-items:baseline;border:1px solid var(--line);border-radius:8px;padding:2px 8px;color:var(--muted);font:400 14px var(--f-body);vertical-align:middle;margin-left:8px;letter-spacing:0}.pltag b{font-style:italic;color:var(--ink)}
+.cbtiles{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 6px}
+.tl{flex:1 1 0;min-width:42px;max-width:84px;height:70px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:background .15s,border-color .15s,transform .15s;position:relative}
+.tl b{font-family:var(--f-display);font-size:26px;line-height:1;color:var(--ink)}.tl small{font-size:13.5px;font-weight:700;color:var(--muted)}
+.tl.on,.tl.lit{background:var(--pen-soft);border-color:var(--pen)}.tl.lit{transform:translateY(-5px)}
+.tl.lit::after{content:'';position:absolute;bottom:-13px;width:24px;height:24px;border-radius:50%;background:var(--pen) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12c3-3 6-4 9-2 3-2 6-1 9 2-3 4-6 5-9 5s-6-1-9-5z'/%3E%3Cpath d='M3 12h18'/%3E%3C/svg%3E") center/15px no-repeat}
+.jb{border-radius:18px;overflow:hidden;border:1.5px solid var(--line);background:var(--card)}
+.jbig{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;padding:14px 18px;background:var(--btn);color:var(--on-btn)}
+.jbig .ji{width:44px;height:44px;flex:none;border-radius:50%;background:rgba(251,248,243,.16);display:grid;place-items:center}.jbig .ji svg{width:22px;height:22px}
+.jbig b{display:block;font-family:var(--f-display);font-size:21px}.jbig small{display:block;font-size:14px;opacity:.75}
+.jrow{display:grid;grid-template-columns:1fr 1px 1fr}.jrow>span{background:var(--line)}
+.jrow button{height:60px;border:0;background:none;display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--f-display);font-weight:700;font-size:17px;color:var(--ink)}
+.jrow svg{width:19px;height:19px}#napisz svg,.jrow #got svg{color:var(--blue)}#knowit svg{color:var(--ok)}
+.cbox{gap:12px}
+.cb{background:var(--card);background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 51px,var(--line) 51px,var(--line) 52px);border:1px solid var(--line);border-radius:16px;padding:4px 16px 8px}
+.cbl{display:flex;align-items:center;gap:10px;height:52px}.cbn{width:18px;flex:none;font-family:var(--f-hand);font-size:22px;font-weight:700;color:var(--pen)}
+.cbl input{flex:1;min-width:0;height:42px;border:0;border-bottom:2px solid var(--blue);border-radius:0;background:transparent;font:inherit;font-size:23px;font-weight:600;color:var(--ink);padding:0 2px}.cbl input:focus{outline:none}
+.cbw{flex:1;min-width:0;font-family:var(--f-hand);font-size:30px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cbw.ok{color:var(--blue)}.cbw.no{color:var(--pen)}
+.cbm{font-size:20px;font-weight:700}.cbm.ok{color:var(--ok)}.cbm.no{color:var(--pen)}
+.cbstop{flex:1;border:0;border-radius:13px;padding:14px 8px;background:var(--blue-soft);color:var(--blue);font-weight:700;font-size:18px}
+.mark.cbok{color:var(--ok)}.mark.cbno{color:var(--pen)}
 .tiw{position:relative}.tiw input{padding-right:64px}
 .hbin{position:absolute;right:6px;top:50%;transform:translateY(-50%);height:44px;min-width:44px;border:0;border-radius:10px;background:none;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;gap:3px;padding:0 8px}
 .hbin svg{width:20px;height:20px}.hbin .hn{font-size:13px}
@@ -2139,7 +2161,7 @@ function loadVoices(){try{plVoices=speechSynthesis.getVoices().filter(x=>/^pl/i.
  plVoice=plVoices.find(x=>x.voiceURI===want)||plVoices[0]||null;
  const sel=document.getElementById('voicesel');if(sel&&!sel.dataset.filled&&plVoices.length)settingsView()}catch(e){}}
 if(canSpeak){loadVoices();try{speechSynthesis.onvoiceschanged=loadVoices}catch(e){}}
-function say(t){if(!canSpeak||!t)return;try{const u=new SpeechSynthesisUtterance(t);u.lang='pl-PL';if(plVoice)u.voice=plVoice;u.rate=.88;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function say(t,rate){if(!canSpeak||!t)return;try{const u=new SpeechSynthesisUtterance(t);u.lang='pl-PL';if(plVoice)u.voice=plVoice;u.rate=rate||.88;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 const spkBtn=t=>canSpeak&&t?`<button class="spk" data-say="${esc(t)}" aria-label="Play audio">${SPK}</button>`:'';
 let autoAudio=true;try{autoAudio=localStorage.getItem('pl-test1-audio')!=='0'}catch(e){}
@@ -2667,30 +2689,50 @@ function ask(){hideTip();sheetOff();delete app.dataset.mode;
 
  if(q.kind==='intro'){
   const inBlank=q.prompt.includes('___');
-  /* the Polish word or sentence to copy if you want to write it 3 times before practising it (not for sums) */
+  /* the Polish word or sentence you write from memory after listening (none for sums and open answers) */
   let w3=q.reveal?(q.say?q.prompt:null):(q.mcAnswer||q.answer);
   if(w3){if(/[.!?…] \/ /.test(w3))w3=w3.split(' / ')[0];w3=w3.replace(/pan \/ pani/g,'pani');if(/^\d+$/.test(w3)||/^For example/.test(w3))w3=null}
+  const qq=q.reveal?{...q,sayAns:q.say}:q,sayW=qq.sayAns;
+  /* one word: its sound blocks (d · rz · w · i), which light up while it is said */
+  const one=w3&&!/\s/.test(w3.trim()),B=one?soundBlocks(w3):[],tiles=B.length>1&&B.length<=12?B:[];
+  const pl=one&&PLURAL_ONLY.includes(norm(w3))?` <span class="pltag" title="only plural: To są ${esc(w3)}"><b>pl</b>only plural</span>`:'';
+  const IC2=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const EYE=IC2('<path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><path d="M4 4l16 16"/>'),SPK=IC2('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 9a4 4 0 0 1 0 6"/>'),
+   PEN=IC2('<path d="M4 20h4L19 9l-4-4L4 16z"/>'),OKI=IC2('<path d="m5 12 5 5 9-10"/>');
   app.innerHTML=`${topBar(cur)}
-  <article class="card intro">${H.html}
-   ${inBlank?`<div class="prow">${promptHTML(q,q.answer,1)}${spkBtn(q.sayAns)}</div>`
-     :q.reveal?`<div class="prow"><h2 class="prompt">${gl(q.prompt)}</h2>${spkBtn(q.say)}</div><p class="meaning">${esc(q.answer)}</p>`
-     :`<p class="meaning">${q.say?gl(q.prompt):esc(q.prompt)}${sub?' · '+esc(sub):''}</p><div class="prow"><h2 class="prompt">${gl(q.mcAnswer||q.answer)}</h2>${spkBtn(q.sayAns)}</div>`}
-   ${q.note?`<p class="note">${esc(q.note)}</p>`:''}
+  <article class="card intro"><button class="hideic" id="hideit" aria-label="Ukryj · nie teraz (hide this word)">${EYE}</button>${H.html}
+   ${inBlank?`<div class="prow iw">${promptHTML(q,q.answer,1)}${spkBtn(q.sayAns)}</div>`
+     :q.reveal?`<div class="prow iw"><h2 class="prompt">${gl(q.prompt)}${pl}</h2>${spkBtn(q.say)}</div><p class="meaning">${esc(q.answer)}</p>`
+     :`<p class="meaning">${q.say?gl(q.prompt):esc(q.prompt)}${sub?' · '+esc(sub):''}</p><div class="prow iw"><h2 class="prompt">${gl(q.mcAnswer||q.answer)}${pl}</h2>${spkBtn(q.sayAns)}</div>`}
+   ${tiles.length?`<div class="cbtiles iw" aria-hidden="true">${tiles.map(b=>`<span class="tl"><b>${esc(b.g)}</b><small>“${esc(b.s)}”</small></span>`).join('')}</div>`:''}
+   ${q.note&&!(pl&&/plural only/i.test(q.note))?`<p class="note">${esc(q.note)}</p>`:''}
    ${hookHTML(cur.it.id)}
    ${q.also?`<p class="note"><b>${L('Każda z tych odpowiedzi jest dobra:','any of these works:','każda = each (feminine, agrees with odpowiedź)')}</b> ${gl(q.also)}</p>`:''}
   </article>
-  <div class="two"><button class="check" id="got">${L('Mam!','got it','lit. “I have (it)” · mieć, ja-form')}</button><button class="next" id="knowit" style="background:var(--blue-soft);color:var(--blue)">${L('Znam to · sprawdź później','I know this · test me later','znać = to know · sprawdzić = to check, imperative')}</button></div>
-  <div class="introacts">${w3?`<button class="ghost" id="write3">✎ ${L('Napisz 3×','write it 3 times first','napisać, imperative · 3× = trzy razy (three times)')}</button>`:''}<button class="ghost" id="hideit">${L('Ukryj · nie teraz','hide · not now','ukryć (to hide), imperative')}</button></div>
+  <div class="jb" id="jb"><button class="jbig" id="listen"><span class="ji">${SPK}</span><span><b>${L('Posłuchaj','listen','posłuchać, imperative')}</b><small id="lsub">${L('całe słowo','the whole word')}</small></span></button>
+   <div class="jrow">${w3?`<button id="napisz">${PEN}${L('Napisz','write it from memory','napisać, imperative')}</button>`:`<button id="got">${OKI}${L('Mam!','got it','lit. “I have (it)” · mieć, ja-form')}</button>`}<span></span><button id="knowit">${OKI}${L('Znam to','I know this · test me later','znać = to know')}</button></div></div>
   <div id="fb"></div>`;
   $('#qx').onclick=home;
-  if(autoAudio)say(q.sayAns);
-  $('#knowit').onclick=()=>{S[cur.it.id]={b:1,n:0,w:0,due:round()+2,f:dayKey()};AL.add({term:cur.it.id,ev:'known',sid:sess.sid,mode:sess.mode});save();sess.fresh++;sess.put({it:cur.it,st:'write',slot:'new'},3);next()};
-  $('#hideit').onclick=()=>hideAndSkip(cur.it.id);
-  /* Mam! and Napisz 3× both meet the word the same way; the copy drill then moves on by itself (Przerwij skips the rest) */
-  const meet=()=>{(sess.introduced=sess.introduced||new Set()).add(cur.it.id);S[cur.it.id]={b:0,n:0,w:0,due:round(),f:dayKey()};AL.add({term:cur.it.id,ev:'seen',sid:sess.sid,mode:sess.mode});save();sess.fresh++;sess.put({it:cur.it,st:'pick',slot:'new'},3)};
-  $('#got').onclick=()=>{meet();next()};
-  const w3b=$('#write3');if(w3b)w3b.onclick=()=>{meet();app.querySelectorAll('.two,.introacts').forEach(x=>x.remove());drill(w3,q.reveal?{...q,sayAns:q.say}:q,'')};
-  $('#got').focus({preventScroll:true});
+  if(autoAudio)say(sayW);
+  $('#knowit').onclick=()=>{stop();S[cur.it.id]={b:1,n:0,w:0,due:round()+2,f:dayKey()};AL.add({term:cur.it.id,ev:'known',sid:sess.sid,mode:sess.mode});save();sess.fresh++;sess.put({it:cur.it,st:'write',slot:'new'},3);next()};
+  $('#hideit').onclick=()=>{stop();hideAndSkip(cur.it.id)};
+  /* meeting the word: after the copybook it comes back later as a written question (no multiple-choice warm-up) */
+  const meet=st=>{(sess.introduced=sess.introduced||new Set()).add(cur.it.id);S[cur.it.id]={b:0,n:0,w:0,due:round(),f:dayKey()};AL.add({term:cur.it.id,ev:'seen',sid:sess.sid,mode:sess.mode});save();sess.fresh++;sess.put({it:cur.it,st,slot:'new'},3)};
+  let T=[];function stop(){T.forEach(clearTimeout);T=[]}
+  const tl=[...app.querySelectorAll('.tl')],all=on=>tl.forEach(x=>x.classList.toggle('on',on));
+  const write=()=>{stop();if(!w3){meet('pick');return next()}const jb=$('#jb');if(jb)jb.remove();tl.forEach(x=>x.classList.remove('on','lit'));
+   drill(w3,qq,'',{onDone:()=>{meet('write');next()}})};
+  /* Posłuchaj: the 1st press says the word; the 2nd says it slowly with the blocks lighting up one by one, then once more at normal speed, and goes on to writing */
+  let presses=0;
+  $('#listen').onclick=()=>{presses++;stop();tl.forEach(x=>x.classList.remove('lit','on'));
+   if(presses%2===1){say(sayW);all(true);T.push(setTimeout(()=>all(false),900));$('#lsub').innerHTML=L('po kawałku → napisz','part by part, then write it');return}
+   const n=Math.max(1,tl.length),step=Math.max(380,Math.min(700,3600/n));say(sayW,.5);
+   tl.forEach((x,k)=>T.push(setTimeout(()=>{tl.forEach(y=>y.classList.remove('lit'));x.classList.add('lit')},k*step)));
+   const end=(tl.length?n*step:1600)+350;
+   T.push(setTimeout(()=>{tl.forEach(y=>y.classList.remove('lit'));all(true);say(sayW)},end));
+   T.push(setTimeout(()=>{all(false);write()},end+1400))};
+  const nb=$('#napisz');if(nb)nb.onclick=write;const gb=$('#got');if(gb)gb.onclick=()=>{stop();meet('pick');next()};
+  $('#listen').focus({preventScroll:true});
   return;
  }
 
@@ -2848,40 +2890,31 @@ function markFromSet(t,S){const st=[];let pos=0;String(t).split(PL_LETTER).forEa
 function typedMarks(v,t,S){const a=[...String(v)],b=[...lo(t)];if(!a.length)return '';let i=0,j=0;const parts=[];
  editOps(a.map(lo),b).ops.forEach(([o])=>{if(o==='+'){j++;return}const ch=a[i++];parts.push(o==='='&&S.has(j)?`<ins>${esc(ch)}</ins>`:esc(ch));if(o!=='-')j++});
  return parts.join('').replace(/<\/ins><ins>/g,'')}
-/* optional copy drill after a miss: twice with the answer visible, the third time from memory */
-function drill(t,q,given){sheetOff();let n=0;const fb=$('#fb');
- /* only one word wrong (w Warsjawie): practise just that word, shown inside its sentence */
- const TW=String(t).split(PL_LETTER).filter((x,i)=>i%2),G=norm(String(given||'')).split(/[^A-Za-zÀ-ÿĄąĆćĘęŁłŃńÓóŚśŹźŻż]+/).filter(Boolean);let one=null;
- if(G.length&&TW.length>1){const ops=alignW(G,TW.map(lo)).ops,bad=ops.filter(o=>o[0]!=='=');if(bad.length===1&&bad[0][0]==='~'){let k=0;for(const o of ops){if(o===bad[0])break;k++}one={k,word:TW[k],given:bad[0][1]}}}
- const tw=one?one.word:t,S=missedSet(one?one.given:given,tw);
- const letters=w=>[...w].map((ch,i)=>S.has(i)?`<ins>${esc(ch)}</ins>`:esc(ch)).join('').replace(/<\/ins><ins>/g,'');
- const mk=one?(k,w)=>k===one.k?`<span class="dw">${letters(w)}</span>`:esc(w):S.size?markFromSet(t,S):null;
- const gap=()=>{let k=0;return String(t).split(PL_LETTER).map((p,i)=>i%2?(k++===one.k?'<span class="blank"></span>':esc(p)):esc(p)).join('')};
- const draw=msg=>{
-  fb.innerHTML=`<div class="fb"><p class="eyebrow">${L('Napisz 3 razy','write it 3 times')}${one?' · '+L('tylko to słowo','just this word','słowo = word'):''} · ${n}/3</p>
-   ${n<2?`<div class="ansline"><p>${glQ(t,q,mk)}</p>${spkBtn(q.sayAns)}</div>${!app.querySelector('.card.intro')&&sess&&sess.queue[sess.i]?hookHTML(sess.queue[sess.i].it.id):''}`
-     :`<p class="note">Last one: from memory.</p>${one?`<p class="dgap">${gap()}</p>`:''}<div class="ansline" id="pk" hidden><p>${glQ(t,q,mk)}</p></div><button type="button" class="ghost ov" id="peek">Show it</button>`}
-   <form class="typed" id="df"><div class="mirw${n<2&&S.size?' on':''}"><div class="mir" aria-hidden="true"></div><input id="di" type="text" lang="pl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Write the answer" placeholder="${one?'Write the word…':'Write it…'}"></div>
-    <div class="keys">${'ąćęłńóśźż'.split('').map(c=>`<button type="button" data-k="${c}">${c}</button>`).join('')}</div>
-    <button class="check" type="submit">${L('Sprawdź','check','sprawdzić, imperative')}</button></form>
-   ${msg?`<p class="note">${msg}</p>`:''}
-   <button class="ghost ov" id="dskip">${L('Przerwij','stop and continue','przerwać (to interrupt), imperative')} →</button></div>`;
-  /* from a new-word card: the word on the card is hidden for the last, from-memory copy (the meaning stays) */
-  const icw=app.querySelector('.card.intro .prow');if(icw)icw.style.visibility=n<2?'':'hidden';
-  const di=$('#di'),mir=fb.querySelector('.mir'),live=n<2&&S.size;di.focus();
-  const paint=()=>{if(!live)return;mir.innerHTML=typedMarks(di.value,tw,S);mir.scrollLeft=di.scrollLeft};
-  di.addEventListener('input',paint);di.addEventListener('scroll',paint);di.addEventListener('keyup',paint);
-  fb.querySelectorAll('.keys button').forEach(k=>k.onclick=()=>{const s0=di.selectionStart??di.value.length,e0=di.selectionEnd??s0;di.value=di.value.slice(0,s0)+k.dataset.k+di.value.slice(e0);di.focus();di.setSelectionRange(s0+1,s0+1);paint()});
-  const pk=$('#peek');if(pk)pk.onclick=()=>{$('#pk').hidden=false;pk.hidden=true;di.focus()};
-  $('#dskip').onclick=next;
-  $('#df').onsubmit=e=>{e.preventDefault();if(!di.value.trim())return;
-   if(norm(di.value)===norm(tw)||one&&norm(di.value)===norm(t)){n++;if(autoAudio&&n===3)say(q.sayAns);
-    if(n>=3){const v=di.value;fb.innerHTML=`<div class="fb r"><p class="mark">Gotowe!</p>${S.size?`<p class="done-typed">${typedMarks(v,norm(v)===norm(tw)?tw:t,norm(v)===norm(tw)?S:missedSet(given,t))}</p>`:''}</div>`;setTimeout(next,S.size?1600:700)}else draw('✓ Dobrze.')}
-   else draw(norm(di.value)&&(strip(norm(di.value))===strip(norm(tw))||strip(norm(di.value))===strip(norm(t)))?'Almost: check the ogonki (ą ę ł ó ś ż…).':'Not quite. Write it exactly as shown.')};
-  fb.scrollIntoView({block:'nearest',behavior:'smooth'});
- };
- draw('');
-}
+/* the copybook (after a miss, after “Nie wiem”, and for a new word): line 1 is copied with the answer in view (its underline
+   turns green while what you type is right, red when it goes off); then the answer hides and lines 2 and 3 are written from
+   memory, checked on Sprawdź. Then it moves on by itself (Przerwij skips the rest). Research: recalling beats copying, so only one copy */
+const OGON_KEYS=()=>'ąćęłńóśźż'.split('').map(c=>`<button type="button" data-k="${c}">${c}</button>`).join('');
+function drill(t,q,given,opt){opt=opt||{};sheetOff();const fb=$('#fb'),done=opt.onDone||next;let line=0;const vals=[],res=[];
+ const id=sess&&sess.queue[sess.i]?sess.queue[sess.i].it.id:'',intro=!!app.querySelector('.card.intro');
+ const hideAnswer=()=>{app.querySelectorAll('.card.intro .iw').forEach(x=>x.hidden=true);
+  const pe=app.querySelector('.card:not(.intro) .prompt');if(pe&&q.prompt.includes('___'))pe.outerHTML=promptHTML(q)};
+ const draw=()=>{const fin=line>2,all=fin&&res.every(Boolean);
+  const rows=[0,1,2].map(k=>{const n=`<span class="cbn">${k+1}</span>`;
+   if(k<line)return `<div class="cbl">${n}<span class="cbw ${res[k]?'ok':'no'}">${esc(vals[k])}</span><span class="cbm ${res[k]?'ok':'no'}" aria-label="${res[k]?'right':'wrong'}">${res[k]?'✓':'✗'}</span></div>`;
+   if(k===line)return `<div class="cbl">${n}<input id="di" type="text" lang="pl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${k?'Write it from memory':'Copy it'}"${k?'':` placeholder="${esc(t)}"`}></div>`;
+   return `<div class="cbl">${n}</div>`}).join('');
+  fb.innerHTML=`<div class="fb cbox">${line===0&&!intro?`<div class="ansline"><p>${glQ(t,q)}</p>${spkBtn(q.sayAns)}</div>${hookHTML(id)}`:''}
+   <div class="cb" data-t="${esc(t)}">${rows}</div>
+   ${fin?`<p class="mark ${all?'cbok':'cbno'}">${all?'Gotowe!':L('Wróci później','it comes back later','wrócić = to come back')}</p>`
+    :`<form id="df" class="typed cbf"><div class="keys k1">${OGON_KEYS()}</div><div class="two2"><button class="check" type="submit">${L('Sprawdź','check','sprawdzić, imperative')}</button><button type="button" class="cbstop" id="dskip">${L('Przerwij','stop and continue','przerwać (to interrupt), imperative')}</button></div></form>`}</div>`;
+  if(fin){if(autoAudio)say(q.sayAns);setTimeout(done,all?1000:1600);return}
+  const di=$('#di');di.focus({preventScroll:true});
+  if(line===0)di.addEventListener('input',()=>{const v=norm(di.value);di.style.borderBottomColor=!v?'':norm(t).startsWith(v)?'var(--ok)':'var(--pen)'});
+  fb.querySelectorAll('.keys button').forEach(k=>k.onclick=()=>{const s0=di.selectionStart??di.value.length,e0=di.selectionEnd??s0;di.value=di.value.slice(0,s0)+k.dataset.k+di.value.slice(e0);di.focus();di.setSelectionRange(s0+1,s0+1);di.dispatchEvent(new Event('input'))});
+  $('#dskip').onclick=done;
+  $('#df').onsubmit=e=>{e.preventDefault();if(!di.value.trim())return;vals[line]=di.value.trim();res[line]=norm(di.value)===norm(t);line++;if(line===1)hideAnswer();draw()};
+  fb.scrollIntoView({block:'nearest',behavior:'smooth'})};
+ draw()}
 
 /* one question with its correct answer, as listed after a round */
 const missItem=l=>`<li><p class="q">${(l.q.say||l.q.prompt.includes('___')?gl:esc)(l.q.prompt.replace('___','…'))}${l.q.sub?' · '+esc(l.q.sub):''}</p><p class="a">${l.q.table?l.q.rows.map(r=>`${esc(r.label)}: ${gl(r.answer)}`).join(' · '):l.q.reveal?esc(l.q.answer):glQ(l.q.answer,l.q)}</p></li>`;
