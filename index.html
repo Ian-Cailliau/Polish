@@ -308,7 +308,7 @@ p.diff{font-size:21px;font-weight:600;letter-spacing:.01em;line-height:1.5;overf
 .keys.k1{flex-wrap:nowrap;justify-content:space-between;gap:4px}.keys.k1 button{min-width:0;flex:1 1 0;max-width:42px;height:40px;font-size:18px;padding:0}
 .two2{display:flex;gap:10px}.two2 .check{flex:1.6;width:auto}.two2 .dunno{flex:1;border:0;border-radius:13px;padding:14px 8px;background:var(--pen-soft);color:var(--pen);font-weight:700;font-size:18px}
 .hboxes{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:4px}.hw{display:inline-flex;gap:4px}
-.hb2{min-width:32px;height:50px;padding:0 4px;box-sizing:border-box;border:1.5px dashed var(--line);border-radius:8px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--card);font-family:var(--f-body)}
+.hb2{min-width:28px;height:40px;padding:0 4px;box-sizing:border-box;border:1.5px dashed var(--line);border-radius:8px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--card);font-family:var(--f-body)}
 .hb2 b{font-family:var(--f-display);font-size:20px;line-height:1;min-height:20px;color:var(--ink)}.hb2 small{font-size:11.5px;font-weight:700;color:var(--pen);line-height:1}
 .hb2.f{border-style:solid;border-color:var(--blue);background:var(--blue-soft)}
 .hook{margin:0;display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.4;font-style:italic;color:var(--ink)}.hook .hk{flex:none;margin-top:1px;color:var(--blue)}
@@ -2360,17 +2360,17 @@ const SND_DIG=['dzi','ch','cz','dz','dź','dż','rz','sz'];
 const SND={a:'a',ą:'on',b:'b',c:'ts',ć:'ch',d:'d',e:'e',ę:'en',f:'f',g:'g',h:'h',i:'ee',j:'y',k:'k',l:'l',ł:'w',m:'m',n:'n',ń:'ny',o:'o',ó:'u',p:'p',r:'r',s:'s',ś:'sh',t:'t',u:'u',w:'v',y:'i',z:'z',ź:'zh',ż:'zh',dzi:'jee',ch:'h',cz:'ch',dz:'dz',dź:'j',dż:'j',rz:'zh',sz:'sh'};
 function soundBlocks(word){const w=String(word).toLowerCase().replace(/[^a-ząćęłńóśźż]/g,''),out=[];let i=0;
  while(i<w.length){const d=SND_DIG.find(x=>w.startsWith(x,i)),g=d||w[i];i+=g.length;let s=SND[g]||g;if(g==='rz'&&out.length&&/^(k|p|t|ch)$/.test(out[out.length-1].g))s='sh';out.push({g,s})}return out}
-/* hints: at most 2. Words: 1 = a box per sound with the sound under it, 2 = the letters too, all but the last sound of each word.
-   Verb forms keep their first hint (which verb, its meaning) and then get the boxes with letters */
+/* hints: at most 2, as letter boxes per word: hint 1 shows how many letters and the first 1–2 (2 from five letters up),
+   hint 2 a few more (about a third of the word, never the last letter). Verb forms also say which verb it is on hint 1 */
 const HINTS_N=2;
 const BULB='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>';
 function hintTarget(q){let t=q.kind==='type'&&q.accept?q.accept[0]:(q.mcAnswer||q.answer);t=String(t||'');if(/[.!?…] \/ /.test(t))t=t.split(' / ')[0];
  const shown=String(q.mcAnswer||q.answer||'');if(norm(shown)===norm(t))t=shown;return t.replace(/pan \/ pani/g,'pani')}
-function hintBoxes(t,letters){return `<div class="hboxes" aria-label="${letters?'Most of the letters':'One box per sound'}">${t.split(/\s+/).filter(Boolean).map(w=>{const B=soundBlocks(w);
- return B.length?`<span class="hw">${B.map((b,k)=>{const f=letters&&k<B.length-1;return `<span class="hb2${f?' f':''}"><b>${f?esc(b.g):''}</b><small>${esc(b.s)}</small></span>`}).join('')}</span>`:''}).join('')}</div>`}
+const hintShow=(L,n)=>{const r1=L<=1?0:L<=4?1:2;return n<2?r1:L<=1?1:Math.min(L-1,r1+Math.max(1,Math.round(L/3)))};
+function hintBoxes(t,n){return `<div class="hboxes" aria-label="${n<2?'How many letters, and the first ones':'A few more letters'}">${t.split(/\s+/).filter(Boolean).map(w=>{const A=[...w].filter(c=>/\p{L}/u.test(c)),r=hintShow(A.length,n);
+ return A.length?`<span class="hw">${A.map((c,k)=>`<span class="hb2${k<r?' f':''}"><b>${k<r?esc(c):''}</b></span>`).join('')}</span>`:''}).join('')}</div>`}
 function visualHint(q,n){const t=hintTarget(q);
- if(q.hints&&q.hints.length)return `<p>${esc(q.hints[0]).replace(/-(?=\p{L})/gu,'\u2011')}</p>${n>=2?hintBoxes(t,true):''}`;
- return hintBoxes(t,n>=2)}
+ return (q.hints&&q.hints.length?`<p>${esc(q.hints[0]).replace(/-(?=\p{L})/gu,'\u2011')}</p>`:'')+hintBoxes(t,n)}
 /* the hint button: with several hints it shows which one comes next (Podpowiedź 1/3, 2/3 …) */
 const hintLbl=(k,n)=>n>1?L(`Podpowiedź ${k+1}/${n}`,k?'next hint':'hint: the smallest help first'):L('Podpowiedź','hint');
 
