@@ -331,6 +331,7 @@ p.diff{font-size:21px;font-weight:600;letter-spacing:.01em;line-height:1.5;overf
 .rtpic{width:34px;height:34px;flex:none;border-radius:10px;background:var(--card);color:var(--blue);display:grid;place-items:center}.rtpic svg{width:20px;height:20px}
 .rtile b{font-family:var(--f-display);font-size:17px}.rtile p{margin:0;font-size:13px;color:var(--muted);line-height:1.3}
 .card.intro .gw.on,.card.intro .gw.lit{background:var(--blue-soft);border-radius:5px}.card.intro .gw.lit{color:var(--blue)}
+.cbl.no .cbw{text-decoration:line-through;text-decoration-thickness:1.5px}.cbl.fix{border-top:0;padding-top:0}.cbl.fix .cbw{color:var(--ok)}.cbl.fix mark{background:var(--pen-soft);color:var(--pen);border-radius:3px;padding:0 1px}
 .cbtgt{background:var(--pen-soft);color:var(--pen);border-radius:5px;padding:0 3px}
 .cbsnd{flex:none;width:52px;border:0;border-radius:13px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;padding:0}.cbsnd svg{width:22px;height:22px}
 .cbstop{flex:1;border:0;border-radius:13px;padding:14px 8px;background:var(--blue-soft);color:var(--blue);font-weight:700;font-size:18px}
@@ -2393,6 +2394,39 @@ const SND_DIG=['dzi','ch','cz','dz','dź','dż','rz','sz'];
 const SND={a:'a',ą:'on',b:'b',c:'ts',ć:'ch',d:'d',e:'e',ę:'en',f:'f',g:'g',h:'h',i:'ee',j:'y',k:'k',l:'l',ł:'w',m:'m',n:'n',ń:'ny',o:'o',ó:'u',p:'p',r:'r',s:'s',ś:'sh',t:'t',u:'u',w:'v',y:'i',z:'z',ź:'zh',ż:'zh',dzi:'jee',ch:'h',cz:'ch',dz:'dz',dź:'j',dż:'j',rz:'zh',sz:'sh'};
 function soundBlocks(word){const w=String(word).toLowerCase().replace(/[^a-ząćęłńóśźż]/g,''),out=[];let i=0;
  while(i<w.length){const d=SND_DIG.find(x=>w.startsWith(x,i)),g=d||w[i];i+=g.length;let s=SND[g]||g;if(g==='rz'&&out.length&&/^(k|p|t|ch)$/.test(out[out.length-1].g))s='sh';out.push({g,s})}return out}
+/* syllables for saying a word slowly, part by part (męż-czy-zna, o-ku-la-ry): the most consonants that can start a Polish syllable go to the next one.
+   An i before a vowel only softens (nie, dziecko). A lone ą ę ó y is joined to the next part, so the voice never says a letter name. */
+const SYL_V='aąeęioóuy',SYL_U=['ch','cz','dz','dź','dż','rz','sz'];
+const SYL_ON=(()=>{const o=new Set(),ob=['p','b','t','d','k','g','f','ch','c','cz','dz','ć','dź','dż','w','h'],lq=['r','l','ł','w','rz','j','n','m'];
+ ob.forEach(a=>lq.forEach(b=>a!==b&&!/^[nm]$/.test(b)&&!(a==='w'&&b==='j')&&o.add(a+'|'+b)));const any=['p','b','t','d','k','g','f','ch','c','cz','ć','m','n','ń','w','ł','l','r','rz','j'];
+ ['s','z','ś','ź','sz'].forEach(a=>{any.forEach(b=>(a!=='sz'||lq.includes(b))&&o.add(a+'|'+b));['p','t','k','b','d','g'].forEach(b=>lq.forEach(c=>o.add(a+'|'+b+'|'+c)))});
+ ['l','ł','m','n','w','r','d','b'].forEach(b=>o.add('ż|'+b));['mn','mł','ml','kt','ps','pt','gd','gdz','wsz','wsp','wst','wł','dl','tl'].forEach(x=>o.add([...x.matchAll(/ch|cz|dz|rz|sz|./g)].map(m=>m[0]).join('|')));return o})();
+function syllables(word){const w=String(word).toLowerCase().replace(/[^a-ząćęłńóśźż]/g,'');const u=[];let i=0;
+ while(i<w.length){const d=SYL_U.find(x=>w.startsWith(x,i))||w[i];i+=d.length;u.push(d)}
+ /* i before a vowel softens the consonant before it */
+ const U=[];u.forEach((x,k)=>{if(x==='i'&&k+1<u.length&&SYL_V.includes(u[k+1])&&U.length&&!SYL_V.includes(U[U.length-1]))U[U.length-1]+='i';else U.push(x)});
+ const isV=x=>x.length===1&&SYL_V.includes(x),nuc=U.map((x,k)=>isV(x)?k:-1).filter(k=>k>=0);if(nuc.length<2)return [w];
+ const cuts=[];for(let k=0;k<nuc.length-1;k++){const c=U.slice(nuc[k]+1,nuc[k+1]);let s=Math.min(1,c.length);
+  for(let n=c.length;n>=2;n--)if(SYL_ON.has(c.slice(c.length-n).map(x=>x.replace(/i$/,'')).join('|'))){s=n;break}cuts.push(nuc[k+1]-s)}
+ let parts=[],a=0;cuts.forEach(c=>{parts.push(U.slice(a,c).join(''));a=c});parts.push(U.slice(a).join(''));
+ /* no part that is only ą ę ó y */
+ for(let k=parts.length-1;k>=0;k--)if(/^[ąęóy]$/.test(parts[k])&&parts.length>1){if(k<parts.length-1){parts[k+1]=parts[k]+parts[k+1]}else parts[k-1]+=parts[k];parts.splice(k,1)}
+ return parts}
+/* say parts one after another (each waits for the voice to finish), calling onPart before each; a new run or stopSlow() cancels it */
+let SLOW=0;const stopSlow=()=>{SLOW++};
+function speakSeq(parts,rate,gap,onPart,onEnd){const id=++SLOW;let k=0;try{speechSynthesis.cancel()}catch(e){}
+ const go=()=>{if(id!==SLOW)return;if(k>=parts.length)return onEnd&&onEnd();onPart&&onPart(k);let f=false;
+  const fin=()=>{if(f||id!==SLOW)return;f=true;k++;setTimeout(go,gap)};
+  if(canSpeak){try{const v=new SpeechSynthesisUtterance(parts[k]);v.lang='pl-PL';if(plVoice)v.voice=plVoice;v.rate=rate;v.onend=fin;v.onerror=fin;speechSynthesis.speak(v)}catch(e){}}
+  setTimeout(fin,canSpeak?1500+parts[k].length*350/rate:650)};
+ setTimeout(go,60)}
+/* the slow run on a new word: part by part with its blocks lit (or word by word for a phrase), then the whole at normal speed, then on */
+function slowRun(text,sayText,tl,onEnd){const words=String(text).trim().split(/\s+/).filter(Boolean);
+ const lightOnly=ks=>{tl.forEach((x,j)=>x.classList.toggle('lit',ks.includes(j)))};let parts,map;
+ if(words.length>1){parts=words.map(x=>x.replace(/[^\p{L}]/gu,'')).filter(Boolean);map=k=>[k]}
+ else{parts=syllables(text);const blocks=tl.length?soundBlocks(text):[];let pos=0;const st=blocks.map(b=>{const p0=pos;pos+=b.g.length;return p0});
+  let c=0;const rng=parts.map(x=>{const r=[c,c+x.length];c+=x.length;return r});map=k=>st.map((p0,j)=>p0>=rng[k][0]&&p0<rng[k][1]?j:-1).filter(j=>j>=0)}
+ speakSeq(parts,.7,280,k=>lightOnly(map(k)),()=>{lightOnly([]);speakSeq([sayText],.88,0,()=>tl.forEach(x=>x.classList.add('on')),()=>{tl.forEach(x=>x.classList.remove('on'));onEnd()})})}
 /* hints: at most 2, as letter boxes per word: hint 1 shows how many letters and the first 1–2 (2 from five letters up),
    hint 2 a few more (about a third of the word, never the last letter). Verb forms also say which verb it is on hint 1 */
 const HINTS_N=2;
@@ -2689,7 +2723,6 @@ function subOf(q){const t=String(q.sub||'');if(!t)return '';
 function headHTML(cur,q){const M=modeOf(cur.it,q),m=MODES[M.m],x=[];
  if(cur.retry)x.push(cur.confirm?`<span class="mx r">${L('sprawdzenie','check: right again after a break?','sprawdzenie = a check')}</span>`
   :`<span class="mx r">${L(`${cur.tries||2}. próba`,`attempt ${cur.tries||2}`,'próba = try, attempt')}</span>`);
- if(q.kind==='mc'&&!sess.test)x.push(`<span class="mx">${L('rozgrzewka · nie liczy się','warm-up · does not count yet','rozgrzewka = warm-up · liczyć się = to count')}${cur.slot==='fix'&&S[cur.it.id]&&S[cur.it.id].dr?' · '+L('spadek poziomu','dropped a level','after 3 wrong in a row'):''}</span>`);
  if(q.kind==='intro')x.push(`<span class="mx">${L('nowe','new')}</span>`);
  if(cur.practice)x.push(`<span class="mx">${L('dodatkowe','extra, does not count')}</span>`);
  if(cur.burst)x.push(`<span class="mx">${L(`seria ${cur.burst.k}/${cur.burst.n}`,`rapid fire: ${cur.burst.k} of ${cur.burst.n}`,'seria = series',esc(cur.burst.name))}</span>`);
@@ -2742,7 +2775,7 @@ function ask(){hideTip();sheetOff();delete app.dataset.mode;
   $('#hideit').onclick=()=>{stop();hideAndSkip(cur.it.id)};
   /* meeting the word: after the copybook it comes back later as a written question (no multiple-choice warm-up) */
   const meet=st=>{(sess.introduced=sess.introduced||new Set()).add(cur.it.id);S[cur.it.id]={b:0,n:0,w:0,due:round(),f:dayKey()};AL.add({term:cur.it.id,ev:'seen',sid:sess.sid,mode:sess.mode});save();sess.fresh++;sess.put({it:cur.it,st,slot:'new'},3)};
-  let T=[];function stop(){T.forEach(clearTimeout);T=[]}
+  let T=[];function stop(){T.forEach(clearTimeout);T=[];stopSlow()}
   const tl=[...app.querySelectorAll('.tl')].length?[...app.querySelectorAll('.tl')]:[...app.querySelectorAll('.card.intro .iw .prompt .gw')],all=on=>tl.forEach(x=>x.classList.toggle('on',on));
   const write=()=>{stop();if(!w3){meet('pick');return next()}const jb=$('#jb');if(jb)jb.remove();tl.forEach(x=>x.classList.remove('on','lit'));
    drill(w3,qq,'',{onDone:()=>{meet('write');next()}})};
@@ -2750,11 +2783,7 @@ function ask(){hideTip();sheetOff();delete app.dataset.mode;
   let presses=0;
   $('#listen').onclick=()=>{if(presses>=2)return;presses++;stop();tl.forEach(x=>x.classList.remove('lit','on'));
    if(presses%2===1){say(sayW);all(true);T.push(setTimeout(()=>all(false),900));$('#lsub').innerHTML=L('po kawałku → napisz','part by part, then write it');return}
-   const n=Math.max(1,tl.length),step=Math.max(380,Math.min(700,3600/n));say(sayW,.5);
-   tl.forEach((x,k)=>T.push(setTimeout(()=>{tl.forEach(y=>y.classList.remove('lit'));x.classList.add('lit')},k*step)));
-   const end=(tl.length?n*step:1600)+350;
-   T.push(setTimeout(()=>{tl.forEach(y=>y.classList.remove('lit'));all(true);say(sayW)},end));
-   T.push(setTimeout(()=>{all(false);write()},end+1400))};
+   slowRun(w3||sayW,sayW,tl,write)};
   const nb=$('#napisz');if(nb)nb.onclick=write;const gb=$('#got');if(gb)gb.onclick=()=>{stop();meet('pick');next()};
   $('#listen').focus({preventScroll:true});
   return;
@@ -2925,13 +2954,11 @@ function soundView(t,q,id,onWrite,onStop){const fb=$('#fb'),one=!/\s/.test(t.tri
   ${tiles.length?`<div class="cbtiles${tiles.length>6?' many':''}" aria-hidden="true">${tiles.map(b=>`<span class="tl"><b>${esc(b.g)}</b><small>“${esc(b.s)}”</small></span>`).join('')}</div>`:''}${hookHTML(id)}
   <div class="jb"><button class="jbig" id="listen2"><span class="ji">${SPK_IC}</span><span><b>${L('Posłuchaj','listen','posłuchać, imperative')}</b><small id="lsub2">${L('całe słowo','the whole word')}</small></span></button>
   <div class="jrow"><button id="napisz2">${PEN}${L('Napisz','write it from memory','napisać, imperative')}</button><span></span><button id="stop2">${L('Przerwij','stop and continue','przerwać (to interrupt), imperative')}</button></div></div></div>`;
- const tl=[...fb.querySelectorAll('.tl')],all=on=>tl.forEach(x=>x.classList.toggle('on',on));let T=[],n=0;const stop=()=>{T.forEach(clearTimeout);T=[]};
+ const tl=[...fb.querySelectorAll('.tl')],all=on=>tl.forEach(x=>x.classList.toggle('on',on));let T=[],n=0;const stop=()=>{T.forEach(clearTimeout);T=[];stopSlow()};
  const write=()=>{stop();onWrite()};
  $('#listen2').onclick=()=>{if(n>=2)return;n++;stop();tl.forEach(x=>x.classList.remove('lit','on'));
   if(n%2===1){say(q.sayAns);all(true);T.push(setTimeout(()=>all(false),900));$('#lsub2').innerHTML=L('po kawałku → napisz','part by part, then write it');return}
-  const k=Math.max(1,tl.length),step=Math.max(380,Math.min(700,3600/k));say(q.sayAns,.5);
-  tl.forEach((x,j)=>T.push(setTimeout(()=>{tl.forEach(y=>y.classList.remove('lit'));x.classList.add('lit')},j*step)));
-  const end=(tl.length?k*step:1600)+350;T.push(setTimeout(()=>{tl.forEach(y=>y.classList.remove('lit'));all(true);say(q.sayAns)},end));T.push(setTimeout(()=>{all(false);write()},end+1400))};
+  slowRun(t,q.sayAns||t,tl,write)};
  $('#napisz2').onclick=write;$('#stop2').onclick=()=>{stop();onStop()};
  fb.scrollIntoView({block:'nearest',behavior:'smooth'})}
 const OGON_KEYS=()=>'ąćęłńóśźż'.split('').map(c=>`<button type="button" data-k="${c}">${c}</button>`).join('');
@@ -2947,28 +2974,37 @@ function drill(t,q,given,opt){opt=opt||{};
   if(bad.length&&bad.length<=2&&bad.length<words.length&&raw.length===words.length){const ws=bad.map(k=>raw[k].replace(/^[„"«(]+|[.,!?;:…"»)]+$/g,''));
    const step=k=>k<ws.length?drill(ws[k],q,'',{...opt,ctx:t,onDone:()=>step(k+1)}):(opt.onDone||next)();return step(0)}}
  drill0(t,q,given,opt)}
-function drill0(t,q,given,opt){opt=opt||{};sheetOff();const fb=$('#fb'),done=opt.onDone||next;let line=0;const vals=[],res=[];
+/* the right answer with the letters that were missing or different marked (letter-level longest common subsequence) */
+function diffHTML(t,given){const a=[...t],g=[...String(given||'').toLowerCase()],A=a.map(c=>c.toLowerCase()),n=a.length,m=g.length;
+ const D=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)D[i][j]=A[i]===g[j]?D[i+1][j+1]+1:Math.max(D[i+1][j],D[i][j+1]);
+ const ok=new Set();let i=0,j=0;while(i<n&&j<m){if(A[i]===g[j]){ok.add(i);i++;j++}else if(D[i+1][j]>=D[i][j+1])i++;else j++}
+ return a.map((c,k)=>ok.has(k)||/[\s.,!?;:…]/.test(c)?esc(c):`<mark>${esc(c)}</mark>`).join('')}
+/* the copybook: copy it once, then twice from memory. A wrong line does not count: it shows the right answer
+   with the wrong letters marked, and the next line is a copy again. Three right lines to finish. */
+function drill0(t,q,given,opt){opt=opt||{};sheetOff();const fb=$('#fb'),done=opt.onDone||next;let good=0,copy=true,started=false;const rows=[];
  const id=sess&&sess.queue[sess.i]?sess.queue[sess.i].it.id:'',intro=!!app.querySelector('.card.intro');
  const hideAnswer=()=>{app.querySelectorAll('.card.intro .iw').forEach(x=>x.hidden=true);
   const pe=app.querySelector('.card:not(.intro) .prompt');if(pe&&q.prompt.includes('___'))pe.outerHTML=promptHTML(q)};
- const draw=()=>{const fin=line>2,all=fin&&res.every(Boolean);
-  const rows=[0,1,2].map(k=>{const n=`<span class="cbn">${k+1}</span>`;
-   if(k<line)return `<div class="cbl">${n}<span class="cbw ${res[k]?'ok':'no'}">${esc(vals[k])}</span><span class="cbm ${res[k]?'ok':'no'}" aria-label="${res[k]?'right':'wrong'}">${res[k]?'✓':'✗'}</span></div>`;
-   if(k===line)return `<div class="cbl">${n}<input id="di" type="text" lang="pl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${k?'Write it from memory':'Copy it'}"${k?'':` placeholder="${esc(t)}"`}></div>`;
-   return `<div class="cbl">${n}</div>`}).join('');
-  fb.innerHTML=`<div class="fb cbox">${line===0&&!intro?`<div class="ansline"><p>${glQ(opt.ctx||t,q)}</p>${spkBtn(q.sayAns)}</div>${opt.ctx?'':hookHTML(id)}`:''}
-   <div class="cb" data-t="${esc(t)}">${rows}</div>
-   ${fin?`<p class="mark ${all?'cbok':'cbno'}">${all?'Gotowe!':L('Wróci później','it comes back later','wrócić = to come back')}</p>`
+ const draw=()=>{const fin=good>2;let n=0;
+  const past=rows.map(r=>r.ok?`<div class="cbl"><span class="cbn">${++n}</span><span class="cbw ok">${esc(r.v)}</span><span class="cbm ok" aria-label="right">✓</span></div>`
+   :`<div class="cbl no"><span class="cbn"></span><span class="cbw no">${esc(r.v)}</span><span class="cbm no" aria-label="wrong">✗</span></div><div class="cbl fix"><span class="cbn"></span><span class="cbw">${diffHTML(t,r.v)}</span></div>`).join('');
+  const now=fin?'':`<div class="cbl"><span class="cbn">${good+1}</span><input id="di" type="text" lang="pl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${copy?'Copy it':'Write it from memory'}"${copy?` placeholder="${esc(t)}"`:''}></div>`;
+  const rest=[...Array(Math.max(0,2-good))].map((_,k)=>`<div class="cbl"><span class="cbn">${good+2+k}</span></div>`).join('');
+  fb.innerHTML=`<div class="fb cbox">${!started&&!intro?`<div class="ansline"><p>${glQ(opt.ctx||t,q)}</p>${spkBtn(q.sayAns)}</div>${opt.ctx?'':hookHTML(id)}`:''}
+   <div class="cb" data-t="${esc(t)}">${past}${now}${fin?'':rest}</div>
+   ${fin?`<p class="mark cbok">Gotowe!</p>`
     :`<form id="df" class="typed cbf"><div class="keys k1">${OGON_KEYS()}</div><div class="two2"><button type="button" class="cbsnd" id="dsnd" aria-label="Posłuchaj: back to the sounds">${SPK_IC}</button><button class="check" type="submit">${L('Sprawdź','check','sprawdzić, imperative')}</button><button type="button" class="cbstop" id="dskip">${L('Przerwij','stop and continue','przerwać (to interrupt), imperative')}</button></div></form>`}</div>`;
   if(opt.ctx)fb.querySelectorAll('.ansline .gw').forEach(g=>{if(norm(g.textContent)===norm(t))g.classList.add('cbtgt')});
-  if(fin){if(autoAudio&&!opt.ctx)say(q.sayAns);setTimeout(done,all?1000:1600);return}
+  if(fin){if(autoAudio&&!opt.ctx)say(q.sayAns);setTimeout(done,1000);return}
   const di=$('#di');di.focus({preventScroll:true});
-  if(line===0)di.addEventListener('input',()=>{const v=norm(di.value);di.style.borderBottomColor=!v?'':norm(t).startsWith(v)?'var(--ok)':'var(--pen)'});
+  if(copy)di.addEventListener('input',()=>{const v=norm(di.value);di.style.borderBottomColor=!v?'':norm(t).startsWith(v)?'var(--ok)':'var(--pen)'});
   fb.querySelectorAll('.keys button').forEach(k=>k.onclick=()=>{const s0=di.selectionStart??di.value.length,e0=di.selectionEnd??s0;di.value=di.value.slice(0,s0)+k.dataset.k+di.value.slice(e0);di.focus();di.setSelectionRange(s0+1,s0+1);di.dispatchEvent(new Event('input'))});
   $('#dskip').onclick=done;
   /* back to the sounds: listen again, then the copybook starts over (you have just seen the word) */
-  $('#dsnd').onclick=()=>soundView(t,q,id,()=>{line=0;vals.length=0;res.length=0;draw()},done);
-  const submit=()=>{if(!di.value.trim())return;vals[line]=di.value.trim();res[line]=norm(di.value)===norm(t);line++;if(line===1)hideAnswer();draw()};
+  $('#dsnd').onclick=()=>soundView(t,q,id,()=>{good=0;copy=true;started=false;rows.length=0;draw()},done);
+  const submit=()=>{if(!di.value.trim())return;const v=di.value.trim(),ok=norm(v)===norm(t);rows.push({v,ok});if(ok)good++;copy=!ok;
+   if(!started){started=true;hideAnswer()}draw()};
   $('#df').onsubmit=e=>{e.preventDefault();submit()};
   di.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit()}});
   fb.scrollIntoView({block:'nearest',behavior:'smooth'})};
