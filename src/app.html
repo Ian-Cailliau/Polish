@@ -3066,9 +3066,11 @@ function wrongWords(t,given){const a=norm(t).split(' '),g=norm(given||'').split(
  const ok=new Set();let i=0,j=0;while(i<n&&j<m){if(a[i]===g[j]){ok.add(i);i++;j++}else if(D[i+1][j]>=D[i][j+1])i++;else j++}
  return a.map((w,k)=>k).filter(k=>!ok.has(k))}
 function drill(t,q,given,opt){opt=opt||{};
- /* a sentence with only a word or two wrong: copy just those words, one after the other, with the sentence above for context */
+ /* a sentence with one word wrong: copy just that word, with the sentence above for context */
  if(!opt.ctx&&given&&norm(t).includes(' ')){const words=norm(t).split(' '),bad=wrongWords(t,given),raw=t.split(/\s+/);
-  if(bad.length&&bad.length<=2&&bad.length<words.length&&raw.length===words.length){const ws=bad.map(k=>raw[k].replace(/^[„"«(]+|[.,!?;:…"»)]+$/g,''));
+  /* only one longer word wrong in a longer sentence: copy that word; two or more words wrong (Jak jest kawa for Jaka to kawa?) is the
+     sentence that went wrong, so copy the whole of it */
+  if(bad.length===1&&words.length>=3&&words[bad[0]].length>=4&&raw.length===words.length){const ws=bad.map(k=>raw[k].replace(/^[„"«(]+|[.,!?;:…"»)]+$/g,''));
    const gw=norm(given).split(' ').filter(Boolean),near=w=>gw.reduce((b,x)=>{const d=editOps([...x],[...norm(w)]).dist;return d<b[0]?[d,x]:b},[1e9,''])[1];
    const step=k=>k<ws.length?drill(ws[k],q,near(ws[k]),{...opt,ctx:t,onDone:()=>step(k+1)}):(opt.onDone||next)();return step(0)}}
  drill0(t,q,given,opt)}
