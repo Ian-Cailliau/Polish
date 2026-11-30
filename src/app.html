@@ -2070,7 +2070,7 @@ function mergeS(a,b){const za=a._z||0,zb=b._z||0;if(za!==zb)return JSON.parse(JS
  if(da||db_)out._d={d:t,n:Math.max(da,db_)};
  const r=Math.max(a._r||0,b._r||0);if(r)out._r=r;
  const ta=a._t&&a._t.d===t?a._t:null,tb=b._t&&b._t.d===t?b._t:null;
- if(tb||ta)out._t={...(tb||ta),r:Math.max(ta?ta.r:0,tb?tb.r:0)};const pc=a._p||b._p;if(pc)out._p=pc;const mx=a._mix||b._mix;if(mx)out._mix=mx;if(a._pause||b._pause)out._pause={...(a._pause||b._pause)};if(a._rm||b._rm){const r={...(b._rm||{})};Object.entries(a._rm||{}).forEach(([k,v])=>r[k]=Math.max(r[k]||0,v));out._rm=r}['_hide','_show'].forEach(k=>{if(a[k]||b[k])out[k]={...(b[k]||{}),...(a[k]||{})}});const ac=a._acc||b._acc;if(ac)out._acc=ac;
+ if(tb||ta)out._t={...(tb||ta),r:Math.max(ta?ta.r:0,tb?tb.r:0)};const pc=a._p||b._p;if(pc)out._p=pc;const mx=a._mix||b._mix;if(mx)out._mix=mx;{const pa=(a._pauseAt||0)>=(b._pauseAt||0)?a:b,pb=pa===a?b:a,src=pa._pause?pa:pb;if(src._pause){out._pause={...src._pause};out._pauseAt=src._pauseAt||0}}if(a._rm||b._rm){const r={...(b._rm||{})};Object.entries(a._rm||{}).forEach(([k,v])=>r[k]=Math.max(r[k]||0,v));out._rm=r}['_hide','_show'].forEach(k=>{if(a[k]||b[k])out[k]={...(b[k]||{}),...(a[k]||{})}});const ac=a._acc||b._acc;if(ac)out._acc=ac;
  if(a._bk||b._bk)out._bk={...(a._bk||{}),...(b._bk||{})};const sd=a._seed||b._seed;if(sd)out._seed=sd;return out}
 function updSync(){const el=document.getElementById('sync');if(el)el.textContent=syncState==='cloud'?'Progress saved to your Claude account, so it follows you to any device.':'Progress saved on this device only.'}
 (async()=>{try{
@@ -2402,7 +2402,7 @@ const famOf=it=>{const f=FAM.find(([,re])=>re.test(it.id));return f?f[0]:null};
 const BURST=5;
 function makeBurst(fam,entries,usedKeys,R0){const d=DRILLS.find(x=>x[0]===fam),name=d?d[1]:fam;
  const have=new Set(entries.map(e=>e.it.id)),fill=[],re=(FAM.find(f=>f[0]===fam)||[])[1];
- const add=(it,slot,practice)=>{if(entries.length+fill.length>=BURST||have.has(it.id)||hidden(it))return;const k=it.tmp?null:answerKey(it);if(k&&usedKeys.has(k))return;if(k)usedKeys.add(k);have.add(it.id);fill.push({it,st:'write',slot,...(practice?{practice:1}:{})})};
+ const add=(it,slot,practice)=>{if(entries.length+fill.length>=BURST||have.has(it.id)||hidden(it)||paused(it))return;const k=it.tmp?null:answerKey(it);if(k&&usedKeys.has(k))return;if(k)usedKeys.add(k);have.add(it.id);fill.push({it,st:'write',slot,...(practice?{practice:1}:{})})};
  if(re){shuffle(R0.fix.filter(it=>re.test(it.id))).forEach(it=>add(it,'fix'));R0.rev.filter(it=>re.test(it.id)&&(S[it.id].due??0)<=round()).forEach(it=>add(it,'rev'))}
  if(d)shuffle(d[2]()).filter(it=>it.tmp||S[it.id]).forEach(it=>add(it,'fix',1));
  const all=[...entries.filter(e=>e.st==='intro'),...shuffle([...entries.filter(e=>e.st!=='intro'),...fill])];
@@ -2557,7 +2557,7 @@ function home(){sheetOff();delete app.dataset.mode;
  $('#go-nut').onclick=startNut;
  $('#go-test').onclick=()=>start(wsample(vis().filter(it=>S[it.id]).length>=20?vis().filter(it=>S[it.id]):vis(),20).map(it=>({it,st:'write'})),'Próbny test',true);
  $('#go-weak').onclick=()=>{if(!P.fix.length)return showTip(app.querySelector('#go-weak .gx'));start(shuffle(P.fix).slice(0,total).map(it=>({it,st:warm(it)?'pick':'write',slot:'fix'})),'Popraw błędy',false)};
- app.querySelectorAll('.pzb').forEach(b=>b.onclick=()=>{const k=b.dataset.pz;S._pause={...(S._pause||{})};if(S._pause[k])delete S._pause[k];else S._pause[k]=1;save();home()});
+ app.querySelectorAll('.pzb').forEach(b=>b.onclick=()=>{const k=b.dataset.pz;S._pause={...(S._pause||{})};if(S._pause[k])delete S._pause[k];else S._pause[k]=1;S._pauseAt=Date.now();save();home()});
  app.querySelectorAll('.pill3').forEach(b=>b.onclick=()=>{const r=buildRound(ITEMS.filter(i=>i.deck===b.dataset.deck));start(r.queue,DECKS[b.dataset.deck].pl,false)});
 }
 
@@ -2628,6 +2628,7 @@ function clearSess(){try{localStorage.removeItem(SK)}catch(e){}}
 function resumeSess(){const o=savedSess();if(!o)return false;const byId=id=>ITEMS.find(x=>x.id===id)||REV_INF.find(x=>x.id===id);
  const queue=o.queue.map(e=>({...e,it:byId(e.id)})).filter(e=>e.it);
  const log=o.log.map(l=>{const it=byId(l.id);return it?{...l,it,q:it.make()}:null}).filter(Boolean);
+ for(let k=queue.length-1;k>=Math.min(o.i+(o.answeredAt===o.i?1:0),queue.length);k--)if(!o.test&&!o.drill&&paused(queue[k].it))queue.splice(k,1);
  let i=Math.min(o.i,queue.length);if(o.answeredAt===o.i)i++;if(i>=queue.length){clearSess();return false}
  start(queue,o.title,o.test,{i,log,fresh:o.fresh||0,done:new Set(o.done||[]),stage0:o.stage0,nut:!!o.nut,drill:!!o.drill,
   ...(o.sid?{sid:o.sid}:{}),...(o.mode?{mode:o.mode}:{}),extra:o.extra||0,nutStatus:o.nutStatus||null,ready0:o.ready0??null,introduced:new Set(o.introduced||[])});return true}
