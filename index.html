@@ -1658,7 +1658,7 @@ add('co','tj:pl',()=>{const [pl,en]=pick(THINGS.filter(t=>PLURAL_ONLY.includes(t
 add('co','tj:nie',()=>{const [a,ae]=pick(SG_THINGS);const [b,be]=pick(SG_THINGS.filter(t=>t[0]!==a));const q=`Czy to jest ${a}?`,ans=`Nie, to nie jest ${a}. To jest ${b}.`;
  return{eyebrow:'Czy to jest …? · answer',prompt:q,say:q,sub:`Answer: no, it is ${be}.`,answer:ans,accept:[ans,`Nie, to jest ${b}.`,`Nie, to nie jest ${a}, to jest ${b}.`],sayAns:ans,note:'Nie, to nie jest … To jest … : nie goes right before jest.'}});
 FEM.forEach(([m,f])=>{add('co',`fem:${m}`,()=>({eyebrow:'-ka · the word for a woman',prompt:`${m} → ___`,en:enOf(f),sub:`${enOf(m).replace(/ \(a man\)|, a man/,'')}: the word for a woman`,answer:f,accept:[f],options:mc(f,FEM.map(x=>x[1])),sayAns:f,note:LEMMA.get(f).note||null}))});
-NAT.forEach(([pl,en])=>wordItem('jaki',`na:${pl}`,pl,en,NAT,'Jaki? · say it in Polish',null,'masculine form, as in … samochód'));
+NAT.forEach(([pl,en])=>wordItem('jaki',`na:${pl}`,pl,en,NAT,'Jaki? · say it in Polish',{accept:[pl,`${pl} samochód`]},'masculine form (jaki?)'));
 OPIS.forEach(([pl,en])=>wordItem('jaki',`cz:${pl}`,pl,en,OPIS,'Jaki on jest? · say it in Polish',{note:(LEMMA.get(pl.split(' ').pop())||{}).note||null},/ /.test(pl)?'':'masculine form'));
 Object.entries(ZG).forEach(([id,list])=>add('jaki',id,()=>{const [adj,n,en]=pick(list),a=`${agree(adj,gOf(n))} ${n}`;
  return{eyebrow:'Jaki? Jaka? Jakie? · make it agree',prompt:en,en,sub:`noun: ${n}`,zg:[adj,n],answer:a,accept:[a,`To jest ${a}.`],sayAns:a,note:`${n}: ${GEN_EN[gOf(n)]} → ${agree(adj,gOf(n))}`}}));
@@ -2975,7 +2975,7 @@ function finish(res,given,msg,quick){
  /* a miss is counted against its rule (the spelling slip it was, or the rule of the exercise): repeated ones are offered as a rule drill */
  if(res!=='right'&&res!=='hint'&&!sess.rule&&!cur.retry){const rr=(heard&&HEARD_LAST)||(RULE_DRILLS.find(r=>r.m.test(id))||{}).k;
   if(rr){sess.rm={...(sess.rm||{}),[rr]:((sess.rm||{})[rr]||0)+1};S._rm={...(S._rm||{}),[rr]:((S._rm||{})[rr]||0)+1};save()}}
- const why=(heard?ns.filter(([k])=>!/^(spelling|accents|ci \/ ć|rz \/ ż|rz \/ sz|ó \/ u|ch \/ h)$/.test(k)):ns).map(([k,t])=>`<p>${t}</p>`).join('');
+ const why=(heard?ns.filter(([k])=>!/^(spelling|accents|ci \/ ć|rz \/ ż|rz \/ sz|ó \/ u|ch \/ h)$/.test(k)&&!(k==='ending'&&HEARD_LAST==='zg')):ns).map(([k,t])=>`<p>${t}</p>`).join('');
  /* one box: what you said (in English) · what it should be · why */
  const rows=[];
  if(ys&&ys.kind==='meaning'){rows.push(['You said',`<p class="said">“${ys.html}”</p>`]);if(ys.want&&txt(ys.want)!==txt(ys.html))rows.push(['Should be',`<p class="want">“${ys.want}”</p>`])}
@@ -2998,7 +2998,7 @@ function finish(res,given,msg,quick){
   warmup?'Warm-up: you write it later this round, and that answer counts. Tap any option to see what it means.':''].filter(Boolean);
  $('#fb').innerHTML=`<div class="fb sheet ${cls}" role="region" aria-label="Result"><span class="grip" aria-hidden="true"></span>
   <p class="mark">${pick(MARKS[res])}</p>
-  ${typedMiss&&!q.reveal&&!q.table&&typedStruck(given,shown)?`<p class="yourans">${typedStruck(given,answerFor(given,shown).best)||typedStruck(given,shown)}</p>`:''}
+  ${(()=>{if(!typedMiss||q.reveal||q.table)return '';const cs=[...(q.accept||[]),answerFor(given,shown).best],near=cs.reduce((b,c)=>{const d=editOps([...norm(given)],[...norm(c)]).dist;return d<b[0]?[d,c]:b},[1e9,shown])[1],h=typedStruck(given,near);return h?`<p class="yourans">${h}</p>`:''})()}
   ${q.table?'':`<div class="ansline"><p>${ansHTML}</p>${spkBtn(q.sayAns)}</div>`}
   ${heard||''}
   ${rows.length?`<div class="yb"><div class="box">${rows.map(([l,h])=>`<div class="yr">${l?`<small>${l}</small>`:''}${h}</div>`).join('')}</div></div>`:''}
@@ -3120,9 +3120,10 @@ const HEARD={
  'ch / h':['<em>ch</em> = <em>h</em>',[['samochód',/ch/],['chłopak',/ch/],['herbata',/h/]]],
  'ó / u':['<em>ó</em> = <em>u</em>',[['stół',/ó/],['mówić',/ó/],['komórka',/ó/]]],
  'ci / ć':['before a vowel <em>ci si ni zi</em> · else <em>ć ś ń ź</em>',[['nie',/ni/],['dziecko',/zi/],['pięć',/ć/],['cześć',/ś/]]],
- 'ę':['<em>ę</em> at the end ≈ e',[['się',/ę$/],['proszę',/ę$/],['dziękuję',/ę$/]]]};
+ 'ę':['<em>ę</em> at the end ≈ e',[['się',/ę$/],['proszę',/ę$/],['dziękuję',/ę$/]]],
+ 'kg':['after <em>k g</em>: -<em>i</em>, -<em>ie</em> (not -y, -e)',[['polski',/ki$/],['angielski',/ki$/],['polskie',/kie$/],['drogi',/gi$/]],['Po k, g: -i','after k, g: -i, not -y']]};
 let HEARD_LAST=null;
-const HEARD_RULE={'rz / sz':'rz','rz / ż':'rz','ch / h':'ch','ó / u':'u','ci / ć':'ci','ę':'e'};
+const HEARD_RULE={'rz / sz':'rz','rz / ż':'rz','ch / h':'ch','ó / u':'u','ci / ć':'ci','ę':'e','kg':'zg'};
 function heardBox(given,t){HEARD_LAST=null;const T=norm(t).split(' '),G=norm(given).split(' ').filter(Boolean);if(!G.length)return null;
  for(const k of wrongWords(t,given)){const w=T[k];if(!w)continue;const g=G.reduce((b,x)=>{const d=editOps([...x],[...w]).dist;return d<b[0]?[d,x]:b},[1e9,''])[1];if(!g||g===w)continue;
   /* 11–19 */
@@ -3134,8 +3135,9 @@ function heardBox(given,t){HEARD_LAST=null;const T=norm(t).split(' '),G=norm(giv
   for(const [x,y] of [['rz','sz'],['rz','ż'],['ch','h'],['ó','u']]){const nx=s=>s.split(x).join(y);if(nx(g)===nx(w)&&(g.includes(x)||g.includes(y))){key=x==='rz'&&y==='sz'?'rz / sz':`${x} / ${y}`;break}}
   if(!key&&SOFT(g)===SOFT(w))key='ci / ć';
   if(!key&&/ę$/.test(w)&&g===w.replace(/ę$/,'e'))key='ę';
-  if(key){HEARD_LAST=HEARD_RULE[key];const [rule,ex]=HEARD[key];
-   return `<div class="heard"><span class="hic">${EAR_IC}</span><div><b class="ht">${L('Dobrze słyszysz.','you heard it right','słyszeć = to hear')}</b><p class="hr">${rule}</p><p class="hx">${ex.map(([x,r])=>hiW(x,r)).join(' · ')}</p></div></div>`}}
+  if(!key&&(/[kg]i$/.test(w)&&g===w.replace(/i$/,'y')||/[kg]ie$/.test(w)&&g===w.replace(/ie$/,'e')))key='kg';
+  if(key){HEARD_LAST=HEARD_RULE[key];const [rule,ex,tt]=HEARD[key];
+   return `<div class="heard"><span class="hic">${tt?MI(RIC.adj):EAR_IC}</span><div><b class="ht">${tt?L(tt[0],tt[1]):L('Dobrze słyszysz.','you heard it right','słyszeć = to hear')}</b><p class="hr">${rule}</p><p class="hx">${ex.map(([x,r])=>hiW(x,r)).join(' · ')}</p></div></div>`}}
  return null}
 /* the right answer with the letters that were missing or different marked (letter-level longest common subsequence) */
 function diffHTML(t,given){const a=[...t],g=[...String(given||'').toLowerCase()],A=a.map(c=>c.toLowerCase()),n=a.length,m=g.length;
