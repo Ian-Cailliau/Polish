@@ -3092,7 +3092,11 @@ function drill(t,q,given,opt){opt=opt||{};
  if(!opt.ctx&&given&&norm(t).includes(' ')){const words=norm(t).split(' '),bad=wrongWords(t,given),raw=t.split(/\s+/);
   /* only one longer word wrong in a longer sentence: copy that word; two or more words wrong (Jak jest kawa for Jaka to kawa?) is the
      sentence that went wrong, so copy the whole of it */
-  if(bad.length===1&&words.length>=3&&words[bad[0]].length>=4&&raw.length===words.length){const ws=bad.map(k=>raw[k].replace(/^[„"«(]+|[.,!?;:…"»)]+$/g,''));
+  /* …and only when it is a spelling slip (komorka, kszesło: not a Polish word, or only the ogonki off). A real form of the word in the
+     wrong place (Jaki to imię for Jakie to imię?) is grammar: the agreement is between the words, so copy the whole sentence */
+  const gw0=norm(given).split(' ').filter(Boolean),wb=bad.length===1?words[bad[0]]:'',gb=wb?gw0.reduce((b,x)=>{const d=editOps([...x],[...wb]).dist;return d<b[0]?[d,x]:b},[1e9,''])[1]:'';
+  const slip=!!gb&&(strip(gb)===strip(wb)||!lookup(gb).length);
+  if(bad.length===1&&slip&&words.length>=3&&wb.length>=4&&raw.length===words.length){const ws=bad.map(k=>raw[k].replace(/^[„"«(]+|[.,!?;:…"»)]+$/g,''));
    const gw=norm(given).split(' ').filter(Boolean),near=w=>gw.reduce((b,x)=>{const d=editOps([...x],[...norm(w)]).dist;return d<b[0]?[d,x]:b},[1e9,''])[1];
    const step=k=>k<ws.length?drill(ws[k],q,near(ws[k]),{...opt,ctx:t,onDone:()=>step(k+1)}):(opt.onDone||next)();return step(0)}}
  drill0(t,q,given,opt)}
