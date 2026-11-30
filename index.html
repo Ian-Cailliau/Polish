@@ -421,7 +421,9 @@ p.diff{font-size:21px;font-weight:600;letter-spacing:.01em;line-height:1.5;overf
 .t-nut{background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}.t-nut .ti{color:var(--ink)}.t-fix{background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}.t-fix .ti{color:var(--pen)}.t-test{background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}.t-test .ti{color:var(--blue)}
 .tile2.off .ti,.tile2.off>.gx{opacity:.45}
 .sec2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:4px}.sec2 h2{font-size:19px}.sec2>span{font-size:13.5px;color:var(--muted)}
-.pills{display:flex;flex-direction:column;gap:8px}
+.pills{display:flex;flex-direction:column;gap:8px}.pw{display:flex;align-items:center;gap:6px}.pw .pill3{flex:1;min-width:0}
+.pzb{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted);display:grid;place-items:center;padding:0}.pzb svg{width:16px;height:16px}
+.pw.pz .pill3{opacity:.55}.pw.pz .pc{color:var(--muted)}.pw.pz .pzb{background:var(--blue-soft);color:var(--blue);border-color:transparent}
 .pill3{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:10px 18px 10px 14px;text-align:left;font-weight:700;font-size:15.5px;color:var(--ink)}
 .pill3 .pi{width:24px;height:24px;color:var(--blue);flex:none}.pill3 .gx{flex:1;min-width:0}
 .pill3 .pc{font-weight:700;font-size:14px;color:var(--blue);font-variant-numeric:tabular-nums}
@@ -2090,7 +2092,7 @@ function mergeS(a,b){const za=a._z||0,zb=b._z||0;if(za!==zb)return JSON.parse(JS
  if(da||db_)out._d={d:t,n:Math.max(da,db_)};
  const r=Math.max(a._r||0,b._r||0);if(r)out._r=r;
  const ta=a._t&&a._t.d===t?a._t:null,tb=b._t&&b._t.d===t?b._t:null;
- if(tb||ta)out._t={...(tb||ta),r:Math.max(ta?ta.r:0,tb?tb.r:0)};const pc=a._p||b._p;if(pc)out._p=pc;const mx=a._mix||b._mix;if(mx)out._mix=mx;if(a._rm||b._rm){const r={...(b._rm||{})};Object.entries(a._rm||{}).forEach(([k,v])=>r[k]=Math.max(r[k]||0,v));out._rm=r}['_hide','_show'].forEach(k=>{if(a[k]||b[k])out[k]={...(b[k]||{}),...(a[k]||{})}});const ac=a._acc||b._acc;if(ac)out._acc=ac;
+ if(tb||ta)out._t={...(tb||ta),r:Math.max(ta?ta.r:0,tb?tb.r:0)};const pc=a._p||b._p;if(pc)out._p=pc;const mx=a._mix||b._mix;if(mx)out._mix=mx;if(a._pause||b._pause)out._pause={...(a._pause||b._pause)};if(a._rm||b._rm){const r={...(b._rm||{})};Object.entries(a._rm||{}).forEach(([k,v])=>r[k]=Math.max(r[k]||0,v));out._rm=r}['_hide','_show'].forEach(k=>{if(a[k]||b[k])out[k]={...(b[k]||{}),...(a[k]||{})}});const ac=a._acc||b._acc;if(ac)out._acc=ac;
  if(a._bk||b._bk)out._bk={...(a._bk||{}),...(b._bk||{})};const sd=a._seed||b._seed;if(sd)out._seed=sd;return out}
 function updSync(){const el=document.getElementById('sync');if(el)el.textContent=syncState==='cloud'?'Progress saved to your Claude account, so it follows you to any device.':'Progress saved on this device only.'}
 (async()=>{try{
@@ -2356,10 +2358,12 @@ const hidden=it=>{const id=it.id||it;return DRILL_ONLY.test(id)||!!((S._hide&&S.
 /* lesson focus (this device only): with lesson 2 chosen, every round, Twardy orzech, the test and the counts on the home screen use lesson 2 only */
 const focusL=()=>{try{return localStorage.getItem('pl-focus')||''}catch(e){return ''}};
 const inFocus=it=>{const f=focusL();if(!f)return true;const st=STAGES[it.stage];return !!st&&String(st.les||'')===f};
-const vis=()=>ITEMS.filter(it=>!hidden(it)&&inFocus(it));
+/* topics you paused (Tematy, the pause button) stay out of rounds, Twardy orzech, the test and the daily goal until you switch them back on */
+const paused=it=>!!(S._pause&&S._pause[it.deck]);
+const vis=()=>ITEMS.filter(it=>!hidden(it)&&!paused(it)&&inFocus(it));
 function hideTerm(id){S._hide={...(S._hide||{}),[id]:1};if(S._show)delete S._show[id];save()}
 function showTerm(id){if(S._hide)delete S._hide[id];S._show={...(S._show||{}),[id]:1};save()}
-function today(){if(!S._t||S._t.d!==dayKey()){S._t={d:dayKey(),u0:ORDER.filter(it=>!S[it.id]&&!hidden(it)).length,r:0};save()}return S._t}
+function today(){if(!S._t||S._t.d!==dayKey()){S._t={d:dayKey(),u0:ORDER.filter(it=>!S[it.id]&&!hidden(it)&&!paused(it)).length,r:0};save()}return S._t}
 const GROUP_COST=k=>Math.ceil(k*0.6);
 function slotsFor(list){const gs=new Set();let n=0;list.forEach(it=>{if(it.group)gs.add(it.group);else n++});gs.forEach(g=>n+=GROUP_COST(list.filter(x=>x.group===g).length));return n}
 /* which pile a term is in: new, fix (last written answer wrong, or never written yet), rev (last written answer right) */
@@ -2462,7 +2466,7 @@ function planNut(rng){rng=rng||Math.random;MEM.ensure(true);
  for(const d of drawn){if(picks.length>=N-used)break;if(keep(d.it))picks.push(d.it)}
  const R0={...P,fresh:freshK,fixSel:picks.filter(it=>pile(it.id)==='fix'),revSel:picks.filter(it=>pile(it.id)!=='fix'),due:[],why:null,cut:false};
  return {...assembleRound(R0,{bursts:false}),plan:{met:met.length,below,fresh:freshK.length,picks:picks.length,at}}}
-function currentStage(){const it=ORDER.find(it=>!hidden(it)&&(!S[it.id]||S[it.id].b<2));return it?it.stage:STAGES.length-1}
+function currentStage(){const it=ORDER.find(it=>!hidden(it)&&!paused(it)&&(!S[it.id]||S[it.id].b<2));return it?it.stage:STAGES.length-1}
 const hintOf=q=>{const a=q.accept?q.accept[0]:(q.mcAnswer||q.answer);const w=a.replace(/[.!?]$/,'').split(' ');
  return w.length>2?w.slice(0,Math.ceil(w.length/2)).join(' ')+' …':w.length===2?w[0]+' …':a.slice(0,Math.max(1,Math.ceil(a.length/2)))+'…'};
 /* sound blocks: the letters that make one sound (rz, cz, sz, ch, dz, dź, dż …) with how they sound; rz after k, p, t, ch sounds like sz */
@@ -2564,8 +2568,8 @@ function home(){sheetOff();delete app.dataset.mode;
   <button class="tile2 t-test" id="go-test">${ic('test','ti')}${L('Próbny test','practice test','próbny = trial, practice','20 written questions from everything you have met, no warm-ups or hints.')}</button>
  </div>
  <div class="sec2"><h2>${L('Tematy','topics','plural of temat')}</h2><span>${L(`${known} z ${vis().length} znanych`,`${known} of ${vis().length} known`,'z + genitive · znanych = genitive plural of znany (known)')}</span></div>
- <div class="pills">${Object.entries(DECKS).filter(([k])=>vis().some(i=>i.deck===k)).map(([k,d])=>{const its=vis().filter(i=>i.deck===k),dm=Math.round(mastery(its)*100);
-   return `<button class="pill3" data-deck="${k}">${ic(DECK_IC[k],'pi')}${L(d.pl,d.en)}<span class="pc">${dm}%</span><span class="pb"><i style="width:${dm}%"></i></span></button>`}).join('')}</div>`;
+ <div class="pills">${Object.entries(DECKS).filter(([k])=>ITEMS.some(i=>i.deck===k&&!hidden(i)&&inFocus(i))).map(([k,d])=>{const its=ITEMS.filter(i=>i.deck===k&&!hidden(i)&&inFocus(i)),dm=Math.round(mastery(its)*100),pz=!!(S._pause&&S._pause[k]);
+   return `<div class="pw${pz?' pz':''}"><button class="pill3" data-deck="${k}">${ic(DECK_IC[k],'pi')}${L(d.pl,d.en)}<span class="pc">${pz?L('pauza','paused','pauza = pause'):dm+'%'}</span><span class="pb"><i style="width:${dm}%"></i></span></button><button class="pzb" data-pz="${k}" aria-label="${pz?'Switch '+esc(d.en)+' back on':'Pause '+esc(d.en)+': leave it out of rounds for now'}">${pz?MI('<path d="M7 5v14l12-7z"/>'):MI('<path d="M8 5v14M16 5v14"/>')}</button></div>`}).join('')}</div>`;
  const hx=$('#hint1x');if(hx)hx.onclick=()=>{try{localStorage.setItem('pl-hint1','1')}catch(e){}const h1=$('#hint1');if(h1)h1.remove()};
  $('#gradeb').onclick=()=>showTip(app.querySelector('#gradeb .gx'));
  app.querySelectorAll('.focus2 button').forEach(b=>b.onclick=()=>{try{b.dataset.f?localStorage.setItem('pl-focus',b.dataset.f):localStorage.removeItem('pl-focus')}catch(e){}home()});
@@ -2574,6 +2578,7 @@ function home(){sheetOff();delete app.dataset.mode;
  $('#go-nut').onclick=startNut;
  $('#go-test').onclick=()=>start(wsample(vis().filter(it=>S[it.id]).length>=20?vis().filter(it=>S[it.id]):vis(),20).map(it=>({it,st:'write'})),'Próbny test',true);
  $('#go-weak').onclick=()=>{if(!P.fix.length)return showTip(app.querySelector('#go-weak .gx'));start(shuffle(P.fix).slice(0,total).map(it=>({it,st:warm(it)?'pick':'write',slot:'fix'})),'Popraw błędy',false)};
+ app.querySelectorAll('.pzb').forEach(b=>b.onclick=()=>{const k=b.dataset.pz;S._pause={...(S._pause||{})};if(S._pause[k])delete S._pause[k];else S._pause[k]=1;save();home()});
  app.querySelectorAll('.pill3').forEach(b=>b.onclick=()=>{const r=buildRound(ITEMS.filter(i=>i.deck===b.dataset.deck));start(r.queue,DECKS[b.dataset.deck].pl,false)});
 }
 
