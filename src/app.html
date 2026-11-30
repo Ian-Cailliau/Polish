@@ -2091,8 +2091,13 @@ function wsample(items,n){const pool=items.map(it=>({it,w:weight(it.id)}));const
    countdown and the daily goal, and its time is when the memory model's readiness is measured. It moves on by itself. */
 const LESSONS=[[2026,10,9],[2026,10,16],[2026,10,23],[2026,10,30],[2026,11,7],[2026,11,14],[2027,0,4],[2027,0,11],[2027,0,18],[2027,0,25]];
 const MONTH_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const EXAM=(()=>{const now=Date.now(),all=LESSONS.map(([y,m,d])=>new Date(y,m,d,9,0)),x=all.find(t=>t.getTime()>now)||all[all.length-1];
- return {at:x.getTime(),pl:`pon. ${x.getDate()}.${x.getMonth()+1}`,en:`Mon ${x.getDate()} ${MONTH_EN[x.getMonth()].slice(0,3)}`,what:['następna lekcja','the next lesson','następny (next) + lekcja (lesson)']}})();
+/* the target: the date the newest lesson in the app has to be known by (lesson 2: Mon 30 Nov). It does not move on to the next lesson
+   until that lesson's words are in the app, so a passed date shows as late and the daily goal is everything that is left */
+const DUE={2:[2026,10,30]};
+const EXAM=(()=>{const now=Date.now(),les=Math.max(...STAGES.map(s=>+s.les||1)),due=DUE[les];
+ const all=LESSONS.map(([y,m,d])=>new Date(y,m,d,9,0)),x=due?new Date(due[0],due[1],due[2],9,0):all.find(t=>t.getTime()>now)||all[all.length-1];
+ return {at:x.getTime(),pl:`pon. ${x.getDate()}.${x.getMonth()+1}`,en:`Mon ${x.getDate()} ${MONTH_EN[x.getMonth()].slice(0,3)}`,
+  what:due?['termin','due date','termin = deadline']:['następna lekcja','the next lesson','następny (next) + lekcja (lesson)']}})();
 const daysLeft=()=>{const n=new Date(),x=new Date(EXAM.at);return Math.round((new Date(x.getFullYear(),x.getMonth(),x.getDate())-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)};
 function countdown(){const d=daysLeft();
  return d>1?`<b>in ${d} days</b>`:d===1?'<b>tomorrow</b>':d===0?'<b>today</b>':'done'}
@@ -2480,7 +2485,7 @@ function home(){sheetOff();delete app.dataset.mode;
  const T=today(),met=vis().filter(it=>S[it.id]&&(S[it.id].f||'2026-10-22')===dayKey()).length,u0=P.unseen.length+met;
  const goal=dl>0?Math.ceil(u0/dl):u0,left=Math.max(0,goal-met),onTrack=met>=goal,rToGo=Math.max(1,Math.ceil(left/pace()));
  const frac=goal?Math.min(1,met/goal):1,C=2*Math.PI*15;
- const when=dl>1?L(`za ${dl} dni`,`in ${dl} days`,'za + accusative · dni = plural of dzień (day)'):dl===1?L('jutro','tomorrow'):dl===0?L('dziś','today'):L('po lekcji','after the lesson','po + locative');
+ const when=dl>1?L(`za ${dl} dni`,`in ${dl} days`,'za + accusative · dni = plural of dzień (day)'):dl===1?L('jutro','tomorrow'):dl===0?L('dziś','today'):L(`${-dl} ${plN(-dl,'dzień','dni','dni')} po terminie`,`${-dl} day${dl===-1?'':'s'} late`,'po + locative of termin (deadline)');
  const o=savedSess(),fixN=P.fix.length;MEM.ensure(false);
  const chips=[L(`${P.fresh.length} ${plN(P.fresh.length,'nowe','nowe','nowych')}`,`${P.fresh.length} new`,'nowy (new): plural, genitive plural after 5+',P.why?'Fewer new terms this round: '+P.why:''),
   L(`${P.fixSel.length} do poprawy`,`${P.fixSel.length} to fix`,'do + genitive of poprawa (correction)'),
