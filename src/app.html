@@ -344,6 +344,8 @@ p.diff{font-size:21px;font-weight:600;letter-spacing:.01em;line-height:1.5;overf
 .gcol .gg{font-size:12px;font-weight:800;letter-spacing:.06em}.gcol .gp{width:44px;height:44px;border-radius:12px;background:var(--card);display:grid;place-items:center}.gcol .gp svg{width:24px;height:24px}
 .gcol .gn{font-size:13.5px;color:var(--muted)}.gcol .ga{font-family:var(--f-display);font-size:19px;font-weight:700}.gcol .ga b{background:var(--card);border-radius:4px;padding:0 2px}
 .kgrow{display:flex;justify-content:space-around;font-family:var(--f-display);font-size:19px;font-weight:700;margin-top:4px}.kgsub{display:flex;justify-content:space-around;font-size:13.5px;color:var(--muted)}
+.rmis{font-family:var(--f-ui,inherit);font-style:normal;font-size:12px;font-weight:800;color:var(--pen);background:var(--pen-soft);border-radius:99px;padding:1px 7px;margin-left:8px;vertical-align:middle}
+.rsug{display:flex;align-items:center;gap:10px;justify-content:center}.rsug .ric{width:30px;height:30px;border-radius:9px}.rsug .ric svg{width:18px;height:18px}
 .cbtgt{background:var(--pen-soft);color:var(--pen);border-radius:5px;padding:0 3px}
 .cbsnd{flex:none;width:52px;border:0;border-radius:13px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;padding:0}.cbsnd svg{width:22px;height:22px}
 .cbstop{flex:1;border:0;border-radius:13px;padding:14px 8px;background:var(--blue-soft);color:var(--blue);font-weight:700;font-size:18px}
@@ -1780,8 +1782,7 @@ const STAGES=[
  /* lesson 2 */
  {n:'Co to jest? · rzeczy',en:'things · to jest / to są',les:2,m:/^(rz:|tj:(sg|pl|nie)$|fr:[01]$)/},
  {n:'Kto to jest? · ludzie',en:'people · -ka for a woman',les:2,m:/^(os:|tj:os$|fem:)/},
- {n:'Dźwięki',en:'one sound, two spellings',les:2,m:/^dz:/},
- {n:'Liczby 11–23',en:'numbers 11–23 and sums',les:2,m:/^(n:(1[1-9]|2[0-3])|ile2:\d|ns:1\d)$/},
+ {n:'Liczby 11–23',en:'numbers 11–23 and sums',les:2,m:/^(n:(1[1-9]|2[0-3])|ile2:\d)$/},
  {n:'Jaki? Jaka? Jakie?',en:'adjectives agree with the noun',les:2,m:/^(na:|zg:|jk:)/},
  {n:'Jaki on jest?',en:'describing people',les:2,m:/^(cz:|op:)/},
  {n:'rozumieć · wiedzieć',en:'to understand, to know, phrases',les:2,m:/^(v:(rozumieć|wiedzieć):|vs:|fr:)/},
@@ -2067,7 +2068,7 @@ function mergeS(a,b){const za=a._z||0,zb=b._z||0;if(za!==zb)return JSON.parse(JS
  if(da||db_)out._d={d:t,n:Math.max(da,db_)};
  const r=Math.max(a._r||0,b._r||0);if(r)out._r=r;
  const ta=a._t&&a._t.d===t?a._t:null,tb=b._t&&b._t.d===t?b._t:null;
- if(tb||ta)out._t={...(tb||ta),r:Math.max(ta?ta.r:0,tb?tb.r:0)};const pc=a._p||b._p;if(pc)out._p=pc;const mx=a._mix||b._mix;if(mx)out._mix=mx;['_hide','_show'].forEach(k=>{if(a[k]||b[k])out[k]={...(b[k]||{}),...(a[k]||{})}});const ac=a._acc||b._acc;if(ac)out._acc=ac;
+ if(tb||ta)out._t={...(tb||ta),r:Math.max(ta?ta.r:0,tb?tb.r:0)};const pc=a._p||b._p;if(pc)out._p=pc;const mx=a._mix||b._mix;if(mx)out._mix=mx;if(a._rm||b._rm){const r={...(b._rm||{})};Object.entries(a._rm||{}).forEach(([k,v])=>r[k]=Math.max(r[k]||0,v));out._rm=r}['_hide','_show'].forEach(k=>{if(a[k]||b[k])out[k]={...(b[k]||{}),...(a[k]||{})}});const ac=a._acc||b._acc;if(ac)out._acc=ac;
  if(a._bk||b._bk)out._bk={...(a._bk||{}),...(b._bk||{})};const sd=a._seed||b._seed;if(sd)out._seed=sd;return out}
 function updSync(){const el=document.getElementById('sync');if(el)el.textContent=syncState==='cloud'?'Progress saved to your Claude account, so it follows you to any device.':'Progress saved on this device only.'}
 (async()=>{try{
@@ -2327,7 +2328,9 @@ let sess=null;
 /* today: snapshot of terms still to meet at the start of the day, spread over the days before the test */
 /* terms you chose to hide (and city-by-city locatives, hidden by default) stay out of rounds and counts */
 const DEFAULT_HIDE=/^city:/;
-const hidden=it=>{const id=it.id||it;return !!((S._hide&&S._hide[id])||(DEFAULT_HIDE.test(id)&&!(S._show&&S._show[id])))};
+/* listen-and-pick and the 11–19 picks are drill-only: they live in Reguły, not in rounds, counts or the learning path */
+const DRILL_ONLY=/^(dz|ns):/;
+const hidden=it=>{const id=it.id||it;return DRILL_ONLY.test(id)||!!((S._hide&&S._hide[id])||(DEFAULT_HIDE.test(id)&&!(S._show&&S._show[id])))};
 /* lesson focus (this device only): with lesson 2 chosen, every round, Twardy orzech, the test and the counts on the home screen use lesson 2 only */
 const focusL=()=>{try{return localStorage.getItem('pl-focus')||''}catch(e){return ''}};
 const inFocus=it=>{const f=focusL();if(!f)return true;const st=STAGES[it.stage];return !!st&&String(st.les||'')===f};
@@ -2940,6 +2943,9 @@ function finish(res,given,msg,quick){
   else ansHTML=glQ(shown,q)}
  const txt=h=>String(h).replace(/<[^>]+>/g,'');
  const heard=typedMiss&&!q.reveal&&!q.table&&tgt?heardBox(given,tgt):null;
+ /* a miss is counted against its rule (the spelling slip it was, or the rule of the exercise): repeated ones are offered as a rule drill */
+ if(res!=='right'&&res!=='hint'&&!sess.rule&&!cur.retry){const rr=(heard&&HEARD_LAST)||(RULE_DRILLS.find(r=>r.m.test(id))||{}).k;
+  if(rr){sess.rm={...(sess.rm||{}),[rr]:((sess.rm||{})[rr]||0)+1};S._rm={...(S._rm||{}),[rr]:((S._rm||{})[rr]||0)+1};save()}}
  const why=(heard?ns.filter(([k])=>!/^(spelling|accents|ci \/ ć|rz \/ ż|rz \/ sz|ó \/ u|ch \/ h)$/.test(k)):ns).map(([k,t])=>`<p>${t}</p>`).join('');
  /* one box: what you said (in English) · what it should be · why */
  const rows=[];
@@ -3086,18 +3092,20 @@ const HEARD={
  'ó / u':['<em>ó</em> = <em>u</em>',[['stół',/ó/],['mówić',/ó/],['komórka',/ó/]]],
  'ci / ć':['before a vowel <em>ci si ni zi</em> · else <em>ć ś ń ź</em>',[['nie',/ni/],['dziecko',/zi/],['pięć',/ć/],['cześć',/ś/]]],
  'ę':['<em>ę</em> at the end ≈ e',[['się',/ę$/],['proszę',/ę$/],['dziękuję',/ę$/]]]};
-function heardBox(given,t){const T=norm(t).split(' '),G=norm(given).split(' ').filter(Boolean);if(!G.length)return null;
+let HEARD_LAST=null;
+const HEARD_RULE={'rz / sz':'rz','rz / ż':'rz','ch / h':'ch','ó / u':'u','ci / ć':'ci','ę':'e'};
+function heardBox(given,t){HEARD_LAST=null;const T=norm(t).split(' '),G=norm(given).split(' ').filter(Boolean);if(!G.length)return null;
  for(const k of wrongWords(t,given)){const w=T[k];if(!w)continue;const g=G.reduce((b,x)=>{const d=editOps([...x],[...w]).dist;return d<b[0]?[d,x]:b},[1e9,''])[1];if(!g||g===w)continue;
   /* 11–19 */
   const n=Object.keys(NASC).find(n=>NASC[n][1]+NASC[n][3]+'naście'===w);
-  if(n&&/naście$/.test(g)){const [base,stem,old,neu]=NASC[n],o=Object.keys(NASC).find(m=>m!==n&&NASC[m][3]===neu);
+  if(n&&/naście$/.test(g)){HEARD_LAST='nascie';const [base,stem,old,neu]=NASC[n],o=Object.keys(NASC).find(m=>m!==n&&NASC[m][3]===neu);
    return `<div class="heard eqb"><p class="heq"><span>${esc(stem)}<s>${esc(old)}</s></span><i>→</i><span>${esc(stem)}<b>${esc(neu)}</b></span><i>+</i><span class="na">naście</span></p>${o?`<p class="hx">${esc(NASC[o][0])} → ${esc(NASC[o][1])}<b>${esc(neu)}</b>naście</p>`:''}</div>`}
   /* same sound, other spelling */
   let key=null;
   for(const [x,y] of [['rz','sz'],['rz','ż'],['ch','h'],['ó','u']]){const nx=s=>s.split(x).join(y);if(nx(g)===nx(w)&&(g.includes(x)||g.includes(y))){key=x==='rz'&&y==='sz'?'rz / sz':`${x} / ${y}`;break}}
   if(!key&&SOFT(g)===SOFT(w))key='ci / ć';
   if(!key&&/ę$/.test(w)&&g===w.replace(/ę$/,'e'))key='ę';
-  if(key){const [rule,ex]=HEARD[key];
+  if(key){HEARD_LAST=HEARD_RULE[key];const [rule,ex]=HEARD[key];
    return `<div class="heard"><span class="hic">${EAR_IC}</span><div><b class="ht">${L('Dobrze słyszysz.','you heard it right','słyszeć = to hear')}</b><p class="hr">${rule}</p><p class="hx">${ex.map(([x,r])=>hiW(x,r)).join(' · ')}</p></div></div>`}}
  return null}
 /* the right answer with the letters that were missing or different marked (letter-level longest common subsequence) */
@@ -3147,6 +3155,7 @@ function drill0(t,q,given,opt){opt=opt||{};sheetOff();const trouble=troubleOf(t,
 const missItem=l=>`<li><p class="q">${(l.q.say||l.q.prompt.includes('___')?gl:esc)(l.q.prompt.replace('___','…'))}${l.q.sub?' · '+esc(l.q.sub):''}</p><p class="a">${l.q.table?l.q.rows.map(r=>`${esc(r.label)}: ${gl(r.answer)}`).join(' · '):l.q.reveal?esc(l.q.answer):glQ(l.q.answer,l.q)}</p></li>`;
 /* after a rule drill: the score, how well the rule is known before → after, and the ones still wrong with their answer */
 function ruleResults(first,ok){const r=RULE_DRILLS.find(x=>x.k===sess.rule),p1=mastery(ruleItems(r)),p0=sess.r0||0;
+ if(first.length&&ok/first.length>=.75&&S._rm&&S._rm[r.k]){delete S._rm[r.k];save()}
  const missed=[];first.forEach(l=>{if(l.res!=='right'&&!missed.find(m=>m.it===l.it&&m.q.prompt===l.q.prompt))missed.push(l)});
  app.innerHTML=`<article class="card rend"><p class="eyebrow">${esc(r.pl)}</p><p class="rscore">${ok}<small> / ${first.length}</small></p>
   <div class="rdelta">${ringHTML(p0)}<span>→</span>${ringHTML(p1)}</div></article>
@@ -3190,14 +3199,18 @@ const RULE_DRILLS=[
  {k:'sentence',les:1,pl:'Kto to robi?',en:'verbs in sentences',ic:'verb',b:['cf:sentence'],m:/^vs:/},
  {k:'kraje',les:1,pl:'z + kraj',en:'z Polski, z Belgii, z Hiszpanii',ic:'globe',b:['kraje:ii','kraje:ji','kraje:ki'],m:/^kr:/}];
 const RULE_N=8;
-const ruleItems=r=>ITEMS.filter(it=>r.m.test(it.id)&&!hidden(it));
+const ruleItems=r=>ITEMS.filter(it=>r.m.test(it.id)&&(DRILL_ONLY.test(it.id)||!hidden(it)));
 const ruleIc=k=>RIC[k]?MI(RIC[k]):picSvg(k);
 const ring=(p,c)=>{const C=2*Math.PI*15;return `<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(C*p).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 18 18)"/></svg>`};
 const ringC=p=>p<.5?'var(--pen)':p<.8?'#A77D2A':'var(--ok)';
 const ringHTML=p=>`<span class="rring">${ring(p,ringC(p))}<b style="color:${ringC(p)}">${Math.round(p*100)}</b></span>`;
+/* rules you keep missing: 2+ misses this round, or 3+ since you last drilled the rule */
+const ruleDue=()=>RULE_DRILLS.filter(r=>((sess&&sess.rm||{})[r.k]||0)>=2||((S._rm||{})[r.k]||0)>=3).map(r=>r.k);
+const ruleSuggest=()=>ruleDue().map(k=>{const r=RULE_DRILLS.find(x=>x.k===k);return `<button class="cta2 rsug" data-rule="${k}"><span class="ric">${ruleIc(r.ic)}</span>${L('Ćwicz regułę','drill this rule','ćwiczyć, imperative · regułę = reguła in the accusative')} · ${esc(r.pl)}</button>`}).join('');
 function rulesView(){if(sess&&!sess.done)clearSess();sess=null;delete app.dataset.mode;setTab('rule');window.scrollTo(0,0);
  const rows=r=>{const its=ruleItems(r);if(!its.length)return '';const p=mastery(its);
-  return {p,html:`<button class="rrow${p<.5?' hot':''}" data-rule="${r.k}"><span class="ric">${ruleIc(r.ic)}</span><span class="rtx"><b>${esc(r.pl)}</b><small>${esc(r.en)}</small></span>${ringHTML(p)}<span class="rgo">${MI('<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>')}${RULE_N}</span></button>`}};
+  const mis=(S._rm||{})[r.k]||0;
+  return {p:mis>=3?-1+p/10:p,html:`<button class="rrow${mis>=3?' hot':''}" data-rule="${r.k}"><span class="ric">${ruleIc(r.ic)}</span><span class="rtx"><b>${esc(r.pl)}${mis>=3?`<i class="rmis">${mis}× ✗</i>`:''}</b><small>${esc(r.en)}</small></span>${ringHTML(p)}<span class="rgo">${MI('<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>')}${RULE_N}</span></button>`}};
  const sec=les=>RULE_DRILLS.filter(r=>r.les===les).map(rows).filter(Boolean).sort((a,b)=>a.p-b.p).map(x=>x.html).join('');
  app.innerHTML=`<header class="rhd"><h1>${L('Reguły','rules','plural of reguła')}</h1></header>
   <p class="rsec">${L('lekcja 2','lesson 2')}</p><div class="rlist">${sec(2)}</div>
@@ -3228,6 +3241,7 @@ function results(){delete app.dataset.mode;
   <p class="lede">${sess.fresh?`${sess.fresh} new term${sess.fresh>1?'s':''} this round. `:''}${!sess.test&&first.length&&ok/first.length<0.5?'Next round brings fewer new terms, so you can fix these first. ':''}${up?`<b>Next stage unlocked: ${esc(STAGES[cs].n)}.</b> `:''}${missed.length?'Missed questions came back once at the end. Here they are again:':'Clean round.'}</p></header>
  ${missed.length?`<div class="miss"><ul>${missed.map(missItem).join('')}</ul></div>`:''}
  <div class="row">
+  ${ruleSuggest()}
   ${sess.drill?`<button class="cta2" id="again-drill">Another 5 · ${esc(sess.title.replace('Rapid fire · ',''))}</button>`:''}
   <button class="cta" id="more"><span>${sess.test?'Ucz się dalej':'Następna runda'}</span><small>${sess.test?L('Wróć do nauki','back to learning','do + genitive of nauka'):L(`${mix().n+mix().m+mix().c} odpowiedzi`,`${mix().n+mix().m+mix().c} written answers`)}</small></button>
   ${missed.length?'<button class="cta2" id="again">'+L('Jeszcze raz: tylko błędne','again: just the ones I missed','błędne = wrong ones (plural of błędny)')+'</button>':''}
@@ -3235,6 +3249,7 @@ function results(){delete app.dataset.mode;
  if(missed.length)$('#again').onclick=()=>start(shuffle(missed.map(m=>({it:m.it,st:'write'}))),'Powtórka',sess.test);
  const ad=$('#again-drill');if(ad){const key=(DRILLS.find(d=>'Rapid fire · '+d[1]===sess.title)||[])[0];ad.onclick=()=>startDrill(key)}
  $('#more').onclick=()=>{const r=buildRound(vis());start(r.queue,'Nauka',false)};
+ app.querySelectorAll('.rsug').forEach(b=>b.onclick=()=>openRule(b.dataset.rule));
  $('#hm').onclick=home;
 }
 
