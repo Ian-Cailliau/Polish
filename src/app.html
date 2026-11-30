@@ -103,13 +103,13 @@ p{margin:0}
 .ansline p{flex:1;min-width:0;font-size:19px;font-weight:700}
 /* modes: colour of the label, the top of the question card and the answer box */
 .app[data-mode="rozmowa"]{--mc:#3B4A79;--ms:#E2E5EF}.app[data-mode="tlum"]{--mc:#2E7A78;--ms:#DDEDEC}.app[data-mode="przeksz"]{--mc:#7A4E7E;--ms:#EEE4EF}
-.app[data-mode="konj"]{--mc:#A77D2A;--ms:#F5ECD7}.app[data-mode="dekl"]{--mc:#5F7A4A;--ms:#E6EDDF}.app[data-mode="znacz"]{--mc:#66697A;--ms:#E8E8EC}
+.app[data-mode="konj"]{--mc:#A77D2A;--ms:#F5ECD7}.app[data-mode="dekl"]{--mc:#5F7A4A;--ms:#E6EDDF}.app[data-mode="znacz"]{--mc:#66697A;--ms:#E8E8EC}.app[data-mode="sluch"]{--mc:#2F6E9E;--ms:#DDE9F3}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .app[data-mode]{--ms:color-mix(in srgb,var(--mc) 22%,var(--card))}
  :root:not([data-theme="light"]) .app[data-mode="rozmowa"]{--mc:#9AA9DE}:root:not([data-theme="light"]) .app[data-mode="tlum"]{--mc:#6CC0BC}:root:not([data-theme="light"]) .app[data-mode="przeksz"]{--mc:#C9A0CC}
- :root:not([data-theme="light"]) .app[data-mode="konj"]{--mc:#DDBA6C}:root:not([data-theme="light"]) .app[data-mode="dekl"]{--mc:#A8C58E}:root:not([data-theme="light"]) .app[data-mode="znacz"]{--mc:#A9ABBA}}
+ :root:not([data-theme="light"]) .app[data-mode="konj"]{--mc:#DDBA6C}:root:not([data-theme="light"]) .app[data-mode="dekl"]{--mc:#A8C58E}:root:not([data-theme="light"]) .app[data-mode="znacz"]{--mc:#A9ABBA}:root:not([data-theme="light"]) .app[data-mode="sluch"]{--mc:#8FC0E6}}
 :root[data-theme="dark"] .app[data-mode]{--ms:color-mix(in srgb,var(--mc) 22%,var(--card))}
 :root[data-theme="dark"] .app[data-mode="rozmowa"]{--mc:#9AA9DE}:root[data-theme="dark"] .app[data-mode="tlum"]{--mc:#6CC0BC}:root[data-theme="dark"] .app[data-mode="przeksz"]{--mc:#C9A0CC}
-:root[data-theme="dark"] .app[data-mode="konj"]{--mc:#DDBA6C}:root[data-theme="dark"] .app[data-mode="dekl"]{--mc:#A8C58E}:root[data-theme="dark"] .app[data-mode="znacz"]{--mc:#A9ABBA}
+:root[data-theme="dark"] .app[data-mode="konj"]{--mc:#DDBA6C}:root[data-theme="dark"] .app[data-mode="dekl"]{--mc:#A8C58E}:root[data-theme="dark"] .app[data-mode="znacz"]{--mc:#A9ABBA}:root[data-theme="dark"] .app[data-mode="sluch"]{--mc:#8FC0E6}
 .app[data-mode] .qtop+.card{border-top:4px solid var(--mc)}
 .app[data-mode] .typed input{border-color:color-mix(in srgb,var(--mc) 55%,var(--line))}.app[data-mode] .typed input:focus{border-color:var(--mc)}
 .app[data-mode] .card .blank{border-bottom-color:var(--mc)}
@@ -311,6 +311,26 @@ p.diff{font-size:21px;font-weight:600;letter-spacing:.01em;line-height:1.5;overf
 .card.intro .gw.on,.card.intro .gw.lit{background:var(--blue-soft);border-radius:5px}.card.intro .gw.lit{color:var(--blue)}
 .cbl.no .cbw{text-decoration:line-through;text-decoration-thickness:1.5px}.cbl.fix{border-top:0;padding-top:0}.cbl.fix .cbw{color:var(--ok)}.cbl.fix mark{background:var(--pen-soft);color:var(--pen);border-radius:3px;padding:0 1px}
 .cbhid{display:inline-block;height:14px;border-radius:7px;background:var(--line);vertical-align:middle}.cbl.shut .cbw{text-decoration:none}
+.yourans{margin:0 0 -4px;font-size:16.5px;font-weight:600;color:var(--muted)}.yourans del{color:var(--pen);background:var(--pen-soft);text-decoration-thickness:2px;border-radius:3px;padding:0 1px}
+.cbin{position:relative;flex:1;min-width:0;display:flex}.cbin input{position:relative;z-index:1;color:transparent;caret-color:var(--ink);width:100%}
+.cbmir{position:absolute;left:0;right:0;top:0;height:42px;line-height:42px;padding:0 2px;font-size:23px;font-weight:600;white-space:pre;overflow:hidden;pointer-events:none}
+.cbmir .y{color:var(--ok)}.cbmir .n{color:var(--pen);background:var(--pen-soft);border-radius:3px}.cbmir .g{color:var(--muted);opacity:.5}.cbmir .g.tr{color:var(--pen);opacity:.85;background:var(--pen-soft);border-radius:3px}
+.opts.big .ot{font-family:var(--f-display);font-size:28px;font-weight:800}
+.sndh{display:flex;align-items:baseline;gap:12px;margin:2px 0 4px}.sndh b{font-family:var(--f-display);font-size:44px;line-height:1}.sndh span{font-size:24px;color:var(--muted)}.sndh small{font-size:14px;color:var(--muted)}
+.sndl{display:flex;flex-direction:column}.sndr{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line)}.sndr.dim{opacity:.7}
+.sndw{flex:1;min-width:0;font-size:20px;font-weight:600}.sndw b{color:var(--blue);background:var(--blue-soft);border-radius:4px;padding:0 2px}.sndw b.hot,.sndl .hot{color:var(--pen);background:var(--pen-soft);border-radius:4px;padding:0 2px}
+.sndr small{font-size:13px;color:var(--muted);max-width:40%;text-align:right}.sndr .prb{width:36px;height:36px}
+.sndsub{display:flex;align-items:center;gap:8px;margin-top:10px}.sndsub small{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.sndsub i{flex:1;height:1px;background:var(--line)}.sndsub b{font-family:var(--f-display);font-size:18px;color:var(--pen)}
+.neq{display:flex;align-items:center;gap:5px;margin:4px 0}.neq .nn{width:24px;font-family:var(--f-display);font-weight:800;font-size:18px;color:var(--muted)}
+.neq .nt{height:42px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;padding:0 8px;font-family:var(--f-display);font-weight:700;font-size:20px;background:var(--paper)}
+.neq .nt.ch{background:var(--pen-soft);border:1.5px solid var(--pen);flex-direction:column;min-width:40px;line-height:1}.neq .nt.ch s{font-size:13px;color:var(--pen);opacity:.75}.neq .nt.ch b{color:var(--pen)}
+.neq .np{color:var(--muted);font-weight:700}.neq .nt.na{background:var(--blue-soft);color:var(--blue)}.neq .nr{margin-left:auto;font-family:var(--f-display);font-weight:800;font-size:20px}
+.sndl.nl{margin-top:8px}.sndl.nl .nn{width:30px;font-family:var(--f-display);font-weight:800;font-size:18px}.sndl.nl .na{color:var(--blue)}.sndl.nl .sndr{padding:2px 0}.sndl.nl .prb{width:32px;height:32px}
+.heard{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border-radius:14px;padding:12px 14px}.heard .hic{width:38px;height:38px;flex:none;border-radius:11px;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center}.heard .hic svg{width:22px;height:22px}
+.heard .ht{font-size:16px;color:var(--ok)}.heard p{margin:4px 0 0}.heard .hr{font-size:16px;font-weight:600}.heard .hr em{font-style:normal;color:var(--pen);font-weight:800}.heard .hx{font-size:15px;color:var(--muted)}.heard .hx b{color:var(--ink)}
+.heard.eqb{flex-direction:column;gap:4px}.heq{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:21px;font-weight:600;margin:0!important}.heq i{font-style:normal;color:var(--muted)}.heq s{color:var(--pen);text-decoration-thickness:2px}.heq b{color:var(--pen);background:var(--pen-soft);border-radius:4px;padding:0 2px}.heq .na{color:var(--blue)}
+.tl{position:relative}.tl.trap{border-color:var(--pen)!important;background:var(--pen-soft)}.tl.trap>b{color:var(--pen)}.tl .tb{position:absolute;top:-9px;right:-6px;background:var(--pen);color:#FBF8F3;border-radius:99px;font-size:11px;font-weight:800;font-style:normal;padding:1px 6px;white-space:nowrap}
+.cbmir .g.tp{color:var(--pen);opacity:.7}
 .cbtgt{background:var(--pen-soft);color:var(--pen);border-radius:5px;padding:0 3px}
 .cbsnd{flex:none;width:52px;border:0;border-radius:13px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;padding:0}.cbsnd svg{width:22px;height:22px}
 .cbstop{flex:1;border:0;border-radius:13px;padding:14px 8px;background:var(--blue-soft);color:var(--blue);font-weight:700;font-size:18px}
@@ -1370,6 +1390,7 @@ const DECKS={
  klasa:{pl:'W klasie',en:'Classroom phrases and greetings'},
  words:{pl:'Słowa i zaimki',en:'ulica, aleja, osiedle, plac · oni czy one?'},
  co:{pl:'Co to jest? Kto to jest?',en:'things and people · to jest / to są · lekcja 2'},
+ dzw:{pl:'Dźwięki',en:'one sound, two spellings: rz / ż, ch / h, ó / u, ę, ć / ci'},
  jaki:{pl:'Jaki? Jaka? Jakie?',en:'adjectives agree with the noun · describing people · lekcja 2'}
 };
 
@@ -1615,6 +1636,24 @@ NUMS2.forEach(([n,w])=>add('num',`n:${n}`,st=>(st==='write'||Math.random()<.65)
  :{eyebrow:'Liczby · which number?',prompt:w,say:w,answer:String(n),accept:[String(n)],options:mc(String(n),NUMS2.map(x=>String(x[0]))),sayAns:w}));
 for(let k=0;k<5;k++)add('num',`ile2:${k}`,()=>{let a,b;do{a=Math.random()*11|0;b=Math.random()*11|0}while(a+b<11);const r=a+b,w=NUMS2.find(x=>x[0]===r)[1],q=`Ile jest ${NUMS[a]} plus ${NUMS[b]}?`;
  return{eyebrow:'Ile jest…? · write the result as a word',prompt:q,say:q,answer:w,accept:[w],options:mc(w,NUMS2.filter(x=>x[0]<=20).map(x=>x[1])),sayAns:w,note:`${a} + ${b} = ${r}`}});
+/* ---------- Dźwięki: one sound, two spellings. Only words from lessons 0–2. Each pick: hear the word, choose the letters ---------- */
+const DZW_W=LEX.filter(e=>e.L===1&&/^[a-ząćęłńóśźż]+$/.test(e.lemma)&&e.pos!=='name').map(e=>e.lemma);
+const DZW_SOFT={ć:'ci',ś:'si',ń:'ni',ź:'zi'},DZW_HARD={ci:'ć',si:'ś',ni:'ń',zi:'ź'};
+const DZW={
+ rz:()=>[...DZW_W.filter(w=>/rz/.test(w)&&!/(p|t|k|ch)rz/.test(w)).map(w=>[w,'rz','ż',/rz/]),...DZW_W.filter(w=>/ż/.test(w)).map(w=>[w,'ż','rz',/ż/])],
+ prz:()=>DZW_W.filter(w=>/(p|t|k|ch)rz/.test(w)).map(w=>[w,'rz','sz',/(?<=p|t|k|ch)rz/]),
+ ch:()=>[...DZW_W.filter(w=>/ch/.test(w)).map(w=>[w,'ch','h',/ch/]),...DZW_W.filter(w=>/(^|[^c])h/.test(w)).map(w=>[w,'h','ch',/(?<!c)h/])],
+ u:()=>DZW_W.filter(w=>/ó/.test(w)).map(w=>[w,'ó','u',/ó/]),
+ e:()=>['się','imię','proszę','dziękuję'].map(w=>[w,'ę','e',/ę$/]),
+ ci:()=>DZW_W.filter(w=>!/^(nie|się)$/.test(w)).flatMap(w=>{const a=w.match(/(?<!d)[ćśńź]/),b=w.match(/(?<!d)[csnz]i(?=[aeouyąęó])/);
+  return a?[[w,a[0],DZW_SOFT[a[0]],/(?<!d)[ćśńź]/]]:b?[[w,b[0],DZW_HARD[b[0]],/(?<!d)[csnz]i(?=[aeouyąęó])/]]:[]})};
+const pickQ=(w,a,alts,re,eyebrow,pre)=>{const m=w.match(re),i=m.index,p=w.slice(0,i)+'___'+w.slice(i+a.length);const en=enOf(w);
+ return{eyebrow,prompt:(pre||'')+p,hear:w,choose:1,answer:a,mcAnswer:a,options:shuffle([a,...alts]),full:w,sayAns:w,...(en&&en!==w?{sub:en}:{})}};
+Object.keys(DZW).forEach(k=>add('dzw',`dz:${k}`,()=>{const [w,a,b,re]=pick(DZW[k]());return pickQ(w,a,[b],re,'Dźwięki · słuchaj i wybierz')}));
+/* 11–19: what changes before -naście (pięć → piętnaście, sześć → szesnaście) */
+const NASC={15:['pięć','pię','ć','t'],16:['sześć','sze','ść','s'],19:['dziewięć','dziewię','ć','t']};
+Object.entries(NASC).forEach(([n,[base,stem,old,neu]])=>add('num',`ns:${n}`,()=>{const w=stem+neu+'naście';
+ return pickQ(w,neu,neu==='t'?['ć','ż']:['ś','ść'],new RegExp(`(?<=^${stem})${neu}`),'Liczby · 11–19',`${n} · `)}));
 PHR.forEach(([pl,en],i)=>add('klasa',`fr:${i}`,st=>(st==='write'||Math.random()<.65)
  ?{eyebrow:'Say it in Polish',prompt:en,en,answer:pl,accept:acceptOf(pl),options:mc(pl,PHR.map(c=>c[0])),sayAns:sp(pl)}
  :{eyebrow:'What does it mean?',prompt:pl,say:sp(pl),answer:en,reveal:1,options:mc(en,PHR.map(c=>c[1])),sayAns:sp(pl)}));
@@ -1698,6 +1737,8 @@ ITEMS.forEach(it=>{let m;
  if(/^fem:/.test(it.id)){it.pattern=1;it.block='cf:ka'}
  if(/^(zg|jk):/.test(it.id)){it.pattern=1;it.block='cf:zg'}
  if(/^op:/.test(it.id)){it.pattern=1;it.block='cf:opis'}
+ if((m=it.id.match(/^dz:(\w+)$/))){it.pattern=1;it.block='snd:'+(m[1]==='prz'?'rz':m[1])}
+ if(/^ns:/.test(it.id)){it.pattern=1;it.block='cf:nascie'}
  /* words that are (almost) English: one card for the set, then straight to writing (no own card, no warm-up) */
  if((m=it.id.match(LIKE_EN))){it.pattern=1;it.member=1;it.block='like:'+m[1]}
  it.kind=it.pattern?'pattern':it.group?'set':'word'});
@@ -1715,7 +1756,8 @@ const STAGES=[
  /* lesson 2 */
  {n:'Co to jest? · rzeczy',en:'things · to jest / to są',les:2,m:/^(rz:|tj:(sg|pl|nie)$|fr:[01]$)/},
  {n:'Kto to jest? · ludzie',en:'people · -ka for a woman',les:2,m:/^(os:|tj:os$|fem:)/},
- {n:'Liczby 11–23',en:'numbers 11–23 and sums',les:2,m:/^(n:(1[1-9]|2[0-3])|ile2:\d)$/},
+ {n:'Dźwięki',en:'one sound, two spellings',les:2,m:/^dz:/},
+ {n:'Liczby 11–23',en:'numbers 11–23 and sums',les:2,m:/^(n:(1[1-9]|2[0-3])|ile2:\d|ns:1\d)$/},
  {n:'Jaki? Jaka? Jakie?',en:'adjectives agree with the noun',les:2,m:/^(na:|zg:|jk:)/},
  {n:'Jaki on jest?',en:'describing people',les:2,m:/^(cz:|op:)/},
  {n:'rozumieć · wiedzieć',en:'to understand, to know, phrases',les:2,m:/^(v:(rozumieć|wiedzieć):|vs:|fr:)/},
@@ -2370,6 +2412,10 @@ const hintOf=q=>{const a=q.accept?q.accept[0]:(q.mcAnswer||q.answer);const w=a.r
  return w.length>2?w.slice(0,Math.ceil(w.length/2)).join(' ')+' …':w.length===2?w[0]+' …':a.slice(0,Math.max(1,Math.ceil(a.length/2)))+'…'};
 /* sound blocks: the letters that make one sound (rz, cz, sz, ch, dz, dź, dż …) with how they sound; rz after k, p, t, ch sounds like sz */
 const SND_DIG=['dzi','ch','cz','dz','dź','dż','rz','sz'];
+/* a sound block that sounds like another spelling: rz (≈ ż, or ≈ sz after k p t ch), ż, ch, h, ó, and ę at the end */
+const trapOf=(b,last)=>b.g==='rz'?(b.s==='sh'?'≈ sz':'≈ ż'):b.g==='ż'?'≈ rz':b.g==='ch'?'≈ h':b.g==='h'?'≈ ch':b.g==='ó'?'≈ u':b.g==='ę'&&last?'≈ e':'';
+const tileHTML=(b,k,n)=>{const tr=trapOf(b,k===n-1);return `<span class="tl${tr?' trap':''}"><b>${esc(b.g)}</b><small>“${esc(b.s)}”</small>${tr?`<i class="tb">${tr}</i>`:''}</span>`};
+const trapIdx=t=>{const out=new Set(),w=String(t).toLowerCase();for(const m of w.matchAll(/rz|ż|ch|(?<!c)h|ó|ę(?![a-ząćęłńóśźż])/g))for(let k=0;k<m[0].length;k++)out.add(m.index+k);return out};
 const SND={a:'a',ą:'on',b:'b',c:'ts',ć:'ch',d:'d',e:'e',ę:'en',f:'f',g:'g',h:'h',i:'ee',j:'y',k:'k',l:'l',ł:'w',m:'m',n:'n',ń:'ny',o:'o',ó:'u',p:'p',r:'r',s:'s',ś:'sh',t:'t',u:'u',w:'v',y:'i',z:'z',ź:'zh',ż:'zh',dzi:'jee',ch:'h',cz:'ch',dz:'dz',dź:'j',dż:'j',rz:'zh',sz:'sh'};
 function soundBlocks(word){const w=String(word).toLowerCase().replace(/[^a-ząćęłńóśźż]/g,''),out=[];let i=0;
  while(i<w.length){const d=SND_DIG.find(x=>w.startsWith(x,i)),g=d||w[i];i+=g.length;let s=SND[g]||g;if(g==='rz'&&out.length&&/^(k|p|t|ch)$/.test(out[out.length-1].g))s='sh';out.push({g,s})}return out}
@@ -2580,6 +2626,12 @@ const TURTLE_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 const picRows=rows=>`<div class="prows">${rows.map(([k,q,a])=>`<div class="prw"><span class="prpic">${picSvg(k)}</span><div class="prt"><p class="prq">${gl(q)}</p><p class="pra">${gl(a)}</p></div>
  <span class="prp"><button type="button" class="prb" data-say="${esc(a)}" aria-label="Play">${SPK_IC}</button><button type="button" class="prb" data-slow="${esc(a)}" aria-label="Play slowly">${TURTLE_IC}</button></span></div>`).join('')}</div>`;
 const ruleTiles=ts=>`<div class="rtiles">${ts.map(([k,big,small,wide])=>`<div class="rtile${wide?' wide':''}"><span class="rtpic">${picSvg(k)}</span><div><b>${gl(big)}</b><p>${esc(small)}</p></div></div>`).join('')}</div>`;
+/* sound cards: the letters in colour inside words you know, each word playable */
+const sndRow=(w,re,c)=>{const m=w.match(re)||{index:0,0:''},i=m.index,L=m[0].length,en=enOf(w);
+ return `<div class="sndr"><span class="sndw">${esc(w.slice(0,i))}<b class="${c||''}">${esc(w.substr(i,L))}</b>${esc(w.slice(i+L))}</span>${en&&en!==w?`<small>${esc(en.split(' · ')[0])}</small>`:''}<button type="button" class="prb" data-say="${esc(w)}" aria-label="Play ${esc(w)}">${SPK_IC}</button></div>`};
+const sndHead=(a,b,how,c)=>`<div class="sndh"><b>${a}</b><span>${c||'='}</span><b>${b}</b>${how?`<small>${how}</small>`:''}</div>`;
+const sndSub=(lab,rule)=>`<div class="sndsub"><small>${lab}</small><i></i><b>${rule}</b></div>`;
+const nEq=(n,stem,old,neu,res)=>`<div class="neq"><span class="nn">${n}</span><span class="nt">${esc(stem)}</span><span class="nt ch"><s>${esc(old)}</s><b>${esc(neu)}</b></span><span class="np">+</span><span class="nt na">naście</span><span class="nr">= ${res}</span></div>`;
 const BLOCKS={
  'pron:sg':{eyebrow:'Zaimki · singular',title:'I, you, he, she, it',html:()=>`<div class="tw"><table class="btab"><tbody>${PRON_CORE.slice(0,5).map(([en,pl])=>ROWSAY(pl,esc(en),`<b class="end">${esc(pl)}</b>`)).join('')}</tbody></table></div><div class="fam"><p><b>ono</b> is for neuter nouns, like dziecko (child).</p></div>`},
  'pron:pl':{eyebrow:'Zaimki · plural',title:'we, you, they',html:()=>`<div class="tw"><table class="btab"><tbody>${PRON_CORE.slice(5).map(([en,pl])=>ROWSAY(pl,esc(en),`<b class="end">${esc(pl)}</b>`)).join('')}</tbody></table></div><div class="fam"><p><b>oni</b> as soon as at least one man is in the group; <b>one</b> for groups with no men.</p></div>`},
@@ -2590,6 +2642,20 @@ const BLOCKS={
  'num:16-20':{eyebrow:'Liczby · -naście',title:'16 to 20',html:()=>numRows([16,17,18,19,20],'sześć → szesnaście (ść becomes s), dziewięć → dziewiętnaście (ć becomes t). 20 is <b>dwadzieścia</b>.')},
  'num:21-23':{eyebrow:'Liczby',title:'21 to 23',html:()=>numRows([21,22,23],'Two words, as in English: <b>dwadzieścia</b> + 1, 2, 3.')},
  ile2:{eyebrow:'Ile jest…? · one idea',title:'Sums up to 20',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Ile jest dziewięć plus dziewięć?','osiemnaście','9 + 9 = 18'],['Ile jest osiem plus pięć?','trzynaście','8 + 5 = 13']].map(([q,a,m])=>ROWSAY(q+' '+a,`${esc(q)} <span class="muted">· ${m}</span>`,`<b class="end">${a}</b>`)).join('')}</tbody></table></div><div class="fam"><p>The same <b>Ile jest … plus …?</b>, now with answers from 11 to 20. Write the answer as a word.</p></div>`},
+ 'snd:rz':{big:1,eyebrow:'Dźwięki',title:'rz = ż',concept:1,plain:1,html:()=>sndHead('rz','ż','“zh” as in pleasure')
+  +`<div class="sndl">${[['dobrze',/rz/],['drzwi',/rz/],['rzeka',/rz/],['książka',/ż/],['mężczyzna',/ż/]].map(([w,r])=>sndRow(w,r)).join('')}</div>`
+  +sndSub('after p, t, k','rz ≈ sz')+`<div class="sndl">${['krzesło','przepraszać','trzy'].map(w=>sndRow(w,/rz/,'hot')).join('')}</div>`},
+ 'snd:ch':{big:1,eyebrow:'Dźwięki',title:'ch = h',concept:1,plain:1,html:()=>sndHead('ch','h','“h” as in hotel')
+  +`<div class="sndl">${[['chłopak',/ch/],['samochód',/ch/],['chory',/ch/],['herbata',/h/],['hotel',/h/]].map(([w,r])=>sndRow(w,r)).join('')}</div>`},
+ 'snd:u':{big:1,eyebrow:'Dźwięki',title:'ó = u',concept:1,plain:1,html:()=>sndHead('ó','u','“oo” as in food')
+  +`<div class="sndl">${['stół','samochód','komórka','mówić'].map(w=>sndRow(w,/ó/)).join('')}</div>`},
+ 'snd:e':{big:1,eyebrow:'Dźwięki',title:'ę ≈ e',concept:1,plain:1,html:()=>sndHead('ę','e','at the end','≈')
+  +`<div class="sndl">${['się','imię','proszę','dziękuję'].map(w=>sndRow(w,/ę$/)).join('')}</div>`},
+ 'snd:ci':{eyebrow:'Dźwięki',title:'ć = ci · ś = si · ń = ni · ź = zi',concept:1,plain:1,html:()=>
+  sndSub('before a vowel','ci · si · ni · zi')+`<div class="sndl">${[['nie',/ni/],['dziecko',/zi/],['pytanie',/ni/]].map(([w,r])=>sndRow(w,r)).join('')}</div>`
+  +sndSub('otherwise','ć · ś · ń · ź')+`<div class="sndl">${[['pięć',/ć/],['cześć',/ś/],['dzień',/ń/],['źle',/ź/]].map(([w,r])=>sndRow(w,r,'hot')).join('')}</div>`},
+ 'cf:nascie':{eyebrow:'Pattern · 11–19',title:'… + naście',concept:1,plain:1,html:()=>nEq(5,'pię','ć','t',15)+nEq(9,'dziewię','ć','t',19)+nEq(6,'sze','ść','s',16)
+  +`<div class="sndl nl">${NUMS2.filter(([n])=>n<20).map(([n,w])=>{const c=NASC[n];return `<div class="sndr${c?'':' dim'}"><span class="nn">${n}</span><span class="sndw">${c?esc(c[1])+`<b class="hot">${esc(c[3])}</b>`:esc(w.replace(/naście$/,''))}<span class="na">naście</span></span><button type="button" class="prb" data-say="${esc(w)}" aria-label="Play ${esc(w)}">${SPK_IC}</button></div>`}).join('')}</div>`},
  'cf:tj':{eyebrow:'Pattern · Co to jest? Kto to jest?',title:'To jest … · To są …',concept:1,plain:1,html:()=>picRows([['lamp','Co to jest?','To jest lampa.'],['woman','Kto to jest?','To jest kobieta.'],['glasses','Co to jest?','To są okulary.'],['chair','Czy to jest stół?','Nie, to nie jest stół. To jest krzesło.']])
   +ruleTiles([['thing','Co?','what · things'],['person','Kto?','who · people'],['lamp','To jest …','one thing or person'],['door','To są …','pl: drzwi, okulary, dżinsy, spodnie'],['no','Nie, to nie jest …','no, it isn’t …',1]])},
  'like:rz':{eyebrow:'Prawie jak po angielsku · rzeczy',title:'You know these already',concept:1,html:()=>likeRows('rz',THINGS,'Only the spelling is Polish: <b>c → k</b> (komputer), <b>ph → f</b> (fotografia, telefon), <b>-um</b> stays (muzeum, centrum). Each one is written next, straight away.')},
@@ -2619,7 +2685,7 @@ const blockSeen=n=>!!(S._bk&&S._bk[n]);
 function showBlock(cur,name){
  const B=blockDef(name),mem=ITEMS.filter(it=>it.block===name&&it.member),isMem=cur.it.member;
  app.innerHTML=`${topBar(cur)}
- <article class="card intro"><p class="eyebrow">${eyeb(B.eyebrow)}<span class="tag">nowe</span></p><h2 class="prompt">${esc(B.title)}</h2>${B.html}
+ <article class="card intro"><p class="eyebrow">${eyeb(B.eyebrow)}<span class="tag">nowe</span></p>${B.big?'':`<h2 class="prompt">${esc(B.title)}</h2>`}${B.html}
   ${B.plain?'':`<p class="note">${canSpeak&&!B.plain?'Tap a row to hear it. ':''}${mem.length?`${mem.length} new terms, practised one at a time.`:'The words below use this pattern one by one.'}</p>`}</article>
  <div class="two"><button class="check" id="got">${L('Mam!','got it','lit. “I have (it)” · mieć, ja-form')}</button>${mem.length?'<button class="next" id="knowit" style="background:var(--blue-soft);color:var(--blue)">'+L('Znam to · sprawdź później','I know this · test me later','znać = to know · sprawdzić = to check, imperative')+'</button>':''}</div>`;
  $('#qx').onclick=home;
@@ -2677,9 +2743,11 @@ const MODES={
  przeksz:{pl:'Przekształcenie',en:'rephrase',gr:'turn one Polish sentence into another',ic:MI('<path d="M17 3l4 4-4 4"/><path d="M3 11V9a2 2 0 0 1 2-2h16"/><path d="M7 21l-4-4 4-4"/><path d="M21 13v2a2 2 0 0 1-2 2H3"/>')},
  konj:{pl:'Koniugacja',en:'conjugation (vervoegen)',gr:'the form of a verb: who does it',ic:MI('<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8.5 6H14a3 3 0 0 1 3 3"/><path d="M8.5 18H14a3 3 0 0 0 3-3"/><path d="M17 9v6"/><path d="M17 12h4"/>')},
  dekl:{pl:'Deklinacja',en:'declension (verbuigen)',gr:'the form of a noun or pronoun: case, gender, number',ic:MI('<path d="M4 4h6v6H4z"/><path d="M10 7h4"/><path d="M14 4h6v6h-6z"/><path d="M17 10v4"/><path d="M14 14h6v6h-6z"/>')},
+ sluch:{pl:'Słuchaj',en:'listen and choose',gr:'hear the word, choose the letters',ic:MI('<path d="M6 9a6 6 0 1 1 12 0c0 3-2 4-3 5.5S14 18 12 19.5 8 20 8 17"/><path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.5-1.5 2-1.5 3.5"/>')},
  znacz:{pl:'Znaczenie',en:'meaning',gr:'Polish → English',ic:MI('<path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2"/><path d="M8 7h6M8 11h4"/>')}};
 const FAM_PL=f=>/irregular/.test(f)?['nieregularny','irregular']:/-am \/ -asz/.test(f)?['-am / -asz','the -am / -asz family']:/-em \/ -esz/.test(f)?['-em / -esz','the -em / -esz family']:null;
 function modeOf(it,q){const id=it.id,eb=String(q.eyebrow||'');
+ if(q.choose)return {m:'sluch'};
  if(q.reveal||/^What does it mean|which number\?/.test(eb))return {m:'znacz'};
  if(/^ab:/.test(id))return {m:'znacz',d:['skrót','abbreviation: write it out']};
  if(/^qa:[a-z]+:ans$|^qa:slychac$|^ile:/.test(id))return {m:'rozmowa',d:/:ans$/.test(id)?['pełnym zdaniem','in a full sentence, with your own details']:null};
@@ -2719,7 +2787,7 @@ function ask(){hideTip();sheetOff();delete app.dataset.mode;
  if(!sess.test&&cur.st==='pick'&&!cur.again&&written(cur.it)&&!(S[cur.it.id]&&S[cur.it.id].dr)&&!(sess.introduced&&sess.introduced.has(cur.it.id)))cur.st='write';
  if(!sess.test&&cur.it.block&&!blockSeen(cur.it.block)&&(cur.st==='intro'||!cur.it.member))return showBlock(cur,cur.it.block);
  if(cur.st==='intro'&&cur.it.pattern){if(!S[cur.it.id]){S[cur.it.id]={b:1,n:0,w:0,due:round(),f:dayKey()};sess.fresh++;AL.add({term:cur.it.id,ev:'seen',sid:sess.sid,mode:sess.mode});save()}cur.st='write'}
- q.kind=cur.st==='intro'?'intro':cur.st==='pick'?'mc':q.reveal?'reveal':'type';
+ q.kind=cur.st==='intro'&&!q.choose?'intro':q.choose||cur.st==='pick'?'mc':q.reveal?'reveal':'type';
  const canHint=!sess.test&&q.kind==='type';let usedHint=false,hintN=0;const hints=q.hints||[hintOf(q)];cur.hintN=0;
  const H=headHTML(cur,q);app.dataset.mode=H.m;const sub=subOf(q);
 
@@ -2740,7 +2808,7 @@ function ask(){hideTip();sheetOff();delete app.dataset.mode;
    ${inBlank?`<div class="prow iw">${promptHTML(q,q.answer,1)}${spkBtn(q.sayAns)}</div>`
      :q.reveal?`<div class="prow iw"><h2 class="prompt">${gl(q.prompt)}${pl}</h2>${spkBtn(q.say)}</div><p class="meaning">${esc(q.answer)}</p>`
      :`<p class="meaning">${q.say?gl(q.prompt):esc(q.prompt)}${sub?' · '+esc(sub):''}</p><div class="prow iw"><h2 class="prompt">${gl(q.mcAnswer||q.answer)}${pl}</h2>${spkBtn(q.sayAns)}</div>`}
-   ${tiles.length?`<div class="cbtiles iw${tiles.length>6?' many':''}" aria-hidden="true">${tiles.map(b=>`<span class="tl"><b>${esc(b.g)}</b><small>“${esc(b.s)}”</small></span>`).join('')}</div>`:''}
+   ${tiles.length?`<div class="cbtiles iw${tiles.length>6?' many':''}" aria-hidden="true">${tiles.map((b,k)=>tileHTML(b,k,tiles.length)).join('')}</div>`:''}
    ${q.note&&!(pl&&/plural only/i.test(q.note))?`<p class="note">${esc(q.note)}</p>`:''}
    ${hookHTML(cur.it.id)}
    ${q.also?`<p class="note"><b>${L('Każda z tych odpowiedzi jest dobra:','any of these works:','każda = each (feminine, agrees with odpowiedź)')}</b> ${gl(q.also)}</p>`:''}
@@ -2770,16 +2838,17 @@ function ask(){hideTip();sheetOff();delete app.dataset.mode;
 
  app.innerHTML=`${topBar(cur)}
  <article class="card">${H.html}
-  <div class="prow">${promptHTML(q)}${spkBtn(q.say)}</div>${sub?`<p class="sub">${esc(sub)}</p>`:''}
+  <div class="prow">${promptHTML(q)}${spkBtn(q.say||q.hear)}</div>${sub?`<p class="sub">${esc(sub)}</p>`:''}
   <div class="hint" id="hintx" hidden></div></article>
  ${q.kind==='mc'
-  ?`<div class="opts">${q.options.map((o,i)=>`<button class="opt" data-i="${i}"><kbd class="kn">${i+1}</kbd><span class="ot">${esc(o)}</span></button>`).join('')}</div><p class="ktyped" id="ktyped" hidden></p>`
+  ?`<div class="opts${q.choose?' big':''}">${q.options.map((o,i)=>`<button class="opt" data-i="${i}"><kbd class="kn">${i+1}</kbd><span class="ot">${esc(o)}</span></button>`).join('')}</div><p class="ktyped" id="ktyped" hidden></p>`
   :q.kind==='reveal'?`<button class="check" id="rv">${L('Pokaż znaczenie','show the meaning','pokazać, imperative · znaczenie = meaning')}</button>`
   :`<form class="typed" id="tf"><div class="tiw"><input id="ti" type="text" lang="pl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer" placeholder="Napisz po polsku…">${canHint?`<button type="button" class="hbin" id="hb" aria-label="Podpowiedź (hint), ${HINTS_N} left">${BULB}<span class="hn">${HINTS_N}</span></button>`:''}</div>
      <div class="keys k1">${'ąćęłńóśźż'.split('').map(c=>`<button type="button" data-k="${c}">${c}</button>`).join('')}</div>
      <div class="two2"><button class="check" type="submit">${L('Sprawdź','check','sprawdzić, imperative')}</button><button type="button" class="dunno" id="dunno">${L('Nie wiem','I don’t know','wiedzieć (to know): nie wiem = I don’t know',sess.test?'Counts as wrong and shows the answer.':'Counts as wrong (it comes back later), then you copy the answer 3 times.')}</button></div></form>`}
  <div id="fb"></div>`;
  $('#qx').onclick=home;
+ if(q.hear&&canSpeak)setTimeout(()=>say(q.hear),250);
  if(q.kind==='mc'){const right=q.mcAnswer||q.answer;app.querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>{if(btn.classList.contains('done'))return;
    const isOk=o=>q.valid?q.valid.includes(o):o===right;const given=q.options[+btn.dataset.i],res=isOk(given)?'right':'wrong';
    app.querySelectorAll('.opt').forEach(x=>{x.classList.add('done');x.setAttribute('aria-disabled','true');const o=q.options[+x.dataset.i];if(isOk(o))x.classList.add('right');else if(x===btn)x.classList.add('wrong');
@@ -2807,7 +2876,7 @@ function finish(res,given,msg,quick){
  const cur=sess.queue[sess.i],q=cur.q,id=cur.it.id;
  const prev=S[id]?{...S[id]}:null,prevDay=S._d?{...S._d}:null;
  sess.done=sess.done||new Set();
- const warmup=q.kind==='mc'&&!sess.test,counts=!warmup&&!cur.retry&&!sess.done.has(id)&&!cur.it.tmp&&!cur.practice;if(counts)sess.done.add(id);
+ const warmup=q.kind==='mc'&&!sess.test&&!q.choose,counts=!warmup&&!cur.retry&&!sess.done.has(id)&&!cur.it.tmp&&!cur.practice;if(counts)sess.done.add(id);
  if(counts)record(id,res,given);else{S._d={d:dayKey(),n:todayCount()+1};save()}
  const entry={it:cur.it,q,res,given,retry:cur.retry,counts,firstTry:!warmup&&!cur.retry,slot:cur.slot};sess.log.push(entry);
  /* the answer log gets every answer to a real term (practice cases made up on the spot are not terms) */
@@ -2818,12 +2887,12 @@ function finish(res,given,msg,quick){
  if(quick==='dunno'&&!sess.test){let t=q.kind==='type'&&q.accept?q.accept[0]:(q.mcAnswer||q.answer);
   if(t){if(/[.!?…] \/ /.test(t))t=t.split(' / ')[0];t=t.replace(/pan \/ pani/g,'pani');if(/^\d+$/.test(t)||/^For example/.test(t))t=null}
   if(t)return drill(t,q,'')}
- let shown=q.kind==='mc'?(q.mcAnswer||q.answer):q.answer;
+ let shown=q.full||(q.kind==='mc'?(q.mcAnswer||q.answer):q.answer);
  if(q.open&&res==='right')shown=given;else if(q.open&&q.kind==='mc'){const vo=q.options.find(o=>q.valid.includes(o));if(vo)shown=vo}
- let tgt=q.table||(q.reveal&&q.kind!=='type')?null:(q.kind==='type'&&q.accept?q.accept[0]:(q.mcAnswer||q.answer));
+ let tgt=q.full||(q.table||(q.reveal&&q.kind!=='type')?null:(q.kind==='type'&&q.accept?q.accept[0]:(q.mcAnswer||q.answer)));
  if(tgt){if(/[.!?…] \/ /.test(tgt))tgt=tgt.split(' / ')[0];tgt=tgt.replace(/pan \/ pani/g,'pani');if(/^\d+$/.test(tgt)||/^For example/.test(tgt))tgt=null}
  const pe=app.querySelector('.card .prompt');
- if(pe&&!q.table&&(q.say||q.prompt.includes('___')))pe.outerHTML=promptHTML(q,q.prompt.includes('___')?(q.mcAnswer||q.answer):null,1);
+ if(pe&&!q.table&&(q.say||q.prompt.includes('___')))pe.outerHTML=promptHTML(q,q.prompt.includes('___')?(q.mcAnswer||q.answer):null,q.choose?0:1);
  const cls=res==='right'||res==='hint'?'r':res==='accent'?'a':'w';
  /* the result sheet: the correct answer (what you missed in green), what you actually said, why, then Dalej */
  const typedMiss=res!=='right'&&res!=='hint'&&q.kind==='type'&&!!String(given||'').trim();
@@ -2837,11 +2906,12 @@ function finish(res,given,msg,quick){
   else if(typedMiss){const A=answerFor(given,shown);ansHTML=esc(A.pre)+glQ(A.best,q,missedMarks(given,A.best))+A.rest.map(r=>' / '+glQ(r,q)).join('')}
   else ansHTML=glQ(shown,q)}
  const txt=h=>String(h).replace(/<[^>]+>/g,'');
- const why=ns.map(([k,t])=>`<p>${t}</p>`).join('');
+ const heard=typedMiss&&!q.reveal&&!q.table&&tgt?heardBox(given,tgt):null;
+ const why=(heard?ns.filter(([k])=>!/^(spelling|accents|ci \/ ć|rz \/ ż|rz \/ sz|ó \/ u|ch \/ h)$/.test(k)):ns).map(([k,t])=>`<p>${t}</p>`).join('');
  /* one box: what you said (in English) · what it should be · why */
  const rows=[];
  if(ys&&ys.kind==='meaning'){rows.push(['You said',`<p class="said">“${ys.html}”</p>`]);if(ys.want&&txt(ys.want)!==txt(ys.html))rows.push(['Should be',`<p class="want">“${ys.want}”</p>`])}
- else if(ys)rows.push(['',`<p class="same">${ys.html}</p>`]);
+ else if(ys&&!heard)rows.push(['',`<p class="same">${ys.html}</p>`]);
  if(why)rows.push(['Why',why]);
  const IC={pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
   ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>',
@@ -2860,7 +2930,9 @@ function finish(res,given,msg,quick){
   warmup?'Warm-up: you write it later this round, and that answer counts. Tap any option to see what it means.':''].filter(Boolean);
  $('#fb').innerHTML=`<div class="fb sheet ${cls}" role="region" aria-label="Result"><span class="grip" aria-hidden="true"></span>
   <p class="mark">${pick(MARKS[res])}</p>
+  ${typedMiss&&!q.reveal&&!q.table&&typedStruck(given,shown)?`<p class="yourans">${typedStruck(given,answerFor(given,shown).best)||typedStruck(given,shown)}</p>`:''}
   ${q.table?'':`<div class="ansline"><p>${ansHTML}</p>${spkBtn(q.sayAns)}</div>`}
+  ${heard||''}
   ${rows.length?`<div class="yb"><div class="box">${rows.map(([l,h])=>`<div class="yr">${l?`<small>${l}</small>`:''}${h}</div>`).join('')}</div></div>`:''}
   ${notes.map(n=>`<p class="note">${n}</p>`).join('')}
   ${res!=='right'&&res!=='hint'?hookHTML(id):''}
@@ -2930,7 +3002,7 @@ function soundView(t,q,id,onWrite,onStop){const fb=$('#fb'),one=!/\s/.test(t.tri
  app.querySelectorAll('.card.intro .iw').forEach(x=>x.hidden=true);
  const PEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>';
  fb.innerHTML=`<div class="fb cbox"><div class="ansline"><p>${glQ(t,q)}</p>${spkBtn(q.sayAns)}</div>
-  ${tiles.length?`<div class="cbtiles${tiles.length>6?' many':''}" aria-hidden="true">${tiles.map(b=>`<span class="tl"><b>${esc(b.g)}</b><small>“${esc(b.s)}”</small></span>`).join('')}</div>`:''}${hookHTML(id)}
+  ${tiles.length?`<div class="cbtiles${tiles.length>6?' many':''}" aria-hidden="true">${tiles.map((b,k)=>tileHTML(b,k,tiles.length)).join('')}</div>`:''}${hookHTML(id)}
   <div class="jb"><button class="jbig" id="listen2"><span class="ji">${SPK_IC}</span><span><b>${L('Posłuchaj','listen','posłuchać, imperative')}</b><small id="lsub2">${L('całe słowo','the whole word')}</small></span></button>
   <div class="jrow"><button id="napisz2">${PEN}${L('Napisz','write it from memory','napisać, imperative')}</button><span></span><button id="stop2">${L('Przerwij','stop and continue','przerwać (to interrupt), imperative')}</button></div></div></div>`;
  const tl=[...fb.querySelectorAll('.tl')],all=on=>tl.forEach(x=>x.classList.toggle('on',on));let T=[],n=0;const stop=()=>{T.forEach(clearTimeout);T=[];stopSlow()};
@@ -2951,8 +3023,50 @@ function drill(t,q,given,opt){opt=opt||{};
  /* a sentence with only a word or two wrong: copy just those words, one after the other, with the sentence above for context */
  if(!opt.ctx&&given&&norm(t).includes(' ')){const words=norm(t).split(' '),bad=wrongWords(t,given),raw=t.split(/\s+/);
   if(bad.length&&bad.length<=2&&bad.length<words.length&&raw.length===words.length){const ws=bad.map(k=>raw[k].replace(/^[„"«(]+|[.,!?;:…"»)]+$/g,''));
-   const step=k=>k<ws.length?drill(ws[k],q,'',{...opt,ctx:t,onDone:()=>step(k+1)}):(opt.onDone||next)();return step(0)}}
+   const gw=norm(given).split(' ').filter(Boolean),near=w=>gw.reduce((b,x)=>{const d=editOps([...x],[...norm(w)]).dist;return d<b[0]?[d,x]:b},[1e9,''])[1];
+   const step=k=>k<ws.length?drill(ws[k],q,near(ws[k]),{...opt,ctx:t,onDone:()=>step(k+1)}):(opt.onDone||next)();return step(0)}}
  drill0(t,q,given,opt)}
+/* letter alignment of the answer t and what was typed g (lower case): which letters of t were typed, which typed letters are extra */
+function letterAlign(t,g){const A=[...String(t).toLowerCase()],G=[...String(g||'').toLowerCase()],n=A.length,m=G.length;
+ const D=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)D[i][j]=A[i]===G[j]?D[i+1][j+1]+1:Math.max(D[i+1][j],D[i][j+1]);
+ const okT=new Set(),okG=new Set(),extraAt=new Set();let i=0,j=0;
+ while(i<n&&j<m){if(A[i]===G[j]){okT.add(i);okG.add(j);i++;j++}else if(D[i+1][j]>=D[i][j+1])i++;else{extraAt.add(i);j++}}
+ while(j<m){extraAt.add(n);j++}return{okT,okG,extraAt}}
+const isGap=c=>/[\s.,!?;:…'"„”«»()–-]/.test(c);
+/* what was typed, with the wrong and extra letters struck through (null when nearly everything is wrong: then it is a different word) */
+function typedStruck(given,t){const g=[...String(given||'').trim()];if(!g.length)return null;const {okG}=letterAlign(t,g.join(''));
+ const bad=g.filter((c,k)=>!okG.has(k)&&!isGap(c)).length,all=g.filter(c=>!isGap(c)).length;if(!bad||bad>all*.6)return null;
+ return g.map((c,k)=>okG.has(k)||isGap(c)?esc(c):`<del>${esc(c)}</del>`).join('').replace(/<\/del><del>/g,'')}
+/* the trouble spots of t for someone who typed g: letters missed or written differently, and the letters around an extra one */
+function troubleOf(t,g){if(!String(g||'').trim())return new Set();const {okT,extraAt}=letterAlign(t,g),T=[...t],out=new Set();
+ T.forEach((c,k)=>{if(!okT.has(k)&&!isGap(c))out.add(k)});extraAt.forEach(k=>{if(k>0)out.add(k-1);if(k<T.length)out.add(k)});
+ return out.size>T.length*.6?new Set():out}
+/* a miss that is a spelling of the same sound (rz / ż / sz, ch / h, ó / u, ć / ci, ę at the end), or a -naście number:
+   a box that shows the rule with words you know, in place of “check the spelling” */
+const EAR_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 3-2 4-3 5.5S14 18 12 19.5 8 20 8 17"/><path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.5-1.5 2-1.5 3.5"/></svg>';
+const hiW=(w,re)=>{const m=w.match(re);return m?esc(w.slice(0,m.index))+`<b>${esc(m[0])}</b>`+esc(w.slice(m.index+m[0].length)):esc(w)};
+const HEARD={
+ 'rz / sz':['k p t + <em>rz</em> ≈ sz',[['krzesło',/rz/],['przepraszam',/rz/],['trzy',/rz/]]],
+ 'rz / ż':['<em>rz</em> = <em>ż</em>',[['dobrze',/rz/],['drzwi',/rz/],['książka',/ż/]]],
+ 'ch / h':['<em>ch</em> = <em>h</em>',[['samochód',/ch/],['chłopak',/ch/],['herbata',/h/]]],
+ 'ó / u':['<em>ó</em> = <em>u</em>',[['stół',/ó/],['mówić',/ó/],['komórka',/ó/]]],
+ 'ci / ć':['before a vowel <em>ci si ni zi</em> · else <em>ć ś ń ź</em>',[['nie',/ni/],['dziecko',/zi/],['pięć',/ć/],['cześć',/ś/]]],
+ 'ę':['<em>ę</em> at the end ≈ e',[['się',/ę$/],['proszę',/ę$/],['dziękuję',/ę$/]]]};
+function heardBox(given,t){const T=norm(t).split(' '),G=norm(given).split(' ').filter(Boolean);if(!G.length)return null;
+ for(const k of wrongWords(t,given)){const w=T[k];if(!w)continue;const g=G.reduce((b,x)=>{const d=editOps([...x],[...w]).dist;return d<b[0]?[d,x]:b},[1e9,''])[1];if(!g||g===w)continue;
+  /* 11–19 */
+  const n=Object.keys(NASC).find(n=>NASC[n][1]+NASC[n][3]+'naście'===w);
+  if(n&&/naście$/.test(g)){const [base,stem,old,neu]=NASC[n],o=Object.keys(NASC).find(m=>m!==n&&NASC[m][3]===neu);
+   return `<div class="heard eqb"><p class="heq"><span>${esc(stem)}<s>${esc(old)}</s></span><i>→</i><span>${esc(stem)}<b>${esc(neu)}</b></span><i>+</i><span class="na">naście</span></p>${o?`<p class="hx">${esc(NASC[o][0])} → ${esc(NASC[o][1])}<b>${esc(neu)}</b>naście</p>`:''}</div>`}
+  /* same sound, other spelling */
+  let key=null;
+  for(const [x,y] of [['rz','sz'],['rz','ż'],['ch','h'],['ó','u']]){const nx=s=>s.split(x).join(y);if(nx(g)===nx(w)&&(g.includes(x)||g.includes(y))){key=x==='rz'&&y==='sz'?'rz / sz':`${x} / ${y}`;break}}
+  if(!key&&SOFT(g)===SOFT(w))key='ci / ć';
+  if(!key&&/ę$/.test(w)&&g===w.replace(/ę$/,'e'))key='ę';
+  if(key){const [rule,ex]=HEARD[key];
+   return `<div class="heard"><span class="hic">${EAR_IC}</span><div><b class="ht">${L('Dobrze słyszysz.','you heard it right','słyszeć = to hear')}</b><p class="hr">${rule}</p><p class="hx">${ex.map(([x,r])=>hiW(x,r)).join(' · ')}</p></div></div>`}}
+ return null}
 /* the right answer with the letters that were missing or different marked (letter-level longest common subsequence) */
 function diffHTML(t,given){const a=[...t],g=[...String(given||'').toLowerCase()],A=a.map(c=>c.toLowerCase()),n=a.length,m=g.length;
  const D=Array.from({length:n+1},()=>new Array(m+1).fill(0));
@@ -2961,7 +3075,7 @@ function diffHTML(t,given){const a=[...t],g=[...String(given||'').toLowerCase()]
  return a.map((c,k)=>ok.has(k)||/[\s.,!?;:…]/.test(c)?esc(c):`<mark>${esc(c)}</mark>`).join('')}
 /* the copybook: copy it once, then twice from memory. A wrong line does not count: it shows the right answer
    with the wrong letters marked, and the next line is a copy again. Three right lines to finish. */
-function drill0(t,q,given,opt){opt=opt||{};sheetOff();const fb=$('#fb'),done=opt.onDone||next;let good=0,copy=true,started=false;const rows=[];
+function drill0(t,q,given,opt){opt=opt||{};sheetOff();const trouble=troubleOf(t,given),trap=trapIdx(t);const fb=$('#fb'),done=opt.onDone||next;let good=0,copy=true,started=false;const rows=[];
  const id=sess&&sess.queue[sess.i]?sess.queue[sess.i].it.id:'',intro=!!app.querySelector('.card.intro');
  const hideAnswer=()=>{app.querySelectorAll('.card.intro .iw').forEach(x=>x.hidden=true);
   const pe=app.querySelector('.card:not(.intro) .prompt');if(pe&&q.prompt.includes('___'))pe.outerHTML=promptHTML(q)};
@@ -2970,7 +3084,7 @@ function drill0(t,q,given,opt){opt=opt||{};sheetOff();const fb=$('#fb'),done=opt
   const open=k=>fin||(copy&&k===rows.length-1&&!rows[k].ok),bar=`<span class="cbhid" style="width:${Math.min(85,8+t.length*4)}%"></span>`;
   const past=rows.map((r,k)=>r.ok?`<div class="cbl"><span class="cbn">${++n}</span><span class="cbw ok">${open(k)?esc(r.v):bar}</span><span class="cbm ok" aria-label="right">✓</span></div>`
    :`<div class="cbl no${open(k)?'':' shut'}"><span class="cbn"></span><span class="cbw no">${open(k)?esc(r.v):bar}</span><span class="cbm no" aria-label="wrong">✗</span></div>${open(k)?`<div class="cbl fix"><span class="cbn"></span><span class="cbw">${diffHTML(t,r.v)}</span></div>`:''}`).join('');
-  const now=fin?'':`<div class="cbl"><span class="cbn">${good+1}</span><input id="di" type="text" lang="pl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${copy?'Copy it':'Write it from memory'}"${copy?` placeholder="${esc(t)}"`:''}></div>`;
+  const now=fin?'':`<div class="cbl"><span class="cbn">${good+1}</span>${copy?`<div class="cbin"><div class="cbmir" aria-hidden="true"></div>`:''}<input id="di" type="text" lang="pl" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${copy?'Copy it: '+esc(t):'Write it from memory'}">${copy?'</div>':''}</div>`;
   const rest=[...Array(Math.max(0,2-good))].map((_,k)=>`<div class="cbl"><span class="cbn">${good+2+k}</span></div>`).join('');
   fb.innerHTML=`<div class="fb cbox">${!started&&!intro?`<div class="ansline"><p>${glQ(opt.ctx||t,q)}</p>${spkBtn(q.sayAns)}</div>${opt.ctx?'':hookHTML(id)}`:''}
    <div class="cb" data-t="${esc(t)}">${past}${now}${fin?'':rest}</div>
@@ -2979,7 +3093,12 @@ function drill0(t,q,given,opt){opt=opt||{};sheetOff();const fb=$('#fb'),done=opt
   if(opt.ctx)fb.querySelectorAll('.ansline .gw').forEach(g=>{if(norm(g.textContent)===norm(t))g.classList.add('cbtgt')});
   if(fin){if(autoAudio&&!opt.ctx)say(q.sayAns);setTimeout(done,1000);return}
   const di=$('#di');di.focus({preventScroll:true});
-  if(copy)di.addEventListener('input',()=>{const v=norm(di.value);di.style.borderBottomColor=!v?'':norm(t).startsWith(v)?'var(--ok)':'var(--pen)'});
+  if(copy){const mir=fb.querySelector('.cbmir'),T=[...t];
+   const paint=()=>{const v=[...di.value];
+    mir.innerHTML=v.map((c,k)=>`<span class="${T[k]&&c.toLowerCase()===T[k].toLowerCase()?'y':'n'}">${esc(c)}</span>`).join('')
+     +T.slice(v.length).map((c,j)=>`<span class="g${trouble.has(v.length+j)?' tr':trap.has(v.length+j)?' tp':''}">${esc(c)}</span>`).join('');
+    mir.scrollLeft=di.scrollLeft;const nv=norm(di.value);di.style.borderBottomColor=!nv?'':norm(t).startsWith(nv)?'var(--ok)':'var(--pen)'};
+   di.addEventListener('input',paint);di.addEventListener('scroll',()=>{mir.scrollLeft=di.scrollLeft});di.addEventListener('keyup',()=>{mir.scrollLeft=di.scrollLeft});paint()}
   fb.querySelectorAll('.keys button').forEach(k=>k.onclick=()=>{const s0=di.selectionStart??di.value.length,e0=di.selectionEnd??s0;di.value=di.value.slice(0,s0)+k.dataset.k+di.value.slice(e0);di.focus();di.setSelectionRange(s0+1,s0+1);di.dispatchEvent(new Event('input'))});
   $('#dskip').onclick=done;
   /* back to the sounds: listen again, then the copybook starts over (you have just seen the word) */
