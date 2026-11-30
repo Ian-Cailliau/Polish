@@ -1658,7 +1658,7 @@ let DZW_SEEN=null,DZW_AT=-1;
 let DZW_ALL=null;
 const dzwWords=seen=>{const out=new Set();
  ITEMS.forEach(it=>{if(seen&&!S[it.id]||/^dz:|^ns:/.test(it.id))return;let q;try{q=it.make('write')}catch(e){return}
-  [q.accept&&q.accept[0],q.mcAnswer,q.reveal?null:q.answer].forEach(a=>tokens(String(a||'')).forEach((z,k)=>{if(!(k&&/^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(z.raw))&&/^[a-ząćęłńóśźż]+$/.test(z.w)&&lookup(z.w).length&&lookup(z.w).every(c=>!c.e||c.e.pos!=='name'))out.add(z.w)}))});
+  [q.accept&&q.accept[0],q.mcAnswer,q.reveal?null:q.answer].forEach(a=>tokens(String(a||'')).forEach((z,k)=>{if(!(k&&/^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(z.raw))&&/^[a-ząćęłńóśźż]+$/.test(z.w)&&lookup(z.w).length&&lookup(z.w).every(c=>!c.e||c.e.pos!=='name'&&!/^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(c.e.lemma)))out.add(z.w)}))});
  return [...out]};
 const DZW_W0=()=>{const n=Object.keys(S).length;if(!DZW_SEEN||DZW_AT!==n){DZW_SEEN=dzwWords(true);DZW_AT=n}return DZW_SEEN};
 const DZW_SOFT={ć:'ci',ś:'si',ń:'ni',ź:'zi'},DZW_HARD={ci:'ć',si:'ś',ni:'ń',zi:'ź'};
