@@ -2351,7 +2351,8 @@ let sess=null;
 /* new terms arrive only while few items are still shaky */
 /* today: snapshot of terms still to meet at the start of the day, spread over the days before the test */
 /* terms you chose to hide (and city-by-city locatives, hidden by default) stay out of rounds and counts */
-const DEFAULT_HIDE=/^city:/;
+/* hidden unless you switch them on: the city-by-city locatives, and 'Jaki jest numer kierunkowy do Krakowa?' (a speaking exercise in lesson 2, with a genitive not taught yet) */
+const DEFAULT_HIDE=new RegExp(`^(city:|fr:${PHR.findIndex(p=>/^Jaki jest numer kierunkowy/.test(p[0]))}$)`);
 /* listen-and-pick and the 11–19 picks are drill-only: they live in Reguły, not in rounds, counts or the learning path */
 const DRILL_ONLY=/^(dz|ns):/;
 const hidden=it=>{const id=it.id||it;return DRILL_ONLY.test(id)||!!((S._hide&&S._hide[id])||(DEFAULT_HIDE.test(id)&&!(S._show&&S._show[id])))};
