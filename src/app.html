@@ -3116,7 +3116,10 @@ function diffHTML(t,given){const a=[...t],g=[...String(given||'').toLowerCase()]
  return a.map((c,k)=>ok.has(k)||/[\s.,!?;:…]/.test(c)?esc(c):`<mark>${esc(c)}</mark>`).join('')}
 /* the copybook: copy it once, then twice from memory. A wrong line does not count: it shows the right answer
    with the wrong letters marked, and the next line is a copy again. Three right lines to finish. */
-function drill0(t,q,given,opt){opt=opt||{};sheetOff();const trouble=troubleOf(t,given),trap=trapIdx(t);const fb=$('#fb'),done=opt.onDone||next;let good=0,copy=true,started=false;const rows=[];
+function drill0(t,q,given,opt){opt=opt||{};sheetOff();const trouble=troubleOf(t,given),trap=trapIdx(t);
+ /* copying just the wrong word: writing more of its sentence around it is right too (stary dom for stary) */
+ const inCtx=v=>{if(!opt.ctx)return false;const V=norm(v),C=' '+norm(opt.ctx)+' ';return !!V&&C.includes(' '+V+' ')&&(' '+V+' ').includes(' '+norm(t)+' ')};
+ const partCtx=v=>{if(!opt.ctx)return false;const V=norm(v),C=norm(opt.ctx);return !!V&&V.length>=1&&C.includes(V)&&(V.includes(norm(t))||norm(t).startsWith(V.split(' ').pop()))};const fb=$('#fb'),done=opt.onDone||next;let good=0,copy=true,started=false;const rows=[];
  const id=sess&&sess.queue[sess.i]?sess.queue[sess.i].it.id:'',intro=!!app.querySelector('.card.intro');
  const hideAnswer=()=>{app.querySelectorAll('.card.intro .iw').forEach(x=>x.hidden=true);
   const pe=app.querySelector('.card:not(.intro) .prompt');if(pe&&q.prompt.includes('___'))pe.outerHTML=promptHTML(q)};
@@ -3136,6 +3139,7 @@ function drill0(t,q,given,opt){opt=opt||{};sheetOff();const trouble=troubleOf(t,
   const di=$('#di');di.focus({preventScroll:true});
   if(copy){const mir=fb.querySelector('.cbmir'),T=[...t];
    const paint=()=>{const v=[...di.value];
+    if(v.length&&partCtx(di.value)&&!norm(t).startsWith(norm(di.value))){mir.innerHTML=`<span class="y">${esc(di.value)}</span>`;mir.scrollLeft=di.scrollLeft;di.style.borderBottomColor='var(--ok)';return}
     mir.innerHTML=v.map((c,k)=>`<span class="${T[k]&&c.toLowerCase()===T[k].toLowerCase()?'y':'n'}">${esc(c)}</span>`).join('')
      +T.slice(v.length).map((c,j)=>`<span class="g${trouble.has(v.length+j)?' tr':trap.has(v.length+j)?' tp':''}">${esc(c)}</span>`).join('');
     mir.scrollLeft=di.scrollLeft;const nv=norm(di.value);di.style.borderBottomColor=!nv?'':norm(t).startsWith(nv)?'var(--ok)':'var(--pen)'};
@@ -3144,7 +3148,7 @@ function drill0(t,q,given,opt){opt=opt||{};sheetOff();const trouble=troubleOf(t,
   $('#dskip').onclick=done;
   /* back to the sounds: listen again, then the copybook starts over (you have just seen the word) */
   $('#dsnd').onclick=()=>soundView(t,q,id,()=>{good=0;copy=true;started=false;rows.length=0;draw()},done);
-  const submit=()=>{if(!di.value.trim())return;const v=di.value.trim(),ok=norm(v)===norm(t);rows.push({v,ok});if(ok)good++;copy=!ok;
+  const submit=()=>{if(!di.value.trim())return;const v=di.value.trim(),ok=norm(v)===norm(t)||inCtx(v);rows.push({v,ok});if(ok)good++;copy=!ok;
    if(!started){started=true;hideAnswer()}draw()};
   $('#df').onsubmit=e=>{e.preventDefault();submit()};
   di.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit()}});
