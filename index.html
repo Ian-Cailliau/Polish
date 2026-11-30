@@ -1673,17 +1673,27 @@ NUMS2.forEach(([n,w])=>add('num',`n:${n}`,st=>(st==='write'||Math.random()<.65)
 for(let k=0;k<5;k++)add('num',`ile2:${k}`,()=>{let a,b;do{a=Math.random()*11|0;b=Math.random()*11|0}while(a+b<11);const r=a+b,w=NUMS2.find(x=>x[0]===r)[1],q=`Ile jest ${NUMS[a]} plus ${NUMS[b]}?`;
  return{eyebrow:'Ile jest…? · write the result as a word',prompt:q,say:q,answer:w,accept:[w],options:mc(w,NUMS2.filter(x=>x[0]<=20).map(x=>x[1])),sayAns:w,note:`${a} + ${b} = ${r}`}});
 /* ---------- Dźwięki: one sound, two spellings. Only words from lessons 0–2. Each pick: hear the word, choose the letters ---------- */
-const DZW_W=LEX.filter(e=>e.L===1&&/^[a-ząćęłńóśźż]+$/.test(e.lemma)&&e.pos!=='name').map(e=>e.lemma);
+/* the words to pick from: the forms you have met in answers (w porządku gives porządku, not porządek);
+   while too few are met, the forms in any answer of the course; never a word that only the word list has */
+const DZW_LEX=LEX.filter(e=>e.L===1&&/^[a-ząćęłńóśźż]+$/.test(e.lemma)&&e.pos!=='name').map(e=>e.lemma);
+let DZW_SEEN=null,DZW_AT=-1;
+let DZW_ALL=null;
+const dzwWords=seen=>{const out=new Set();
+ ITEMS.forEach(it=>{if(seen&&!S[it.id]||/^dz:|^ns:/.test(it.id))return;let q;try{q=it.make('write')}catch(e){return}
+  [q.accept&&q.accept[0],q.mcAnswer,q.reveal?null:q.answer].forEach(a=>tokens(String(a||'')).forEach((z,k)=>{if(!(k&&/^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(z.raw))&&/^[a-ząćęłńóśźż]+$/.test(z.w)&&lookup(z.w).length&&lookup(z.w).every(c=>!c.e||c.e.pos!=='name'))out.add(z.w)}))});
+ return [...out]};
+const DZW_W0=()=>{const n=Object.keys(S).length;if(!DZW_SEEN||DZW_AT!==n){DZW_SEEN=dzwWords(true);DZW_AT=n}return DZW_SEEN};
 const DZW_SOFT={ć:'ci',ś:'si',ń:'ni',ź:'zi'},DZW_HARD={ci:'ć',si:'ś',ni:'ń',zi:'ź'};
-const DZW={
- rz:()=>[...DZW_W.filter(w=>/rz/.test(w)&&!/(p|t|k|ch)rz/.test(w)).map(w=>[w,'rz','ż',/rz/]),...DZW_W.filter(w=>/ż/.test(w)).map(w=>[w,'ż','rz',/ż/])],
- prz:()=>DZW_W.filter(w=>/(p|t|k|ch)rz/.test(w)).map(w=>[w,'rz','sz',/(?<=p|t|k|ch)rz/]),
- ch:()=>[...DZW_W.filter(w=>/ch/.test(w)).map(w=>[w,'ch','h',/ch/]),...DZW_W.filter(w=>/(^|[^c])h/.test(w)).map(w=>[w,'h','ch',/(?<!c)h/])],
- u:()=>DZW_W.filter(w=>/ó/.test(w)).map(w=>[w,'ó','u',/ó/]),
- e:()=>['się','imię','proszę','dziękuję'].map(w=>[w,'ę','e',/ę$/]),
- ci:()=>DZW_W.filter(w=>!/^(nie|się)$/.test(w)).flatMap(w=>{const a=w.match(/(?<!d)[ćśńź]/),b=w.match(/(?<!d)[csnz]i(?=[aeouyąęó])/);
+const DZW_POOL={
+ rz:W=>[...W.filter(w=>/rz/.test(w)&&!/(p|t|k|ch)rz/.test(w)).map(w=>[w,'rz','ż',/rz/]),...W.filter(w=>/ż/.test(w)).map(w=>[w,'ż','rz',/ż/])],
+ prz:W=>W.filter(w=>/(p|t|k|ch)rz/.test(w)).map(w=>[w,'rz','sz',/(?<=p|t|k|ch)rz/]),
+ ch:W=>[...W.filter(w=>/ch/.test(w)).map(w=>[w,'ch','h',/ch/]),...W.filter(w=>/(^|[^c])h/.test(w)).map(w=>[w,'h','ch',/(?<!c)h/])],
+ u:W=>W.filter(w=>/ó/.test(w)).map(w=>[w,'ó','u',/ó/]),
+ e:W=>['się','imię','proszę','dziękuję'].map(w=>[w,'ę','e',/ę$/]),
+ ci:W=>W.filter(w=>!/^(nie|się)$/.test(w)).flatMap(w=>{const a=w.match(/(?<!d)[ćśńź]/),b=w.match(/(?<!d)[csnz]i(?=[aeouyąęó])/);
   return a?[[w,a[0],DZW_SOFT[a[0]],/(?<!d)[ćśńź]/]]:b?[[w,b[0],DZW_HARD[b[0]],/(?<!d)[csnz]i(?=[aeouyąęó])/]]:[]})};
-const pickQ=(w,a,alts,re,eyebrow,pre)=>{const m=w.match(re),i=m.index,p=w.slice(0,i)+'___'+w.slice(i+a.length);const en=enOf(w);
+const DZW=Object.fromEntries(Object.entries(DZW_POOL).map(([k,f])=>[k,()=>{const a=f(DZW_W0());if(a.length>=2)return a;DZW_ALL=DZW_ALL||dzwWords(false);const b=f(DZW_ALL);return b.length?b:f(DZW_LEX)}]));
+const pickQ=(w,a,alts,re,eyebrow,pre)=>{const m=w.match(re),i=m.index,p=w.slice(0,i)+'___'+w.slice(i+a.length);const lk=lookup(w)[0],en=lk&&lk.e?lk.e.en:enOf(w);
  return{eyebrow,prompt:(pre||'')+p,hear:w,choose:1,answer:a,mcAnswer:a,options:shuffle([a,...alts]),full:w,sayAns:w,...(en&&en!==w?{sub:en}:{})}};
 Object.keys(DZW).forEach(k=>add('dzw',`dz:${k}`,()=>{const [w,a,b,re]=pick(DZW[k]());return pickQ(w,a,[b],re,'Dźwięki · słuchaj i wybierz')}));
 /* 11–19: what changes before -naście (pięć → piętnaście, sześć → szesnaście) */
