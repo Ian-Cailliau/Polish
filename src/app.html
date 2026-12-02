@@ -1965,25 +1965,27 @@ const NAR=[['Polak','a Pole (a man)'],['Polka','a Pole (a woman)'],['Niemiec','a
 /* professions (ZAWODY, p. 27) and not working (ZAJĘCIA); aktor, student, dentysta, artysta, profesor are from lesson 2 */
 const ZAW=[['nauczyciel','a teacher (a man)'],['nauczycielka','a teacher (a woman)'],['aktorka','an actress'],['kelner','a waiter'],['kelnerka','a waitress'],['lekarz','a doctor (a man)'],['lekarka','a doctor (a woman)'],
  ['dziennikarz','a journalist (a man)'],['dziennikarka','a journalist (a woman)'],['urzędnik','an office clerk (a man)'],['urzędniczka','an office clerk (a woman)'],['poeta','a poet (a man)'],['poetka','a poet (a woman)'],
- ['inżynier','an engineer'],['architekt','an architect'],['kierowca','a driver'],['fotograf','a photographer'],['muzyk','a musician'],['informatyk','an IT specialist'],['biznesmen','a businessman'],
- ['rolnik','a farmer'],['polityk','a politician'],['sportowiec','a sportsman'],['reżyser','a film director'],['emeryt','a pensioner (a man)'],['emerytka','a pensioner (a woman)'],['bezrobotny','unemployed']];
+ ['inżynier','an engineer'],['architekt','an architect'],['kierowca','a driver'],['fotograf','a photographer (a man)'],['muzyk','a musician'],['informatyk','an IT specialist (a man)'],['biznesmen','a businessman'],
+ ['rolnik','a farmer (a man)'],['polityk','a politician'],['sportowiec','a sportsman'],['reżyser','a film director (a man)'],['emeryt','a pensioner (a man)'],['emerytka','a pensioner (a woman)'],['bezrobotny','unemployed']];
 /* languages: [adjective, the form after po, English] */
 const LANG=[['polski','polsku','Polish'],['angielski','angielsku','English'],['niemiecki','niemiecku','German'],['francuski','francusku','French'],['hiszpański','hiszpańsku','Spanish'],['japoński','japońsku','Japanese'],['rosyjski','rosyjsku','Russian'],['włoski','włosku','Italian']];
 const LANG2=LANG.filter(l=>l[0]!=='polski'); /* po polsku is from lesson 1 */
 const CZ3=[['sympatyczny','nice · likeable (a person)'],['ambitny','ambitious'],['inteligentny','intelligent']];
 /* phrases (zeszyt p. 22, PRZEDSTAWIANIE SIĘ): [Polish, English, more accepted answers] */
-const FR3=[['Kim jesteś?','Who are you? (your nationality or job, to a friend)'],['Kim jesteś z zawodu?','What do you do for a living? (to a friend)'],['Kim pan / pani jest z zawodu?','What do you do for a living? (formal)',['Kim jest pan / pani z zawodu?']],
- ['Co robisz?','What do you do? (to a friend)'],['Czym się interesujesz?','What are you interested in? (to a friend)'],['Jakie znasz języki obce?','What foreign languages do you know? (to a friend)',['Jakie języki obce znasz?']],
- ['Dlaczego uczysz się polskiego?','Why are you learning Polish? (to a friend)',['Dlaczego uczysz się języka polskiego?']],['Tak, trochę mówię po polsku.','Yes, I speak a little Polish.',['Tak, mówię trochę po polsku.']]];
+const FR3=[['Kim jesteś?','Who are you? (your nationality or job, to a friend)'],['Kim jesteś z zawodu?','What do you do for a living? (to a friend)',['Kim z zawodu jesteś?']],['Kim pan / pani jest z zawodu?','What do you do for a living? (formal)',['Kim jest pan / pani z zawodu?']],
+ ['Co robisz?','What are you doing? (to a friend)'],['Czym się interesujesz?','What are you interested in? (to a friend)',['Czym ty się interesujesz?']],['Jakie znasz języki obce?','What foreign languages do you know? (to a friend)',['Jakie języki obce znasz?']],
+ ['Dlaczego uczysz się polskiego?','Why are you learning Polish? (to a friend)',['Dlaczego uczysz się języka polskiego?','Dlaczego się uczysz polskiego?','Dlaczego się uczysz języka polskiego?']],['Tak, trochę mówię po polsku.','Yes, I speak a little Polish.',['Tak, mówię trochę po polsku.']]];
 const enA=pl=>{const r=[...NAR,...ZAW,...PEOPLE2].find(x=>x[0]===pl);return r?r[1]:'a '+enOf(pl)};
 const bareEn=en=>en.replace(/ \((a man|a woman)\)$/,'');
 /* się may also stand right after on / ona: On się interesuje sportem */
-const sieForms=list=>{const out=new Set(list);list.forEach(x=>{const m=x.match(/^(On|Ona|Oni|One) (\S+) się (.*)$/);if(m)out.add(`${m[1]} się ${m[2]} ${m[3]}`)});return [...out]};
+const sieForms=list=>{const out=new Set(list),PR=/^(ja|ty|on|ona|ono|my|wy|oni|one)$/i;list.forEach(x=>{let m=x.match(/^(Ja|Ty|On|Ona|My|Wy|Oni|One) (\S+) się (.*)$/);if(m&&!PR.test(m[2]))out.add(`${m[1]} się ${m[2]} ${m[3]}`);
+ m=x.match(/^(Dlaczego|Czy|Gdzie|Kiedy) (ty|wy) (\S+) się (.*)$/i);if(m)out.add(`${m[1]} ${m[2]} się ${m[3]} ${m[4]}`);
+ m=x.match(/^(Dlaczego|Czy|Gdzie|Kiedy) (\S+) się (.*)$/i);if(m&&!PR.test(m[2]))out.add(`${m[1]} się ${m[2]} ${m[3]}`)});return [...out]};
 const accOf=(...pls)=>sieForms([...new Set(pls.flatMap(sentForms))]);
 
 NAR.forEach(([pl,en])=>sayItem('kim',`nar:${pl}`,pl,en,NAR,'Narodowość · say it in Polish',{note:noteOf(pl)}));
 ZAW.forEach(([pl,en])=>sayItem('kim',`zaw:${pl}`,pl,en,ZAW,'Zawód · say it in Polish',{note:noteOf(pl)},pl==='bezrobotny'?'masculine form':''));
-LANG2.forEach(([a,w,en])=>sayItem('jezyki',`jez:${w}`,`po ${w}`,`in ${en}`,LANG2.map(l=>[`po ${l[1]}`,`in ${l[2]}`]),'Języki · after mówić',{note:`mówić po ${w} · znać (język) ${a}`},'Mówię po …'));
+LANG2.forEach(([a,w,en])=>sayItem('jezyki',`jez:${w}`,`po ${w}`,`in ${en}`,LANG2.map(l=>[`po ${l[1]}`,`in ${l[2]}`]),'Języki · after mówić',{note:`mówić po ${w} · znać (język) ${a}`,accept:[`po ${w}`,`mówię po ${w}`,`ja mówię po ${w}`]},'Mówię …'));
 CZ3.forEach(([pl,en])=>sayItem('kim',`cz3:${pl}`,pl,en,[...CZ3,...OPIS.filter(o=>!/ /.test(o[0]))],'Jaki on jest? · say it in Polish',{note:noteOf(pl)},'masculine form'));
 
 /* być + instrumental: one term per ending; each draws a noun and a person */
@@ -2011,7 +2013,7 @@ const TJ3=[['Kraków','polski','miasto','Kraków is a Polish city.'],['Warszawa'
  ['Rzym','włoski','miasto','Rome is an Italian city.'],['Pan Kowalski','sympatyczny','Polak','Mr Kowalski is a nice Pole.'],['Pani Nowak','dobry','nauczycielka','Mrs Nowak is a good teacher.']];
 const gN=n=>gOf(n)==='m'?'m':gOf(n);
 add('kim','tj3:to',()=>{const [x,a,n,en]=pick(TJ3),pl=`${x} to ${agree(a,gN(n))} ${n}.`;
- return{eyebrow:'X to … · translate',prompt:en,en,sub:`with to: ${x} to …`,answer:pl,accept:[pl],sayAns:pl,note:'With to the noun stays in the nominative (the dictionary form).'}});
+ return{eyebrow:'X to … · translate',prompt:en,en,sub:`with to: ${x} to …`,answer:pl,accept:[pl,pl.replace(' to ',' to jest ')],sayAns:pl,note:'With to the noun stays in the nominative (the dictionary form).'}});
 add('kim','tj3:jest',()=>{const [x,a,n,en]=pick(TJ3),pl=`${x} jest ${agree(a,gN(n),'ins')} ${form(n,'ins')}.`;
  return{eyebrow:'X jest … · translate',prompt:en,en,sub:`with jest: ${x} jest …`,answer:pl,accept:[pl],sayAns:pl,note:'With jest (and no to) the noun and its adjective go into the instrumental.'}});
 const TJ3A=[['Pan Kowalski jest sympatyczny.','Mr Kowalski is nice.',''],['Anna jest wysportowana.','Anna is sporty.',''],['Ewa jest wysoka.','Ewa is tall.',''],['On jest ambitny.','He is ambitious.',''],['Ona jest inteligentna.','She is intelligent.',''],
@@ -2037,7 +2039,7 @@ add('jezyki','int:sg',()=>{const [n,e]=pick(INT_N),[s,se]=pick(INT_S),N=form(n,'
 const INT_A=[['polski','historia','Polish history'],['polski','muzyka','Polish music'],['dobry','kino','good cinema'],['rosyjski','literatura','Russian literature','','post'],['polski','język','the Polish language','','post'],
  ['amerykański','film','American films','pl'],['japoński','samochód','Japanese cars','pl'],['polski','miasto','Polish cities','pl']];
 add('jezyki','int:adj',()=>{const [a,n,e,num,post]=pick(INT_A),[s,se]=pick(INT_S),A=agree(a,num?'pl':gN(n),'ins'),N=form(n,'ins',num||'sg');
- const ph=post?`${N} ${A}`:`${A} ${N}`,alt=`${s} ${post?`${A} ${N}`:`${N} ${A}`}.`,pl=`${s} ${ph}.`,acc=accOf(pl,...(post?[alt]:[]));
+ const ph=post?`${N} ${A}`:`${A} ${N}`,alt=`${s} ${post?`${A} ${N}`:`${N} ${A}`}.`,pl=`${s} ${ph}.`,acc=accOf(pl,alt);
  return{eyebrow:'Czym się interesujesz? · translate',prompt:`${se} ${e}.`,en:`${se} ${e}.`,sub:`${a} ${n}${num?' · plural':''}`,answer:acc[0],accept:acc,sayAns:acc[0],note:`${post?`${n} ${a}`:`${a} ${n}`} → ${ph}`}});
 /* languages: mówić po …-sku, znać + the language, uczyć się + genitive (p. 24, p. 29–30, zeszyt p. 22) */
 const JZ_MOW=[['(Ja) mówię','I speak'],['Ona mówi','She speaks'],['(My) mówimy','We speak'],['Oni mówią','They speak','men, or a mixed group'],['Czy (ty) mówisz','Do you speak','to one friend']];
@@ -2068,9 +2070,9 @@ VERBS3.forEach(inf=>{const v=VERBS[inf];v.f.forEach((f,i)=>{add('verbs',`v:${inf
  q.hints=verbHints(inf,v,firstLetters(f.replace(' się',''))+(f.endsWith(' się')?' się':''));return q});
  ITEMS[ITEMS.length-1].group=`verb:${inf}:${i<3?'sg':'pl'}`})});
 /* the verbs in whole sentences: [Polish, English, verb, the verb's form, more accepted answers]; {M} = a city */
-const SENT3=[['Czy (ty) mówisz po polsku?','Do you speak Polish?','mówić','mówisz'],['Oni mówią po hiszpańsku i po niemiecku.','They speak Spanish and German.','mówić','mówią'],
+const SENT3=[['Czy (ty) mówisz po polsku?','Do you speak Polish?','mówić','mówisz'],['Oni mówią po hiszpańsku i po niemiecku.','They speak Spanish and German.','mówić','mówią',['Oni mówią po hiszpańsku i niemiecku.']],
  ['(My) bardzo lubimy kino.','We like the cinema very much.','lubić','lubimy',['Lubimy bardzo kino.']],['Czy (wy) lubicie sport?','Do you like sport?','lubić','lubicie'],
- ['Co (ty) teraz robisz?','What are you doing now?','robić','robisz'],['Co pan robi?','What do you do?','robić','robi',['Co robi pan?']],
+ ['Co (ty) teraz robisz?','What are you doing now?','robić','robisz',['Co (ty) robisz teraz?']],['Co pan robi?','What are you doing?','robić','robi',['Co robi pan?']],
  ['(Ja) uczę się polskiego.','I am learning Polish.','uczyć się','uczę',['(Ja) uczę się języka polskiego.']],['Dlaczego (wy) uczycie się polskiego?','Why are you learning Polish?','uczyć się','uczycie',['Dlaczego (wy) uczycie się języka polskiego?']],
  ['Ona zna język niemiecki.','She knows German.','znać','zna',['Ona zna niemiecki.']],['Czym (ty) się interesujesz?','What are you interested in?','interesować się','interesujesz'],
  ['On interesuje się historią i polityką.','He is interested in history and politics.','interesować się','interesuje'],['(Ja) pracuję {M}.','I work in {M}.','pracować','pracuję'],

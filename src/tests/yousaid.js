@@ -33,7 +33,7 @@ const CASES=[
  [Q('He is a Pole.',null,'On jest Polakiem.'),'On jest Polak','','form','Same meaning, only the ending.'],
  [{...Q('This is a student (a man).',null,'To jest student.'),en:'This is a student (a man).'},'To jest studentka','','meaning','This is a student [a woman].'],
  [Q('I know English.',null,'Znam angielski.'),'Znam po angielsku','','meaning','I know in English.'],
- ['tj3:to','Kraków to polskim miastem','Kraków to','form','Same meaning, only the ending.'],
+ [Q('Kraków is a Polish city.',null,'Kraków to polskie miasto.'),'Kraków to polskim miastem','Kraków to','form','Same meaning, only the ending.'],
  // lesson 4
  [Q('I have a brother.',null,'Mam brata.'),'Mam brat','','form','Same meaning, only the ending.'],
  [Q('This is his wife.',null,'To jest jego żona.'),'To jest jej żona','','meaning','This is her wife.'],
