@@ -561,17 +561,17 @@ N('kawa','f','coffee','kawa kawy kawie kawę kawą kawie kawo','kawy kaw kawom k
 N('herbata','f','tea','herbata herbaty herbacie herbatę herbatą herbacie herbato','herbaty herbat herbatom herbaty herbatami herbatach');
 N('woda','f','water','woda wody wodzie wodę wodą wodzie wodo','wody wód wodom wody wodami wodach',LATER);
 N('zupa','f','soup','zupa zupy zupie zupę zupą zupie zupo','zupy zup zupom zupy zupami zupach',LATER);
-N('mama','f','mum','mama mamy mamie mamę mamą mamie mamo','mamy mam mamom mamy mamami mamach',LATER);
-N('siostra','f','sister','siostra siostry siostrze siostrę siostrą siostrze siostro','siostry sióstr siostrom siostry siostrami siostrach',LATER);
-N('babcia','f','grandma','babcia babci babci babcię babcią babci babciu','babcie babć babciom babcie babciami babciach',LATER);
-N('córka','f','daughter','córka córki córce córkę córką córce córko','córki córek córkom córki córkami córkach',LATER);
+N('mama','f','mum','mama mamy mamie mamę mamą mamie mamo','mamy mam mamom mamy mamami mamach',{les:4,kin:1,note:'informal: mama = mum; the neutral word is matka'});
+N('siostra','f','sister','siostra siostry siostrze siostrę siostrą siostrze siostro','siostry sióstr siostrom siostry siostrami siostrach',{les:4,kin:1});
+N('babcia','f','grandmother · grandma','babcia babci babci babcię babcią babci babciu','babcie babć babciom babcie babciami babciach',{les:4,kin:1});
+N('córka','f','daughter','córka córki córce córkę córką córce córko','córki córek córkom córki córkami córkach',{les:4,kin:1});
 N('kuchnia','f','kitchen','kuchnia kuchni kuchni kuchnię kuchnią kuchni kuchnio','kuchnie kuchni kuchniom kuchnie kuchniami kuchniach',LATER);
-N('tata','m1','dad','tata taty tacie tatę tatą tacie tato','tatowie tatów tatom tatów tatami tatach',LATER);
-N('brat','m1','brother','brat brata bratu brata bratem bracie bracie','bracia braci braciom braci braćmi braciach',LATER);
-N('dziadek','m1','grandpa','dziadek dziadka dziadkowi dziadka dziadkiem dziadku dziadku','dziadkowie dziadków dziadkom dziadków dziadkami dziadkach',LATER);
-N('syn','m1','son','syn syna synowi syna synem synu synu','synowie synów synom synów synami synach',LATER);
-N('kot','m2','cat','kot kota kotu kota kotem kocie kocie','koty kotów kotom koty kotami kotach',LATER);
-N('pies','m2','dog','pies psa psu psa psem psie psie','psy psów psom psy psami psach',LATER);
+N('tata','m1','dad','tata taty tacie tatę tatą tacie tato','tatowie tatów tatom tatów tatami tatach',{les:4,kin:1,fem:'mama',note:'ends in -a but is masculine: mój tata; accusative tatę'});
+N('brat','m1','brother','brat brata bratu brata bratem bracie bracie','bracia braci braciom braci braćmi braciach',{les:4,kin:1,fem:'siostra',note:'plural: bracia; Mam dwóch braci'});
+N('dziadek','m1','grandfather · grandpa','dziadek dziadka dziadkowi dziadka dziadkiem dziadku dziadku','dziadkowie dziadków dziadkom dziadków dziadkami dziadkach',{les:4,kin:1,fem:'babcia',enpl:'grandparents · grandfathers',note:'the e drops: dziadka; dziadkowie = grandparents'});
+N('syn','m1','son','syn syna synowi syna synem synu synu','synowie synów synom synów synami synach',{les:4,kin:1,fem:'córka'});
+N('kot','m2','cat','kot kota kotu kota kotem kocie kocie','koty kotów kotom koty kotami kotach',{les:4,note:'an animal, so the accusative is kota'});
+N('pies','m2','dog','pies psa psu psa psem psie psie','psy psów psom psy psami psach',{les:4,note:'the e drops: psa; an animal, so the accusative is psa'});
 N('chleb','m3','bread','chleb chleba chlebowi chleb chlebem chlebie chlebie','chleby chlebów chlebom chleby chlebami chlebach',LATER);
 N('ser','m3','cheese','ser sera serowi ser serem serze serze','sery serów serom sery serami serach',LATER);
 N('sklep','m3','shop','sklep sklepu sklepowi sklep sklepem sklepie sklepie','sklepy sklepów sklepom sklepy sklepami sklepach',LATER);
@@ -692,6 +692,34 @@ N('język','m3','language','język języka językowi język językiem języku j�
 N('sport','m3','sport','sport sportu sportowi sport sportem sporcie sporcie','sporty sportów sportom sporty sportami sportach',L3);
 N('historia','f','history','historia historii historii historię historią historii historio','historie historii historiom historie historiami historiach',L3);
 N('polityka','f','politics','polityka polityki polityce politykę polityką polityce polityko',null,{...L3,note:'polityka = politics; polityk = a politician'});
+/* nouns · lesson 4 (To jest moja rodzina): family (podręcznik p. 34–36, zeszyt p. 24–28), e-mail (p. 33), age (rok / lata / lat).
+   kin: a family word; fem: the word for the woman, so a mix-up of the two is named (brat / siostra) */
+const L4={les:4};const K4={les:4,kin:1};
+N('matka','f','mother','matka matki matce matkę matką matce matko','matki matek matkom matki matkami matkach',{...K4,note:'the neutral word; informal: mama'});
+N('ojciec','m1','father','ojciec ojca ojcu ojca ojcem ojcu ojcze','ojcowie ojców ojcom ojców ojcami ojcach',{...K4,fem:'matka',note:'the ie drops when an ending is added: ojca, ojcem; informal: tata',odd:Object.fromEntries('ojca ojcu ojcem ojcze ojcowie ojców ojcom ojcami ojcach'.split(' ').map(f=>[f,'the ie drops out (-ciec → -c-)']))});
+N('rodzice','pl','parents',null,'rodzice rodziców rodzicom rodziców rodzicami rodzicach',{...K4,vir:1,note:'plural only here: moi rodzice'});
+N('rodzeństwo','n','brothers and sisters · siblings','rodzeństwo rodzeństwa rodzeństwu rodzeństwo rodzeństwem rodzeństwie rodzeństwo',null,{...K4,note:'one (neuter, singular) word for your brothers and sisters together: Czy masz rodzeństwo?'});
+N('mąż','m1','husband','mąż męża mężowi męża mężem mężu mężu','mężowie mężów mężom mężów mężami mężach',{...K4,fem:'żona',note:'ą becomes ę when an ending is added: męża'});
+N('żona','f','wife','żona żony żonie żonę żoną żonie żono','żony żon żonom żony żonami żonach',K4);
+N('małżeństwo','n','married couple · marriage','małżeństwo małżeństwa małżeństwu małżeństwo małżeństwem małżeństwie małżeństwo','małżeństwa małżeństw małżeństwom małżeństwa małżeństwami małżeństwach',{...K4,note:'mąż i żona to małżeństwo'});
+N('rodzina','f','family','rodzina rodziny rodzinie rodzinę rodziną rodzinie rodzino','rodziny rodzin rodzinom rodziny rodzinami rodzinach',{...K4,note:'To jest moja rodzina. Kocham moją rodzinę.'});
+N('wujek','m1','uncle','wujek wujka wujkowi wujka wujkiem wujku wujku','wujkowie wujków wujkom wujków wujkami wujkach',{...K4,fem:'ciocia',note:'the e drops: wujka'});
+N('ciocia','f','aunt','ciocia cioci cioci ciocię ciocią cioci ciociu','ciocie cioć ciociom ciocie ciociami ciociach',K4);
+N('kuzyn','m1','cousin (a man)','kuzyn kuzyna kuzynowi kuzyna kuzynem kuzynie kuzynie','kuzyni kuzynów kuzynom kuzynów kuzynami kuzynach',{...K4,fem:'kuzynka'});
+N('kuzynka','f','cousin (a woman)','kuzynka kuzynki kuzynce kuzynkę kuzynką kuzynce kuzynko','kuzynki kuzynek kuzynkom kuzynki kuzynkami kuzynkach',K4);
+N('wnuk','m1','grandson','wnuk wnuka wnukowi wnuka wnukiem wnuku wnuku','wnuki wnuków wnukom wnuków wnukami wnukach',{...K4,fem:'wnuczka'});
+N('wnuczka','f','granddaughter','wnuczka wnuczki wnuczce wnuczkę wnuczką wnuczce wnuczko','wnuczki wnuczek wnuczkom wnuczki wnuczkami wnuczkach',K4);
+N('pradziadek','m1','great-grandfather','pradziadek pradziadka pradziadkowi pradziadka pradziadkiem pradziadku pradziadku','pradziadkowie pradziadków pradziadkom pradziadków pradziadkami pradziadkach',{...K4,fem:'prababcia',note:'pra- = great-: ojciec dziadka'});
+N('prababcia','f','great-grandmother','prababcia prababci prababci prababcię prababcią prababci prababciu','prababcie prababć prababciom prababcie prababciami prababciach',{...K4,note:'pra- = great-: matka dziadka'});
+N('sąsiad','m1','neighbour','sąsiad sąsiada sąsiadowi sąsiada sąsiadem sąsiedzie sąsiedzie','sąsiedzi sąsiadów sąsiadom sąsiadów sąsiadami sąsiadach',{...L4,enpl:'neighbours',note:'plural: sąsiedzi (a becomes e)'});
+N('szkoła','f','school','szkoła szkoły szkole szkołę szkołą szkole szkoło','szkoły szkół szkołom szkoły szkołami szkołach',L4);
+N('rok','m3','year','rok roku rokowi rok rokiem roku roku','lata lat latom lata latami latach',{...L4,enpl:'years',note:'with age: 1 rok, 2–4 lata, 5–21 lat; then by the last digit: 22 lata, 25 lat'});
+N('e-mail','m3','e-mail','e-mail e-maila e-mailowi e-mail e-mailem e-mailu e-mailu','e-maile e-maili e-mailom e-maile e-mailami e-mailach',{...L4,note:'Jaki masz e-mail? = Jaki masz adres e-mailowy?'});
+N('małpa','f','@ (at sign) · monkey','małpa małpy małpie małpę małpą małpie małpo','małpy małp małpom małpy małpami małpach',{...L4,note:'in an e-mail address @ is małpa (monkey)'});
+N('kropka','f','. (dot) · full stop','kropka kropki kropce kropkę kropką kropce kropko','kropki kropek kropkom kropki kropkami kropkach',L4);
+N('ukośnik','m3','/ (slash)','ukośnik ukośnika ukośnikowi ukośnik ukośnikiem ukośniku ukośniku','ukośniki ukośników ukośnikom ukośniki ukośnikami ukośnikach',L4);
+N('myślnik','m3','- (dash, hyphen)','myślnik myślnika myślnikowi myślnik myślnikiem myślniku myślniku','myślniki myślników myślnikom myślniki myślnikami myślnikach',L4);
+N('podkreślenie','n','_ (underscore)','podkreślenie podkreślenia podkreśleniu podkreślenie podkreśleniem podkreśleniu podkreślenie','podkreślenia podkreśleń podkreśleniom podkreślenia podkreśleniami podkreśleniach',L4);
 
 /* names: gender decides on / ona and oni / one */
 ['Jan:Jan Jana Janowi Jana Janem Janie Janie','Ian','Andrzej','Michael','Jacek','Piotrek','Mariusz','Tadeusz','Kamil','Ignatio','Andreas','Smith','Roberto','Paul']
@@ -726,7 +754,10 @@ V('przeliterować','esz','to spell','przeliteruję przeliterujesz przeliteruje p
 W('słychać','impers','(it can be) heard',{note:'Co słychać? = “What is heard?” = How’s it going?'});
 /* verbs from the grammar modules */
 V('lubić','isz','to like','lubię lubisz lubi lubimy lubicie lubią',{gov:'acc',les:3,s3:'likes',vnote:'-ę / -isz family, exactly like mówić: lubię, lubisz, lubi, lubimy, lubicie, lubią.'});
-V('kochać','am','to love','kocham kochasz kocha kochamy kochacie kochają',{gov:'acc',...LATER});
+V('kochać','am','to love','kocham kochasz kocha kochamy kochacie kochają',{gov:'acc',les:4,vnote:`-am / -asz family, exactly like mieszkać: ${AM_END}. What you love is in the accusative: Kocham cię. Kocham moją rodzinę.`});
+/* verbs · lesson 4: czekać na + accusative; żyć only in nie żyje (has died) */
+V('czekać','am','to wait (for)','czekam czekasz czeka czekamy czekacie czekają',{les:4,vb:'wait',s3:'waits',vnote:`-am / -asz family, exactly like mieszkać: ${AM_END}. czekać na + accusative: Czekam na ciebie, na niego.`});
+V('żyć','esz','to be alive · to live','żyję żyjesz żyje żyjemy żyjecie żyją',{les:4,s3:'is alive',note:'nie żyje = has died (literally “does not live”): Moja babcia nie żyje.'});
 V('znać','am','to know (a person, a language)','znam znasz zna znamy znacie znają',{gov:'acc',les:3,s3:'knows (a person, a language)',vnote:`-am / -asz family, exactly like mieszkać: ${AM_END}. znać = knowing a person or a language (Znam język angielski); a fact is wiedzieć (Nie wiem).`});
 V('jeść','irr','to eat','jem jesz je jemy jecie jedzą',{gov:'acc',...LATER});
 V('pić','esz','to drink','piję pijesz pije pijemy pijecie piją',{gov:'acc',...LATER});
@@ -772,23 +803,32 @@ ADJ('komórkowy','mobile','komórkowi',{...L2,note:'telefon komórkowy = mobile 
 ADJ('sympatyczny','nice · likeable','sympatyczni',L3);ADJ('ambitny','ambitious','ambitni',L3);ADJ('inteligentny','intelligent','inteligentni',L3);
 ADJ('obcy','foreign','obcy',{...L3,note:'języki obce = foreign languages'});
 ADJ('bezrobotny','unemployed','bezrobotni',{...L3,note:'an adjective: Jestem bezrobotny / bezrobotna (nominative, not the instrumental)'});
+/* adjectives · lesson 4 (p. 37–41): big, small, beautiful; e-mailowy; niemożliwy (To niemożliwe!) */
+ADJ('duży','big','duzi',{les:4});ADJ('mały','small · little','mali',{les:4});ADJ('piękny','beautiful','piękni',{les:4});
+ADJ('e-mailowy','e-mail (adres e-mailowy)','e-mailowi',{les:4,note:'adres e-mailowy = e-mail address'});ADJ('niemożliwy','impossible','niemożliwi',{les:4,note:'To niemożliwe! = That’s impossible!'});
 /* średni: a soft adjective, -i in every form (średni, średnia, średnie); średniego wzrostu = of medium height, w średnim wieku = middle-aged */
 lx({pos:'adj',lemma:'średni',en:'medium · average',les:2,forms:[['średni','nom','m'],['średniego','gen','m'],['średniemu','dat','m'],['średni','acc','m','inan'],['średniego','acc','m','anim'],['średnim','ins','m'],['średnim','loc','m'],
  ['średnia','nom','f'],['średniej','gen','f'],['średniej','dat','f'],['średnią','acc','f'],['średnią','ins','f'],['średniej','loc','f'],['średnie','nom','n'],['średniego','gen','n'],['średniemu','dat','n'],['średnie','acc','n'],['średnim','ins','n'],['średnim','loc','n'],
  ['średni','nom','vir'],['średnie','nom','nonvir'],['średnich','gen','pl'],['średnim','dat','pl'],['średnich','acc','vir'],['średnie','acc','nonvir'],['średnimi','ins','pl'],['średnich','loc','pl']]});
-lx({pos:'adj',lemma:'mój',en:'my',L:'later',forms:[['mój','nom','m'],['mojego','gen','m'],['mojemu','dat','m'],['mój','acc','m','inan'],['mojego','acc','m','anim'],['moim','ins','m'],['moim','loc','m'],
- ['moja','nom','f'],['mojej','gen','f'],['mojej','dat','f'],['moją','acc','f'],['moją','ins','f'],['mojej','loc','f'],['moje','nom','n'],['mojego','gen','n'],['mojemu','dat','n'],['moje','acc','n'],['moim','ins','n'],['moim','loc','n'],
- ['moi','nom','vir'],['moje','nom','nonvir'],['moich','gen','pl'],['moim','dat','pl'],['moich','acc','vir'],['moje','acc','nonvir'],['moimi','ins','pl'],['moich','loc','pl']]});
+/* possessives (lesson 4): mój, twój, nasz, wasz agree with their noun like an adjective (m, f, n; moi for men) */
+const POSS=(lemma,en,st,ins,vir,x)=>lx({pos:'adj',lemma,en,possv:1,les:4,...(x||{}),forms:[[lemma,'nom','m'],[st+'ego','gen','m'],[st+'emu','dat','m'],[lemma,'acc','m','inan'],[st+'ego','acc','m','anim'],[ins,'ins','m'],[ins,'loc','m'],
+ [st+'a','nom','f'],[st+'ej','gen','f'],[st+'ej','dat','f'],[st+'ą','acc','f'],[st+'ą','ins','f'],[st+'ej','loc','f'],[st+'e','nom','n'],[st+'ego','gen','n'],[st+'emu','dat','n'],[st+'e','acc','n'],[ins,'ins','n'],[ins,'loc','n'],
+ [vir,'nom','vir'],[st+'e','nom','nonvir'],[ins.replace(/m$/,'ch'),'gen','pl'],[ins,'dat','pl'],[ins.replace(/m$/,'ch'),'acc','vir'],[st+'e','acc','nonvir'],[ins+'i','ins','pl'],[ins.replace(/m$/,'ch'),'loc','pl']]});
+POSS('mój','my','moj','moim','moi');POSS('twój','your (one friend)','twoj','twoim','twoi',{note:'ty → twój; formal: pana / pani (Jak się nazywa pana matka?)'});
+POSS('nasz','our','nasz','naszym','nasi');POSS('wasz','your (several friends)','wasz','waszym','wasi',{note:'wy → wasz'});
+/* ten (this): only the singular masculine and feminine forms the lesson uses; with a neuter noun “to” is the pronoun already in the list */
+lx({pos:'adj',lemma:'ten',en:'this · that',les:4,forms:[['ten','nom','m'],['tego','gen','m'],['temu','dat','m'],['ten','acc','m','inan'],['tego','acc','m','anim'],['tym','ins','m'],['tym','loc','m'],
+ ['ta','nom','f'],['tej','gen','f'],['tej','dat','f'],['tę','acc','f'],['tą','ins','f'],['tej','loc','f']],note:'ten (m), ta (f), to (n); accusative: tego poetę (a person), ten film, tę książkę, to miasto'});
 /* his / her: the same word for every case and gender (Jego adres to … · Jej numer telefonu to …) */
-[['jego','his'],['jej','her']].forEach(([w,en])=>lx({pos:'adj',lemma:w,en,poss:1,role:'possessive: never changes form',forms:adjTable({lemma:'xy',vir:w}).map(([f,c,g,a])=>[w,c,g,a])}));
+[['jego','his'],['jej','her'],['ich','their',L4]].forEach(([w,en,x])=>lx({pos:'adj',lemma:w,en,poss:1,...(x||{}),role:'possessive: never changes form',forms:adjTable({lemma:'xy',vir:w}).map(([f,c,g,a])=>[w,c,g,a])}));
 
 /* pronouns: every case form; para 'pers' groups the personal pronouns so ja / ty / on … compare by person, number and gender */
 const PRN=(lemma,person,num,en,forms,x)=>lx({pos:'pron',lemma,person,num,en,para:'pers',forms,...(x||{})});
 PRN('ja',1,'sg','I',[['ja','nom','','I'],['mnie','gen','','me'],['mi','dat','','(to) me'],['mnie','dat','','(to) me'],['mnie','acc','','me'],['mną','ins','','(with) me'],['mnie','loc','','me']]);
 PRN('ty',2,'sg','you (one person, informal)',[['ty','nom'],['ciebie','gen','','you'],['cię','gen','','you'],['ci','dat','','(to) you'],['tobie','dat','','(to) you'],['ciebie','acc','','you'],['cię','acc','','you'],['tobą','ins','','(with) you'],['tobie','loc','','you']],{note:'for friends, family, children; formal is pan / pani'});
-PRN('on',3,'sg','he',[['on','nom','m','he'],['ona','nom','f','she'],['ono','nom','n','it','used for neuter nouns, e.g. dziecko (child)'],['jego','gen','m','him'],['go','gen','m','him'],['niego','gen','m','him'],['jemu','dat','m','(to) him'],['mu','dat','m','(to) him'],['jego','acc','m','him'],['go','acc','m','him'],['nim','ins','m','(with) him'],['nim','loc','m','him'],
+PRN('on',3,'sg','he',[['on','nom','m','he'],['ona','nom','f','she'],['ono','nom','n','it','used for neuter nouns, e.g. dziecko (child)'],['jego','gen','m','him'],['go','gen','m','him'],['niego','gen','m','him'],['jemu','dat','m','(to) him'],['mu','dat','m','(to) him'],['jego','acc','m','him'],['go','acc','m','him'],['niego','acc','m','him'],['nim','ins','m','(with) him'],['nim','loc','m','him'],
  ['jej','gen','f','her'],['niej','gen','f','her'],['jej','dat','f','(to) her'],['ją','acc','f','her'],['nią','acc','f','her'],['nią','ins','f','(with) her'],['niej','loc','f','her'],['je','acc','n','it'],
- ['oni','nom','vir','they (men, or a mixed group)','used as soon as at least one man is in the group'],['one','nom','nonvir','they (no men in the group)','women, children, animals, things'],['ich','gen','pl','them'],['nich','gen','pl','them'],['im','dat','pl','(to) them'],['ich','acc','vir','them'],['je','acc','nonvir','them'],['nimi','ins','pl','(with) them'],['nich','loc','pl','them']],
+ ['oni','nom','vir','they (men, or a mixed group)','used as soon as at least one man is in the group'],['one','nom','nonvir','they (no men in the group)','women, children, animals, things'],['ich','gen','pl','them'],['nich','gen','pl','them'],['im','dat','pl','(to) them'],['ich','acc','vir','them'],['nich','acc','vir','them'],['je','acc','nonvir','them'],['nimi','ins','pl','(with) them'],['nich','loc','pl','them']],
  {});
 PRN('my',1,'pl','we',[['my','nom'],['nas','gen','','us'],['nam','dat','','(to) us'],['nas','acc','','us'],['nami','ins','','(with) us'],['nas','loc','','us']]);
 PRN('wy',2,'pl','you (several people, informal)',[['wy','nom'],['was','gen','','you'],['wam','dat','','(to) you'],['was','acc','','you'],['wami','ins','','(with) you'],['was','loc','','you']],{note:'plural of ty'});
@@ -822,9 +862,14 @@ PREP('przy','at · by',{loc:'przy_loc'},LATER);
 /* numbers: cnt says what the counted noun does (1 agrees, 2–4 nominative plural, 5+ genitive plural) */
 const NUM_EN=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
 const NUMW=(lemma,n,forms,x)=>lx({pos:'num',lemma,n,en:`${NUM_EN[n]} · ${n}`,forms:(forms||lemma).split(' '),...(x||{})});
-NUMW('zero',0);NUMW('jeden',1,'jeden jedna jedno');NUMW('dwa',2,'dwa dwie dwaj');NUMW('trzy',3);NUMW('cztery',4);NUMW('pięć',5);NUMW('sześć',6);NUMW('siedem',7);NUMW('osiem',8);NUMW('dziewięć',9);NUMW('dziesięć',10);
+NUMW('zero',0);NUMW('jeden',1,'jeden jedna jedno jednego jedną');NUMW('dwa',2,'dwa dwie dwaj dwóch');NUMW('trzy',3,'trzy trzech');NUMW('cztery',4,'cztery czterech');NUMW('pięć',5);NUMW('sześć',6);NUMW('siedem',7);NUMW('osiem',8);NUMW('dziewięć',9);NUMW('dziesięć',10);
 /* lesson 2: 11–20 end in -naście (“on ten”), 20 is dwadzieścia; 21–23 are two words: dwadzieścia jeden … */
 [['jedenaście',11],['dwanaście',12],['trzynaście',13],['czternaście',14],['piętnaście',15],['szesnaście',16],['siedemnaście',17],['osiemnaście',18],['dziewiętnaście',19],['dwadzieścia',20]].forEach(([w,n])=>NUMW(w,n,null,L2));
+/* lesson 4: the tens end in -dzieści (20–40) or -dziesiąt (50–90); 100 is sto. dwoje, troje, czworo count children (Mam troje dzieci);
+   jednego / jedną, dwóch / trzech / czterech (for men) are forms of jeden, dwa, trzy, cztery, learnt in fixed phrases */
+[['trzydzieści',30,'thirty'],['czterdzieści',40,'forty'],['pięćdziesiąt',50,'fifty'],['sześćdziesiąt',60,'sixty'],['siedemdziesiąt',70,'seventy'],['osiemdziesiąt',80,'eighty'],['dziewięćdziesiąt',90,'ninety'],['sto',100,'a hundred']]
+ .forEach(([w,n,en])=>NUMW(w,n,null,{les:4,en:`${en} · ${n}`}));
+[['dwoje',2,'two'],['troje',3,'three'],['czworo',4,'four']].forEach(([w,n,en])=>NUMW(w,n,null,{les:4,coll:1,en:`${en} (children) · ${n}`,note:'for children: Mam dwoje / troje / czworo dzieci'}));
 /* other words */
 W('dobrze','adv','well · fine',{adj:'dobry'});W('źle','adv','badly · bad',{adj:'zły',note:'the opposite of dobrze'});W('nieźle','adv','not bad',{adj:'niezły',note:'nie + źle (badly)'});
 W('świetnie','adv','great · excellently',{adj:'świetny'});W('miło','adv','nice · pleasant',{adj:'miły',gov:'dat',note:'Miło mi = “(it is) pleasant to me” = nice to meet you'});
@@ -843,6 +888,7 @@ W('niderlandzku','lang','Dutch (po niderlandzku = in Dutch)',{adj:'niderlandzki'
  .forEach(([w,en,a])=>W(w,'lang',`${en} (po ${w} = in ${en})`,{adj:a,les:3,note:'special form used only after po: mówić po '+w}));
 W('trochę','adv','a little · a bit',{les:3,note:'Mówię trochę po polsku = I speak a little Polish'});W('jeszcze','adv','still · yet',{les:3,note:'jeszcze nie = not yet'});W('już','adv','already',{les:3,note:'już nie = no longer'});
 W('dlaczego','wh','why',{les:3,role:'why'});
+W('naprawdę','adv','really',{les:4,note:'Naprawdę? = Really?'});
 W('ul','abbr','street',{full:'ulica'});W('al','abbr','avenue',{full:'aleja'});W('os','abbr','housing estate',{full:'osiedle'});W('pl','abbr','square',{full:'plac'});
 /* ---------- construction rules (from the grammar modules) ----------
    t: name · x: the explanation you read (cheat sheet) · why: the reason given when a word breaks the rule ({v} = the verb, {w} = the word)
@@ -860,6 +906,8 @@ const RULES={
  neg_gen:{t:'nie + genitive',m:6,L:1,x:'When the verb is negated with nie, its accusative object goes into the genitive: Mam pytanie → Nie mam pytania. Mam problem → Nie mam problemu.',why:'after <b>nie</b>, the object goes into the <b>genitive</b>',gl:'genitive because the verb is negated (nie)'},
  num:{t:'2–4 / 5+ with nouns',m:8,L:1,x:'After 2, 3, 4 the noun is in the nominative plural: dwa domy, trzy pytania. From 5 up it is in the genitive plural: pięć domów, pięć pytań. After 1 it is singular: jeden dom.'},
  num24:{sub:'num',why:'after <b>{w}</b> (2, 3, 4) the noun is in the <b>nominative plural</b>',gl:'nominative plural after 2, 3, 4'},
+ num_vir:{sub:'num',why:'after <b>{w}</b> (counting men) the noun is in the <b>genitive plural</b>: dwóch braci, trzech synów',gl:'genitive plural after dwóch, trzech, czterech (men)'},
+ num_coll:{sub:'num',why:'after <b>{w}</b> (counting children) the noun is in the <b>genitive plural</b>: dwoje dzieci, troje dzieci',gl:'genitive plural after dwoje, troje, czworo'},
  num5:{sub:'num',why:'after <b>{w}</b> (5 and up) the noun is in the <b>genitive plural</b>',gl:'genitive plural after 5 and up'},
  byc_nom:{t:'być + nominative',m:2,L:1,x:'After być, a name or a noun you point at stays in the nominative: To jest Anna. To jest mój dom. (A noun that says who someone is, without to, takes the instrumental: Jestem nauczycielem. See być + instrumental.)',why:'after <b>być</b> the noun stays in the <b>nominative</b>',gl:'nominative after być'},
  name_nom:{t:'nazywać się + nominative',m:7,L:1,x:'Nazywam się + your name in the nominative: Nazywam się Jan Kowalski.',why:'after <b>nazywać się</b> the name stays in the <b>nominative</b>',gl:'nominative after nazywać się'},
@@ -900,6 +948,16 @@ const RULES={
  jezyk:{t:'mówić po polsku · znać polski · uczyć się polskiego',m:12,L:1,x:'mówić (speak) + po and the -sku form: Mówię po angielsku. znać (know) + the language itself, in the accusative: Znam (język) angielski. uczyć się (learn) + the genitive: Uczę się polskiego / języka polskiego.'},
  isz_fam:{t:'-ę / -isz verbs (mówić)',m:3,L:1,x:'mówić: mówię, mówisz, mówi, mówimy, mówicie, mówią. Also lubić, robić. After cz, sz, rz, ż the i is written y: uczę się, uczysz się, uczy się, uczymy się, uczycie się, uczą się. The oni-form ends in -ą.'},
  uje_fam:{t:'-ować verbs: -uję, -ujesz',m:3,L:1,x:'pracować: pracuję, pracujesz, pracuje, pracujemy, pracujecie, pracują. Drop -ować and add -uję, -ujesz, -uje, -ujemy, -ujecie, -ują: studiować → studiuję, interesować się → interesuję się (and dziękować → dziękuję).'},
+ /* lesson 4: To jest moja rodzina */
+ dziesiat:{t:'20–199: -dzieści, -dziesiąt, sto',m:2,L:1,x:'20, 30, 40 end in -dzieści: dwadzieścia, trzydzieści, czterdzieści. 50 to 90 end in -dziesiąt: pięćdziesiąt, sześćdziesiąt, siedemdziesiąt, osiemdziesiąt, dziewięćdziesiąt. 100 = sto. The parts are separate words: dwadzieścia pięć, sto czterdzieści pięć, sto dziewięćdziesiąt dziewięć.'},
+ wiek:{t:'Ile masz lat? · rok, lata, lat',m:8,L:1,x:'Polish says “I have … years”: Mam dwadzieścia cztery lata. 1: rok (Mam rok). 2, 3, 4: lata. 5 to 21: lat. From 22 on only the last digit counts: 2, 3, 4 take lata (22, 33, 54 lata), every other ending takes lat (25, 30, 31, 45 lat); 12, 13, 14 always take lat. Ask: Ile masz lat? Ile pan / pani ma lat?'},
+ wiek24:{sub:'wiek',why:'after <b>{w}</b> the years are <b>lata</b>: numbers that end in 2, 3, 4 (not 12, 13, 14) take lata',gl:'lata: after 2, 3, 4 (and 22–24, 32–34 …)'},
+ wiek5:{sub:'wiek',why:'after <b>{w}</b> the years are <b>lat</b>: 5 to 21 and every number that ends in 0, 1 or 5–9 take lat; only an ending in 2, 3, 4 (not 12–14) gives lata',gl:'lat: after 5–21, and 25, 30, 31 …'},
+ poss:{t:'mój, twój, nasz, wasz · jego, jej, ich',m:5,L:1,x:'mój (my), twój (your: one friend), nasz (our) and wasz (your: several friends) agree with the noun like an adjective: mój brat, moja siostra, moje dziecko, moi rodzice. jego (his), jej (her) and ich (their) never change: jego żona, jej mąż, ich dom. In the accusative: mojego brata, moją siostrę, moje dziecko.'},
+ acc4:{t:'Kogo? Co? the accusative singular',m:4,L:1,x:'What you have, like, love, know or read is in the accusative. Nouns in -a take -ę: siostra → siostrę, also men in -a (kolega → kolegę, tata → tatę). Masculine people and animals take -a: brat → brata, kot → kota, ojciec → ojca, pies → psa. Masculine things and neuter nouns do not change: Mam nowy komputer, małe dziecko. Adjectives: -ego for a man or an animal (sympatycznego brata), -ą for a woman or a thing in -a (polską literaturę), otherwise as the dictionary form (nowy komputer, polskie kino). mój → mojego, moją, moje · ten → tego, tę, ten.'},
+ acc_pron:{t:'mnie, cię, go, ją … (pronouns in the accusative)',m:4,L:1,x:'ja → mnie, ty → cię (ciebie), on → go (jego, niego), ona → ją (nią), ono → je, my → nas, wy → was, oni → ich (nich), one → je. Right after the verb use the short form: Kocham cię. Znam go. After a preposition the n- form: Czekam na niego, na nią, na nich (but na ciebie, na mnie). At the start or stressed the long form: Jego lubię, ale ciebie nie.'},
+ czekac_na:{t:'czekać na + accusative',m:4,L:1,x:'czekać (to wait) takes na and the accusative: Czekam na ciebie. Czekamy na nich. After na a pronoun takes its n- form: na niego, na nią, na nich.',why:'after <b>czekać na</b> (wait for) you need the <b>accusative</b>',gl:'accusative: czekać na + accusative'},
+ kogo_co:{t:'Kogo? Co? Jaki? Jakiego? Jaką? Jakie?',m:6,L:1,x:'The question word is in the accusative too: Kogo lubisz? (a person) · Co lubisz? (a thing). Jaki? asks for the adjective and agrees with the noun: Jaki dom masz? · Jakiego psa masz? (an animal: -ego) · Jaką kawę lubisz? · Jakie kino lubisz?'},
  nie_juz:{t:'jeszcze nie · teraz nie · już nie',m:6,L:1,pair:['jeszcze','już','teraz'],x:'Jeszcze nie pracuję = I do not work yet (a student). Teraz nie pracuję = I am not working at the moment (unemployed). Już nie pracuję = I no longer work (a pensioner).'},
  /* spelling (module 1) */
  sp_acc:{t:'ogonki (accents)',m:1,L:1,x:'ą ę ć ł ń ó ś ź ż are letters of their own. Without the mark it is a different spelling, and sometimes a different word. They count on the test.'},
@@ -952,7 +1010,8 @@ LEX.forEach(e=>{
  else if(e.pos==='num')e.forms.forEach(f=>idx(f,{e,pos:'num'}));
  else if(e.pos==='prep'){idx(e.lemma,{e,pos:'prep'});if(e.variant)idx(e.variant,{e,pos:'prep',variant:1})}
  else idx(e.lemma,{e,pos:e.pos})});
-const lookup=w=>FORMS.get(lo(w))||[];
+const DIGITS=new Map();
+const lookup=w=>FORMS.get(lo(w))||(/^\d+$/.test(w)?(DIGITS.get(w)||(DIGITS.set(w,[{e:{pos:'num',lemma:w,n:+w,en:w},pos:'num'}]),DIGITS.get(w))):[]);
 /* the same, ignoring ogonki (Krakow finds Kraków) */
 const FORMS_FOLD=new Map();FORMS.forEach((v,k)=>{const f=strip(k);let a=FORMS_FOLD.get(f);if(!a)FORMS_FOLD.set(f,a=[]);v.forEach(x=>a.push(x))});
 const foldLookup=w=>FORMS_FOLD.get(strip(lo(w)))||[];
@@ -981,7 +1040,7 @@ function groupPron(ws){return members(ws).some(isMan)?'oni':'one'}
    tokens(): words, with the ones in brackets marked as hints, e.g. (ja) in “(ja) ___ z Polski”
    analyse(): for each word its form (an), what governs it (gov: a preposition, verb, number, noun, or miło),
               the rule behind its case (rule), the noun an adjective agrees with (head) and a verb's subject (subj) */
-const WORD_RE=/([A-Za-zÀ-ÿĄąĆćĘęŁłŃńÓóŚśŹźŻż]+)/;
+const WORD_RE=/([A-Za-zÀ-ÿĄąĆćĘęŁłŃńÓóŚśŹźŻż]+(?:-[A-Za-zÀ-ÿĄąĆćĘęŁłŃńÓóŚśŹźŻż]+)*|\d+)/; /* e-mail is one word; a number in digits (Mam 24 lata) is a word too */
 function tokens(s){const out=[];let d=0,cl=0;String(s||'').split(WORD_RE).forEach((p,i)=>{if(i%2)out.push({w:p.toLowerCase(),raw:p,hint:d>0,cl});else{if(/[.,!?;:·–—…→=+]/.test(p.replace(/\.{3}/g,'…')))cl++;for(const c of p){if(c==='(')d++;else if(c===')')d=Math.max(0,d-1)}}});return out}
 const NOMINAL=x=>x.pos==='noun'||x.pos==='name'||x.pos==='pron'||(x.pos==='wh'&&x.case);
 const pi=an=>an&&an.pers?(an.pers-1)+(an.num==='pl'?3:0):-1;
@@ -996,13 +1055,18 @@ function analyse(toks){
  const sie=cl=>A.some(a=>a.t.w==='się'&&(a.t.cl||0)===cl);
  const same=(a,b)=>(a.t.cl||0)===(b.t.cl||0);
  /* verbs first: the reflexive one (nazywać się, mieć się) when się is in the sentence */
- A.forEach(a=>{const v=a.c.filter(x=>x.pos==='verb');if(v.length)a.an=v.find(x=>!!x.e.refl===sie(a.t.cl||0))||v.find(x=>!x.e.refl)||v[0]});
+ A.forEach(a=>{const v=a.c.filter(x=>x.pos==='verb');
+  if(v.length&&a.c.some(x=>x.pos==='pron')&&A.some(b=>b!==a&&same(b,a)&&b.c.length&&b.c.every(x=>x.pos==='verb')))return;
+  if(v.length)a.an=v.find(x=>!!x.e.refl===sie(a.t.cl||0))||v.find(x=>!x.e.refl)||v[0]});
  A.forEach(a=>{if(!a.an&&a.c.length&&a.c.every(x=>x.pos===a.c[0].pos)&&!NOMINAL(a.c[0])&&a.c[0].pos!=='adj')a.an=a.c[0]});
  const govOf=i=>govL(i)||govR(i);
  const govR=i=>{const r=A[i+1];if(r&&same(r,A[i])&&r.c.some(x=>x.pos==='adv'&&x.e.gov)&&A[i].c.some(x=>x.pos==='pron'))return {k:'adv',j:i+1,e:r.c.find(x=>x.e.gov).e,w:r.t.w};return null};
  const govL=i=>{for(let j=i-1;j>=0&&j>=i-5;j--){const a=A[j];if(!same(a,A[i]))return null;if(a.t.hint)continue;const p=P(j);
    if(p.has('prep'))return {k:'prep',j,e:a.c.find(x=>x.pos==='prep').e,w:a.t.w};
-   if(p.has('num'))return {k:'num',j,n:a.c.find(x=>x.pos==='num').e.n,w:a.t.w};
+   if(p.has('num')){let k=j,n=0;const ws=[];while(k>=0&&same(A[k],A[i])&&!A[k].t.hint&&P(k).has('num')){n+=A[k].c.find(x=>x.pos==='num').e.n;ws.unshift(A[k].t.w);k--}
+    if(n===1)continue;const last=A[j].c.find(x=>x.pos==='num');
+    /* dwóch / trzech / czterech (men) and dwoje / troje / czworo (children) take the genitive plural */
+    return {k:'num',j,n,w:ws.join(' '),vir:/^(dwóch|trzech|czterech)$/.test(A[j].t.w),coll:!!last.e.coll}}
    if(p.has('verb')){const v=a.an&&a.an.pos==='verb'?a.an:a.c.find(x=>x.pos==='verb');
     /* być with to as its subject (To jest Polak) keeps the nominative; without to a noun takes the instrumental (Jestem Polakiem) */
     const to=v.e.lemma==='być'&&A.some(b=>b.i<j&&same(b,a)&&!b.t.hint&&b.t.w==='to'&&b.c.some(x=>x.pos==='pron'));
@@ -1019,18 +1083,24 @@ function analyse(toks){
  /* a question word at the start takes its case from the verb after it: Kim jesteś? (być), Czym się interesujesz? (+ instrumental) */
  const govWh=i=>{for(let j=i+1;j<A.length&&j<=i+4;j++){const a=A[j];if(!same(a,A[i]))return null;const v=a.an&&a.an.pos==='verb'?a.an:null;if(!v)continue;
    if(v.e.lemma!=='być'&&!v.e.gov)return null;return {k:'verb',j,e:v.e,neg:A[j-1]&&A[j-1].t.w==='nie',w:a.t.w,wh:1,to:v.e.lemma==='być'&&A.some(b=>b.i<j&&b.i>i&&same(b,a)&&b.t.w==='to')}}return null};
+ /* a pronoun object before its verb (Czy mnie kochasz? Ona bardzo je kocha. Ja cię kocham.) */
+ const govClitic=i=>{for(let j=i+1;j<A.length&&j<=i+2;j++){const a=A[j];if(!same(a,A[i]))return null;const v=a.an&&a.an.pos==='verb'?a.an:null;
+   if(v){if(!v.e.gov||v.e.gov==='nom'||v.vf!=='fin')return null;return {k:'verb',j,e:v.e,neg:A[j-1]&&A[j-1].t.w==='nie',w:a.t.w}}if(!A[j].c.some(x=>x.pos==='adv'||x.pos==='part'))return null}return null};
  const want=g=>{if(!g)return null;
-  if(g.k==='prep')return Object.keys(g.e.cases).map(c=>({case:c}));
-  if(g.k==='num')return g.n===1?null:g.n>=2&&g.n<=4?[{case:'nom',num:'pl'},{case:'acc',num:'pl'}]:[{case:'gen',num:'pl'}];
+  if(g.k==='prep')return czNa(g)?[{case:'acc'}]:Object.keys(g.e.cases).map(c=>({case:c}));
+  /* 2, 3, 4 (and 22–24, 32–34 …, not 12–14): nominative plural; every other number: genitive plural */
+  if(g.k==='num'){const d=g.n%10,t=g.n%100;if(g.vir||g.coll)return [{case:'gen',num:'pl'}];return g.n===1?null:d>=2&&d<=4&&!(t>=12&&t<=14)?[{case:'nom',num:'pl'},{case:'acc',num:'pl'}]:[{case:'gen',num:'pl'}]}
   if(g.k==='verb'){if(g.e.lemma==='być')return g.to?[{case:'nom'}]:[{case:'ins'},{case:'nom'}];const c=g.e.gov;return c?[{case:g.neg&&c==='acc'?'gen':c}]:null}
   if(g.k==='to')return [{case:'nom'}];
   if(g.k==='adv')return [{case:g.e.gov}];
   if(g.k==='noun')return [{case:'gen'}]};
  const fits=(x,E)=>E.some(w=>x.case===w.case&&(!w.num||x.num===w.num));
+ /* czekać na: the preposition right after czekać (Czekam na ciebie) */
+ const czNa=g=>g&&g.k==='prep'&&g.e.lemma==='na'&&g.j>0&&A[g.j-1].an&&A[g.j-1].an.pos==='verb'&&A[g.j-1].an.e.lemma==='czekać';
  const RANK={noun:0,name:1,pron:2,wh:3,adj:4};
  const ruleOf=(g,an)=>{if(!g)return null;
-  if(g.k==='prep')return g.e.lemma==='na'&&an.case==='acc'&&/^(imię|nazwisko)$/.test(an.e.lemma)?'na_imie':g.e.cases[an.case]||null;
-  if(g.k==='num')return an.case==='gen'?'num5':'num24';
+  if(g.k==='prep')return czNa(g)&&an.case==='acc'?'czekac_na':g.e.lemma==='na'&&an.case==='acc'&&/^(imię|nazwisko)$/.test(an.e.lemma)?'na_imie':g.e.cases[an.case]||null;
+  if(g.k==='num')return g.vir?'num_vir':g.coll?'num_coll':an.e.lemma==='rok'?(an.case==='gen'?'wiek5':'wiek24'):an.case==='gen'?'num5':'num24';
   if(g.k==='verb'){if(g.neg&&an.case==='gen'&&g.e.gov==='acc')return 'neg_gen';const L=g.e.lemma;
    return L==='mieć'?'miec_acc':L==='być'?(an.case==='ins'?'byc_ins':g.to?'to_nom':'byc_nom'):L==='nazywać się'?'name_nom':({acc:'obj_acc',gen:'gen_verbs',dat:'dat_verbs',ins:'int_ins'})[g.e.gov]||null}
   if(g.k==='to')return 'to_nom';
@@ -1042,7 +1112,7 @@ function analyse(toks){
   const adjFit=a.c.filter(x=>x.pos==='adj');
   /* an adjective that agrees with the noun right after it is that noun's adjective (polską historią: not Polska, the country) */
   {const nx=A[a.i+1];if(adjFit.length&&nx&&same(nx,a)&&!nx.t.hint&&nx.c.some(y=>y.pos==='noun'&&y.e.para!=='pan'&&adjFit.some(x=>adjAgrees(x,y))))return}
-  const g=govOf(a.i)||(nom.some(x=>x.pos==='wh')?govWh(a.i):null),E=want(g),m=E?nom.filter(x=>fits(x,E)):[];
+  const g=govOf(a.i)||(nom.every(x=>x.pos==='pron')?govClitic(a.i):null)||(nom.some(x=>x.pos==='wh')||A[a.i-1]&&same(A[a.i-1],a)&&A[a.i-1].c.some(x=>x.pos==='adj'&&x.e.wh)?govWh(a.i):null),E=want(g),m=E?nom.filter(x=>fits(x,E)):[];
   if(!m.length&&adjFit.length&&(A[a.i+1]&&same(A[a.i+1],a)&&!A[a.i+1].t.hint&&P(a.i+1).has('noun')||A[a.i-1]&&same(A[a.i-1],a)&&P(a.i-1).has('noun')))return; // an adjective after all (decided below)
   const ord=x=>E?E.findIndex(w=>w.case===x.case):0;
   const pool=(m.length?m:nom).slice().sort((x,y)=>(RANK[x.pos]-RANK[y.pos])||(m.length?ord(x)-ord(y):0)||((x.case==='voc')-(y.case==='voc'))||((x.num==='sg'?0:1)-(y.num==='sg'?0:1))||(CASES.indexOf(x.case)-CASES.indexOf(y.case)));
@@ -1174,10 +1244,22 @@ function diffs(x,t){const a=feats(x),b=feats(t);return FEATS.filter(f=>{if(a[f]=
  if(f==='g'&&(a.g==='pl'&&(b.g==='vir'||b.g==='nonvir')||b.g==='pl'&&(a.g==='vir'||a.g==='nonvir')))return false;
  if(f==='g'&&x.pos==='adj'&&(a.num!==b.num))return false;return true})}
 function caseWhy(a,A){const R=a.rule&&RULES[a.rule];
+ if(a.an&&a.an.pos==='wh'&&a.gov&&a.gov.wh&&(a.rule==='obj_acc'||a.rule==='miec_acc'))return `${esc(a.gov.w)} takes the <b>accusative</b> (Lubię Annę, Mam dom), and so does the question word: <b>Kogo?</b> for a person, <b>Co?</b> for a thing`;
  if(a.an&&a.an.pos==='wh'&&a.gov&&a.gov.wh&&(a.rule==='byc_ins'||a.rule==='int_ins'))return a.rule==='byc_ins'?`after być the answer is in the <b>instrumental</b> (Jestem Polakiem), and so is the question word`:`interesować się takes the <b>instrumental</b> (Interesuję się sportem), and so does the question word`;
  if((a.rule==='adj'||a.rule==='jaki')&&a.head!=null)return `it agrees with ${ital(A[a.head].t.w)}, which is in the <b>${CASE_EN[A[a.head].an.case]}</b>`;
  if(R&&R.why)return fill(R.why,a.gov&&a.gov.w);
  return `here it has to be the <b>${CASE_EN[a.an.case]}</b>`}
+/* lesson 4: how the accusative singular you needed is made (brat → brata, siostra → siostrę, komputer stays) */
+function accEnd(ga,ta,t){if(!ta||ta.case!=='acc'||ga.case==='acc'||ta.num!=='sg')return '';const e=ta.e,L=e.lemma;
+ if(ta.pos==='noun'&&!e.indecl&&e.para!=='pan'){
+  if(/a$/.test(L))return e.g==='f'?` Nouns in -a take <b>-ę</b>: ${esc(L)} → ${ital(t)}.`:` ${esc(L)} is a man, but it ends in -a, so it takes <b>-ę</b> like siostra → siostrę: ${ital(t)}.`;
+  if(e.g==='m1'||e.g==='m2')return ` ${esc(L)} is masculine and ${e.g==='m1'?'a person':'an animal'}, so it takes <b>-a</b> (the same as the genitive): ${esc(L)} → ${ital(t)}.`;
+  if(e.g==='m3'||e.g==='n')return ` ${esc(L)} is ${e.g==='n'?'neuter':'masculine, a thing'}, so the accusative is the dictionary form: ${ital(t)}.`}
+ if(ta.pos==='adj'&&ta.e.lemma==='ten')return ` ten → <b>tego</b> for a man or an animal, <b>tę</b> for feminine, <b>ten</b> for a thing: ${ital(t)}.`;
+ if(ta.pos==='adj'&&ta.g==='m'&&ta.anim==='anim')return ` For a man or an animal the adjective takes <b>-ego</b> (-iego after k, g): ${ital(t)}.`;
+ if(ta.pos==='adj'&&ta.g==='f'&&!ta.e.poss)return ` Feminine: <b>-ą</b>: ${ital(t)}.`;
+ if(ta.pos==='pron'&&ta.e.para==='pers'&&ga.case==='nom')return ` The accusative of ${esc(pronNom(ga))} is ${ital(t)}.`;
+ return ''}
 function phraseOf(a,A){const g=a.gov;if(g&&g.j===a.i-1)return `${g.neg?'nie ':''}${A[g.j].t.w} ${a.t.w}`;return a.t.w}
 function subjWhy(a,want){const s=a.subj||{kind:'none'},k=PERS_FORM[pi(want)];
  if(s.kind==='formal')return `the subject is <b>${esc(shown(s.word))}</b>, and ${s.num==='sg'?'pan / pani take':'państwo, panowie and panie take'} the <b>${k}</b>`;
@@ -1198,7 +1280,8 @@ function featNote(g,t,ga,a,A,D){const ta=a.an,parts=[];let key;
   parts.push(ga.vf==='inf'?`${ital(g)} is the infinitive (dictionary form); here the verb needs a person: ${subjWhy(a,ta)} → ${ital(t)}.`
    :`${ital(g)} is the ${PERS_FORM[pi(ga)]}; ${a.rule==='prosze_inf'?RULES.prosze_inf.why:'here the verb stays in the <b>infinitive</b>'} → ${ital(t)}.`)}
  else if(D.includes('anim')&&!D.includes('case')&&!D.includes('g')&&ta.pos==='adj'&&a.head!=null){key='gender';const H=A[a.head];
-  parts.push(`${ital(g)} is the form for a person or an animal; ${ital(H.t.w)} is a thing (masculine, not alive), so the form stays like the dictionary form → ${ital(t)}.`)}
+  parts.push(ta.anim==='anim'?`${ital(g)} is the form for a thing; ${ital(H.t.w)} is ${H.an.e.g==='m2'?'an animal':'a person'} (masculine, alive), so the adjective takes <b>-ego</b> like the noun takes -a → ${ital(t)}.`
+   :`${ital(g)} is the form for a person or an animal; ${ital(H.t.w)} is a thing (masculine, not alive), so the form stays like the dictionary form → ${ital(t)}.`)}
  else if(D.includes('g')&&!D.includes('case')){
   if(ta.pos==='adj'&&a.head!=null){const H=A[a.head];key='gender';
    parts.push(`${ital(g)} is ${GEN_EN[ga.g]}; it agrees with ${ital(H.t.w)}, which is ${GEN_EN[H.an.e.g]||H.an.g} → ${ital(t)}.`+(ta.e.wh?` (jaki + masculine, jaka + feminine, jakie + neuter)`:''))}
@@ -1209,9 +1292,9 @@ function featNote(g,t,ga,a,A,D){const ta=a.an,parts=[];let key;
  if(D.includes('case')){key=D.includes('num')&&ta.pos!=='verb'?'case + number':key&&key!=='case'?key+' + case':'case';
   const both=D.includes('num')?`the ${CASE_EN[ga.case]} ${ga.num==='pl'?'plural':'singular'}`:`the ${caseLbl(ga)}`;
   const tag=ta.pos==='pron'&&ga.pos==='pron'&&ga.case==='nom'?` (${anMean(ga)})`:'';
-  parts.push(`${ital(g)}${tag} is ${both}; ${caseWhy(a,A)}: ${ital(phraseOf(a,A))}.`)}
+  parts.push(`${ital(g)}${tag} is ${both}; ${caseWhy(a,A)}: ${ital(phraseOf(a,A))}.${accEnd(ga,ta,t)}`)}
  else if(D.includes('num')&&ta.pos!=='verb'){key=key||'number';
-  const r=a.rule==='num24'||a.rule==='num5'?caseWhy(a,A):ta.num==='pl'?'here it is more than one':'here it is just one';
+  const r=/^(num24|num5|num_vir|num_coll|wiek24|wiek5)$/.test(a.rule)?caseWhy(a,A):ta.num==='pl'?'here it is more than one':'here it is just one';
   parts.push(`${ital(g)} is ${ga.num==='pl'?'plural':'singular'}; ${r}: ${ital(phraseOf(a,A))}.`)}
  if(!parts.length)return null;return [key,parts.join(' ')]}
 function pairNote(g,t,gc,a,A,C){const ta=a.an;
@@ -1279,8 +1362,17 @@ function explainSub2(g,t,i,A,C,gc,a,ta){
    const sc=(x,y)=>diffs(x,y).length*10+(x.num!==y.num?1:0)+(x.e!==y.e?2:0)+(nat.includes(x.case)?0:.5)+(y===ta?0:.1)+(x.case?PREF.indexOf(x.case)*.01:0);
    let ga=null,tb=ta,bs=1e9;same.forEach(x=>tAlts.forEach(y=>{const s=sc(x,y);if(s<bs){bs=s;ga=x;tb=y}}));
    const D=diffs(ga,tb);
+   /* lesson 4: number words in the fixed phrases (jednego brata, dwóch braci, dwie siostry, troje dzieci) */
+   if(ta.pos==='num'&&lo(g)!==lo(t)){const T=lo(t),w=/^(dwóch|trzech|czterech)$/.test(T)?'men are counted with <b>dwóch, trzech, czterech</b>: dwóch braci, trzech synów'
+     :T==='dwie'?'feminine nouns take <b>dwie</b>: dwie siostry, dwie córki':/^(jednego|jedną|jedno)$/.test(T)?'jeden agrees with its noun in the accusative: <b>jednego</b> brata, <b>jedną</b> siostrę, <b>jedno</b> dziecko':null;
+    if(w)return ['number word',`${ital(t)}, not ${ital(g)}: ${w}.`]}
+   if(!D.length&&ta.pos==='pron'&&ta.e.para==='pers'&&ga.e===ta.e&&lo(g)!==lo(t)){const pre=A[i-1]&&A[i-1].an&&A[i-1].an.pos==='prep';
+    return ['pronoun form',pre?`After a preposition the pronoun takes its long form, with n- for on / ona / oni: ${ital(A[i-1].t.w+' '+t)} (na niego, na nią, na nich, na ciebie).`
+     :/^(go|cię|ją|mu|ci)$/.test(lo(t))?`Right after the verb Polish uses the short form: ${ital(t)}. The long form (jego, ciebie) is for the start of the sentence or for stress: Jego lubię, ale ciebie nie.`
+     :`Here it is ${ital(t)}. ${RULES.acc_pron.x.split('. ').slice(1).join('. ')}`]}
    if(ga.pos==='prep'&&ga.e===ta.e&&!!ga.variant!==!!ta.variant)return ['z / ze, w / we',`${ital(t+' '+((A[i+1]||{}).t||{w:''}).w)}: ${RULES.ze_we.x}`];
    if(D.length){const n=featNote(g,t,ga,a,A,D);if(n)return n}}
+  if(ta.pos==='num'&&ta.e.coll&&gc.some(c=>c.pos==='num'))return ['number word',`${ital(t)}, not ${ital(g)}: children are counted with <b>dwoje, troje, czworo</b>: troje dzieci.`];
   const p=pairNote(g,t,gc,a,A,C);if(p)return p;
   const x=(ta&&gc.find(c=>c.pos===ta.pos))||gc[0];if(x.e&&x.e.en)return ['different word',`${ital(g)} means “${esc(anMean(x))}”; here you need ${ital(t)} (“${esc(anMean(ta))}”).`];}
  if(!gc.length)return spellNote(g,t,a,A);
@@ -1321,6 +1413,9 @@ const PHRASE_TRAPS=[
  /* lesson 3: mówić po polsku, but znać polski */
  [/\b(mówię|mówisz|mówi|mówimy|mówicie|mówią) (trochę |dobrze |świetnie )?(polski|angielski|niemiecki|francuski|hiszpański|japoński|rosyjski|włoski)\b/,()=>'With <b>mówić</b> Polish says <b>po</b> + the -sku form: <i>mówię po angielsku</i>. The language itself goes with <b>znać</b>: <i>znam angielski</i>.'],
  [/\bpo (polski|angielski|niemiecki|francuski|hiszpański|japoński|rosyjski|włoski)\b/,()=>'After <b>po</b> the language takes the -sku form: <i>po polsku, po angielsku, po niemiecku</i>.'],
+ /* lesson 4 */
+ [/\b(jestem|jesteś|jest|jesteśmy|jesteście|są) (\d+( (lat|lata|rok|roku))?|[a-ząćęłńóśźż]*(dzieści|dziesiąt|naście|dwa|dwie|trzy|cztery|pięć|sześć|siedem|osiem|dziewięć|dziesięć|jeden|sto)( \S+)? (lat|lata|rok|roku))$/,()=>'Polish does not say “I am 24”: age goes with <b>mieć</b> (I have … years): <i>Mam dwadzieścia cztery lata</i>, <i>Ona ma czternaście lat</i>.'],
+ [/\b(na|do|z|dla|u|o) (go|ją|ich|je)\b/,()=>'After a preposition the pronoun takes its n- form: <i>na niego, na nią, na nich</i> (not na go, na ją, na ich).'],
  [/\b(znam|znasz|zna|znamy|znacie|znają) (trochę |dobrze )?po \S+/,()=>'With <b>znać</b> you name the language itself: <i>znam angielski</i> or <i>znam język angielski</i>. <i>po angielsku</i> goes with <b>mówić</b>.']];
 function diagnose(given,q){given=String(given==null?'':given);
  if(!q||q.open||q.check)return [];
@@ -1369,7 +1464,7 @@ function litOf(A,i){const a=A[i];if(!a||a.t.hint)return '';const an=a.an,nx=A[i+
  if(an.pos==='pron'){if(e.lemma==='się')return '';if(an.case==='nom'&&PRON_LIT[pronNom(an)])return PRON_LIT[pronNom(an)];return enClean(anMean(an))}
  if(an.pos==='noun'&&e.para==='pan'&&PAN_LIT[a.t.w])return PAN_LIT[a.t.w];
  /* the word for a man or for a woman (Polak / Polka): English often has one word, so the reading says which */
- if(an.pos==='noun'&&(e.fem||isFemOf(e)))return enClean(anMean(an))+(e.fem?' [a man]':' [a woman]');
+ if(an.pos==='noun'&&!e.kin&&(e.fem||isFemOf(e)))return enClean(anMean(an))+(e.fem?' [a man]':' [a woman]');
  if(an.pos==='prep'){if(a.t.w==='po'&&nx&&nx.an&&nx.an.pos==='lang')return 'in';
   if(a.t.w==='na'&&nx&&/^(imię|nazwisko)$/.test(nx.t.w))return 'as';
   const c=nx&&nx.an&&nx.gov&&nx.gov.j===i&&nx.rule?nx.an.case:null;
@@ -1492,7 +1587,7 @@ const PEOPLE=[['Ignatio','w Barcelonie','On','z Hiszpanii'],['Andreas','w Berlin
 /* cities: [English, Polish, “in …” (w + locative)] */
 const inC=l=>{const c=form(l,'loc');return `${zeWe('w',c)} ${c}`};
 const CITIES=['Gandawa','Bruksela','Antwerpia','Warszawa','Kraków','Gdańsk','Poznań','Łódź','Wrocław'].map(l=>[LEMMA.get(l).en,l,inC(l)]);
-const NUMS=LEX.filter(e=>e.pos==='num'&&e.n<=10).sort((a,b)=>a.n-b.n).map(e=>e.lemma);
+const NUMS=LEX.filter(e=>e.pos==='num'&&e.n<=10&&!e.coll).sort((a,b)=>a.n-b.n).map(e=>e.lemma);
 const CLASS=[
  ['Co to znaczy…?','What does … mean?'],['Jak jest po polsku…?','How do you say … in Polish?'],['Jak jest po niderlandzku…?','How do you say … in Dutch?'],
  ['Nie rozumiem.',"I don't understand."],['Nie wiem.',"I don't know."],['Proszę mówić wolniej.','Please speak more slowly.'],['Proszę napisać.','Please write it down.'],
@@ -1518,7 +1613,10 @@ const DECKS={
  dzw:{pl:'Dźwięki',en:'one sound, two spellings: rz / ż, ch / h, ó / u, ę, ć / ci'},
  jaki:{pl:'Jaki? Jaka? Jakie?',en:'adjectives agree with the noun · describing people · lekcja 2'},
  kim:{pl:'Kim jesteś?',en:'nationalities and professions · Jestem Polakiem · lekcja 3'},
- jezyki:{pl:'Języki · zainteresowania',en:'po polsku, znać, uczyć się · Czym się interesujesz? · lekcja 3'}
+ jezyki:{pl:'Języki · zainteresowania',en:'po polsku, znać, uczyć się · Czym się interesujesz? · lekcja 3'},
+ rodzina:{pl:'Moja rodzina',en:'family · mój, twój, nasz · Mam dwóch braci · lekcja 4'},
+ lata:{pl:'Ile masz lat?',en:'numbers 30–199 · rok, lata, lat · e-mail · lekcja 4'},
+ biernik:{pl:'Kogo? Co?',en:'the accusative: Mam brata, Kocham cię, Czekam na niego · lekcja 4'}
 };
 
 /* ---------- items ----------
@@ -1728,7 +1826,7 @@ const OP_ONA=[['wysoki','ładny'],['młody','wesoły'],['stary','chory'],['niski
 const OP_ANI=[['stary','smutny'],['gruby','chory'],['niski','gruby'],['niemiły','brzydki'],['smutny','chory'],['stary','niemiły']];
 const opEn=a=>OPIS.find(o=>o[0]===a)[1].split(' · ')[0].replace(/ \(a person\)$/,'');
 /* numbers 11–23 */
-const NUMS2=[...LEX.filter(e=>e.pos==='num'&&e.n>10).sort((a,b)=>a.n-b.n).map(e=>[e.n,e.lemma]),[21,'dwadzieścia jeden'],[22,'dwadzieścia dwa'],[23,'dwadzieścia trzy']];
+const NUMS2=[...LEX.filter(e=>e.pos==='num'&&e.n>10&&e.n<=20).sort((a,b)=>a.n-b.n).map(e=>[e.n,e.lemma]),[21,'dwadzieścia jeden'],[22,'dwadzieścia dwa'],[23,'dwadzieścia trzy']];
 /* phrases from the dialogues and exercises */
 const PHR=[['Co to jest?','What is this? (a thing)'],['Kto to jest?','Who is this? (a person)'],['Nic nie szkodzi.','Never mind. / No problem.'],['Przepraszam bardzo.','Excuse me. / I am very sorry.'],
  ['Dziękuję bardzo.','Thank you very much.'],['Jaki jest numer kierunkowy do Krakowa?','What is the area code for Kraków?'],['Dokąd?','Where to?'],['numer kierunkowy','area code'],['województwo','province (voivodeship)']];
@@ -1984,6 +2082,147 @@ SENT3.forEach(([pl0,en0,v,a,more],i)=>add('verbs',`vs3:${i}`,()=>{const vv=VERBS
  q.hints=verbHints(v,vv,ans.replace(new RegExp(`(^|\\s)${a}(?=[\\s.?!,])`,'i'),'$1___'));return q}));
 /* professions that look like English: one card for the set, then straight to writing */
 const LIKE_EN3=/^zaw:(architekt|biznesmen|fotograf|muzyk|informatyk|polityk|poeta)$/;
+/* ---------- lesson 4 · To jest moja rodzina (podręcznik p. 32–41, zeszyt ćwiczeń p. 24–29) ----------
+   words: family (rodzina), the e-mail signs, numbers 30–199 · patterns: age with rok / lata / lat, possessives in the
+   nominative (mój, twój, nasz, wasz · jego, jej, ich), the accusative singular of nouns (-ę, -a, no change), of adjectives,
+   mój and ten, Kogo? Co? Jakiego?, personal pronouns in the accusative (Kocham cię, Czekam na niego) · verbs kochać, czekać ·
+   fixed phrases (Mam jednego brata, dwóch braci, troje dzieci; nie żyje) · whole sentences. Everything is asked from English.
+   The workbook-only family words (wujek, ciocia, kuzyn, kuzynka, wnuk, wnuczka, pradziadek, prababcia: zeszyt p. 24–25) are in. */
+/* family words: [Polish, English]; mama / matka and tata / ojciec are told apart in the cue */
+const FAM4=[['matka','a mother (the neutral word)'],['ojciec','a father (the neutral word)'],['mama','mum'],['tata','dad'],['rodzice','parents'],['syn','a son'],['córka','a daughter'],['dzieci','children'],
+ ['brat','a brother'],['siostra','a sister'],['rodzeństwo','brothers and sisters (siblings)'],['dziadek','a grandfather'],['babcia','a grandmother'],['dziadkowie','grandparents'],['mąż','a husband'],['żona','a wife'],
+ ['małżeństwo','a married couple'],['rodzina','a family'],['wujek','an uncle'],['ciocia','an aunt'],['kuzyn','a cousin (a man)'],['kuzynka','a cousin (a woman)'],['wnuk','a grandson'],['wnuczka','a granddaughter'],
+ ['pradziadek','a great-grandfather'],['prababcia','a great-grandmother'],['pies','a dog'],['kot','a cat'],['sąsiedzi','neighbours']];
+const FAM4_NOTE={dzieci:'plural of dziecko (child): moje dzieci',dziadkowie:'plural of dziadek: dziadek i babcia',sąsiedzi:'plural of sąsiad (neighbour)'};
+FAM4.forEach(([pl,en])=>sayItem('rodzina',`rod:${pl}`,pl,en,FAM4,'Rodzina · say it in Polish',{note:FAM4_NOTE[pl]||noteOf(pl)}));
+/* e-mail signs (p. 33): one set with its card */
+const MAIL4=[['małpa','@','at'],['kropka','.','dot'],['ukośnik','/','slash'],['myślnik','-','hyphen, dash'],['podkreślenie','_','underscore']];
+MAIL4.forEach(([pl,sym,en])=>add('lata',`mail:${pl}`,()=>({eyebrow:'Adres e-mailowy · say it in Polish',prompt:sym,big:1,sub:`in an e-mail address: ${en}`,answer:pl,accept:[pl],options:mc(pl,MAIL4.map(m=>m[0])),sayAns:pl,note:noteOf(pl)})));
+/* numbers 30–199 (p. 32–33, zeszyt p. 24): the tens as one set, then three kinds of two- and three-part numbers */
+const TENS4=[[30,'trzydzieści'],[40,'czterdzieści'],[50,'pięćdziesiąt'],[60,'sześćdziesiąt'],[70,'siedemdziesiąt'],[80,'osiemdziesiąt'],[90,'dziewięćdziesiąt'],[100,'sto']];
+/* a number 0–199 as words: sto + tens + units, each a separate word (sto czterdzieści pięć) */
+const numWord=n=>{const u=k=>k<=10?NUMS[k]:NUMS2.find(x=>x[0]===k)[1],T=k=>k===20?u(20):TENS4.find(x=>x[0]===k)[1];
+ if(n<=20)return u(n);const out=[];if(n>=100){out.push('sto');n-=100}if(!n)return out.join(' ');
+ if(n<=20)out.push(u(n));else{out.push(T(n-n%10));if(n%10)out.push(u(n%10))}return out.join(' ')};
+TENS4.forEach(([n,w])=>add('lata',`n4:${n}`,()=>({eyebrow:'Liczby · write the word',prompt:String(n),big:1,answer:w,accept:[w],options:mc(w,TENS4.map(x=>x[1])),sayAns:w})));
+const N4C={'n4:dz':[21,49],'n4:dzt':[51,99],'n4:sto':[101,199]};
+Object.entries(N4C).forEach(([id,[lo,hi]])=>add('lata',id,()=>{let n;do{n=lo+Math.floor(Math.random()*(hi-lo+1))}while(n<100&&n%10===0);const w=numWord(n);
+ return{eyebrow:'Liczby · write the word',prompt:String(n),big:1,answer:w,accept:[w],sayAns:w,note:`${n} = ${w.split(' ').join(' + ')}`}}));
+/* age: Mam … lat / lata, Ten samochód ma rok (p. 34 ex. 3a–4a, zeszyt p. 26 ex. 10) */
+const yrs=n=>n===1?'rok':n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?'lata':'lat';
+const WIEK_S=[['(Ja) mam','I am',18,79],['On ma','He is',2,99],['Ona ma','She is',2,99],['Mój brat ma','My brother is',2,59],['Moja siostra ma','My sister is',2,59],['Moja babcia ma','My grandmother is',60,99],
+ ['Mój dziadek ma','My grandfather is',60,99],['Nasz syn ma','Our son is',2,30],['Twoja córka ma','Your daughter is',2,30,'your: one friend'],['To dziecko ma','This child is',2,14]];
+const WIEK_WHY={lata:'numbers that end in 2, 3, 4 (not 12–14) take lata',lat:'5 to 21, 12–14, and every number that ends in 0, 1, 5–9 take lat'};
+['lata','lat'].forEach(kind=>add('lata',`wiek:${kind}`,()=>{const [s,se,lo,hi,who]=pick(WIEK_S);let n,k=0;do{n=lo+Math.floor(Math.random()*(hi-lo+1))}while(yrs(n)!==kind&&++k<999);
+ const pl=`${s} ${numWord(n)} ${kind}.`,acc=accOf(pl,`${s} ${n} ${kind}.`),en=`${se} ${n}.`;
+ return{eyebrow:'Ile masz lat? · translate',prompt:en,en,sub:[who,'the number as a word or in digits'].filter(Boolean).join(' · '),answer:acc[0],accept:acc,sayAns:acc[0],note:`${n} ${kind}: ${WIEK_WHY[kind]}`}}));
+const ROK4=[['Ten samochód ma rok.','This car is one year old.'],['To dziecko ma rok.','This child is one year old.'],['Mój syn ma rok.','My son is one year old.'],['Ten komputer ma rok.','This computer is one year old.']];
+add('lata','wiek:rok',()=>{const [pl,en]=pick(ROK4),acc=[pl,pl.replace(' rok.',' jeden rok.'),pl.replace(' rok.',' 1 rok.')];
+ return{eyebrow:'Ile masz lat? · translate',prompt:en,en,answer:pl,accept:acc,sayAns:pl,note:'1 = rok: ma rok (one year old)'}});
+/* possessives in the nominative (p. 36 ex. 6a–6c, zeszyt p. 27 ex. 12): [noun, English, gender tag of the noun] */
+const POS4={'pos:moj':['mój','my',[['brat','brother'],['siostra','sister'],['dziecko','child'],['ojciec','father'],['matka','mother'],['rodzina','family'],['dom','house'],['pies','dog'],['rodzice','parents','vir'],['dziadkowie','grandparents','vir']]],
+ 'pos:twoj':['twój','your',[['brat','brother'],['siostra','sister'],['dziecko','child'],['długopis','pen'],['syn','son'],['kot','cat'],['córka','daughter']]],
+ 'pos:nasz':['nasz','our',[['dom','house'],['syn','son'],['córka','daughter'],['rodzina','family'],['dziecko','child'],['pies','dog'],['dziadkowie','grandparents','vir']]],
+ 'pos:wasz':['wasz','your',[['córka','daughter'],['syn','son'],['dziecko','child'],['dom','house'],['pies','dog'],['rodzina','family']]]};
+const gTag=n=>{const e=LEMMA.get(n);return e?gOf(n):'m'};
+Object.entries(POS4).forEach(([id,[p,pe,list]])=>add('rodzina',id,()=>{const [n,ne,g0]=pick(list),g=g0||gTag(n),P=agree(p,g),pl0=g==='vir'||g==='nonvir';
+ const q=id==='pos:twoj'||id==='pos:wasz',body=`${P} ${n}`;
+ const pl=q?`Czy to jest ${body}?`:`To ${pl0?'są':'jest'} ${body}.`,more=q?[`Czy to ${body}?`]:[`To ${body}.`];
+ const en=q?`${pl0?'Are these':'Is this'} ${pe} ${ne}?`:`${pl0?'These are':'This is'} ${pe} ${ne}.`;
+ return{eyebrow:'Mój, twój, nasz · translate',prompt:en,en,sub:[id==='pos:twoj'?'your: one friend · ty':id==='pos:wasz'?'your: several friends · wy':'',`${p} + ${n}`].filter(Boolean).join(' · '),answer:pl,accept:accOf(pl,...more),sayAns:pl,note:`${p} → ${P}: it agrees with ${n}`}}));
+const POS4J=[['jego','żona','his wife'],['jej','mąż','her husband'],['ich','dom','their house'],['ich','dzieci','their children','pl'],['jego','rodzina','his family'],['jej','córka','her daughter'],['ich','szkoła','their school'],['jego','dziecko','his child'],['jej','pies','her dog'],['ich','rodzice','their parents','pl']];
+add('rodzina','pos:jego',()=>{const [p,n,e,pl0]=pick(POS4J),pl=`To ${pl0?'są':'jest'} ${p} ${n}.`,en=`${pl0?'These are':'This is'} ${e}.`;
+ return{eyebrow:'Jego, jej, ich · translate',prompt:en,en,answer:pl,accept:accOf(pl,`To ${p} ${n}.`),sayAns:pl,note:'jego (his), jej (her), ich (their) never change'}});
+/* the accusative singular, one term per ending (p. 38 box and ex. 8a–8b, zeszyt p. 25–26 ex. 7, 9a): [subject + verb, English, noun, English] */
+const endQ4=(s,t)=>/^Czy/.test(s)?t+'?':t+'.';
+const ACC4={'acc:f':[['(Ja) mam','I have','siostra','a sister'],['Czy (ty) masz','Do you have','córka','a daughter'],['On ma','He has','żona','a wife'],['(Ja) mam','I have','babcia','a grandmother'],['(Ja) mam','I have','ciocia','an aunt'],
+  ['(Ja) lubię','I like','kawa','coffee'],['On czyta','He is reading','gazeta','a newspaper'],['(Ja) czytam','I am reading','książka','a book'],['(Ja) kocham','I love','mama','Mum'],['(My) lubimy','We like','muzyka','music']],
+ 'acc:m1':[['(Ja) mam','I have','brat','a brother'],['Czy (ty) masz','Do you have','syn','a son'],['Ona ma','She has','mąż','a husband'],['(Ja) mam','I have','ojciec','a father'],['(Ja) mam','I have','dziadek','a grandfather'],
+  ['(Ja) mam','I have','wujek','an uncle'],['Czy (ty) masz','Do you have','kuzyn','a cousin (a man)'],['(My) mamy','We have','pies','a dog'],['Oni mają','They have','kot','a cat'],['(Ja) znam','I know','Jan','Jan']],
+ 'acc:ma':[['(Ja) mam','I have','kolega','a friend (a man)'],['(Ja) kocham','I love','tata','Dad'],['(Ja) znam','I know','poeta','a poet (a man)'],['(Ja) znam','I know','artysta','an artist (a man)'],['(Ja) znam','I know','kierowca','a driver']],
+ 'acc:0':[['(Ja) mam','I have','komputer','a computer'],['On ma','He has','samochód','a car'],['(My) mamy','We have','dom','a house'],['Ona ma','She has','dziecko','a child'],['Czy (ty) masz','Do you have','rodzeństwo','brothers or sisters'],
+  ['(Ja) lubię','I like','kino','the cinema'],['Oni lubią','They like','sport','sport'],['Czy (wy) lubicie','Do you like','sport','sport'],['(Ja) lubię','I like','wino','wine']]};
+const ACC4_HOW={'acc:f':'-a → -ę','acc:m1':'a man or an animal: -a','acc:ma':'a man in -a: -ę','acc:0':'a thing or neuter: no change'};
+/* a short pronoun never starts a sentence (Go kochają is wrong), so drop that variant when the subject is left out */
+const accOf4=(...pls)=>accOf(...pls).filter(x=>!/^(Go|Cię|Ją|Je|Ich|Mu|Ci) /.test(x));
+const whoOf=s=>/\(ty\)/.test(s)?'to one friend · ty':/\(wy\)/.test(s)?'to several friends · wy':/^Oni /.test(s)?'men, or a mixed group':'';
+Object.entries(ACC4).forEach(([id,list])=>add('biernik',id,()=>{const [s,se,n,ne]=pick(list),A=form(n,'acc'),pl=endQ4(s,`${s} ${A}`),acc=accOf(pl),en=endQ4(s,`${se} ${ne}`);
+ return{eyebrow:'Kogo? Co? · translate',prompt:en,en,sub:[whoOf(s),`noun: ${n}`].filter(Boolean).join(' · '),answer:acc[0],accept:acc,sayAns:acc[0],note:`${n} → ${A} (${ACC4_HOW[id]})`}}));
+/* adjective + noun, mój + noun, ten + noun in the accusative: [subject + verb, English, adjective, noun, English] */
+const NATADJ=/^(polski|włoski|hiszpański|angielski|niemiecki|francuski)$/; /* a nationality adjective may also follow the noun (kino polskie) */
+const ACCA4={'acc:am':[['(Ja) mam','I have','sympatyczny','brat','a nice brother'],['(My) mamy','We have','dobry','nauczyciel','a good teacher (a man)'],['(Ja) mam','I have','inteligentny','pies','an intelligent dog'],['On ma','He has','nowy','kot','a new cat'],
+  ['(Ja) mam','I have','wysoki','wujek','a tall uncle'],['Oni mają','They have','nowy','kolega','a new colleague (a man)'],['Ona ma','She has','mały','syn','a little son'],['(Ja) znam','I know','dobry','lekarz','a good doctor (a man)']],
+ 'acc:af':[['(Ja) mam','I have','duży','rodzina','a big family'],['(Ja) lubię','I like','włoski','kawa','Italian coffee'],['(My) lubimy','We like','polski','literatura','Polish literature'],['(My) lubimy','We like','nowy','koleżanka','the new colleague (a woman)'],
+  ['On ma','He has','piękny','żona','a beautiful wife'],['(Ja) czytam','I am reading','interesujący','książka','an interesting book'],['On czyta','He is reading','polski','gazeta','a Polish newspaper'],['(Ja) mam','I have','mały','córka','a little daughter']],
+ 'acc:an':[['Ona ma','She has','nowy','komputer','a new computer'],['(Ja) mam','I have','stary','samochód','an old car'],['Oni mają','They have','mały','dziecko','a small child'],['(Ja) lubię','I like','polski','kino','Polish cinema'],
+  ['(My) mamy','We have','duży','dom','a big house'],['(Ja) lubię','I like','hiszpański','kino','Spanish cinema'],['(Ja) mam','I have','dobry','telefon','a good phone']],
+ 'acc:poss':[['(Ja) kocham','I love','mój','mąż','my husband'],['(Ja) kocham','I love','mój','żona','my wife'],['(Ja) kocham','I love','mój','dziecko','my child'],['(Ja) kocham','I love','mój','rodzina','my family'],
+  ['(Ja) kocham','I love','mój','chłopak','my boyfriend'],['(Ja) kocham','I love','mój','dziewczyna','my girlfriend'],['Czy (ty) znasz','Do you know','mój','brat','my brother'],['(My) lubimy','We like','nasz','nauczycielka','our teacher (a woman)'],['(Ja) znam','I know','twój','siostra','your sister']],
+ 'acc:ten':[['Czy (ty) znasz','Do you know','ten','poeta','this poet (a man)'],['Czy (ty) znasz','Do you know','ten','artysta','this artist (a man)'],['Czy (ty) znasz','Do you know','ten','książka','this book'],['Czy (ty) znasz','Do you know','ten','film','this film'],
+  ['(Ja) znam','I know','ten','mężczyzna','this man'],['(Ja) znam','I know','ten','kobieta','this woman'],['(Ja) lubię','I like','ten','aktor','this actor'],['(Ja) lubię','I like','ten','samochód','this car']]};
+const accAdj=(a,n)=>{const e=LEMMA.get(n),g=e.g==='f'?'f':e.g==='n'?'n':'m',an=e.g==='m1'||e.g==='m2'?'anim':'inan';
+ const r=adjTable(LEMMA.get(a)).find(x=>x[1]==='acc'&&x[2]===g&&(g!=='m'||!x[3]||x[3]===an));return r?r[0]:a};
+Object.entries(ACCA4).forEach(([id,list])=>add('biernik',id,()=>{const [s,se,a,n,ne]=pick(list),A=accAdj(a,n),N=form(n,'acc'),pl=endQ4(s,`${s} ${A} ${N}`);
+ const acc=accOf(pl,...(NATADJ.test(a)?[endQ4(s,`${s} ${N} ${A}`)]:[])),en=endQ4(s,`${se} ${ne}`);
+ return{eyebrow:'Kogo? Co? · translate',prompt:en,en,sub:[whoOf(s),`${a} ${n}`].filter(Boolean).join(' · '),answer:acc[0],accept:acc,sayAns:acc[0],note:`${a} ${n} → ${A} ${N}`}}));
+/* question words in the accusative (zeszyt p. 26 ex. 8): [Polish, English, what it asks about, more accepted] */
+const KOG4=[['Kogo (ty) lubisz?','Who do you like?','a person'],['Kogo (ty) znasz?','Who do you know?','a person'],['Kogo (ty) kochasz?','Who do you love?','a person'],
+ ['Co (ty) lubisz?','What do you like?','a thing'],['Co (ty) masz?','What do you have?','a thing'],['Co (ty) czytasz?','What are you reading?','a thing']];
+add('biernik','kog:kogo',()=>{const [pl,en,w]=pick(KOG4),acc=accOf(pl);
+ return{eyebrow:'Kogo? Co? · translate',prompt:en,en,sub:`to one friend · ${w}`,answer:acc[0],accept:acc,sayAns:acc[0],note:'Kogo? (a person) and Co? (a thing) are the accusative of kto and co'}});
+const KOGJ4=[['Jaki dom (ty) masz?','What kind of house do you have?',['Jaki (ty) masz dom?']],['Jaką kawę (ty) lubisz?','What kind of coffee do you like?',['Jaką (ty) lubisz kawę?']],
+ ['Jakie kino (ty) lubisz?','What kind of cinema do you like?',['Jakie (ty) lubisz kino?']],['Jakiego psa (ty) masz?','What kind of dog do you have?',['Jakiego (ty) masz psa?']],
+ ['Jaką literaturę (ty) lubisz?','What kind of literature do you like?',['Jaką (ty) lubisz literaturę?']],['Jakiego lekarza zna mama?','What kind of doctor does Mum know?',['Jakiego lekarza mama zna?']]];
+add('biernik','kog:jaki',()=>{const [pl,en,more]=pick(KOGJ4),acc=accOf(pl,...more);
+ return{eyebrow:'Jaki? Jakiego? Jaką? · translate',prompt:en,en,sub:/mama/.test(pl)?'':'to one friend',answer:acc[0],accept:acc,sayAns:acc[0],note:'jaki agrees with its noun in the accusative: jakiego psa, jaką kawę, jakie kino, jaki dom'}});
+/* personal pronouns in the accusative (p. 39 ex. 9a–9e, zeszyt p. 26 ex. 11): [Polish, English, who, more accepted]. With (Ja) / (My)
+   the pronoun may also stand first with the short form before the verb (Ja cię kocham) */
+const ACCP4={'accp:ty':[['(Ja) kocham cię.','I love you.','to one person',['(Ja) kocham ciebie.','Ja cię kocham.']],['Czy (ty) mnie kochasz?','Do you love me?','to one person',['Czy (ty) kochasz mnie?']],
+  ['(My) lubimy was.','We like you.','several people',['My was lubimy.']],['Czy (wy) nas znacie?','Do you know us?','to several people',['Czy (wy) znacie nas?']],['Czy (ty) mnie znasz?','Do you know me?','to one person',['Czy (ty) znasz mnie?']]],
+ 'accp:on':[['(Ja) znam go.','I know him.','',['Ja go znam.']],['(Ja) znam ją.','I know her.','',['Ja ją znam.']],['(Ja) znam ich.','I know them.','men, or a mixed group',['Ja ich znam.']],['(Ja) znam je.','I know them.','women only',['Ja je znam.']],
+  ['Ona bardzo je kocha.','She loves it very much.','it = the child (dziecko)',['Ona je bardzo kocha.','Ona kocha je bardzo.']],['One go kochają.','They love him.','women only',['One kochają go.']],['(Ja) lubię ją.','I like her.','',['Ja ją lubię.']]],
+ 'accp:na':[['(Ja) czekam na ciebie.','I am waiting for you.','to one person'],['(Ja) czekam na niego.','I am waiting for him.',''],['(Ja) czekam na nią.','I am waiting for her.',''],['(My) czekamy na nich.','We are waiting for them.','men, or a mixed group'],
+  ['(Ja) czekam na was.','I am waiting for you.','several people'],['Czy (ty) czekasz na mnie?','Are you waiting for me?','to one person'],['Ona czeka na nas.','She is waiting for us.','']]};
+const ACCP4_NOTE={'accp:ty':'ja → mnie, ty → cię, my → nas, wy → was','accp:on':'on → go, ona → ją, ono → je, oni → ich, one → je: the short form right after the verb','accp:na':'after na the n- form: na niego, na nią, na nich (but na ciebie, na mnie, na nas, na was)'};
+Object.entries(ACCP4).forEach(([id,list])=>add('biernik',id,()=>{const [pl,en,who,more]=pick(list),acc=accOf4(pl,...(more||[]));
+ return{eyebrow:'Kocham cię · translate',prompt:en,en,...(who?{sub:who}:{}),answer:acc[0],accept:acc,sayAns:acc[0],note:ACCP4_NOTE[id]}}));
+/* phrases (zeszyt p. 28, Czy już znasz te słowa i zwroty?): [Polish, English, more accepted] */
+const FR4=[['Ile masz lat?','How old are you? (to a friend)'],['Ile pan / pani ma lat?','How old are you? (formal)',['Ile ma pan / pani lat?']],
+ ['Jaki masz adres e-mailowy?','What is your e-mail address? (to a friend)',['Jaki masz e-mail?','Jaki jest twój adres e-mailowy?']],['To jest moja rodzina.','This is my family.',['To moja rodzina.']],
+ ['Czy masz rodzeństwo?','Do you have brothers or sisters? (to a friend)',['Masz rodzeństwo?']],['Czy masz brata albo siostrę?','Do you have a brother or a sister? (to a friend)',['Masz brata albo siostrę?']],
+ ['Kim jest twój ojciec?','What does your father do? (to a friend)',['Kim z zawodu jest twój ojciec?','Kim jest twój ojciec z zawodu?','Kim jest z zawodu twój ojciec?']],
+ ['Jak się nazywa twoja matka?','What is your mother’s name? (to a friend)',['Jak nazywa się twoja matka?','Jak się nazywa twoja mama?','Jak ma na imię twoja matka?']],
+ ['Moja babcia nie żyje.','My grandmother has died.'],['Moi dziadkowie nie żyją.','My grandparents have died.'],['Naprawdę? To niemożliwe!','Really? That’s impossible!']];
+FR4.forEach(([pl,en,more],i)=>add('rodzina',`fr4:${i}`,()=>({eyebrow:'Say it in Polish',prompt:en,en,answer:pl,accept:[...acceptOf(pl),...(more||[]).flatMap(acceptOf)],options:mc(pl,FR4.map(c=>c[0])),sayAns:sp(pl)})));
+/* counting family members, as fixed phrases (p. 40 Użyteczne struktury, zeszyt p. 28) */
+const RODZ4=[()=>['Mam jednego brata.','I have one brother.'],()=>['Mam jedną siostrę.','I have one sister.'],()=>['Mam jedno dziecko.','I have one child.'],
+ ()=>{const [n,w]=pick([[2,'dwóch'],[3,'trzech'],[4,'czterech']]),[x,e]=pick([['braci','brothers'],['synów','sons']]);return [`Mam ${w} ${x}.`,`I have ${NUM_EN[n]} ${e}.`]},
+ ()=>{const [n,w]=pick([[2,'dwie'],[3,'trzy'],[4,'cztery']]),[x,e]=pick([['siostry','sisters'],['córki','daughters']]);return [`Mam ${w} ${x}.`,`I have ${NUM_EN[n]} ${e}.`]},
+ ()=>{const [n,w]=pick([[2,'dwoje'],[3,'troje'],[4,'czworo']]);return [`Mam ${w} dzieci.`,`I have ${NUM_EN[n]} children.`]}];
+const RODZ4_NOTE=['jeden agrees: jednego brata (a man: -ego)','jeden agrees: jedną siostrę (-ą)','jeden agrees: jedno dziecko','men: dwóch / trzech / czterech + braci, synów','women: dwie / trzy / cztery + siostry, córki','children: dwoje / troje / czworo dzieci'];
+RODZ4.forEach((f,i)=>add('rodzina',`rodz:${i}`,()=>{const [pl,en]=f(),acc=accOf(`(Ja) ${pl[0].toLowerCase()+pl.slice(1)}`);
+ return{eyebrow:'Moja rodzina · translate',prompt:en,en,sub:'a fixed phrase',answer:pl,accept:acc,sayAns:pl,note:RODZ4_NOTE[i]}}));
+/* the lesson 4 verbs: kochać and czekać (-am / -asz), asked from the meaning */
+const VERBS4=['kochać','czekać'];
+VERBS4.forEach(l=>{const e=LEMMA.get(l);VERBS[l]={en:e.en,f:e.f.slice(),fam:'am',les:4,stem:e.f[0].slice(0,-2),note:e.vnote}});
+VERBS4.forEach(inf=>{const v=VERBS[inf];v.f.forEach((f,i)=>{add('verbs',`v:${inf}:${i}`,()=>{const p=pick(PERS[i]),[s,d]=PRON_EN[p],en=enVerb(inf,s);
+ const others=Object.keys(VERBS).filter(x=>x!==inf&&VERBS[x].les<=v.les).map(x=>VERBS[x].f[i]);
+ const q={eyebrow:`${inf} · ${v.en} · ${FAM_LBL[v.fam]}`,prompt:en,en,sub:d,answer:f,accept:[f,`${p} ${f}`],options:shuffle([f,...shuffle(v.f.filter(x=>x!==f)).slice(0,2),pick(others)]),sayAns:`${p} ${f}`,note:v.note};
+ q.hints=verbHints(inf,v,firstLetters(f));return q});
+ ITEMS[ITEMS.length-1].group=`verb:${inf}:${i<3?'sg':'pl'}`})});
+/* whole sentences (the text Moja rodzina p. 35, the grammar box p. 38, ex. 9e): [Polish, English, verb, the verb's form, more accepted] */
+const SENT4=[['Mój ojciec jest lekarzem, a moja matka jest nauczycielką.','My father is a doctor and my mother is a teacher.','być','jest',['Mój ojciec jest lekarzem, a moja matka nauczycielką.','Mój ojciec jest lekarzem i moja matka jest nauczycielką.']],
+ ['Moja siostra ma dwadzieścia jeden lat i studiuje w Niemczech.','My sister is 21 and studies in Germany.','studiować','studiuje',['Moja siostra ma 21 lat i studiuje w Niemczech.']],
+ ['Mój brat ma trzydzieści lat i jest nauczycielem.','My brother is 30 and he is a teacher.','mieć','ma',['Mój brat ma 30 lat i jest nauczycielem.']],
+ ['Moja babcia ma osiemdziesiąt dziewięć lat i jest emerytką.','My grandmother is 89 and she is a pensioner.','mieć','ma',['Moja babcia ma 89 lat i jest emerytką.']],
+ ['(My) mamy małe dziecko i psa.','We have a small child and a dog.','mieć','mamy'],['On ma sympatycznego brata i nowego kota.','He has a nice brother and a new cat.','mieć','ma'],
+ ['(My) lubimy polską literaturę i nową koleżankę.','We like Polish literature and the new colleague (a woman).','lubić','lubimy',['(My) lubimy literaturę polską i nową koleżankę.']],
+ ['(Ja) kocham moją żonę i moje dzieci.','I love my wife and my children.','kochać','kocham'],['Czy (ty) masz dużą rodzinę?','Do you have a big family?','mieć','masz'],
+ ['Czy (wy) znacie pana Kowalskiego? Tak, znamy go.','Do you know Mr Kowalski? Yes, we know him.','znać','znacie',['Czy (wy) znacie pana Kowalskiego? Tak, my go znamy.']],
+ ['On cię nie kocha. On kocha Annę.','He does not love you. He loves Anna.','kochać','kocha'],['Oni czekają na nas.','They are waiting for us.','czekać','czekają'],['Nasz syn ma osiem lat.','Our son is eight.','mieć','ma',['Nasz syn ma 8 lat.']]];
+SENT4.forEach(([pl,en,v,a,more],i)=>add('verbs',`s4:${i}`,()=>{const vv=VERBS[v],acc=accOf4(pl,...(more||[])),ans=acc[0];
+ const q={eyebrow:`${v} · translate the sentence`,prompt:en,en,sub:SENT_WHO(pl),answer:ans,accept:acc,sayAns:ans,note:vv.note};
+ q.hints=verbHints(v,vv,ans.replace(new RegExp(`(^|\\s)${a}(?=[\\s.?!,])`,'i'),'$1___'));return q}));
 /* blocks: things taught together */
 /* only grammar sets are taught as groups: verb forms, pronouns, numbers */
 const CL_GROUPS={};
@@ -1994,6 +2233,8 @@ ITEMS.forEach(it=>{let m;
  if((m=it.id.match(/^n:(\d+)$/))&&+m[1]>0)it.group=+m[1]<=5?'num:1-5':+m[1]<=10?'num:6-10':+m[1]<=15?'num:11-15':+m[1]<=20?'num:16-20':'num:21-23';
  if(/^ile2:/.test(it.id))it.group='ile2';
  if(/^jez:/.test(it.id))it.group='jez';
+ if(/^mail:/.test(it.id))it.group='mail';
+ if(/^n4:\d+$/.test(it.id))it.group='n4:tens';
 
  if(it.group){it.block=it.group;it.member=1}
  if(/^city:/.test(it.id)||/^qa:gdzie:(ans|a3)$/.test(it.id))it.block='miasta';
@@ -2015,6 +2256,16 @@ ITEMS.forEach(it=>{let m;
  if(/^jez3:/.test(it.id)){it.pattern=1;it.block='cf:jez'}
  if(/^vs3:/.test(it.id)){it.pattern=1;it.block='cf:sentence'}
  if(LIKE_EN3.test(it.id)){it.pattern=1;it.member=1;it.block='like:zaw'}
+ /* lesson 4 patterns: one concept card, then straight to writing */
+ if(/^wiek:/.test(it.id)){it.pattern=1;it.block='cf:wiek'}
+ if(/^n4:(dz|dzt|sto)$/.test(it.id)){it.pattern=1;it.block='cf:n4'}
+ if(/^pos:/.test(it.id)){it.pattern=1;it.block='cf:pos'}
+ if(/^acc:(f|m1|ma|0)$/.test(it.id)){it.pattern=1;it.block='cf:acc'}
+ if(/^acc:(am|af|an)$/.test(it.id)){it.pattern=1;it.block='cf:accadj'}
+ if(/^acc:(poss|ten)$/.test(it.id)){it.pattern=1;it.block='cf:accposs'}
+ if(/^kog:/.test(it.id)){it.pattern=1;it.block='cf:kog'}
+ if(/^accp:/.test(it.id)){it.pattern=1;it.block='cf:accp'}
+ if(/^s4:/.test(it.id)){it.pattern=1;it.block='cf:sentence'}
  /* words that are (almost) English: one card for the set, then straight to writing (no own card, no warm-up) */
  if((m=it.id.match(LIKE_EN))){it.pattern=1;it.member=1;it.block='like:'+m[1]}
  it.kind=it.pattern?'pattern':it.group?'set':'word'});
@@ -2036,7 +2287,7 @@ const STAGES=[
  {n:'Jaki? Jaka? Jakie?',en:'adjectives agree with the noun',les:2,m:/^(na:|zg:|jk:)/},
  {n:'Jaki on jest?',en:'describing people',les:2,m:/^(cz:|op:)/},
  {n:'rozumieć · wiedzieć',en:'to understand, to know, phrases',les:2,m:/^(v:(rozumieć|wiedzieć):|vs:|fr:)/},
- {n:'Bonus',en:'czytać, pytać, przepraszać',bonus:1,m:/^(?!(?:nar|zaw|jez|jez3|cz3|ins|insp|tj3|cech|int|nj|fr3|vs3):|v:(?:mówić|lubić|robić|uczyć się|znać|interesować się|pracować|studiować):)/},
+ {n:'Bonus',en:'czytać, pytać, przepraszać',bonus:1,m:/^(?!(?:nar|zaw|jez|jez3|cz3|ins|insp|tj3|cech|int|nj|fr3|vs3|rod|mail|n4|wiek|pos|acc|accp|kog|fr4|rodz|s4):|v:(?:mówić|lubić|robić|uczyć się|znać|interesować się|pracować|studiować|kochać|czekać):)/},
  /* lesson 3 (after Bonus in this list, so no stage number of lessons 0–2 changes; STAGE_RANK puts Bonus last) */
  {n:'Narodowości',en:'nationalities · po angielsku',les:3,m:/^(nar:|jez:)/},
  {n:'Jestem Polakiem',en:'być + the instrumental · to or jest',les:3,m:/^(ins:|tj3:(to|jest)$)/},
@@ -2046,7 +2297,17 @@ const STAGES=[
  {n:'Języki',en:'mówić po polsku, znać polski, uczyć się polskiego',les:3,m:/^(v:znać:|jez3:|fr3:[5-7]$)/},
  {n:'Czym się interesujesz?',en:'interesować się, pracować, studiować',les:3,m:/^(v:(interesować się|pracować|studiować):|int:|fr3:4$)/},
  {n:'Oni są Polakami',en:'the instrumental plural',les:3,m:/^insp:/},
- {n:'Kim jesteś? · zdania',en:'the new verbs in whole sentences',les:3,m:/^vs3:/}
+ {n:'Kim jesteś? · zdania',en:'the new verbs in whole sentences',les:3,m:/^vs3:/},
+ /* lesson 4 (after the lesson 3 stages, so no earlier stage number changes) */
+ {n:'Liczby 30–199 · e-mail',en:'-dzieści, -dziesiąt, sto · małpa, kropka',les:4,m:/^(n4:|mail:|fr4:2$)/},
+ {n:'Ile masz lat?',en:'rok, lata, lat',les:4,m:/^(wiek:|fr4:[01]$)/},
+ {n:'Rodzina',en:'family words · To jest moja rodzina',les:4,m:/^(rod:|fr4:[3-7]$)/},
+ {n:'Mój, twój, nasz',en:'possessives · jego, jej, ich',les:4,m:/^(pos:|rodz:)/},
+ {n:'kochać · czekać',en:'two -am / -asz verbs',les:4,m:/^v:(kochać|czekać):/},
+ {n:'Mam brata i siostrę',en:'the accusative: -ę, -a, no change · Kogo? Co?',les:4,m:/^(acc:(f|m1|ma|0)|kog:kogo)$/},
+ {n:'Kocham moją rodzinę',en:'adjectives, mój and ten in the accusative',les:4,m:/^(acc:(am|af|an|poss|ten)|kog:jaki)$/},
+ {n:'Kocham cię',en:'mnie, cię, go, ją · czekać na niego',les:4,m:/^accp:/},
+ {n:'Moja rodzina · zdania',en:'whole sentences · nie żyje · Naprawdę?',les:4,m:/^(s4:|fr4:([89]|10)$)/}
 ];
 /* duplicates of other terms (same exercise, same answer) are left out */
 const DUPES=/^(qa:milo|qa:[a-z]+:inf|kr:s:ja|kr:s:on|cl:23)$/;
@@ -2540,7 +2801,7 @@ function gl(t,pre,post,mk){const txt=String(t),np=tokens(pre).length,A=analyse(t
 const glQ=(t,q,mk)=>{const p=String(q&&q.prompt||'');return p.includes('___')&&!q.table?gl(t,...p.split('___'),mk):gl(t,'','',mk)};
 /* the correct answer with what you missed in green: a word you left out or got wrong, or only the letters you missed (ę, not e) */
 function missedMarks(given,text){const D=[];String(text).split(PL_LETTER).forEach((p,i)=>{if(i%2)D.push(lo(p))});
- const G=norm(given).split(/[^A-Za-zÀ-ÿĄąĆćĘęŁłŃńÓóŚśŹźŻż]+/).filter(Boolean);if(!G.length||!D.length)return null;
+ const G=norm(given).split(/[^A-Za-zÀ-ÿĄąĆćĘęŁłŃńÓóŚśŹźŻż0-9-]+/).map(x=>x.replace(/^-+|-+$/g,'')).filter(Boolean);if(!G.length||!D.length)return null;
  const r=alignW(G,D);if(r.dist>Math.max(2.2,D.length/2))return null;const M=new Map();let ti=0;
  r.ops.forEach(([o,x,y])=>{if(o==='-')return;if(o==='='){ti++;return}if(o==='+'){M.set(ti++,'all');return}
   const c=editOps([...x],[...y]);if(c.dist<=Math.max(2,y.length*.4)){const set=new Set();let j=0;c.ops.forEach(([o2])=>{if(o2==='-')return;if(o2!=='=')set.add(j);j++});M.set(ti,set)}else M.set(ti,'all');ti++});
@@ -2797,7 +3058,7 @@ function visualHint(q,n){const t=hintTarget(q);
 const hintLbl=(k,n)=>n>1?L(`Podpowiedź ${k+1}/${n}`,k?'next hint':'hint: the smallest help first'):L('Podpowiedź','hint');
 
 const GRADE_EN={'niedostateczny':'insufficient (fail)','dopuszczający':'passing','dostateczny':'satisfactory','dobry':'good','bardzo dobry':'very good','celujący':'excellent'};
-const DECK_IC={qa:'qa',verbs:'verbs',kraje:'kraje',num:'num',klasa:'klasa',words:'words',co:'what',jaki:'tag',kim:'learn',jezyki:'qa'};
+const DECK_IC={qa:'qa',verbs:'verbs',kraje:'kraje',num:'num',klasa:'klasa',words:'words',co:'what',jaki:'tag',kim:'learn',jezyki:'qa',rodzina:'words',lata:'num',biernik:'tag'};
 function startNut(){const r=planNut();if(!r.queue.length){const g=app.querySelector('#go-nut .gx');return g?showTip(g):home()}
  start(r.queue,'Twardy orzech',false,{nut:1,mode:'nut',ready0:MEM.readiness(vis()).score})}
 /* when a new fit arrives, the numbers on the home screen follow */
@@ -3015,6 +3276,19 @@ const BLOCKS={
  'cf:nj':{eyebrow:'Pattern · not working',title:'jeszcze nie · teraz nie · już nie',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Jeszcze nie pracuję. Jestem studentem.','not yet'],['Teraz nie pracuję. Jestem bezrobotny.','not at the moment'],['Już nie pracuję. Jestem emerytem.','no longer']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>bezrobotny is an adjective, so it stays in the nominative; student and emeryt are nouns: studentem, emerytem.</p></div>`},
  jez:{eyebrow:'Języki · po …-sku',title:'po angielsku, po niemiecku…',html:()=>`<div class="tw"><table class="btab"><thead><tr><th>jaki?</th><th>mówię…</th></tr></thead><tbody>${LANG.map(([a,w])=>ROWSAY(`po ${w}`,gl(a),`po <b class="end">${esc(w)}</b>`)).join('')}</tbody></table></div><div class="fam"><p>After <b>mówić</b>: <b>po</b> + the adjective with <b>-sku</b> (-cku) instead of -ski: polski → po polsku, niemiecki → po niemiecku.</p></div>`},
  'like:zaw':{eyebrow:'Prawie jak po angielsku · zawody',title:'You know these already',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>English</th><th>po polsku</th></tr></thead><tbody>${ZAW.filter(([pl])=>LIKE_EN3.test('zaw:'+pl)).map(([pl,en])=>ROWSAY(pl,esc(en.replace(/ \(a man\)$/,'')),`<b class="end">${esc(pl)}</b>`)).join('')}</tbody></table></div><div class="fam"><p><b>-ist → -yk</b> (muzyk, polityk, informatyk), <b>-et → -eta</b> (poeta: ends in -a, but a man). Each one is written next, straight away.</p></div>`},
+ /* lesson 4 */
+ 'n4:tens':{eyebrow:'Liczby · 20 to 100',title:'dwadzieścia … sto',html:()=>`<div class="tw"><table class="btab"><tbody>${[[20,'dwadzieścia'],...TENS4].map(([n,w])=>{const m=w.match(/(dzieścia|dzieści|dziesiąt)$/);return ROWSAY(w,String(n),m?esc(w.slice(0,-m[0].length))+`<b class="end">${m[0]}</b>`:`<b class="end">${esc(w)}</b>`)}).join('')}</tbody></table></div><div class="fam"><p>20, 30, 40 end in <b>-dzieści</b> (dwadzieścia). 50 to 90 end in <b>-dziesiąt</b>: pięć → pięćdziesiąt, dziewięć → dziewięćdziesiąt. 100 = <b>sto</b>.</p></div>`},
+ 'cf:n4':{eyebrow:'Pattern · numbers 21–199',title:'trzydzieści cztery · sto czterdzieści pięć',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[25,34,46,78,99,101,117,145,199].map(n=>ROWSAY(numWord(n),String(n),gl(numWord(n)))).join('')}</tbody></table></div><div class="fam"><p>Say the parts one after another, each as a separate word: sto + czterdzieści + pięć. No “and” in between.</p></div>`},
+ mail:{eyebrow:'Adres e-mailowy',title:'@ małpa · . kropka',html:()=>`<div class="tw"><table class="btab"><tbody>${MAIL4.map(([pl,sym,en])=>ROWSAY(pl,`<b>${esc(sym)}</b> <span class="muted">· ${esc(en)}</span>`,`<b class="end">${esc(pl)}</b>`)).join('')}</tbody></table></div><div class="fam"><p>${gl('Jaki masz adres e-mailowy?')} ${gl('Jaki masz e-mail?')}</p><p>Read the address sign by sign: the name, then małpa, the server, kropka, pl.</p></div>`},
+ 'cf:wiek':{eyebrow:'Pattern · Ile masz lat?',title:'Mam 24 lata · Mam 75 lat',concept:1,plain:1,html:()=>picRows([['person','Ile masz lat?','Mam dwadzieścia cztery lata.'],['woman','Ile pani ma lat?','Mam siedemdziesiąt pięć lat.'],['car','Ile lat ma ten samochód?','Ten samochód ma rok.']])
+  +ruleTiles([['thing','1 → rok','one year: ma rok'],['person','2, 3, 4 → lata','also 22–24, 32–34 … 92–94'],['woman','5–21 → lat','and every other ending: 25–31, 35–41 …'],['no','12, 13, 14 → lat','the -naście numbers always take lat',1]])},
+ 'cf:pos':{eyebrow:'Pattern · mój, twój, nasz',title:'To jest moja rodzina',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th></th><th>ojciec</th><th>matka</th><th>dziecko</th><th>rodzice</th></tr></thead><tbody>${[['ja','mój'],['ty','twój'],['my','nasz'],['wy','wasz']].map(([p,l])=>`<tr><td>${gl(p)}</td>${['m','f','n','vir'].map(g=>`<td>${gl(agree(l,g))}</td>`).join('')}</tr>`).join('')}${[['on','jego'],['ona','jej'],['oni','ich']].map(([p,l])=>`<tr><td>${gl(p)}</td><td colspan="4">${gl(l)} <span class="muted">· never changes</span></td></tr>`).join('')}</tbody></table></div><div class="fam"><p><b>mój, twój, nasz, wasz</b> agree with the noun like an adjective: mój brat, moja siostra, moje dziecko, moi rodzice.</p><p><b>jego</b> (his), <b>jej</b> (her), <b>ich</b> (their) never change: jego żona, jej mąż, ich dom.</p></div>`},
+ 'cf:acc':{eyebrow:'Pattern · Kogo? Co? (biernik)',title:'Mam brata i siostrę',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>Kto? Co?</th><th>Mam…</th></tr></thead><tbody>${[['siostra','siostrę','-a → -ę'],['kolega','kolegę','a man in -a: -ę too'],['brat','brata','a man: -a'],['kot','kota','an animal: -a'],['ojciec','ojca','-a, and the ie drops (pies → psa)'],['komputer','komputer','a thing: no change'],['dziecko','dziecko','neuter: no change']].map(([n,a,w])=>ROWSAY(a,`${gl(n)} <span class="muted">· ${esc(w)}</span>`,`<b class="end">${esc(a)}</b>`)).join('')}</tbody></table></div><div class="fam"><p>What you have, like, love, know or read is in the accusative (biernik). Ask <b>Kogo?</b> for a person, <b>Co?</b> for a thing.</p></div>`},
+ 'cf:accadj':{eyebrow:'Pattern · jakiego? jaką? in the accusative',title:'sympatycznego brata · dużą rodzinę',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['On ma sympatycznego brata.','a man: -ego + -a'],['Oni mają nowego kolegę.','kolega is a man: -ego, the noun -ę'],['Mam inteligentnego psa.','an animal: -ego'],['Lubimy polską literaturę.','feminine: -ą + -ę'],['Mam dużą rodzinę.','-ą + -ę'],['Ona ma nowy komputer.','a thing: no change'],['Oni mają małe dziecko.','neuter: no change']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>The adjective follows its noun: <b>-ego</b> (-iego after k, g) for a man or an animal, <b>-ą</b> for feminine, and the dictionary form for things and neuter nouns.</p></div>`},
+ 'cf:accposs':{eyebrow:'Pattern · mój and ten in the accusative',title:'Kocham mojego męża',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Kocham mojego męża.','mój → mojego (a man)'],['Kocham moją żonę.','moja → moją'],['Kocham moje dziecko.','moje: no change'],['Czy znasz tego poetę?','ten → tego (a man)'],['Czy znasz tę książkę?','ta → tę'],['Czy znasz ten film?','a thing: ten']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>mój, twój, nasz, wasz and ten work like adjectives: <b>-ego</b> for a man, <b>-ą</b> (tę) for feminine, no change for things and neuter nouns.</p></div>`},
+ 'cf:kog':{eyebrow:'Pattern · Kogo? Co? Jakiego?',title:'Kogo lubisz? Jaką kawę lubisz?',concept:1,plain:1,html:()=>picRows([['person','Lubię Annę.','Kogo lubisz?'],['thing','Lubię wino.','Co lubisz?'],['thing','Mam duży dom.','Jaki masz dom?'],['woman','Lubię dobrą kawę.','Jaką kawę lubisz?'],['person','Mama zna dobrego lekarza.','Jakiego lekarza zna mama?']])
+  +ruleTiles([['person','Kto? → Kogo?','a person'],['thing','Co? → Co?','a thing: no change'],['person','jakiego, jaką, jakie','jaki agrees with the noun',1]])},
+ 'cf:accp':{eyebrow:'Pattern · Kocham cię',title:'mnie, cię, go, ją …',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>Kto?</th><th>Kocham…</th><th>Czekam…</th></tr></thead><tbody>${[['ja','mnie','na mnie'],['ty','cię','na ciebie'],['on','go','na niego'],['ona','ją','na nią'],['my','nas','na nas'],['wy','was','na was'],['oni','ich','na nich'],['one','je','']].map(r=>`<tr>${r.map(c=>`<td>${c?gl(c):''}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="fam"><p>Right after the verb the short form: <b>Kocham cię. Znam go.</b> After <b>na</b> the long form, with n- for on, ona, oni: <b>Czekam na niego.</b></p><p><span>At the start, or with stress, the long form:</span> ${gl('Jego lubię, ale ciebie nie.')}</p></div>`},
 'cf:formal':{eyebrow:'Pattern · formal questions',title:'pan / pani + the on / ona form',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>to a friend</th><th>formal</th></tr></thead><tbody>${[['Jak masz na imię?','Jak ma pan na imię?'],['Skąd jesteś?','Skąd pani jest?'],['Gdzie mieszkasz?','Gdzie pan mieszka?']].map(([a,b2])=>ROWSAY(b2,esc(a),`<b class="end">${esc(b2)}</b>`)).join('')}</tbody></table></div><div class="fam"><p>Replace <b>ty</b> by <b>pan</b> (a man) or <b>pani</b> (a woman), and put the verb in the <b>on / ona</b> form: masz → ma, jesteś → jest, mieszkasz → mieszka, nazywasz się → nazywa się.</p><p>From here every question is written straight away.</p></div>`},
  'cf:third':{eyebrow:'Pattern · about someone else',title:'on / ona + the on-form',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>to you</th><th>about him / her</th></tr></thead><tbody>${[['Jak masz na imię?','Jak ona ma na imię?'],['Skąd jesteś?','Skąd on jest?'],['Mieszkam w Gandawie.','Ona mieszka w Warszawie.']].map(([a,b2])=>ROWSAY(b2,esc(a),`<b class="end">${esc(b2)}</b>`)).join('')}</tbody></table></div><div class="fam"><p>Use <b>on</b> (he) or <b>ona</b> (she) and the same verb form as for pan / pani: ma, jest, mieszka, nazywa się. Answers about someone use that form too.</p><p>From here every question is written straight away.</p></div>`},
  'cf:sentence':{eyebrow:'Pattern · verbs in sentences',title:'Who does it? Use that form.',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['We are from France.','Jesteśmy z Francji.','jesteśmy','we → my-form'],['They have a problem.','Oni mają problem.','mają','oni → oni-form'],['Michael lives in Kraków.','Michael mieszka w Krakowie.','mieszka','one person (a name) → on-form']].map(([en,pl,a,m])=>ROWSAY(pl,`${esc(pl)} <span class="muted">· ${esc(en)} · ${m}</span>`,`<b class="end">${a}</b>`)).join('')}</tbody></table></div><div class="fam"><p>From now on you translate the whole English sentence. Find the verb from the meaning, then who does it: a name or pan / pani takes the on-form; two or more people take the oni-form.</p><p>Polish usually leaves out ja, ty, my and wy: Mieszkamy w Krakowie. Writing them is not wrong. Stuck? Podpowiedź shows the verb first, then its family, then the start of the sentence.</p></div>`},
@@ -3512,6 +3786,13 @@ const RIC={adj:'<path d="M4 7h10M4 12h7M4 17h10"/><circle cx="18" cy="12" r="3"/
  fem:'<circle cx="12" cy="8" r="4"/><path d="M12 12v9M9 18h6"/>',verb:'<path d="M4 12h12"/><path d="m12 6 6 6-6 6"/>',
  talk:'<path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'};
 const RULE_DRILLS=[
+ {k:'wiek',les:4,pl:'rok · lata · lat',en:'Ile masz lat?',ic:'num',b:['cf:wiek'],m:/^wiek:/},
+ {k:'n4',les:4,pl:'-dzieści · -dziesiąt · sto',en:'numbers 30–199',ic:'num',b:['n4:tens','cf:n4'],m:/^n4:/},
+ {k:'pos',les:4,pl:'mój · twój · nasz · wasz',en:'possessives · jego, jej, ich',ic:'person',b:['cf:pos'],m:/^pos:/},
+ {k:'acc',les:4,pl:'Mam brata i siostrę',en:'the accusative: -ę, -a, no change',ic:'person',b:['cf:acc'],m:/^acc:(f|m1|ma|0)$/},
+ {k:'accadj',les:4,pl:'sympatycznego brata · moją rodzinę',en:'adjectives, mój and ten in the accusative',ic:'adj',b:['cf:accadj','cf:accposs'],m:/^acc:(am|af|an|poss|ten)$/},
+ {k:'kog',les:4,pl:'Kogo? Co? Jakiego?',en:'question words in the accusative',ic:'talk',b:['cf:kog'],m:/^kog:/},
+ {k:'accp',les:4,pl:'Kocham cię · Czekam na niego',en:'pronouns in the accusative',ic:'talk',b:['cf:accp'],m:/^accp:/},
  {k:'ins',les:3,pl:'Jestem Polakiem',en:'być + the instrumental',ic:'person',b:['cf:ins'],m:/^ins:/},
  {k:'tj3',les:3,pl:'To jest Polak · jest Polakiem',en:'to + nominative, jest + instrumental',ic:'lamp',b:['cf:tj3'],m:/^tj3:/},
  {k:'cech',les:3,pl:'dobrym nauczycielem',en:'adjective + noun in the instrumental',ic:'adj',b:['cf:cech'],m:/^cech:/},
@@ -3594,6 +3875,7 @@ function sheet(){
  app.innerHTML=`
  <header class="row"><p class="eyebrow">Ściąga · cheat sheet</p><h1>${L(`Lekcje ${lesRange(TL)}`,`lessons ${lesRange(TL)}`,'lekcje = plural of lekcja')}</h1>
   <p class="lede">Built from the teacher's Test 1 overview (lessons 0–1) and ${TL>2?`lessons 2–${TL}`:'lesson 2'} of the book. ${canSpeak?'Tap any blue Polish text to hear it.':''}</p></header>
+ ${TL>=4?sheet4(t):''}
  ${TL>=3?sheet3(t):''}
  <details open><summary>Ty ↔ pan / pani</summary>
   ${t(['ty · friend','pan / pani · formal','answer'],QA.map(q=>[q.inf,q.form,q.ans]),[0,1,2])}
@@ -3656,6 +3938,33 @@ function sheet(){
  </details>`;
 }
 
+/* the cheat sheet for lesson 4, first while it is the lesson you are learning for */
+function sheet4(t){const P=[['ojciec','matka','father · mother'],['tata','mama','dad · mum'],['syn','córka','son · daughter'],['brat','siostra','brother · sister'],['dziadek','babcia','grandfather · grandmother'],['mąż','żona','husband · wife'],
+  ['wujek','ciocia','uncle · aunt'],['kuzyn','kuzynka','cousin'],['wnuk','wnuczka','grandson · granddaughter'],['pradziadek','prababcia','great-grandparents']];
+ return `<details open><summary>Lekcja 4 · To jest moja rodzina</summary>
+  ${t(['on','ona','meaning'],P,[0,1])}
+  ${t(['słowo','meaning'],[['rodzice','parents'],['dzieci','children'],['rodzeństwo','brothers and sisters'],['dziadkowie','grandparents'],['małżeństwo','married couple'],['rodzina','family'],['sąsiedzi','neighbours'],['pies','dog'],['kot','cat']],[0])}
+  <p class="tip"><b>Mam jednego brata, jedną siostrę, jedno dziecko.</b> Men: dwóch / trzech / czterech braci, synów. Women: dwie / trzy / cztery siostry, córki. Children: dwoje / troje / czworo dzieci. <b>Moja babcia nie żyje</b> = has died.</p>
+ </details>
+ <details><summary>Mój, twój, nasz · jego, jej, ich</summary>
+  ${t(['','m','f','n','men'],[['ja','mój','moja','moje','moi'],['ty','twój','twoja','twoje','twoi'],['my','nasz','nasza','nasze','nasi'],['wy','wasz','wasza','wasze','wasi'],['on · ona · oni','jego · jej · ich','','','']],[0,1,2,3,4])}
+  <p class="tip"><b>jego, jej, ich</b> never change: jego żona, jej mąż, ich dzieci.</p>
+ </details>
+ <details><summary>Liczby 20–199 · Ile masz lat?</summary>
+  ${t(['',''],[[20,'dwadzieścia'],...TENS4].map(([n,w])=>[String(n),w]),[1])}
+  ${t(['ile?','lat?'],[['1','rok'],['2, 3, 4 · 22–24 · 32–34 …','lata'],['5–21 · 25–31 · 35–41 …','lat']],[1])}
+  <p class="tip"><b>Ile masz lat? Mam dwadzieścia cztery lata. Mam siedemdziesiąt pięć lat.</b> Only the last digit counts: 2, 3, 4 → lata (not 12–14). @ małpa · . kropka · / ukośnik · - myślnik · _ podkreślenie.</p>
+ </details>
+ <details><summary>Biernik · Kogo? Co?</summary>
+  ${t(['Kto? Co?','Kogo? Co?','how'],[['siostra','siostrę','-a → -ę'],['kolega','kolegę','a man in -a: -ę'],['brat','brata','a man: -a'],['pies','psa','an animal: -a'],['komputer','komputer','a thing: no change'],['dziecko','dziecko','neuter: no change'],
+   ['sympatyczny brat','sympatycznego brata','-ego'],['polska literatura','polską literaturę','-ą'],['mój mąż','mojego męża','-ego'],['moja żona','moją żonę','-ą'],['ten poeta','tego poetę','-ego'],['ta książka','tę książkę','tę']],[0,1])}
+  ${t(['','after a verb','after na'],[['ja','mnie','na mnie'],['ty','cię','na ciebie'],['on','go','na niego'],['ona','ją','na nią'],['my','nas','na nas'],['wy','was','na was'],['oni','ich','na nich'],['one','je','']],[0,1,2])}
+  <p class="tip"><b>Kocham cię. Znam go. Czekam na niego.</b> czekać na + accusative. Long form at the start: Jego lubię, ale ciebie nie.</p>
+ </details>
+ <details><summary>Czasowniki · kochać, czekać</summary>
+  ${t(['','kochać','czekać'],PERS_LBL.map((p,i)=>[p,VERBS.kochać.f[i],VERBS.czekać.f[i]]),[1,2])}
+  ${t(['po polsku','meaning'],FR4.map(([pl,en])=>[pl,en]),[0])}
+ </details>`}
 /* the cheat sheet for lesson 3, first while it is the lesson you are learning for */
 function sheet3(t){const ins=n=>form(n,'ins'),Z=[['nauczyciel','nauczycielka','teacher'],['aktor','aktorka','actor · actress'],['kelner','kelnerka','waiter · waitress'],['lekarz','lekarka','doctor'],
   ['dziennikarz','dziennikarka','journalist'],['urzędnik','urzędniczka','office clerk'],['poeta','poetka','poet'],['student','studentka','student'],['dentysta','dentystka','dentist'],['artysta','artystka','artist'],['emeryt','emerytka','pensioner']];

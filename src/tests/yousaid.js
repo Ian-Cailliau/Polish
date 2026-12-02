@@ -34,6 +34,10 @@ const CASES=[
  [{...Q('This is a student (a man).',null,'To jest student.'),en:'This is a student (a man).'},'To jest studentka','','meaning','This is a student [a woman].'],
  [Q('I know English.',null,'Znam angielski.'),'Znam po angielsku','','meaning','I know in English.'],
  ['tj3:to','Kraków to polskim miastem','Kraków to','form','Same meaning, only the ending.'],
+ // lesson 4
+ [Q('I have a brother.',null,'Mam brata.'),'Mam brat','','form','Same meaning, only the ending.'],
+ [Q('This is his wife.',null,'To jest jego żona.'),'To jest jej żona','','meaning','This is her wife.'],
+ [{...Q('I have a sister.',null,'Mam siostrę.'),en:'I have a sister.'},'Mam brata','','meaning','I have a brother.'],
 ];
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||'/opt/pw-browsers/chromium'});const p=await b.newPage();
  const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto('http://127.0.0.1:'+PORT+'/');await p.waitForTimeout(400);

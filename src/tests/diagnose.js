@@ -54,7 +54,12 @@ const TERMS=[
  ['nj:','Już nie pracuję','Jeszcze','już / jeszcze','Już nie = no longer.*not yet'],
  ['v:mówić:0','mówie','','accents','ę, not e'],
  ['v:uczyć się:1','uczę się','','verb person','ja-form uczę'],
- ['vs3:13','Studiujecie w Polsce.','','verb person','wy-form.*my-form']
+ ['vs3:13','Studiujecie w Polsce.','','verb person','wy-form.*my-form'],
+ /* lesson 4 */
+ ['rodz:0','Mam jeden brat.','','number word|case','jednego'],
+ ['accp:na','Czekam na on.','niego','^case$','czekać na.*accusative'],
+ ['v:kochać:0','kochasz','','verb person','ty-form kochasz'],
+ ['s4:12','Nasz syn ma osiem lata.','osiem lat','^case$','after osiem the years are lat']
 ];
 /* 2. one or more wrong answers for every grammatical feature, on made-up questions */
 const SYN=[
@@ -146,6 +151,36 @@ const SYN=[
  [S('They are ambitious students.','One są ambitnymi studentkami.'),'One są ambitnymi studentami','man / woman','word for a man'],
  [S('They are tall men.','Oni są wysokimi mężczyznami.'),'Oni są wysokie mężczyznami','^case$','agrees with mężczyznami, which is in the instrumental'],
  [S('Piotrek and Magda are nice children.','Piotrek i Magda są sympatycznymi dziećmi.'),'Piotrek i Magda są sympatycznymi dzieckami','stem change','irregular'],
+ // lesson 4: the accusative (Mam brata, Mam siostrę), adjectives and mój / ten with it, pronouns, czekać na, Kogo?, lat / lata
+ [S('I have a brother.','Mam brata.'),'Mam brat','^case$','brat is the nominative.*mieć.*accusative.*masculine and a person, so it takes -a.*brat → brata'],
+ [S('I have a dog.','Mam psa.'),'Mam pies','^case$','pies is masculine and an animal, so it takes -a.*pies → psa'],
+ [S('I have a sister.','Mam siostrę.'),'Mam siostra','^case$','Nouns in -a take -ę: siostra → siostrę'],
+ [S('I have a friend.','Mam kolegę.'),'Mam kolega','^case$','kolega is a man, but it ends in -a, so it takes -ę'],
+ [S('I have a computer.','Mam komputer.'),'Mam komputera','^case$','komputera is the genitive.*a thing, so the accusative is the dictionary form'],
+ [S('I have a father.','Mam ojca.'),'Mam ojcieca','stem change','the ie drops out'],
+ [S('I have a nice brother.','Mam sympatycznego brata.'),'Mam sympatyczny brata','^case$','agrees with brata, which is in the accusative.*-ego'],
+ [S('I have an intelligent dog.','Mam inteligentnego psa.'),'Mam inteligentny psa','^case$','inteligentnego.*-ego'],
+ [S('I love my family.','Kocham moją rodzinę.'),'Kocham moja rodzinę','^case$','moja is the nominative.*agrees with rodzinę, which is in the accusative'],
+ [S('I know this book.','Znam tę książkę.'),'Znam ta książkę','^case$','tę for feminine'],
+ [S('I have a sister.','Mam siostrę.'),'Mam brata','man / woman','word for a man \\(brat\\); here it is a woman: siostra → siostrę'],
+ [S('This is my sister.','To jest moja siostra.'),'To jest mój siostra','^gender$','mój is masculine; it agrees with siostra, which is feminine'],
+ [S('I love you.','Kocham cię.'),'Kocham ty','^case$','ty .* is the nominative.*accusative.*The accusative of ty is cię'],
+ [S('I know him.','Znam go.'),'Znam on','^case$','The accusative of on is go'],
+ [S('I know him.','Znam go.'),'Znam jego','pronoun form','short form'],
+ [S('I am waiting for you.','Czekam na ciebie.'),'Czekam na ty','^case$','czekać na.*accusative'],
+ [S('I am waiting for him.','Czekam na niego.'),'Czekam na go','^phrase$','n- form: na niego'],
+ [S('Who do you like?','Kogo lubisz?'),'Kto lubisz?','^case$','takes the accusative.*Kogo\\? for a person'],
+ [S('What kind of dog do you have?','Jakiego psa masz?'),'Jaki psa masz?','^case$','agrees with psa.*-ego'],
+ [S('I am 24.','Mam dwadzieścia cztery lata.','Mam 24 lata.'),'Mam dwadzieścia cztery lat','^case$','after dwadzieścia cztery the years are lata'],
+ [S('I am 21.','Mam dwadzieścia jeden lat.','Mam 21 lat.'),'Mam dwadzieścia jeden lata','^case$','after dwadzieścia jeden the years are lat'],
+ [S('I am 21.','Mam dwadzieścia jeden lat.','Mam 21 lat.'),'Mam 21 lata','^case$','after 21 the years are lat'],
+ [S('She is 14.','Ona ma czternaście lat.'),'Ona ma czternaście lata','^case$','not 12–14'],
+ [S('This child is two.','To dziecko ma dwa lata.'),'To dziecko ma dwa rok','^number$','rok is singular; after dwa the years are lata'],
+ [S('I am 24.','Mam dwadzieścia cztery lata.','Mam 24 lata.'),'Jestem 24','^phrase$','age goes with mieć'],
+ [S('I am 24.','Mam dwadzieścia cztery lata.'),'Jestem dwadzieścia cztery lata','być / mieć','Mam 30 lat'],
+ [S('I have two brothers.','Mam dwóch braci.'),'Mam dwa brata','number word','men are counted with dwóch'],
+ [S('I have three children.','Mam troje dzieci.'),'Mam trzy dzieci','number word','dwoje, troje, czworo'],
+ [S('What is your e-mail address?','Jaki masz adres e-mailowy?'),'Jaki masz adres e-mailowa?','^gender$','e-mailowa is feminine; it agrees with adres'],
 
 ];
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||'/opt/pw-browsers/chromium'});const p=await b.newPage();

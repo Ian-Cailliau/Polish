@@ -32,9 +32,10 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
   {const m=mergeS({_z:5,_goal:g3},{_z:9,_goal:g2});F(m._goal.les===2,'after a reset the newer copy wins whole, its _goal too')}
   /* 3. each term's lesson */
   const L=id=>lesOf(ITEMS.find(i=>i.id===id));
-  F(L('qa:imie:en')===1&&L('v:czytać:0')===1&&L('rz:stół')===2&&L('v:rozumieć:0')===2&&L('nar:Polak')===3&&L('ins:mk')===3&&L('v:mówić:0')===3&&L('vs3:0')===3,'lesOf: lessons 0–1 (and Bonus) = 1, lesson 2 = 2, lesson 3 = 3');
+  F(L('qa:imie:en')===1&&L('v:czytać:0')===1&&L('rz:stół')===2&&L('v:rozumieć:0')===2&&L('nar:Polak')===3&&L('ins:mk')===3&&L('v:mówić:0')===3&&L('vs3:0')===3&&L('rod:brat')===4&&L('acc:m1')===4&&L('v:kochać:0')===4&&L('s4:0')===4,'lesOf: lessons 0–1 (and Bonus) = 1, lesson 2 = 2, lesson 3 = 3, lesson 4 = 4');
   F(ITEMS.every(it=>it.stage>=0),'every term has a stage');
   F(ORDER.findIndex(it=>lesOf(it)===3)<ORDER.findIndex(it=>STAGES[it.stage].bonus),'learning order: lesson 3 before Bonus');
+  F(ORDER.findIndex(it=>lesOf(it)===4)>ORDER.map(it=>lesOf(it)).lastIndexOf(3)&&ORDER.map(it=>lesOf(it)).lastIndexOf(4)<ORDER.findIndex(it=>STAGES[it.stage].bonus),'learning order: lesson 4 after lesson 3, before Bonus');
   /* 4. rounds, counts and the test keep to the target */
   const keep=JSON.stringify(S);const n3=ITEMS.filter(it=>lesOf(it)===3&&!hidden(it)).length;
   S._goal={les:2,set:Date.now()};let v=vis();
@@ -44,6 +45,9 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
   S._goal={les:3,set:Date.now()};const v3=vis();
   F(v3.length-v.length===n3,`target lesson 3: vis() adds the ${n3} lesson 3 terms`);
   refreshExam();F(EXAM.les===3&&!isNaN(EXAM.at),'target lesson 3: EXAM follows');
+  F(v3.every(it=>lesOf(it)<=3),`target lesson 3: vis() has no lesson 4 term`);
+  {const n4=ITEMS.filter(it=>lesOf(it)===4&&!hidden(it)).length;S._goal={les:4,set:Date.now()};const v4=vis();
+   F(n4>0&&v4.length-v3.length===n4,`target lesson 4: vis() adds the ${n4} lesson 4 terms`);S._goal={les:3,set:Date.now()}}
   try{localStorage.setItem('pl-focus','cur')}catch(e){}
   F(vis().length>0&&vis().every(it=>lesOf(it)===3),'focus “only the target lesson”: only lesson 3 terms');
   try{localStorage.setItem('pl-focus','2')}catch(e){}
@@ -61,7 +65,14 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
  await p.click('.focus2 button[data-f="cur"]');const stored=await p.evaluate(()=>localStorage.getItem('pl-focus'));eb=await p.textContent('.hd2 .eyebrow');
  ok=F(stored==='cur'&&/Lekcja 3/.test(eb),`the focus button stores 'cur' (${stored}) and the eyebrow says “${eb.trim()}”`)&&ok;
  await p.evaluate(()=>{localStorage.removeItem('pl-focus');sheet()});const h1=await p.textContent('h1'),l3=await p.evaluate(()=>[...document.querySelectorAll('summary')].some(s=>/Lekcja 3/.test(s.textContent)));
- ok=F(/0–3/.test(h1)&&l3,`Ściąga: “${h1.trim()}”, with the lesson 3 sections`)&&ok;
+ const l4=await p.evaluate(()=>[...document.querySelectorAll('summary')].some(s=>/Lekcja 4/.test(s.textContent)));
+ ok=F(/0–3/.test(h1)&&l3&&!l4,`Ściąga: “${h1.trim()}”, with the lesson 3 sections and no lesson 4`)&&ok;
+ await p.evaluate(()=>{S._goal={les:4,set:Date.now()};saveLocal();home()});eb=await p.textContent('.hd2 .eyebrow');fc=await p.textContent('.focus2');
+ ok=F(/0–4/.test(eb)&&/Tylko lekcja 4/.test(fc),`home, target lesson 4: “${eb.trim()}” · “${fc.trim()}”`)&&ok;
+ await p.evaluate(()=>sheet());const h4=await p.textContent('h1'),s4=await p.evaluate(()=>[...document.querySelectorAll('summary')].map(s=>s.textContent).join(' | '));
+ ok=F(/0–4/.test(h4)&&/Lekcja 4/.test(s4)&&/Lekcja 3/.test(s4),`Ściąga for target lesson 4: “${h4.trim()}”, lessons 4 and 3`)&&ok;
+ await p.evaluate(()=>rulesView());const r4=await p.evaluate(()=>[...document.querySelectorAll('.rsec')].map(x=>x.textContent).join(' | '));
+ ok=F(/4/.test(r4),`Reguły for target lesson 4: ${r4}`)&&ok;
  await p.evaluate(()=>{S._goal={les:2,set:Date.now()};saveLocal();sheet()});const h2=await p.textContent('h1'),l3b=await p.evaluate(()=>[...document.querySelectorAll('summary')].some(s=>/Lekcja 3/.test(s.textContent)));
  ok=F(/0–2/.test(h2)&&!l3b,`Ściąga for target lesson 2: “${h2.trim()}”, no lesson 3`)&&ok;
  await p.evaluate(()=>rulesView());const rs=await p.evaluate(()=>[...document.querySelectorAll('.rsec')].map(x=>x.textContent).join(' | '));
