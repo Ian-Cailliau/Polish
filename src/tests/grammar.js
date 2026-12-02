@@ -44,10 +44,19 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
   /* every Polish word on a teaching screen gets a gloss */
   const noGloss=new Set();
   [...QA.flatMap(q=>[q.inf,q.form,q.third,q.ans,q.ans3]),...SENT.map(x=>x[0].replace('___',x[1])),...COUNTRIES.map(c=>c[2]),...CITIES.map(c=>c[2]),...CLASS.map(c=>c[0]),...WORDS.map(w=>w[0]),...NUMS,
-   /* lesson 2 */...THINGS.map(t=>t[0]),...PEOPLE2.map(t=>t[0]),...FEM.flat(),...NAT.map(t=>t[0]),...OPIS.map(t=>t[0]),...PHR.map(t=>t[0]),...NUMS2.map(t=>t[1]),...Object.values(ZG).flat().map(([a,n])=>agree(a,gOf(n))+' '+n)]
+   /* lesson 2 */...THINGS.map(t=>t[0]),...PEOPLE2.map(t=>t[0]),...FEM.flat(),...NAT.map(t=>t[0]),...OPIS.map(t=>t[0]),...PHR.map(t=>t[0]),...NUMS2.map(t=>t[1]),...Object.values(ZG).flat().map(([a,n])=>agree(a,gOf(n))+' '+n),
+   /* lesson 3 */...NAR.map(t=>t[0]),...ZAW.map(t=>t[0]),...LANG.map(l=>'po '+l[1]),...CZ3.map(t=>t[0]),...FR3.map(t=>t[0].replace('pan / pani','pani')),...SENT3.map(t=>t[0].replace('{M}','w Krakowie')),
+   ...TJ3A.map(t=>t[0]),...NJ.map(t=>t[0]),...TJ3.flatMap(([x,a,n])=>[`${x} to ${agree(a,gN(n))} ${n}.`,`${x} jest ${agree(a,gN(n),'ins')} ${form(n,'ins')}.`]),
+   ...Object.values(INS).flat().map(n=>`Jestem ${form(n,'ins')}.`),...Object.values(CECH).flat().map(([a,n],k)=>`${agree(a,LEMMA.get(n).g==='f'?'f':'m','ins')} ${form(n,'ins')}`),
+   ...INT_N.map(([n])=>`Interesuję się ${form(n,'ins')}.`),...Object.values(INSP).flat().map(([n])=>form(n,'ins','pl'))]
    .forEach(t=>{const d=document.createElement('div');d.innerHTML=gl(t);const n=tokens(t).length,g=d.querySelectorAll('.gw').length;if(g<n)tokens(t).forEach(z=>{if(!GLW(z.w)&&!/^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(z.raw))noGloss.add(z.w+' («'+t+'»)')})});
+  /* lesson 3 teaching cards and the cheat sheet: every word that gl() wrapped sits next to Polish words that must have a gloss too */
+  const cards=['cf:ins','cf:tj3','cf:cech','cf:insp','cf:int','cf:jez','cf:nj','jez','like:zaw',...VERBS3.flatMap(v=>[`verb:${v}:sg`,`verb:${v}:pl`])].map(n=>blockDef(n).html);
+  {const d=document.createElement('div');d.innerHTML=cards.join('')+sheet3((h,rows,pc)=>rows.map(r=>r.map((c,i)=>pc.includes(i)?`<span>${gl(c)}</span>`:'').join('')).join(''));
+   d.querySelectorAll('*').forEach(el=>{if(![...el.children].some(c=>c.classList.contains('gw')))return;const c=el.cloneNode(true);[...c.children].forEach(x=>{if(!x.classList.contains('gw'))x.remove()});
+    tokens(c.textContent).forEach(z=>{if(!GLW(z.w)&&!/^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(z.raw))noGloss.add(z.w+' (lesson 3 card: «'+c.textContent.trim().slice(0,50)+'»)')})})}
   noGloss.forEach(w=>fail.push('no gloss: '+w));
-  info.push(`${LEX.length} words · ${FORMS.size} distinct forms · ${LEX.filter(e=>e.L===1).length} in lessons 0–2 · ${Object.values(RULES).filter(r=>r.t).length} rules (${Object.values(RULES).filter(r=>r.t&&r.L===1).length} for lessons 0–2)`);
+  info.push(`${LEX.length} words · ${FORMS.size} distinct forms · ${LEX.filter(e=>e.L===1).length} in the app (${LEX.filter(e=>e.les===3).length} from lesson 3) · ${Object.values(RULES).filter(r=>r.t).length} rules (${Object.values(RULES).filter(r=>r.t&&r.L===1).length} in the app)`);
   return {fail,info}});
  R.info.forEach(m=>console.log(m));R.fail.forEach(m=>console.log('✗ '+m));
  console.log(R.fail.length?`✗ ${R.fail.length} problems`:'✓ word list and rules consistent; every word of every term is in the word list and has a gloss');

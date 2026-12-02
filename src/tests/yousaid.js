@@ -28,6 +28,12 @@ const CASES=[
  ['qa:imie:form','Jak masz pan na imię','pan ','form','Same meaning, only the form.'],
  ['oni:0','Oni','','meaning','They [incl. a man] are from Poland.'],
  ['city:Gandawa','Mieszkam Gandawie','Mieszkam','meaning','I live Ghent.'],
+ // lesson 3
+ [Q('She is a Pole.',null,'Ona jest Polką.'),'Ona jest Polakiem','','meaning','She is a Pole [a man].'],
+ [Q('He is a Pole.',null,'On jest Polakiem.'),'On jest Polak','','form','Same meaning, only the ending.'],
+ [{...Q('This is a student (a man).',null,'To jest student.'),en:'This is a student (a man).'},'To jest studentka','','meaning','This is a student [a woman].'],
+ [Q('I know English.',null,'Znam angielski.'),'Znam po angielsku','','meaning','I know in English.'],
+ ['tj3:to','Kraków to polskim miastem','Kraków to','form','Same meaning, only the ending.'],
 ];
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||'/opt/pw-browsers/chromium'});const p=await b.newPage();
  const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto('http://127.0.0.1:'+PORT+'/');await p.waitForTimeout(400);

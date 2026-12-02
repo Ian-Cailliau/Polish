@@ -40,7 +40,21 @@ const TERMS=[
  ['op:ona','Ona jest wysoki i ładna.','wysoka i ładna','^gender$','wysoki is masculine; here it has to be feminine: wysoka'],
  ['tj:pl','To jest okulary.','okulary','verb number','jest.*są'],
  ['vs:20','Czy rozumiem po polsku?','','verb person','ja-form rozumiem.*ty-form'],
- ['n:15','pietnascie','','accents','piętnaście']
+ ['n:15','pietnascie','','accents','piętnaście'],
+ /* lesson 3 */
+ ['tj3:to','Kraków to polskim miastem','Kraków to','^case$','miastem is the instrumental; with to the noun stays in the nominative'],
+ ['tj3:jest','Kraków jest polskie miasto','Kraków jest','^case$','miasto is the nominative.*after jest a noun that says who someone is goes into the instrumental'],
+ ['tj3:adj','Pan Kowalski jest sympatycznym','Kowalski','^case$','an adjective on its own after jest stays in the nominative'],
+ ['cech:m','On jest dobry nauczycielem','dobrym nauczycielem','^case$','dobry is the nominative.*agrees with nauczycielem, which is in the instrumental'],
+ ['cech:ma','On jest wysoką mężczyzną','wysokim mężczyzną','^gender$','wysoką is feminine; it agrees with mężczyzną, which is masculine'],
+ ['insp:m','Oni są Francuzi','Francuzami','^case$','Francuzi is the nominative plural.*instrumental'],
+ ['insp:m','Oni są Francuzem','Francuzami','number','Francuzem is singular; here it is more than one'],
+ ['fr3:0','Kto jesteś?','','^case$','Kto is the nominative.*instrumental'],
+ ['fr3:4','Co się interesujesz?','','^case$','Co is the nominative.*interesować się takes the instrumental'],
+ ['nj:','Już nie pracuję','Jeszcze','już / jeszcze','Już nie = no longer.*not yet'],
+ ['v:mówić:0','mówie','','accents','ę, not e'],
+ ['v:uczyć się:1','uczę się','','verb person','ja-form uczę'],
+ ['vs3:13','Studiujecie w Polsce.','','verb person','wy-form.*my-form']
 ];
 /* 2. one or more wrong answers for every grammatical feature, on made-up questions */
 const SYN=[
@@ -115,6 +129,23 @@ const SYN=[
  [S('x','Dziękuję.'),'Dźękuję','ci / ć','before a vowel'],
  [S('x','Mam pytanie!'),'Mam qqqq','different word','not a word from the course'],
  [S('x','Mieszkam w Gandawie.'),'Mieszkam w Brukseli','different word','means'],
+ // lesson 3: być + instrumental, to + nominative, adjectives on their own, interesować się, languages, man / woman
+ [S('He is a Pole.','On jest Polakiem.'),'On jest Polak','^case$','Polak is the nominative.*after jest a noun that says who someone is goes into the instrumental'],
+ [S('She is a Pole.','Ona jest Polką.'),'Ona jest Polka','^case$','Polka is the nominative.*instrumental'],
+ [S('She is a Pole.','Ona jest Polką.'),'Ona jest Polakiem','man / woman','Polakiem is the word for a man \\(Polak\\); here it is a woman: Polka → Polką'],
+ [S('This is a Pole.','To jest Polak.'),'To jest Polakiem','^case$','with to the noun stays in the nominative'],
+ [S('He is a German.','On jest Niemcem.'),'On jest Niemiecem','stem change','the e drops out'],
+ [S('He is a driver.','On jest kierowcą.'),'On jest kierowcem','ending','instrumental'],
+ [S('I am unemployed.','Jestem bezrobotny.'),'Jestem bezrobotnym','^case$','bezrobotnym is the instrumental; an adjective on its own'],
+ [S('I am interested in sport.','Interesuję się sportem.'),'Interesuję się sport','^case$','sport is the nominative.*interested in.*instrumental'],
+ [S('She is interested in Polish history.','Ona interesuje się polską historią.'),'Ona interesuje się polska historia','^case$','historia is the nominative.*instrumental'],
+ [S('I am learning Polish.','Uczę się polskiego.'),'Uczę się polski','^case$','polski is the nominative.*genitive'],
+ [S('I speak English.','Mówię po angielsku.'),'Mówię angielski','^phrase$','po \\+ the -sku form'],
+ [S('I speak English.','Mówię po angielsku.'),'Mówię po angielski','^phrase$','After po the language takes the -sku form'],
+ [S('I know English.','Znam angielski.'),'Znam po angielsku','^phrase$','language itself'],
+ [S('They are ambitious students.','One są ambitnymi studentkami.'),'One są ambitnymi studentami','man / woman','word for a man'],
+ [S('They are tall men.','Oni są wysokimi mężczyznami.'),'Oni są wysokie mężczyznami','^case$','agrees with mężczyznami, which is in the instrumental'],
+ [S('Piotrek and Magda are nice children.','Piotrek i Magda są sympatycznymi dziećmi.'),'Piotrek i Magda są sympatycznymi dzieckami','stem change','irregular'],
 
 ];
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||'/opt/pw-browsers/chromium'});const p=await b.newPage();
@@ -123,7 +154,7 @@ const SYN=[
   const check=(label,q,given,key,txt)=>{let ns;try{ns=plain(diagnose(given,q))}catch(e){out.push({label,given,ok:false,notes:['CRASH '+e.message]});return}
    const ok=ns.some(([k,t])=>new RegExp(key,'i').test(k)&&new RegExp(txt,'i').test(t));out.push({label,given,exp:(q.accept||[q.answer])[0],ok,notes:ns.map(([k,t])=>'['+k+'] '+t)})};
   TERMS.forEach(([id,given,need,key,txt])=>{const it=ITEMS.find(x=>x.id===id);if(!it){out.push({label:id,given,ok:false,notes:['TERM MISSING']});return}
-   let q;for(let k=0;k<60;k++){q=it.make('write');if(!need||String((q.accept||[q.answer])[0]).includes(need))break}check(id,q,given,key,txt)});
+   let q;for(let k=0;k<200;k++){q=it.make('write');if(!need||String((q.accept||[q.answer])[0]).includes(need))break}check(id,q,given,key,txt)});
   SYN.forEach(([q,given,key,txt])=>check('—',q,given,key,txt));
   /* 3. sweep: every term, typical slips made automatically; nothing may crash, and each slip must be named */
   const sweep={n:0,crash:[],miss:[]};const seen=new Set();
@@ -132,7 +163,7 @@ const SYN=[
    const tries=[];
    if(strip(a)!==a)tries.push([strip(a),'accents|stem change|ó / u|.']);
    A.slice(ctx.off,ctx.off+T.length).forEach((x,k)=>{const an=x.an;if(!an||!an.e)return;const raw=T[k].raw;
-    if((an.pos==='noun'||an.pos==='name')&&an.case!=='nom'&&x.rule&&!an.e.indecl&&lo(an.e.lemma)!==lo(raw)){const nomf=an.e.g==='pl'?an.e.pl[0]:an.e.sg[0];if(lo(nomf)!==lo(raw))tries.push([a.replace(raw,nomf),'case']);}
+    if((an.pos==='noun'||an.pos==='name')&&an.case!=='nom'&&x.rule&&!an.e.indecl&&lo(an.e.lemma)!==lo(raw)){const nomf=an.e.g==='pl'||an.num==='pl'?an.e.pl[0]:an.e.sg[0];if(lo(nomf)!==lo(raw))tries.push([a.replace(raw,nomf),'case']);}
     if(an.pos==='verb'&&an.vf==='fin'){const f=an.e.f[(pi(an)+1)%6];if(lo(f)!==lo(raw)&&!q.accept.some(z=>norm(z)===norm(a.replace(raw,f))))tries.push([a.replace(raw,f),'verb']);}});
    tries.forEach(([given,key])=>{sweep.n++;let ns;try{ns=plain(diagnose(given,q))}catch(e){sweep.crash.push(`${it.id} ${given}: ${e.message}`);return}
     if(!ns.some(([k])=>new RegExp(key,'i').test(k)))sweep.miss.push(`${it.id} “${given}” → ${a}: ${ns.map(n=>'['+n[0]+'] '+n[1]).join(' ')||'(nothing)'}`)})}});
