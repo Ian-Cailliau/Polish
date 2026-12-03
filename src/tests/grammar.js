@@ -62,6 +62,10 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    ...CHCE5V.map(([v])=>'Chcę '+v),...MOC5V.map(([v])=>'Czy możesz '+v),
    /*L05:gltexts:end*/
    /*L06:gltexts*/
+   /* lesson 6 */...JEDZ6.map(t=>t[0]),...OWOC6.map(t=>t[0]),...WARZ6.map(t=>t[0]),...KUCH6.map(t=>t[0]),...POS6.map(t=>t[0]),...REST6.map(t=>t[0]),...PRZ6.map(t=>t[0]),...CECH6.map(t=>t[0]),
+   ...FR6.map(t=>t[0]),...SENT6.map(t=>t[0]),...BEZ6.map(t=>t[0]),...HUND6.map(t=>t[1]),...[119,220,340,456,702,999,1067,1200].map(numWord6),
+   ...Object.values(PL6).flat().map(([n])=>`świeże ${form(n,'nom','pl')}`),...Object.values(ACC6).flat().map(([ph])=>'Proszę '+accPh6(ph)),...JEM6.map(([f])=>'Na obiad jem '+accPh6(f)),...PIJE6.map(([f])=>'Do kolacji piję '+accPh6(f)),
+   ...Object.values(Z6).flat().map(([a,b])=>`Proszę ${accPh6(a)} z ${insN6(b)}.`),...[1,2,5,12,22,25,99].map(n=>price6(n,n)[0]),...ILE6.map(([n])=>'Ile kosztuje '+n+'?'),...ILE6P.map(([n])=>'Ile kosztują '+n+'?'),
    /*L06:gltexts:end*/
    /*L07:gltexts*/
    /*L07:gltexts:end*/
@@ -100,6 +104,7 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    /* lesson 5 */'cf:lub5','cf:jc5','cf:mod5','cf:konj5','like:hob5','like:nauk5',...VERBS5.flatMap(v=>[`vb5:${v}:sg`,`vb5:${v}:pl`]),
    /*L05:glcards:end*/
    /*L06:glcards*/
+   /* lesson 6 */'cf:pl6','cf:na6','cf:z6','n6:hund','cf:n6','cf:cena6',...VERBS6.flatMap(v=>[`vb5:${v}:sg`,`vb5:${v}:pl`]),
    /*L06:glcards:end*/
    /*L07:glcards*/
    /*L07:glcards:end*/
@@ -135,6 +140,7 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    +sheet5(T)
    /*L05:glsheets:end*/
    /*L06:glsheets*/
+   +sheet6(T)
    /*L06:glsheets:end*/
    /*L07:glsheets*/
    /*L07:glsheets:end*/

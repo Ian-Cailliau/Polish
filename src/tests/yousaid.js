@@ -45,6 +45,9 @@ const CASES=[
  [{...Q('I rarely go to the cinema.',null,'Rzadko chodzę do kina.'),en:'I rarely go to the cinema.'},'Często chodzę do kina','','meaning','I often go to the cinema.'],
  /*L05:ysaid:end*/
  /*L06:ysaid*/
+ // lesson 6
+ [Q('Coffee with milk, please.',null,'Proszę kawę z mlekiem.'),'Proszę kawa z mlekiem','','form','Same meaning, only the ending.'],
+ [{...Q('Tea with lemon, please.',null,'Proszę herbatę z cytryną.'),en:'Tea with lemon, please.'},'Proszę herbatę bez cytryny','','meaning','Tea without lemon, please.'],
  /*L06:ysaid:end*/
  /*L07:ysaid*/
  /*L07:ysaid:end*/

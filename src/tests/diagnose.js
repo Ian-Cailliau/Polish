@@ -73,6 +73,11 @@ const TERMS=[
  ['s5:4','Oni gra w tenisa','','verb number','oni / one-form'],
  /*L05:dterms:end*/
  /*L06:dterms*/
+ /* lesson 6 */
+ ['na6:pije','Do obiad piję kawę','obiadu','^case$','with a meal: do \\+ the genitive'],
+ ['z6:f','Proszę herbatę z cytryna','cytryną','^case$','after z meaning “with” you need the instrumental'],
+ ['v:płacić:0','płacie','','.','płacę'],
+ ['s6:9','Ja nie jem mięso','','^case$','after nie, the object goes into the genitive'],
  /*L06:dterms:end*/
  /*L07:dterms*/
  /*L07:dterms:end*/
@@ -240,6 +245,19 @@ const SYN=[
  [S('I meet up with friends.','Spotykam się z kolegami.'),'Spotykam się z koledzy','^case$','after z meaning “with” you need the instrumental'],
  /*L05:dsyn:end*/
  /*L06:dsyn*/
+ // lesson 6: Proszę + accusative, na śniadanie / do obiadu, z + instrumental, the plural, prices, płacić kartą
+ [S('A tomato soup, please.','Proszę zupę pomidorową.'),'Proszę zupa pomidorowa','^case$','object of proszę goes into the accusative'],
+ [S('Chicken with potatoes, please.','Proszę kurczaka z ziemniakami.'),'Proszę kurczak z ziemniakami','^case$','kurczak is masculine and an animal'],
+ [S('Coffee with milk, please.','Proszę kawę z mlekiem.'),'Proszę kawę z mleko','^case$','after z meaning “with” you need the instrumental'],
+ [S('Tea with lemon, please.','Proszę herbatę z cytryną.'),'Proszę herbatę z cytrynę','^case$','after z meaning “with” you need the instrumental'],
+ [S('For breakfast I eat bread.','Na śniadanie jem chleb.'),'Na śniadania jem chleb','^case$','for a meal: na \\+ the accusative'],
+ [S('With supper I drink tea.','Do kolacji piję herbatę.'),'Do kolacja piję herbatę','^case$','with a meal: do \\+ the genitive'],
+ [S('I drink tea without sugar.','Piję herbatę bez cukru.'),'Piję herbatę bez cukier','^case$','bez.*genitive'],
+ [S('The potatoes cost 2 zł.','Ziemniaki kosztują dwa złote.'),'Ziemniaki kosztują dwa złotych','^case$','numbers that end in 2, 3, 4'],
+ [S('The ham costs 25 zł.','Szynka kosztuje dwadzieścia pięć złotych.'),'Szynka kosztuje dwadzieścia pięć złote','^case$','every number that ends in 0, 1 or 5–9'],
+ [S('We pay by card.','Płacimy kartą.'),'Płacimy kartę','^case$','płacić'],
+ [S('I am thirsty.','Chce mi się pić.'),'Chcę mi się pić','^phrase$','on-form chce'],
+ [S('fresh tomatoes','świeże pomidory'),'świeży pomidory','^(case|number|gender)','agrees with pomidory'],
  /*L06:dsyn:end*/
  /*L07:dsyn*/
  /*L07:dsyn:end*/

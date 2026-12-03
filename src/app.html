@@ -1121,6 +1121,18 @@ lxAdd('jabłko',{L:1,les:6,pg:50});
 lxAdd('obiad',{L:1,les:6,pg:52});
 lxAdd('pić',{L:1,les:6,pg:52,past:'pił piła pili',pfv:'wypić'});
 lxAdd('bez',{L:1,les:6,pg:52});
+/* lesson 6 build: Proszę kawę (proszę + the accusative when ordering), cues for the verbs, banan */
+lxAdd('prosić',{gov:'acc'});
+lxAdd('płacić',{s3:'pays'});lxAdd('pić',{s3:'drinks'});
+lxAdd('banan',{note:'the accusative is banana (Jem banana), like a person or an animal; jem banan is also heard'});
+/* lesson 6 build: Proszę kawę (proszę + the accusative when ordering), cues for the verbs, banan */
+lxAdd('prosić',{gov:'acc'});
+lxAdd('płacić',{s3:'pays'});lxAdd('pić',{s3:'drinks'});
+lxAdd('banan',{note:'the accusative is banana (Jem banana), like a person or an animal; jem banan is also heard'});
+/* lesson 6 build: Proszę kawę (proszę + the accusative when ordering), cues for the verbs, banan */
+lxAdd('prosić',{gov:'acc'});
+lxAdd('płacić',{s3:'pays'});lxAdd('pić',{s3:'drinks'});
+lxAdd('banan',{note:'the accusative is banana (Jem banana), like a person or an animal; jem banan is also heard'});
 /*L06:lex:end*/
 /*L07:lex*/
 /* lesson 7 · Co dzisiaj robisz? (podręcznik p. 62–69, zeszyt ćwiczeń p. 40–47) */
@@ -1258,7 +1270,7 @@ N('ekspres','m3','express (train)','ekspres ekspresu ekspresowi ekspres eksprese
 ADJ('pośpieszny','fast (train)','pośpieszni',{les:8,note:'another spelling of pospieszny (the workbook writes pośpieszny)'});
 lxAdd('kuchnia',{L:1,les:8,pg:76,en:'kitchen · cuisine'});
 lxAdd('od',{L:1,les:5,pg:46}); /* od czasu do czasu (lesson 5); od + genitive with hours: lesson 8 */
-lxAdd('dla',{L:1,les:8,pg:70});
+lxAdd('dla',{L:1,les:6,pg:56}); /* Co dla pana? Reszta dla pana (lesson 6); dla + genitive: lesson 8 */
 lxAdd('o',{L:1,les:8,pg:70});
 lxAdd('kiedy',{L:1,les:8,pg:72});
 lxAdd('który',{L:1,les:8});
@@ -2390,6 +2402,13 @@ const RULES={
  hobby5:{t:'grać w / na · chodzić do / na · jeździć na',m:12,L:1,x:'Learn the hobby phrases whole. grać w + a game (accusative): grać w tenisa, w karty, w piłkę nożną. grać na + an instrument (locative): grać na gitarze. chodzić do + a place (genitive): do kina, do teatru, do kawiarni; chodzić na + an event (accusative): na dyskotekę, na koncert. jeździć na nartach, na rowerze. słuchać + genitive: słuchać muzyki. spotykać się z + instrumental: z kolegami.'},
  /*L05:rules:end*/
  /*L06:rules*/
+ /* lesson 6: Proszę rachunek */
+ pl6:{t:'the plural of things: -y, -i, -e, -a',m:5,L:1,x:'Masculine things and feminine nouns: hard stems take -y (chleb → chleby, kawa → kawy), after k and g -i (ogórek → ogórki, bułka → bułki), soft stems -e (owoc → owoce, pomarańcza → pomarańcze). Neuter nouns take -a (jajko → jajka, wino → wina). An adjective with them takes -e (-ie after k, g): świeże pomidory, polskie jabłka. Some foods are plural: frytki, lody, płatki, ziemniaki, pierogi.'},
+ posilki6:{t:'na śniadanie · do śniadania',m:12,L:1,x:'jeść na śniadanie / obiad / kolację / deser = to eat for breakfast … (na + accusative). pić do śniadania / obiadu / kolacji = to drink with a meal (do + genitive). Co jesz na śniadanie? Co pijesz do obiadu?'},
+ ceny6:{t:'złoty, złote, złotych · grosz, grosze, groszy',m:8,L:1,x:'The same rule as rok, lata, lat: 1 złoty, 2–4 złote, 5–21 złotych; from 22 on the last digit counts: …2, …3, …4 złote (22, 34 złote), every other ending złotych (25, 30 złotych); 12, 13, 14 złotych. The same for grosz: 1 grosz, 2–4 grosze, 5–21 groszy … Ile kosztuje …? (one thing) · Ile kosztują …? (several).'},
+ setki6:{t:'100–1000: sto, dwieście, trzysta … tysiąc',m:2,L:1,x:'100 sto, 200 dwieście, 300 trzysta, 400 czterysta (-sta), 500 pięćset, 600 sześćset, 700 siedemset, 800 osiemset, 900 dziewięćset (-set), 1000 tysiąc. The parts are separate words: sto dziewiętnaście, siedemset dwa, tysiąc dwieście.'},
+ mozna6:{t:'Czy mogę …? Czy można …? Nie wolno …',m:3,L:1,x:'Czy mogę + infinitive = May I …? (Mogę prosić sól?). Czy można tu + infinitive = Is it allowed here …? (Czy można tu palić?). Not allowed: nie wolno + infinitive (Tu nie wolno palić).'},
+ salata6:{t:'sałata ≠ sałatka · ciasto ≠ ciastko',m:1,L:1,pair:['sałata','sałatka','ciasto','ciastko'],x:'sałata = lettuce, sałatka = a salad (a dish). ciasto = a cake, ciastko = a biscuit or a small cake. The -ka / -ko word is the small one or the dish.'},
  /*L06:rules:end*/
  /*L07:rules*/
  /*L07:rules:end*/
@@ -2746,6 +2765,17 @@ function hobWhy5(a,A){const g=a&&a.gov;if(!g||g.k!=='prep'||!a.an)return null;co
 function modOf5(A,i){for(let k=i-1;k>=0&&k>=i-3;k--){const b=A[k];if((b.t.cl||0)!==(A[i].t.cl||0))return null;if(b.an&&b.an.pos==='verb'&&b.an.vf==='fin'&&/^(lubić|chcieć|móc)$/.test(b.an.e.lemma))return b.t.w}return null}
 /*L05:diagfn:end*/
 /*L06:diagfn*/
+/* lesson 6: z (with) + instrumental and bez (without) + genitive are lesson rules now (Kawa z mlekiem, Herbata bez cukru) */
+RULES.z_ins.L=1;RULES.bez_gen.L=1;
+/* meals (na śniadanie / do obiadu), paying (kartą, gotówką), prices (złote / złotych) */
+const MEAL6=/^(śniadanie|obiad|kolacja|deser)$/;
+function foodWhy6(a,A){const g=a&&a.gov,an=a&&a.an;if(!g||!an||!an.e)return null;const L=an.e.lemma;
+ if(g.k==='prep'&&MEAL6.test(L)&&g.e.lemma==='na')return 'for a meal: <b>na</b> + the <b>accusative</b>: na śniadanie, na obiad, na kolację, na deser';
+ if(g.k==='prep'&&MEAL6.test(L)&&g.e.lemma==='do')return 'with a meal: <b>do</b> + the <b>genitive</b>: do śniadania, do obiadu, do kolacji';
+ if(g.k==='num'&&/^(złoty|grosz)$/.test(L)){const n=g.n,d=n%10,t=n%100,w=L==='złoty'?['złoty','złote','złotych']:['grosz','grosze','groszy'];
+  return n===1?`1 = <b>${w[0]}</b>`:d>=2&&d<=4&&!(t>=12&&t<=14)?`after <b>${esc(g.w)}</b> it is <b>${w[1]}</b>: numbers that end in 2, 3, 4 (not 12–14) take ${w[1]}, like lata`:`after <b>${esc(g.w)}</b> it is <b>${w[2]}</b>: 5–21 and every number that ends in 0, 1 or 5–9 (and 12–14) take ${w[2]}, like lat`}
+ return null}
+function payVerb6(A,i){for(let k=i-1;k>=0&&k>=i-3;k--){const b=A[k];if((b.t.cl||0)!==(A[i].t.cl||0))return null;if(b.an&&b.an.pos==='verb')return b.an.e.lemma==='płacić'}return false}
 /*L06:diagfn:end*/
 /*L07:diagfn*/
 /*L07:diagfn:end*/
@@ -2901,6 +2931,11 @@ function explainSub2(g,t,i,A,C,gc,a,ta){
     if(mv)return ['verb form',`${ital(g)} is the ${PERS_FORM[pi(ga)]}; after <b>${esc(mv)}</b> the second verb stays in the <b>infinitive</b> (dictionary form) → ${ital(t)}.`]}
    /*L05:diag:end*/
    /*L06:diag*/
+   /* lesson 6: na śniadanie / do śniadania, płacić kartą, złote / złotych, banan → banana */
+   {const fw=(D.includes('case')||D.includes('num'))&&foodWhy6(a,A);
+    if(fw)return [D.includes('case')?'case':'number',`${ital(g)} is the ${caseLbl(ga)}; ${fw}: ${ital(phraseOf(a,A))}.`];
+    if(ta.pos==='noun'&&ta.case==='ins'&&D.includes('case')&&payVerb6(A,i))return ['case',`${ital(g)} is the ${caseLbl(ga)}; how you pay goes into the <b>instrumental</b> after <b>płacić</b>: kartą, gotówką → ${ital(t)}.`];
+    if(ta.pos==='noun'&&ta.e.lemma==='banan'&&ta.case==='acc'&&D.includes('case'))return ['case',`${ital(g)} is the ${caseLbl(ga)}; ${caseWhy(a,A)}: banan takes <b>-a</b> (like a person or an animal): ${ital(t)}.`]}
    /*L06:diag:end*/
    /*L07:diag*/
    /*L07:diag:end*/
@@ -2989,6 +3024,8 @@ const PHRASE_TRAPS=[
  [/\b(lubię|lubisz|lubi|lubimy|lubicie|lubią) (sportem|kinem|muzyką|literaturą|fotografią|teatrem|polityką|historią)(?![a-ząćęłńóśźż])/,()=>'The instrumental (sportem, muzyką) goes with <b>interesować się</b>. After <b>lubić</b> comes the accusative (<i>Lubię sport, Lubię muzykę</i>) or an infinitive (<i>Lubię uprawiać sport</i>).'],
  /*L05:traps:end*/
  /*L06:traps*/
+ /* lesson 6 */
+ [/\b(chcę|chcesz) (mi|ci) się(?![a-ząćęłńóśźż])/,()=>'In <b>Chce mi się pić</b> the verb is the on-form <b>chce</b> (literally “it wants itself to me”); who feels it is <b>mi</b> (to me): <i>Chce mi się jeść, Chce mi się pić</i>.'],
  /*L06:traps:end*/
  /*L07:traps*/
  /*L07:traps:end*/
@@ -3225,6 +3262,7 @@ const DECKS={
  hobby:{pl:'Co lubisz robić?',en:'hobby · lubić + infinitive · interesować się · Jak często? · lekcja 5'},
  /*L05:decks:end*/
  /*L06:decks*/
+ jedzenie:{pl:'Proszę rachunek',en:'food · kawa z mlekiem · plurals · prices 100–1000 · lekcja 6'},
  /*L06:decks:end*/
  /*L07:decks*/
  /*L07:decks:end*/
@@ -3998,6 +4036,124 @@ const SENT5=[['Co (wy) lubicie robić w weekend?','What do you like doing at the
 addSent5('s5',SENT5);
 /*L05:terms:end*/
 /*L06:terms*/
+/* ---------- lesson 6 · Proszę rachunek (podręcznik p. 50–61, zeszyt ćwiczeń p. 35–39) ----------
+   words: food and drink, fruit, vegetables, Polish dishes, meals, in the café and the restaurant, adjectives of food ·
+   patterns: the plural of things (-y, -i, -e, -a), na śniadanie / do śniadania, Proszę + accusative, z + instrumental (kawa z mlekiem),
+   bez (herbata bez cukru), the hundreds 100–1000, prices (złoty, złote, złotych · grosz, grosze, groszy), Ile kosztuje / kosztują? ·
+   verbs pić, płacić · phrases · whole sentences. Words from the menus only (keczup, tort, bigos …) are left out, as in the lesson file. */
+/* accusative of the m3 food words: the -a form (Jem kotleta, pomidora) is heard too and accepted; banan both ways */
+const altAcc6=s=>{const out=[];[[/ kotlet schabowy\b/,' kotleta schabowego'],[/ kotlet(?! schabowy)\b/,' kotleta'],[/ pomidor\b/,' pomidora'],[/ ogórek\b/,' ogórka'],[/ banana\b/,' banan']].forEach(([re,w])=>{if(re.test(s))out.push(s.replace(re,w))});return out};
+/* food and drink (JEDZENIE i napoje p. 50, zeszyt p. 38): [Polish, English, note] */
+const JEDZ6=[['chleb','bread'],['bułka','a bread roll'],['masło','butter'],['ser','cheese'],['szynka','ham'],['kiełbasa','sausage'],['dżem','jam'],['jajko','an egg'],['miód','honey'],
+ ['cukier','sugar'],['sól','salt'],['pieprz','pepper'],['zupa','soup'],['mięso','meat'],['kurczak','chicken'],['ryba','fish'],['ryż','rice'],['makaron','pasta'],['frytki','chips (French fries)'],
+ ['sałatka','a salad (a dish)'],['lody','ice cream'],['ciasto','a cake'],['ciastko','a biscuit · a small cake'],['kotlet','a cutlet'],['kanapka','a sandwich'],['sok','juice'],['piwo','beer'],['lód','ice']];
+JEDZ6.forEach(([pl,en])=>say5('jedzenie',`jedz6:${pl}`,LEMMA.get(pl).pg||50,pl,en,JEDZ6,'Jedzenie · say it in Polish',{note:noteOf(pl)},/^(frytki|lody)$/.test(pl)?'plural in Polish':''));
+const OWOC6=[['owoce','fruit (plural)'],['banan','a banana'],['jabłko','an apple'],['gruszka','a pear'],['pomarańcza','an orange'],['winogrono','a grape'],['cytryna','a lemon']];
+OWOC6.forEach(([pl,en])=>say5('jedzenie',`owoc6:${pl}`,50,pl,en,OWOC6,'Owoce · say it in Polish',{note:noteOf(pl==='owoce'?'owoc':pl)},pl==='owoce'?'plural':''));
+const WARZ6=[['warzywa','vegetables'],['kapusta','cabbage'],['pomidor','a tomato'],['ogórek','a cucumber'],['ziemniaki','potatoes'],['cebula','an onion'],['marchewka','a carrot'],['sałata','lettuce']];
+WARZ6.forEach(([pl,en])=>say5('jedzenie',`warz6:${pl}`,50,pl,en,WARZ6,'Warzywa · say it in Polish',{note:noteOf({warzywa:'warzywo',ziemniaki:'ziemniak'}[pl]||pl)},/^(warzywa|ziemniaki)$/.test(pl)?'plural':''));
+/* Polish dishes (kuchnia polska, zeszyt p. 38; menus p. 56–57) */
+const KUCH6=[['barszcz','beetroot soup (borscht)'],['rosół','clear chicken soup'],['zupa pomidorowa','tomato soup'],['kotlet schabowy','a breaded pork cutlet'],['gołąbki','stuffed cabbage rolls'],
+ ['pierogi','dumplings (pierogi)'],['naleśniki','pancakes (crêpes)'],['sernik','cheesecake'],['szarlotka','apple pie']];
+KUCH6.forEach(([pl,en])=>say5('jedzenie',`kuch6:${pl}`,57,pl,en,KUCH6,'Kuchnia polska · say it in Polish',{note:noteOf({pierogi:'pieróg',naleśniki:'naleśnik','zupa pomidorowa':'pomidorowy','kotlet schabowy':'kotlet'}[pl]||pl)},/^(gołąbki|pierogi|naleśniki)$/.test(pl)?'plural':''));
+/* meals and the restaurant */
+const POS6=[['śniadanie','breakfast'],['obiad','lunch (the main meal, 2–3 pm)'],['kolacja','supper (the evening meal)'],['deser','dessert']];
+POS6.forEach(([pl,en])=>say5('jedzenie',`pos6:${pl}`,52,pl,en,POS6,'Posiłki · say it in Polish',{note:noteOf(pl)}));
+const REST6=[['rachunek','the bill',57],['karta','the menu (in a café or restaurant)',56],['gotówka','cash',60],['reszta','change (money)',57],['stolik','a table (in a café)',60],['osoba','a person',60],
+ ['złoty','a złoty (Polish money)',54],['grosz','a grosz (1/100 złoty)',54],['jedzenie','food',50],['picie','drink (something to drink)',61]];
+REST6.forEach(([pl,en,pg])=>say5('jedzenie',`rest6:${pl}`,pg,pl,en,REST6,'W restauracji · say it in Polish',{note:pl==='karta'?'karta = the menu here; also a (bank) card: płacić kartą':noteOf(pl)}));
+/* adjectives with food (p. 52–53): the ones that say what kind follow the noun (zupa pomidorowa); colours may stand before it too */
+const PRZ6=[['woda mineralna','mineral water'],['woda gazowana','sparkling water'],['woda niegazowana','still water'],['sok pomarańczowy','orange juice'],['sok jabłkowy','apple juice'],
+ ['kawa czarna','black coffee',1],['kawa biała','white coffee (with milk)',1],['herbata zielona','green tea',1],['wino czerwone','red wine',1],['wino białe','white wine',1],['ser żółty','hard (yellow) cheese',1],
+ ['ser biały','white (curd) cheese',1],['lody owocowe','fruit ice cream'],['płatki śniadaniowe','breakfast cereal']];
+const rev6=pl=>pl.split(' ').reverse().join(' ');
+PRZ6.forEach(([pl,en,both])=>say5('jedzenie',`przym6:${pl}`,52,pl,en,PRZ6,'Jedzenie · say it in Polish',{accept:[pl,...(both?[rev6(pl)]:[])],note:noteOf(pl.split(' ')[1])}));
+const CECH6=[['głodny','hungry'],['smaczny','tasty'],['świeży','fresh']];
+CECH6.forEach(([pl,en])=>say5('jedzenie',`przym6:${pl}`,52,pl,en,CECH6,'Jaki? · say it in Polish',{note:noteOf(pl)},'masculine form'));
+/* the plural of things (p. 51 ex. 1e, zeszyt p. 35 ex. 3): one term per ending, each draws an adjective and a noun */
+const PLA6=[['świeży','fresh'],['dobry','good'],['polski','Polish'],['smaczny','tasty']];
+const PL6={'pl6:y':[['chleb','loaves of bread'],['ser','cheeses'],['banan','bananas'],['pomidor','tomatoes'],['kotlet','cutlets'],['cytryna','lemons'],['zupa','soups'],['ryba','fish (several)']],
+ 'pl6:i':[['ogórek','cucumbers'],['ziemniak','potatoes'],['kurczak','chickens'],['bułka','bread rolls'],['gruszka','pears'],['kanapka','sandwiches'],['marchewka','carrots']],
+ 'pl6:e':[['owoc','fruits'],['pomarańcza','oranges'],['cebula','onions']],
+ 'pl6:a':[['jajko','eggs'],['jabłko','apples'],['wino','wines'],['piwo','beers'],['warzywo','vegetables'],['winogrono','grapes'],['ciastko','biscuits']]};
+const PL6_HOW={'pl6:y':'hard stem: -y','pl6:i':'after k, g: -i','pl6:e':'soft stem: -e','pl6:a':'neuter: -a'};
+Object.entries(PL6).forEach(([id,list])=>add5('jedzenie',id,51,()=>{const [n,ne]=pick(list),[a,ae]=pick(PLA6),P=form(n,'nom','pl'),A=agree(a,'nonvir'),ans=`${A} ${P}`;
+ return{eyebrow:'Liczba mnoga · say it in Polish',prompt:`${ae} ${ne}`,en:`${ae} ${ne}`,sub:`${n} · ${a} · plural`,answer:ans,accept:[ans,`Proszę ${ans}.`],sayAns:ans,note:`${n} → ${P} (${PL6_HOW[id]}); ${a} → ${A}`}}));
+/* Proszę + accusative (p. 53 ex. 2c–2d, zeszyt p. 37 ex. 10): ordering */
+const ACC6={'acc6:f':[['zupa pomidorowa','a tomato soup'],['woda mineralna','a mineral water'],['kawa','a coffee'],['herbata','a tea'],['kanapka','a sandwich'],['sałatka','a salad'],['ryba','the fish'],['szarlotka','apple pie'],['kiełbasa','the sausage'],['mała kawa','a small coffee'],['duża herbata','a large tea']],
+ 'acc6:m':[['kurczak','the chicken'],['kotlet schabowy','a pork cutlet']],
+ 'acc6:0':[['sok pomarańczowy','an orange juice'],['piwo','a beer'],['małe piwo','a small beer'],['ciasto','the cake'],['barszcz','the beetroot soup'],['rosół','the chicken soup'],['sernik','the cheesecake'],['chleb','bread'],['wino czerwone','the red wine']]};
+const accPh6=ph=>{const W=ph.split(' '),R=W.map(w=>lookup(w).find(x=>x.case==='nom'&&(x.pos==='noun'||x.pos==='adj'))),h=R.find(x=>x&&x.pos==='noun');
+ return W.map((w,k)=>{const r=R[k];if(!r)return w;if(r.pos==='noun')return form(r.e.lemma,'acc',r.num==='pl'?'pl':undefined)||w;if(!h)return w;
+  const pl=h.num==='pl',g=pl?(h.e.g==='m1'?'vir':'nonvir'):h.e.g==='f'?'f':h.e.g==='n'?'n':'m',an=h.e.g==='m1'||h.e.g==='m2'?'anim':'inan';
+  const t=adjTable(r.e).find(x=>x[1]==='acc'&&x[2]===g&&(g!=='m'||!x[3]||x[3]===an));return t?t[0]:w}).join(' ')};
+const ACC6_HOW={'acc6:f':'-a → -ę (the adjective -ą)','acc6:m':'kurczak is alive: -a (kotlet: no change, kotleta is heard too)','acc6:0':'masculine things and neuter nouns: no change'};
+Object.entries(ACC6).forEach(([id,list])=>add5('jedzenie',id,53,()=>{const [ph,en]=pick(list),A=accPh6(ph),pl=`Proszę ${A}.`,acc=[pl,...altAcc6(pl)];
+ return{eyebrow:'Proszę … · order in Polish',prompt:`${en[0].toUpperCase()+en.slice(1)}, please.`,en:`${en[0].toUpperCase()+en.slice(1)}, please.`,sub:`${ph}`,answer:pl,accept:acc,sayAns:pl,note:`Proszę + the accusative: ${ph} → ${A} (${ACC6_HOW[id]})`}}));
+/* na śniadanie / do śniadania (p. 52 ex. 2a, 2c; zeszyt p. 36 ex. 9) */
+const MEALS6=[['śniadanie','śniadania','breakfast'],['obiad','obiadu','lunch'],['kolacja','kolacji','supper']];
+const JEM6=[['chleb','bread'],['bułka','a roll'],['kanapka','a sandwich'],['płatki śniadaniowe','breakfast cereal'],['kotlet','a cutlet'],['kurczak','chicken'],['ryba','fish'],['zupa pomidorowa','tomato soup'],['ryż','rice'],['jajko','an egg'],['sałatka','a salad']];
+const PIJE6=[['kawa','coffee'],['herbata','tea'],['woda mineralna','mineral water'],['mleko','milk'],['sok pomarańczowy','orange juice'],['sok jabłkowy','apple juice'],['piwo','beer'],['wino','wine']];
+add5('jedzenie','na6:jem',52,()=>{const [m,,me]=pick(MEALS6),[f,fe]=pick(JEM6),A=accPh6(f),M=form(m,'acc'),pl=`Na ${M} (ja) jem ${A}.`,acc=accOf(pl,`(Ja) jem ${A} na ${M}.`,`(Ja) jem na ${M} ${A}.`).flatMap(x=>[x,...altAcc6(' '+x).map(y=>y.trim())]);
+ return{eyebrow:'Co jesz na śniadanie? · translate',prompt:`For ${me} I eat ${fe}.`,en:`For ${me} I eat ${fe}.`,sub:`${f}`,answer:acc[0],accept:[...new Set(acc)],sayAns:acc[0],note:`na + the accusative: na ${M} · what you eat in the accusative: ${A}`}});
+add5('jedzenie','na6:pije',52,()=>{const [m,mg,me]=pick(MEALS6),[f,fe]=pick(PIJE6.filter(d=>m!=='śniadanie'||!/^(piwo|wino)$/.test(d[0]))),A=accPh6(f),pl=`Do ${mg} (ja) piję ${A}.`,acc=accOf(pl,`(Ja) piję ${A} do ${mg}.`);
+ return{eyebrow:'Co pijesz do obiadu? · translate',prompt:`With ${me} I drink ${fe}.`,en:`With ${me} I drink ${fe}.`,sub:`${f}`,answer:acc[0],accept:acc,sayAns:acc[0],note:`do + the genitive: do ${mg} · what you drink in the accusative: ${A}`}});
+/* z + instrumental (Z czym? p. 53 ex. 2c, zeszyt p. 37 ex. 11) and bez (UWAGA p. 52): ordering with one extra */
+const Z6={'z6:m':[['kawa','mleko','coffee with milk'],['kawa','cukier','coffee with sugar'],['herbata','miód','tea with honey'],['chleb','masło','bread and butter'],['bułka','ser','a roll with cheese'],
+  ['bułka','dżem','a roll with jam'],['woda mineralna','lód','mineral water with ice'],['kurczak','ryż','chicken with rice'],['piwo','sok','beer with juice'],['płatki śniadaniowe','mleko','breakfast cereal with milk'],['bułka','ogórek','a roll with cucumber'],['rosół','makaron','chicken soup with noodles']],
+ 'z6:f':[['herbata','cytryna','tea with lemon'],['bułka','szynka','a roll with ham'],['kurczak','sałatka','chicken with a salad'],['woda mineralna','cytryna','mineral water with lemon']],
+ 'z6:pl':[['kurczak','ziemniaki','chicken with potatoes'],['kotlet','frytki','a cutlet with chips'],['kurczak','frytki','chicken with chips'],['pierogi','ziemniaki','dumplings with potatoes'],['ryba','warzywa','fish with vegetables']]};
+const insN6=n=>/^(ziemniaki|frytki|warzywa)$/.test(n)?form({ziemniaki:'ziemniak',frytki:'frytki',warzywa:'warzywo'}[n],'ins','pl'):form(n,'ins');
+const Z6_HOW={'z6:m':'masculine and neuter: -em (-iem after k, g)','z6:f':'feminine: -ą','z6:pl':'plural: -ami'};
+Object.entries(Z6).forEach(([id,list])=>add5('jedzenie',id,53,()=>{const [a,b,en]=pick(list),A=accPh6(a),I=insN6(b),pl=`Proszę ${A} z ${I}.`,acc=[pl,...altAcc6(pl)];
+ return{eyebrow:'Z czym? · order in Polish',prompt:`${en[0].toUpperCase()+en.slice(1)}, please.`,en:`${en[0].toUpperCase()+en.slice(1)}, please.`,sub:`${a} + z ${b}`,answer:pl,accept:acc,sayAns:pl,note:`z (with) + the instrumental: ${b} → z ${I} (${Z6_HOW[id]})`}}));
+const BEZ6=[['Proszę herbatę bez cukru.','Tea without sugar, please.'],['Proszę kawę bez mleka.','Coffee without milk, please.'],['Proszę kawę bez cukru.','Coffee without sugar, please.'],['(Ja) piję herbatę bez cukru.','I drink tea without sugar.']];
+add5('jedzenie','bez6:',52,()=>{const [pl,en]=pick(BEZ6),acc=accOf(pl);return{eyebrow:'Bez … · translate',prompt:en,en,answer:acc[0],accept:acc,sayAns:acc[0],note:'bez (without) + the genitive: bez cukru, bez mleka (a fixed phrase for now)'}});
+/* the hundreds (LICZEBNIKI 100 – 1000 p. 54 ex. 4a–4e, zeszyt p. 35 ex. 1–2) */
+const HUND6=[[200,'dwieście'],[300,'trzysta'],[400,'czterysta'],[500,'pięćset'],[600,'sześćset'],[700,'siedemset'],[800,'osiemset'],[900,'dziewięćset'],[1000,'tysiąc']];
+const numWord6=n=>{if(n<200)return numWord(n);if(n>=1000)return n===1000?'tysiąc':'tysiąc '+numWord6(n-1000);const h=HUND6.find(x=>x[0]===n-n%100)[1];return n%100?h+' '+numWord(n%100):h};
+HUND6.forEach(([n,w])=>add5('jedzenie',`n6:${n}`,54,()=>({eyebrow:'Liczby · write the word',prompt:String(n),big:1,answer:w,accept:[w],options:mc(w,HUND6.map(x=>x[1])),sayAns:w})));
+add5('jedzenie','n6:s',54,()=>{let n;do{n=101+Math.floor(Math.random()*899)}while(n%100===0);const w=numWord6(n);return{eyebrow:'Liczby · write the word',prompt:String(n),big:1,answer:w,accept:[w],sayAns:w,note:`${n} = ${w.split(' ').join(' + ')}`}});
+add5('jedzenie','n6:t',54,()=>{const n=1001+Math.floor(Math.random()*998),w=numWord6(n);return{eyebrow:'Liczby · write the word',prompt:String(n),big:1,answer:w,accept:[w],sayAns:w,note:`${n} = ${w.split(' ').join(' + ')}`}});
+/* prices (p. 54 ex. 3, the box 1 złoty · 2, 3, 4 złote · 5–21 złotych; zeszyt p. 36 ex. 7, p. 39) */
+const zl6=(n,w)=>n===1?w[0]:n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?w[1]:w[2];
+const ZL6=['złoty','złote','złotych'],GR6=['grosz','grosze','groszy'];
+const CENA6=[['szynka','ham'],['herbata','tea'],['woda mineralna','mineral water'],['kurczak','chicken'],['kawa','coffee'],['chleb','bread'],['masło','butter'],['ser żółty','hard cheese'],['sok pomarańczowy','orange juice'],
+ ['ziemniaki','potatoes',1],['pomidory','tomatoes',1],['cytryny','lemons',1],['banany','bananas',1],['ogórki','cucumbers',1],['lody','ice cream',1],['jabłka','apples',1]];
+const price6=(z,g)=>{const w=[`${numWord(z)} ${zl6(z,ZL6)}`],d=[`${z} ${zl6(z,ZL6)}`];if(g){w.push(`${numWord(g)} ${zl6(g,GR6)}`);d.push(`${g} ${zl6(g,GR6)}`)}return [w.join(' '),d.join(' ')]};
+const cena6=(gr)=>()=>{const [it,en,pl0]=pick(CENA6),z=1+Math.floor(Math.random()*(gr?39:59)),g=gr?1+Math.floor(Math.random()*99):0,[w,d]=price6(z,g),v=pl0?'kosztują':'kosztuje';
+ const cap=s=>s[0].toUpperCase()+s.slice(1),pl=`${cap(it)} ${v} ${w}.`,acc=[pl,`${cap(it)} ${v} ${d}.`],num=g?`${z},${String(g).padStart(2,'0')} zł`:`${z} zł`;
+ return{eyebrow:'Ile kosztuje? · translate',prompt:`${cap(en)} ${pl0?'cost':'costs'} ${num}.`,en:`${cap(en)} ${pl0?'cost':'costs'} ${num}.`,sub:'the price in words (or digits) with złoty / złote / złotych'+(g?' and grosz / grosze / groszy':''),answer:pl,accept:acc,sayAns:pl,
+  note:`${z} ${zl6(z,ZL6)}${g?` ${g} ${zl6(g,GR6)}`:''}: 1 złoty, 2–4 złote, 5–21 złotych, then the last digit counts (…2–4 złote)`}};
+add5('jedzenie','cena6:zl',54,cena6(0));add5('jedzenie','cena6:gr',54,cena6(1));
+const ILE6=[['szynka','the ham'],['herbata','the tea'],['woda mineralna','the mineral water'],['kurczak','the chicken'],['kawa','the coffee'],['chleb','the bread'],['sok pomarańczowy','the orange juice'],['piwo','a beer']];
+const ILE6P=[['ziemniaki','the potatoes'],['pomidory','the tomatoes'],['cytryny','the lemons'],['banany','the bananas'],['lody','the ice cream'],['frytki','the chips'],['jabłka','the apples']];
+add5('jedzenie','ile6:sg',54,()=>{const [n,en]=pick(ILE6),pl=`Ile kosztuje ${n}?`;return{eyebrow:'Ile kosztuje? · ask in Polish',prompt:`How much does ${en} cost?`,en:`How much does ${en} cost?`,answer:pl,accept:[pl,`Ile ${n} kosztuje?`],sayAns:pl,note:'one thing: Ile kosztuje …?'}});
+add5('jedzenie','ile6:pl',54,()=>{const [n,en]=pick(ILE6P),pl=`Ile kosztują ${n}?`;return{eyebrow:'Ile kosztują? · ask in Polish',prompt:`How much ${n==='lody'?'does':'do'} ${en} cost?`,en:`How much ${n==='lody'?'does':'do'} ${en} cost?`,sub:n==='lody'?'lody is plural in Polish':'',answer:pl,accept:[pl,`Ile ${n} kosztują?`],sayAns:pl,note:'several things (a plural noun): Ile kosztują …?'}});
+/* phrases (zeszyt p. 39, podręcznik p. 56–61): [Polish, English, page, more accepted] */
+const FR6=[['Proszę kartę.','The menu, please.',56],['Co dla pana?','What would you like? (a waiter, to a man)',56],['Słucham pana.','What can I get you? (a waiter, to a man)',57],['Co do picia?','Anything to drink? (a waiter)',61],
+ ['Co na deser?','What for dessert? (a waiter)',61],['Czy coś jeszcze?','Anything else?',56,['Coś jeszcze?']],['Niestety, nie ma.','Unfortunately there isn’t any.',57],['To wszystko, dziękuję.','That’s all, thank you.',56],
+ ['Proszę rachunek.','The bill, please.',57],['Reszta dla pana.','Keep the change. (to a man)',57],['Smacznego!','Enjoy your meal!',60],['Dziękuję, nawzajem.','Thank you, you too.',60],
+ ['Tam, na lewo.','There, on the left.',60],['Czy można tu palić?','Is smoking allowed here?',60,['Czy tu można palić?','Można tu palić?']],
+ ['Nie, tu nie wolno palić.','No, smoking is not allowed here.',60,['Nie, nie wolno tu palić.','Tu nie wolno palić.','Nie wolno tu palić.']],['Jesteś głodny?','Are you hungry? (to a friend, a man)',60,['Czy jesteś głodny?']],
+ ['Chce mi się pić.','I am thirsty. (it “wants itself to me” to drink)',60],['Chce mi się jeść.','I am hungry. (I feel like eating)',60],
+ ['Czy jest wolny stolik na cztery osoby?','Is there a free table for four?',60,['Jest wolny stolik na cztery osoby?']],['Mogę prosić sól?','May I have the salt?',60,['Czy mogę prosić sól?']],
+ ['Gazowaną czy niegazowaną?','Sparkling or still? (the water)',56],['Proszę kawę i małe piwo.','A coffee and a small beer, please.',56]];
+FR6.forEach(([pl,en,pg,more],i)=>add5('jedzenie',`fr6:${i}`,pg,()=>({eyebrow:'Say it in Polish',prompt:en,en,answer:pl,accept:[...acceptOf(pl),...(more||[]).flatMap(acceptOf)],options:mc(pl,FR6.map(c=>c[0])),sayAns:sp(pl)})));
+/* the lesson 6 verbs (pić revises jeść's partner; kosztować and palić are used only as kosztuje / kosztują and palić) */
+const VERBS6=['pić','płacić'];
+addVerbs5(VERBS6,6,{pić:'pić + accusative: piję kawę, wodę mineralną; pić do obiadu = with lunch.',płacić:'t → c in the ja and oni forms: płacę, płacą; płacić kartą, gotówką (instrumental).'},{płacić:'-ę / -isz family, with t → c in the ja and oni forms: płacę, płacą'});
+const SENT6=[['Co (ty) jesz na śniadanie?','What do you eat for breakfast?','jeść','jesz',[],52],['Na śniadanie (ja) jem chleb, szynkę i ser.','For breakfast I eat bread, ham and cheese.','jeść','jem',['(Ja) jem na śniadanie chleb, szynkę i ser.','(Ja) jem chleb, szynkę i ser na śniadanie.'],52],
+ ['Co (ty) pijesz do obiadu?','What do you drink with lunch?','pić','pijesz',[],52],['Do śniadania (ja) piję kawę z mlekiem albo herbatę.','With breakfast I drink coffee with milk or tea.','pić','piję',['(Ja) piję kawę z mlekiem albo herbatę do śniadania.'],52],
+ ['Na kolację (ja) jem bułkę z masłem i pomidorem.','For supper I eat a roll with butter and tomato.','jeść','jem',['(Ja) jem na kolację bułkę z masłem i pomidorem.','(Ja) jem bułkę z masłem i pomidorem na kolację.'],52],
+ ['Ewa lubi pić zieloną herbatę z cytryną.','Ewa likes drinking green tea with lemon.','lubić','lubi',['Ewa lubi pić herbatę zieloną z cytryną.'],52],
+ ['Pan Kowalski je na obiad kotlet z frytkami.','Mr Kowalski eats a cutlet with chips for lunch.','jeść','je',['Na obiad pan Kowalski je kotlet z frytkami.','Pan Kowalski je kotlet z frytkami na obiad.'],52],
+ ['Czy (ty) lubisz jeść płatki śniadaniowe z mlekiem?','Do you like eating breakfast cereal with milk?','lubić','lubisz',[],52],['Oni piją piwo i jedzą kiełbasę.','They drink beer and eat sausage.','pić','piją',[],52],
+ ['(Ja) nie jem mięsa.','I do not eat meat.','jeść','jem',[],52],['Czy (wy) pijecie wino do kolacji?','Do you drink wine with supper?','pić','pijecie',['Czy (wy) pijecie do kolacji wino?'],52],
+ ['Ona je sałatkę i pije wodę mineralną.','She eats a salad and drinks mineral water.','jeść','je',[],52],['Na deser (my) jemy lody owocowe.','For dessert we eat fruit ice cream.','jeść','jemy',['(My) jemy lody owocowe na deser.','(My) jemy na deser lody owocowe.'],61],
+ ['Dzieci jedzą naleśniki z serem.','The children eat pancakes with cheese.','jeść','jedzą',[],57],['(My) płacimy kartą.','We pay by card.','płacić','płacimy',[],60],
+ ['Płaci pan kartą czy gotówką?','Are you paying by card or in cash?','płacić','Płaci',['Czy płaci pan kartą czy gotówką?','Pan płaci kartą czy gotówką?'],60],['Czy (ty) płacisz gotówką?','Are you paying in cash?','płacić','płacisz',[],60]];
+addSent5('s6',SENT6);
 /*L06:terms:end*/
 /*L07:terms*/
 /*L07:terms:end*/
@@ -4080,6 +4236,14 @@ ITEMS.forEach(it=>{let m;
  if(/^s5:/.test(it.id)){it.pattern=1;it.block='cf:konj5'}
  /*L05:patterns:end*/
  /*L06:patterns*/
+ /* lesson 6 patterns */
+ if(/^pl6:/.test(it.id)){it.pattern=1;it.block='cf:pl6'}
+ if(/^(acc6|na6):/.test(it.id)){it.pattern=1;it.block='cf:na6'}
+ if(/^(z6|bez6):/.test(it.id)){it.pattern=1;it.block='cf:z6'}
+ if(/^n6:(s|t)$/.test(it.id)){it.pattern=1;it.block='cf:n6'}
+ if(/^n6:\d+$/.test(it.id)){it.group='n6:hund';it.block='n6:hund';it.member=1}
+ if(/^(cena6|ile6):/.test(it.id)){it.pattern=1;it.block='cf:cena6'}
+ if(/^s6:/.test(it.id)){it.pattern=1;it.block='cf:sentence'}
  /*L06:patterns:end*/
  /*L07:patterns*/
  /*L07:patterns:end*/
@@ -4122,6 +4286,8 @@ LES_IDS.pre.push('hob5','rz5','lud5','nauk5','jak5','jc5','lub5','mod5','fr5','s
 LES_IDS.verbs.push('grać','biegać','pływać','śpiewać','oglądać','słuchać','uprawiać','spotykać się','wybierać','chodzić','jeździć','dzwonić','podróżować','surfować','mailować','dyskutować','chcieć','móc','pisać','jeść');
 /*L05:ids:end*/
 /*L06:ids*/
+LES_IDS.pre.push('jedz6','owoc6','warz6','kuch6','pos6','rest6','przym6','pl6','acc6','na6','z6','bez6','n6','cena6','ile6','fr6','s6');
+LES_IDS.verbs.push('pić','płacić');
 /*L06:ids:end*/
 /*L07:ids*/
 /*L07:ids:end*/
@@ -4200,6 +4366,15 @@ const STAGES=[
  {n:'Co lubisz robić? · zdania',en:'whole sentences · the four families',les:5,m:/^s5:/},
  /*L05:stages:end*/
  /*L06:stages*/
+ /* lesson 6 */
+ {n:'Jedzenie',en:'food and drink · meals',les:6,m:/^(jedz6:|pos6:)/},
+ {n:'Owoce · warzywa',en:'fruit and vegetables · the plural',les:6,m:/^(owoc6:|warz6:|pl6:)/},
+ {n:'pić · płacić',en:'piję, pijesz · płacę, płacisz',les:6,m:/^v:(pić|płacić):/},
+ {n:'Na śniadanie jem …',en:'Proszę + accusative · na śniadanie, do obiadu',les:6,m:/^(acc6:|na6:|przym6:)/},
+ {n:'Kawa z mlekiem',en:'z + instrumental · bez',les:6,m:/^(z6:|bez6:)/},
+ {n:'Kuchnia polska · w restauracji',en:'Polish dishes · ordering, paying',les:6,m:/^(kuch6:|rest6:|fr6:)/},
+ {n:'Liczby 100–1000 · ceny',en:'sto, dwieście … tysiąc · złoty, złote, złotych',les:6,m:/^(n6:|cena6:|ile6:)/},
+ {n:'Proszę rachunek · zdania',en:'whole sentences',les:6,m:/^s6:/},
  /*L06:stages:end*/
  /*L07:stages*/
  /*L07:stages:end*/
@@ -4331,6 +4506,8 @@ const ENGINE=(()=>{
   ['pattern5',/^(lub5|jc5|mod5|s5):/,'lubić, Jak często?, chcieć / móc, sentences (lesson 5)'],
   /*L05:families:end*/
   /*L06:families*/
+  ['food6',/^(jedz6|owoc6|warz6|kuch6|pos6|rest6|przym6|fr6):/,'food words and phrases (lesson 6)'],
+  ['pattern6',/^(pl6|acc6|na6|z6|bez6|n6|cena6|ile6|s6):/,'plurals, z + instrumental, prices, sentences (lesson 6)'],
   /*L06:families:end*/
   /*L07:families*/
   /*L07:families:end*/
@@ -5629,6 +5806,16 @@ const BLOCKS={
  ...Object.fromEntries(VERBS5.flatMap(v=>['sg','pl'].map(h=>[`vb5:${v}:${h}`,{eyebrow:`Czasownik · ${VFAM5[VERBS[v].fam][0]}`,title:`${v} · ${VERBS[v].en} · ${h==='sg'?'singular':'plural'}`,html:()=>vbCard5(v,h)}]))),
  /*L05:blocks:end*/
  /*L06:blocks*/
+ /* lesson 6 */
+ ...(Object.assign(DECK_IC,{jedzenie:'words'}),{}), /* the deck's icon on the home screen */
+ 'cf:pl6':{eyebrow:'Pattern · liczba mnoga',title:'chleby · ogórki · owoce · jajka',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>jeden</th><th>dużo</th></tr></thead><tbody>${[['chleb','chleby','hard: -y'],['kawa','kawy','-a → -y'],['ogórek','ogórki','after k, g: -i'],['bułka','bułki','after k, g: -i'],['owoc','owoce','soft: -e'],['pomarańcza','pomarańcze','soft: -e'],['jajko','jajka','neuter: -a'],['wino','wina','neuter: -a']].map(([a,b,w])=>ROWSAY(b,`${gl(a)} <span class="muted">· ${esc(w)}</span>`,`<b class="end">${esc(b)}</b>`)).join('')}</tbody></table></div><div class="fam"><p><span>An adjective with them ends in <b>-e</b> (-ie after k, g):</span> ${gl('świeże pomidory')}, ${gl('polskie jabłka')}.</p><p>Some foods are plural in Polish: frytki, lody, płatki, ziemniaki, pierogi.</p></div>`},
+ 'cf:na6':{eyebrow:'Pattern · Co jesz? Co pijesz?',title:'Na śniadanie jem … · Do obiadu piję …',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Na śniadanie jem chleb, szynkę i ser.','for a meal: na + accusative'],['Na kolację jem bułkę z masłem.','what you eat: the accusative'],['Do obiadu piję wodę mineralną.','with a meal: do + genitive'],['Proszę zupę pomidorową i kurczaka.','ordering: proszę + accusative'],['Proszę sok pomarańczowy i małe piwo.','things and neuter: no change']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p><b>na</b> śniadanie, obiad, kolację, deser · <b>do</b> śniadania, obiadu, kolacji. What you eat, drink or ask for is in the accusative: zupa → zupę, kurczak → kurczaka, sok → sok.</p></div>`},
+ 'cf:z6':{eyebrow:'Pattern · Z czym?',title:'kawa z mlekiem · herbata bez cukru',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>Co?</th><th>Z czym?</th></tr></thead><tbody>${[['mleko','z mlekiem','-em'],['ogórek','z ogórkiem','-iem after k, g'],['cytryna','z cytryną','-ą'],['szynka','z szynką','-ą'],['ziemniaki','z ziemniakami','plural: -ami'],['frytki','z frytkami','plural: -ami']].map(([a,b,w])=>ROWSAY(b,`${gl(a)} <span class="muted">· ${esc(w)}</span>`,gl(b))).join('')}</tbody></table></div><div class="fam"><p><span><b>z</b> (with) + the instrumental:</span> ${gl('Proszę kawę z mlekiem.')} <span>Ask: <b>Z czym?</b></span></p><p><span><b>bez</b> (without):</span> ${gl('herbata bez cukru')}, ${gl('kawa bez mleka')}.</p></div>`},
+ 'n6:hund':{eyebrow:'Liczby · 100 to 1000',title:'sto … tysiąc',html:()=>`<div class="tw"><table class="btab"><tbody>${[[100,'sto'],...HUND6].map(([n,w])=>{const m=w.match(/(sta|set|ście)$/);return ROWSAY(w,String(n),m?esc(w.slice(0,-m[0].length))+`<b class="end">${m[0]}</b>`:`<b class="end">${esc(w)}</b>`)}).join('')}</tbody></table></div><div class="fam"><p>200 = <b>dwieście</b>. 300, 400 end in <b>-sta</b>: trzysta, czterysta. 500 to 900 end in <b>-set</b>: pięćset … dziewięćset. 1000 = <b>tysiąc</b>.</p></div>`},
+ 'cf:n6':{eyebrow:'Pattern · numbers 101–1999',title:'trzysta czterdzieści · tysiąc dwieście',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[119,220,340,456,702,999,1067,1200].map(n=>ROWSAY(numWord6(n),String(n),gl(numWord6(n)))).join('')}</tbody></table></div><div class="fam"><p>Say the parts one after another, each a separate word: tysiąc + dwieście. No “and” in between.</p></div>`},
+ 'cf:cena6':{eyebrow:'Pattern · Ile kosztuje?',title:'1 złoty · 2 złote · 5 złotych',concept:1,plain:1,html:()=>picRows([['thing','Ile kosztuje woda mineralna?','Woda mineralna kosztuje jeden złoty dziewięćdziesiąt dziewięć groszy.'],['thing','Ile kosztują ziemniaki?','Ziemniaki kosztują dwa złote trzydzieści cztery grosze.'],['thing','Ile kosztuje szynka?','Szynka kosztuje dwadzieścia pięć złotych.']])
+  +ruleTiles([['thing','1 → złoty, grosz','jeden złoty, jeden grosz'],['thing','2, 3, 4 → złote, grosze','also 22–24, 32–34 …'],['thing','5–21 → złotych, groszy','and every other ending: 25–31 …'],['no','12, 13, 14 → złotych','like rok, lata, lat',1]])},
+ ...Object.fromEntries(VERBS6.flatMap(v=>['sg','pl'].map(h=>[`vb5:${v}:${h}`,{eyebrow:`Czasownik · ${VFAM5[VERBS[v].fam][0]}`,title:`${v} · ${VERBS[v].en} · ${h==='sg'?'singular':'plural'}`,html:()=>vbCard5(v,h)}]))),
  /*L06:blocks:end*/
  /*L07:blocks*/
  /*L07:blocks:end*/
@@ -6182,6 +6369,10 @@ const RULE_DRILLS=[
  /*L07:drills*/
  /*L07:drills:end*/
  /*L06:drills*/
+ {k:'pl6',les:6,pl:'chleby · ogórki · owoce · jajka',en:'the plural of things',ic:'thing',b:['cf:pl6'],m:/^pl6:/},
+ {k:'na6',les:6,pl:'Na śniadanie jem … · Proszę kawę',en:'meals · proszę + accusative',ic:'talk',b:['cf:na6'],m:/^(acc6|na6):/},
+ {k:'z6',les:6,pl:'kawa z mlekiem · bez cukru',en:'z + instrumental · bez',ic:'thing',b:['cf:z6'],m:/^(z6|bez6):/},
+ {k:'cena6',les:6,pl:'złoty · złote · złotych',en:'prices · 100–1000',ic:'num',b:['cf:cena6','n6:hund','cf:n6'],m:/^(cena6|ile6|n6):/},
  /*L06:drills:end*/
  /*L05:drills*/
  {k:'lub5',les:5,pl:'Lubię grać · Lubię sport · Interesuję się sportem',en:'lubić + infinitive / accusative · interesować się',ic:'talk',b:['cf:lub5'],m:/^lub5:/},
@@ -6307,6 +6498,7 @@ function sheet(){
  ${''+/*L07:sheet*/
  /*L07:sheet:end*/''}
  ${''+/*L06:sheet*/
+ (TL>=6?sheet6(t):'')+
  /*L06:sheet:end*/''}
  ${''+/*L05:sheet*/
  (TL>=5?sheet5(t):'')+
@@ -6406,6 +6598,29 @@ function sheet5(t){return `<details open><summary>Lekcja 5 · Co lubisz robić?<
  </details>`}
 /*L05:sheetfn:end*/
 /*L06:sheetfn*/
+/* the cheat sheet for lesson 6, first while it is the lesson you are learning for */
+function sheet6(t){return `<details open><summary>Lekcja 6 · Proszę rachunek</summary>
+  ${t(['słowo','meaning'],[...JEDZ6,...POS6],[0])}
+  ${t(['owoce','meaning'],OWOC6,[0])}
+  ${t(['warzywa','meaning'],WARZ6,[0])}
+  ${t(['kuchnia polska','meaning'],KUCH6,[0])}
+  ${t(['po polsku','meaning'],PRZ6.map(([pl,en])=>[pl,en]),[0])}
+ </details>
+ <details><summary>Liczba mnoga · Na śniadanie · Z czym?</summary>
+  ${t(['jeden','dużo'],[['chleb','chleby'],['kawa','kawy'],['ogórek','ogórki'],['bułka','bułki'],['owoc','owoce'],['pomarańcza','pomarańcze'],['jajko','jajka'],['jabłko','jabłka']],[0,1])}
+  ${t(['Co jesz? Co pijesz?',''],[['Na śniadanie jem chleb z masłem.','na + accusative'],['Do obiadu piję sok pomarańczowy.','do + genitive'],['Proszę kawę z mlekiem.','z + instrumental'],['Proszę herbatę bez cukru.','bez + genitive'],['Proszę kurczaka z ziemniakami.','kurczak → kurczaka']],[0])}
+  <p class="tip"><b>z</b> (with) + instrumental: z mlekiem, z cytryną, z frytkami. <b>Proszę</b> + accusative: zupę, kawę, kurczaka, sok.</p>
+ </details>
+ <details><summary>Liczby 100–1000 · ceny</summary>
+  ${t(['',''],[[100,'sto'],...HUND6].map(([n,w])=>[String(n),w]),[1])}
+  ${t(['ile?','złoty','grosz'],[['1','złoty','grosz'],['2, 3, 4 · 22–24 …','złote','grosze'],['5–21 · 25–31 …','złotych','groszy']],[1,2])}
+  <p class="tip"><b>Ile kosztuje</b> szynka? <b>Ile kosztują</b> ziemniaki? Woda mineralna kosztuje jeden złoty dziewięćdziesiąt dziewięć groszy.</p>
+ </details>
+ <details><summary>W restauracji · pić, płacić</summary>
+  ${t(['','pić','płacić'],PERS_LBL.map((p,i)=>[p,VERBS['pić'].f[i],VERBS['płacić'].f[i]]),[1,2])}
+  ${t(['słowo','meaning'],REST6.map(([pl,en])=>[pl,en]),[0])}
+  ${t(['po polsku','meaning'],FR6.map(([pl,en])=>[pl,en]),[0])}
+ </details>`}
 /*L06:sheetfn:end*/
 /*L07:sheetfn*/
 /*L07:sheetfn:end*/
