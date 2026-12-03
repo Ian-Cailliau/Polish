@@ -77,6 +77,22 @@ const TERMS=[
  /*L12:dterms*/
  /*L12:dterms:end*/
  /*L13:dterms*/
+ /* lesson 13: Gdzie? or Dokąd? */
+ ['dk13:nad','Jadę nad morzem.','Jadę nad morze.','^phrase$','Jadę.*Dokąd\\?.*nad morze.*nad morzem.*Gdzie\\?'],
+ ['gd13:u','Jestem do kolegi.','Jestem u kolegi','^phrase$','Jestem.*Gdzie\\?.*u kolegi.*do kolegi.*Dokąd\\?'],
+ ['dk13:w','Idę w kinie.','Idę do kina','^phrase$','idę.*Dokąd\\?.*do kina'],
+ ['dk13:gory','Jadę w górach.','Jadę w góry','^phrase$','Dokąd\\?.*w góry'],
+ ['gd13:na','Jestem na pocztę.','Jestem na poczcie','^phrase$','Gdzie\\?.*na poczcie'],
+ ['gd13:nad','Jestem nad morzu.','Jestem nad morzem','^case$','morzu is the locative.*nad.*instrumental'],
+ ['dk13:u','Idę do kolega.','Idę do kolegi','^case$','kolega is the nominative.*do.*genitive'],
+ ['urq13:za','Jedziemy na urlop na tydzień.','za tydzień','^phrase$','za.*in.*na.*for'],
+ ['urq13:jak','Jedziemy na urlop za tydzień.','na tydzień','^phrase$','na.*for.*za.*in'],
+ ['urq13:czym','Jedziemy pociąg.','pociągiem','^case$','pociąg is the nominative.*instrumental'],
+ ['urq13:zkim','Jadę na urlop z rodzina.','z rodziną','^case$','rodzina is the nominative.*z meaning “with”.*instrumental'],
+ ['v:nocować:3','nocuje','','verb person','on / ona-form nocuje.*my-form'],
+ ['v:lecieć:0','leci','','verb person','on / ona-form leci.*ja-form'],
+ ['s13:9','Kraków i Warszawa leży nad Wisłą.','','verb','leżą'],
+ ['s13:2','Renata była w fryzjera.','','.','u'],
  /*L13:dterms:end*/
  /*L14:dterms*/
  /*L14:dterms:end*/
@@ -231,6 +247,11 @@ const SYN=[
  /*L12:dsyn*/
  /*L12:dsyn:end*/
  /*L13:dsyn*/
+ /* lesson 13 */
+ [S('I am going to the theatre.','Idę do teatru.'),'Idę w teatrze.','^phrase$','Dokąd\\?.*do teatru'],
+ [S('We were at the seaside.','Byliśmy nad morzem.'),'Byliśmy do morza.','^phrase$','Gdzie\\?.*nad morzem'],
+ [S('They live in the countryside.','Oni mieszkają na wsi.'),'Oni mieszkają na wieś.','^case$','na \\(on, at\\), saying where.*locative: na wsi'],
+ [S('We are going to the lake.','Jedziemy nad jezioro.'),'Jedziemy nad jeziorem.','^phrase$','Dokąd\\?.*nad jezioro'],
  /*L13:dsyn:end*/
  /*L14:dsyn*/
  /*L14:dsyn:end*/

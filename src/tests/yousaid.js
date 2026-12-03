@@ -55,6 +55,10 @@ const CASES=[
  /*L12:ysaid*/
  /*L12:ysaid:end*/
  /*L13:ysaid*/
+ // lesson 13
+ [Q('I am going to the cinema.',null,'Idę do kina.'),'Idę w kinie','','meaning','I am going in the cinema.'],
+ [Q('We are at the seaside.',null,'Jesteśmy nad morzem.'),'Jesteśmy nad morze','','meaning','We are to sea.'],
+ [Q('I am at the cinema.',null,'Jestem w kinie.'),'Jestem do kina','','meaning','I am to cinema.'],
  /*L13:ysaid:end*/
  /*L14:ysaid*/
  /*L14:ysaid:end*/

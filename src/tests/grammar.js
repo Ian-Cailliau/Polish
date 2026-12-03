@@ -73,6 +73,8 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    /*L12:gltexts*/
    /*L12:gltexts:end*/
    /*L13:gltexts*/
+   /* lesson 13 */...[...UR13,...NOC13,...BAG13,...DW13,...POZ13].map(t=>t[0]),...FR13.map(t=>t[0]),...SENT13.map(t=>t[0]),...GDQ13.map(t=>t[0]),...Object.values(URQ13).flat().map(t=>t[0]),
+   ...Object.entries(P13).flatMap(([k,list])=>list.flatMap(([n,,,,num])=>ph13(k,n,num))),
    /*L13:gltexts:end*/
    /*L14:gltexts*/
    /*L14:gltexts:end*/
@@ -110,6 +112,7 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    /*L12:glcards*/
    /*L12:glcards:end*/
    /*L13:glcards*/
+   /* lesson 13 */'cf:gdk13','cf:nad13','cf:urq13',...VERBS13.flatMap(v=>[`${VALT[v]?'valt':'verb'}:${v}:sg`,`${VALT[v]?'valt':'verb'}:${v}:pl`]),
    /*L13:glcards:end*/
    /*L14:glcards*/
    /*L14:glcards:end*/
@@ -144,6 +147,7 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    /*L12:glsheets*/
    /*L12:glsheets:end*/
    /*L13:glsheets*/
+   +sheet13(T)
    /*L13:glsheets:end*/
    /*L14:glsheets*/
    /*L14:glsheets:end*/

@@ -31,8 +31,8 @@ const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  F(same(all.map(x=>x.id),app.order),`items() lists all ${all.length} terms in the app's learning order`);
  F(all.every(x=>x.lesson===app.les[x.id]),'and each term with the app\'s lesson');
  const l3=C.items({kind:'lessons',from:3,to:3}),u2=C.items(2);
- F(l3.length>0&&l3.every(x=>x.lesson===3)&&u2.length>0&&u2.every(x=>x.lesson<=2)&&C.items({kind:'lessons',from:1,to:4}).length===all.length,
-  `scopes: lesson 3 alone (${l3.length} terms), lessons up to 2 (${u2.length}), lessons 1–4 = all`);
+ F(l3.length>0&&l3.every(x=>x.lesson===3)&&u2.length>0&&u2.every(x=>x.lesson<=2)&&C.items({kind:'lessons',from:1,to:Math.max(...Object.values(app.les))}).length===all.length,
+  `scopes: lesson 3 alone (${l3.length} terms), lessons up to 2 (${u2.length}), lessons 1–${Math.max(...Object.values(app.les))} = all`);
  const stub=(code.match(/const BLOCKS=(\{.*?\});/)||[])[1];
  F(!!stub&&same(Object.keys(JSON.parse(stub)).sort(),app.concept),`the concept cards known to core.js are the app's (${app.concept.length})`);
 

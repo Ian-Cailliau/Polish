@@ -1613,12 +1613,12 @@ N('pozdrowienie','n','greeting','pozdrowienie pozdrowienia pozdrowieniu pozdrowi
 ADJ('serdeczny','warm · cordial','serdeczni',{les:13,note:'serdeczne pozdrowienia'});
 ADJ('gorący','hot · warm','gorący',{les:13,note:'gorące pozdrowienia',adv:'gorąco'});
 ADJ('kochany','dear (loving)','kochani',{les:13,pg:122,note:'Kochana Mamo! (in a letter)'});
-V('lecieć','isz','to fly (now, one trip)','lecę lecisz leci lecimy lecicie lecą',{les:13,pg:123,note:'t → c: lecę, lecą; lecieć samolotem; regularly: latać',s3:'flies',past:'leciał leciała lecieli'});
+V('lecieć','isz','to fly (now, one trip)','lecę lecisz leci lecimy lecicie lecą',{les:13,pg:123,note:'lecę, lecisz, leci, lecimy, lecicie, lecą (no i before -ę, -ą); lecieć samolotem = to fly (now, one trip); many times or regularly: latać',s3:'flies',past:'leciał leciała lecieli'});
 V('nocować','esz','to stay overnight','nocuję nocujesz nocuje nocujemy nocujecie nocują',{les:13,pg:116,s3:'stays overnight',past:'nocował nocowała nocowali'});
 V('opalać się','am','to sunbathe','opalam opalasz opala opalamy opalacie opalają',{refl:1,les:13,pg:116,past:'opalał opalała opalali',en6:['I sunbathe','you sunbathe','he ',' she sunbathes','we sunbathe','you (all) sunbathe','they sunbathe']});
-V('rezerwować','esz','to book · to reserve','rezerwuję rezerwujesz rezerwuje rezerwujemy rezerwujecie rezerwują',{les:13,pg:118,pfv:'zarezerwować',gov:'acc',past:'rezerwował rezerwowała rezerwowali'});
+V('rezerwować','esz','to book · to reserve','rezerwuję rezerwujesz rezerwuje rezerwujemy rezerwujecie rezerwują',{les:13,pg:118,pfv:'zarezerwować',gov:'acc',vb:'to book (a room, a ticket)',s3:'books (a room, a ticket)',past:'rezerwował rezerwowała rezerwowali'});
 V('zarezerwować','esz','to book (once)','zarezerwuję zarezerwujesz zarezerwuje zarezerwujemy zarezerwujecie zarezerwują',{les:13,pg:119,note:'Chciałbym zarezerwować pokój.',ipf:'rezerwować',gov:'acc',pf:1,past:'zarezerwował zarezerwowała zarezerwowali'});
-V('pozdrawiać','am','to greet · to send regards','pozdrawiam pozdrawiasz pozdrawia pozdrawiamy pozdrawiacie pozdrawiają',{les:13,pg:122,note:'Pozdrawiam serdecznie! (at the end of a letter)',gov:'acc',past:'pozdrawiał pozdrawiała pozdrawiali'});
+V('pozdrawiać','am','to greet · to send regards','pozdrawiam pozdrawiasz pozdrawia pozdrawiamy pozdrawiacie pozdrawiają',{les:13,pg:122,note:'Pozdrawiam serdecznie! (at the end of a letter)',gov:'acc',vb:'to send greetings (to)',s3:'sends greetings (to)',past:'pozdrawiał pozdrawiała pozdrawiali'});
 V('przesyłać','am','to send','przesyłam przesyłasz przesyła przesyłamy przesyłacie przesyłają',{les:13,pg:122,note:'Przesyłam pozdrowienia.',gov:'acc',past:'przesyłał przesyłała przesyłali'});
 lx({pos:'pron',lemma:'siebie',en:'oneself',les:13,pg:116,note:'ze sobą = with oneself: Co bierzesz ze sobą? (sobie is the dative and locative)',forms:[['siebie','gen'],['siebie','acc'],['sobą','ins']]});
 ADJ('palący','smoking','palący',{les:13,pg:118,note:'as a noun: palący = a smoker (przedział dla palących)'});
@@ -1636,10 +1636,13 @@ ADJ('wdzięczny','grateful','wdzięczni',{les:13,pg:122,note:'Będę wdzięczny 
 N('poważanie','n','respect','poważanie poważania poważaniu poważanie poważaniem poważaniu poważanie',null,{les:13,pg:122,note:'Z poważaniem = Yours faithfully (at the end of a formal letter)'});
 N('ochota','f','wish · desire','ochota ochoty ochocie ochotę ochotą ochocie ochoto',null,{les:13,pg:124,note:'mieć ochotę na + accusative / + infinitive = to feel like'});
 lxAdd('u',{L:1,les:13});
+/* lesson 13 uses some words of lesson 14 (pokój, nad, pod, chętnie: their les is 13 there) and za: za granicę (+ accusative: where to;
+   za tydzień = in a week), za granicą (+ instrumental: where). Cases another lesson gave za are kept. */
+{const z=lxAdd('za',{},'prep');z.cases={acc:'za_acc13',ins:'za_ins13',...z.cases}}
 /*L13:lex:end*/
 /*L14:lex*/
 /* lesson 14 · Szukam mieszkania. (podręcznik p. 126–131, zeszyt ćwiczeń p. 84–89) */
-N('pokój','m3','room','pokój pokoju pokojowi pokój pokojem pokoju pokoju','pokoje pokoi pokojom pokoje pokojami pokojach',{les:14,pg:127,note:'ó → o: w pokoju; pokój dzienny = living room'});
+N('pokój','m3','room','pokój pokoju pokojowi pokój pokojem pokoju pokoju','pokoje pokoi pokojom pokoje pokojami pokojach',{les:13,pg:119,note:'ó → o: w pokoju; pokój dzienny = living room'});
 ADJ('dzienny','day (adj.)','dzienni',{les:14,pg:127,note:'pokój dzienny = living room'});
 N('sypialnia','f','bedroom','sypialnia sypialni sypialni sypialnię sypialnią sypialni sypialnio','sypialnie sypialni sypialniom sypialnie sypialniami sypialniach',{les:14,pg:127});
 N('przedpokój','m3','hall (in a flat)','przedpokój przedpokoju przedpokojowi przedpokój przedpokojem przedpokoju przedpokoju','przedpokoje przedpokoi przedpokojom przedpokoje przedpokojami przedpokojach',{les:14,pg:127});
@@ -1690,10 +1693,10 @@ ADJ('jednopokojowy','one-room (flat)','jednopokojowi',{les:14,pg:130});
 ADJ('dwupokojowy','two-room (flat)','dwupokojowi',{les:14,pg:130});
 ADJ('studencki','student (adj.)','studenccy',{les:14,pg:130});
 W('tanio','adv','cheaply · cheap',{les:14,pg:130,adj:'tani'});
-W('chętnie','adv','gladly · with pleasure',{les:14,pg:130});
+W('chętnie','adv','gladly · with pleasure',{les:13,pg:116,note:'Gdzie chętnie spędzasz urlop? = Where do you like to spend your holiday?'});
 W('blisko','adv','near · close',{les:14,pg:130,note:'blisko + genitive: blisko centrum'});
-PREP('nad','above · over · by (the water)',{},{les:14,pg:129,note:'nad stołem = above the table; nad morzem = at the seaside (instrumental); nad morze = to the seaside (accusative)',takes:['ins','acc']});
-PREP('pod','under',{},{les:14,pg:129,note:'pod stołem = under the table (instrumental)',takes:['ins','acc']});
+PREP('nad','above · over · by (the water)',{ins:'nad_ins',acc:'nad_acc'},{les:13,pg:123,mean:{ins:'by (the water) · above',acc:'to (the water)'},note:'nad stołem = above the table; nad morzem = at the seaside (instrumental); nad morze = to the seaside (accusative)',takes:['ins','acc']});
+PREP('pod','under',{ins:'pod_ins'},{les:13,pg:116,note:'pod stołem = under the table (instrumental)',takes:['ins','acc']});
 PREP('między','between',{},{les:14,pg:129,note:'między oknem a drzwiami',takes:['ins']});
 PREP('obok','next to',{},{les:14,pg:129,note:'obok szafy',takes:['gen']});
 PREP('naprzeciwko','opposite',{},{les:14,pg:126,note:'naprzeciwko okna',takes:['gen']});
@@ -1725,7 +1728,7 @@ ADJ('pochmurny','cloudy','pochmurni',{les:15,pg:134,adv:'pochmurno'});
 ADJ('silny','strong','silni',{les:15,pg:132});
 W('zimno','adv','cold (it is cold)',{les:15,pg:132,note:'Jest zimno. = It is cold.',adj:'zimny'});
 W('ciepło','adv','warm (it is warm)',{les:15,pg:132,note:'Jest ciepło.',adj:'ciepły'});
-W('gorąco','adv','hot (it is hot)',{les:15,pg:133,note:'Jest gorąco.',adj:'gorący'});
+W('gorąco','adv','hot (it is hot) · warmly',{les:13,pg:122,note:'Jest gorąco. (lesson 15) · Gorąco pozdrawiamy! = Warm greetings! (lesson 13)',adj:'gorący'});
 W('słonecznie','adv','sunny (it is sunny)',{les:15,pg:132,adj:'słoneczny'});
 W('pochmurno','adv','cloudy (it is cloudy)',{les:15,pg:132,adj:'pochmurny'});
 W('deszczowo','adv','rainy (it is rainy)',{les:15,adj:'deszczowy'});
@@ -2379,6 +2382,13 @@ const RULES={
  /*L12:rules*/
  /*L12:rules:end*/
  /*L13:rules*/
+ /* lesson 13: Jadę na urlop! */
+ gdzie_dokad:{t:'Gdzie? or Dokąd? (where · where to)',m:12,L:1,x:'Being somewhere (jestem, mieszkam, czekam, nocuję): Gdzie? → u + genitive for people (u kolegi, u fryzjera), w + locative (w Polsce, w kinie), na + locative (na poczcie, na kawie), w górach, nad + instrumental (nad morzem). Going somewhere (idę, jadę, lecę): Dokąd? → do + genitive (do kolegi, do Polski, do kina), na + accusative (na pocztę, na kawę), w góry, nad + accusative (nad morze). Learn them in pairs: u kolegi – do kolegi, w Polsce – do Polski, na poczcie – na pocztę, w górach – w góry, nad morzem – nad morze, za granicą – za granicę.'},
+ nad_ins:{t:'nad + instrumental (where: at the water)',m:9,L:1,x:'nad + instrumental says where: nad morzem (at the seaside), nad jeziorem (at the lake), nad Wisłą (Kraków leży nad Wisłą).',why:'after <b>nad</b>, saying where (Gdzie?), you need the <b>instrumental</b>',gl:'instrumental because nad says where'},
+ nad_acc:{t:'nad + accusative (where to: to the water)',m:12,L:1,x:'nad + accusative says where you are going: Jadę nad morze, nad jezioro, nad Wisłę.',why:'after <b>nad</b> for going somewhere (Dokąd?) you need the <b>accusative</b>',gl:'accusative because nad says where to'},
+ pod_ins:{t:'pod + instrumental (under)',m:9,L:1,x:'pod (under) + instrumental says where: pod namiotem (in a tent, camping).',why:'after <b>pod</b>, saying where, you need the <b>instrumental</b>',gl:'instrumental because pod (under) says where'},
+ za_acc13:{t:'za + accusative (za granicę, za tydzień)',m:12,L:1,x:'za + accusative: going abroad is za granicę (Jadę za granicę). In time, za means “in … from now”: za tydzień (in a week), za dwa tygodnie. For how long is na: na tydzień (for a week).',why:'after <b>za</b> (abroad: where to, or “in” a time) you need the <b>accusative</b>',gl:'accusative because of za (where to, or in … time)'},
+ za_ins13:{t:'za + instrumental (za granicą)',m:9,L:1,x:'za + instrumental says where: za granicą (abroad: being there). Going there is za granicę (accusative).',why:'after <b>za</b>, saying where, you need the <b>instrumental</b>',gl:'instrumental because za says where'},
  /*L13:rules:end*/
  /*L14:rules*/
  /*L14:rules:end*/
@@ -2512,6 +2522,8 @@ function analyse(toks){
  /* verbs first: the reflexive one (nazywać się, mieć się) when się is in the sentence */
  A.forEach(a=>{const v=a.c.filter(x=>x.pos==='verb');
   if(v.length&&a.c.some(x=>x.pos==='pron')&&A.some(b=>b!==a&&same(b,a)&&b.c.length&&b.c.every(x=>x.pos==='verb')))return;
+  /* right after a number or a preposition a noun reading wins (pięćdziesiąt cztery lata: rok, not latać) */
+  if(v.length&&a.c.some(x=>x.pos==='noun')&&a.i>0&&same(A[a.i-1],a)&&(P(a.i-1).has('num')||P(a.i-1).has('prep')))return;
   if(v.length)a.an=v.find(x=>!!x.e.refl===sie(a.t.cl||0))||v.find(x=>!x.e.refl)||v[0]});
  A.forEach(a=>{if(!a.an&&a.c.length&&a.c.every(x=>x.pos===a.c[0].pos)&&!NOMINAL(a.c[0])&&a.c[0].pos!=='adj')a.an=a.c[0]});
  const govOf=i=>govL(i)||govR(i);
@@ -2723,6 +2735,25 @@ function caseWhy(a,A){const R=a.rule&&RULES[a.rule];
 /*L12:diagfn*/
 /*L12:diagfn:end*/
 /*L13:diagfn*/
+/* lesson 13: Gdzie? (being somewhere) or Dokąd? (going somewhere). A phrase with a preposition says “where” (u + genitive; w, na +
+   locative; nad, pod, za + instrumental) or “where to” (do + genitive; w, na, nad, za + accusative); the verb decides which one fits */
+const GO13=/^(iść|jechać|lecieć|chodzić|jeździć|latać|wracać|pójść|pojechać|odjeżdżać)$/,BE13V=/^(być|mieszkać|czekać|pracować|nocować|spędzać|leżeć|studiować|spać|opalać się|stać|wisieć)$/;
+const TIME13=/^(tydzień|miesiąc|rok|dzień|weekend|godzina|minuta|chwila|moment|poniedziałek|wtorek|środa|czwartek|piątek|sobota|niedziela|styczeń|luty|marzec|kwiecień|maj|czerwiec|lipiec|sierpień|wrzesień|październik|listopad|grudzień|semestr)$/;
+function phr13(A,strict){const out=[];A.forEach((a,i)=>{if(!a.an||(a.an.pos!=='noun'&&a.an.pos!=='name')||!a.gov||a.gov.k!=='prep'||TIME13.test(a.an.e.lemma||''))return;const g=a.gov,P=g.e.lemma,c=a.an.case;
+  const kind=P==='u'?(c==='gen'?'gdzie':null):P==='do'?(c==='gen'?'dokad':null):/^(w|na)$/.test(P)?(c==='loc'?'gdzie':c==='acc'?'dokad':null):/^(nad|pod|za)$/.test(P)?(c==='ins'?'gdzie':c==='acc'?'dokad':null):null;if(!kind)return;
+  /* a form that is also the dictionary form (w Gdańsk, nad morze) is more likely a missing ending than the other question */
+  /* and a form that also fits the other kind with another preposition (do Brukseli / w Brukseli: genitive = locative) is a slip of the preposition only */
+  if(strict){const R=lookup(a.t.w).filter(x=>x.e===a.an.e);if(R.some(x=>x.case==='nom'&&x.num===a.an.num)||(P==='do'&&R.some(x=>x.case==='loc'))||(/^(w|na)$/.test(P)&&c==='loc'&&R.some(x=>x.case==='gen')))return}
+  let v=null;for(let j=g.j-1;j>=0;j--){const b=A[j];if((b.t.cl||0)!==(a.t.cl||0))break;if(b.an&&b.an.pos==='verb'){v=b;break}}
+  out.push({kind,P,noun:a.an.e.lemma,verb:v&&v.an.e.lemma,vw:v&&v.t.w,ph:A.slice(g.j,i+1).map(b=>b.t.w).join(' ')})});return out}
+/* the trap's test sees only the answer, its note only the question: the match found in the answer waits here */
+let GDK13=null;
+function gdkTest13(s){let A;try{A=analyse(tokens(s))}catch(e){return false}
+ const m=phr13(A,1).find(p=>p.verb&&(GO13.test(p.verb)&&p.kind==='gdzie'||BE13V.test(p.verb)&&p.kind==='dokad'));if(m)GDK13=m;return !!m}
+function gdkNote13(q){const m=GDK13||{};let r=null;
+ for(const a of (q.accept||[])){let A;try{A=analyse(tokens(norm(String(a))))}catch(e){continue}const ps=phr13(A);r=ps.find(p=>p.noun===m.noun&&p.kind!==m.kind)||ps.find(p=>p.kind!==m.kind);if(r)break}
+ const go=m.kind==='gdzie';
+ return `<b>${esc(m.vw||'')}</b> ${go?'is going somewhere, so the question is <b>Dokąd?</b> (where to)':'says where you are, so the question is <b>Gdzie?</b> (where)'}${r?`: <i>${esc(r.ph)}</i>`:''}. <i>${esc(m.ph||'')}</i> answers <b>${go?'Gdzie?':'Dokąd?'}</b> (${go?'where you are':'where you are going'}). Gdzie? u + genitive · w, na + locative · nad + instrumental. Dokąd? do + genitive · na, w, nad + accusative.`}
 /*L13:diagfn:end*/
 /*L14:diagfn*/
 /*L14:diagfn:end*/
@@ -2895,6 +2926,8 @@ function explainSub2(g,t,i,A,C,gc,a,ta){
    if(D.length){const n=featNote(g,t,ga,a,A,D);if(n)return n}}
   if(ta.pos==='num'&&ta.e.coll&&gc.some(c=>c.pos==='num'))return ['number word',`${ital(t)}, not ${ital(g)}: children are counted with <b>dwoje, troje, czworo</b>: troje dzieci.`];
   const p=pairNote(g,t,gc,a,A,C);if(p)return p;
+  /* only the ogonki differ from the word you needed: a spelling slip, even if it happens to be another word (maja = of May, for mają) */
+  if(ta&&strip(lo(g))===strip(lo(t)))return spellNote(g,t,a,A);
   const x=(ta&&gc.find(c=>c.pos===ta.pos))||gc[0];if(x.e&&x.e.en)return ['different word',`${ital(g)} means “${esc(anMean(x))}”; here you need ${ital(t)} (“${esc(anMean(ta))}”).`];}
  if(!gc.length)return spellNote(g,t,a,A);
  return null}
@@ -2955,6 +2988,11 @@ const PHRASE_TRAPS=[
  /*L12:traps*/
  /*L12:traps:end*/
  /*L13:traps*/
+ /* lesson 13: a “where” phrase with a verb of going (Jadę nad morzem) or a “where to” phrase with a verb of being (Jestem do kina) */
+ [{test:gdkTest13},q=>gdkNote13(q)],
+ /* na tydzień (for a week) or za tydzień (in a week) */
+ [/\bna (tydzień|dwa tygodnie|trzy tygodnie|miesiąc|weekend)(?= |$)/,()=>'<b>za</b> + accusative = in (… from now): <i>za tydzień</i> (in a week), <i>za dwa tygodnie</i>. <b>na</b> + accusative = for (how long): <i>na tydzień</i> (for a week).'],
+ [/\bza (tydzień|dwa tygodnie|trzy tygodnie|miesiąc|weekend)(?= |$)/,()=>'<b>na</b> + accusative = for (how long: Na jak długo?): <i>na tydzień</i>, <i>na dwa tygodnie</i>. <b>za</b> + accusative = in (… from now): <i>za tydzień</i> (in a week).'],
  /*L13:traps:end*/
  /*L14:traps*/
  /*L14:traps:end*/
@@ -3190,6 +3228,8 @@ const DECKS={
  /*L12:decks*/
  /*L12:decks:end*/
  /*L13:decks*/
+ urlop13:{pl:'Jadę na urlop!',en:'holidays, travel, booking a room, postcards · lekcja 13'},
+ gdzie13:{pl:'Gdzie? Dokąd?',en:'u / do, w / do, na + locative / accusative, w górach / w góry, nad morzem / nad morze · lekcja 13'},
  /*L13:decks:end*/
  /*L14:decks*/
  /*L14:decks:end*/
@@ -3832,6 +3872,145 @@ SENT4.forEach(([pl,en,v,a,more],i)=>add('verbs',`s4:${i}`,()=>{const vv=VERBS[v]
 /*L12:terms*/
 /*L12:terms:end*/
 /*L13:terms*/
+/* ---------- lesson 13 · Jadę na urlop! (podręcznik p. 116–125, zeszyt ćwiczeń p. 76–83) ----------
+   words: holidays, accommodation, packing, at the station and the airport, postcards · patterns: Gdzie? or Dokąd? (u / do,
+   w + locative / do, na + locative / na + accusative, w górach / w góry, nad morzem / nad morze, za granicą / za granicę), the
+   holiday questions (Na jak długo? Kiedy? Czym? Z kim? Gdzie nocujesz?) · verbs lecieć, nocować, opalać się, rezerwować,
+   pozdrawiać, przesyłać · phrases (dialogues, booking a room, letters) · whole sentences. Everything is asked from English;
+   every term carries its textbook page (pg). Words of earlier lessons (spacer, wakacje, bar, termin, rezerwacja) get no card here. */
+const add13=(deck,id,pg,make)=>{add(deck,id,make);ITEMS[ITEMS.length-1].pg=pg};
+const say13=(deck,id,pg,pl,en,pool,eyebrow,x,sub)=>{sayItem(deck,id,pl,en,pool,eyebrow,x,sub);ITEMS[ITEMS.length-1].pg=pg};
+/* words: [Polish, English, page, more accepted, note] */
+const UR13=[['podróż','a journey · travel',116],['za granicę','abroad (going there: Dokąd?)',116],['wieś','the countryside · a village',116],['plaża','a beach',119],['fryzjer','a hairdresser',123],
+ ['peron','a platform (at the station)',123],['wykład','a lecture',123],['Tatry','the Tatra Mountains',123],['Mazury','Masuria (the lake district)',123],['Bałtyk','the Baltic Sea',123],['Wisła','the Vistula (river)',123],
+ ['samolot','a plane',116],['autostop','hitch-hiking',116],['zimą','in winter',116],['latem','in summer',116]];
+const NOC13=[['pensjonat','a guest house',116],['namiot','a tent',116],['kemping','a campsite',118],['zakwaterowanie','accommodation',118],['pełne wyżywienie','full board (all meals)',118],
+ ['pokój jednoosobowy','a single room',118,['jednoosobowy pokój']],['pokój dwuosobowy','a double room',119,['dwuosobowy pokój']],['pokój trzyosobowy','a triple room',119,['trzyosobowy pokój']],
+ ['łazienka','a bathroom',118],['widok','a view',119],['przytulny','cosy',116]];
+const BAG13=[['paszport','a passport',116],['karta kredytowa','a credit card',116],['śpiwór','a sleeping bag',116],['latarka','a torch · a flashlight',117],['słownik','a dictionary',117],['ołówek','a pencil',117],
+ ['zeszyt','a notebook · an exercise book',117],['strój kąpielowy','a swimsuit',117],['kąpielówki','swimming trunks',117],['balsam do opalania','suntan lotion',117],['buty górskie','hiking boots',117],
+ ['kurtka przeciwdeszczowa','a rain jacket',117],['walizka','a suitcase',117],['plecak','a rucksack · a backpack',117],['deszcz','rain',116],['deszczowy','rainy',122],['słoneczny','sunny',122]];
+const DW13=[['przedział','a compartment (on a train)',118],['kuszetka','a couchette (a bed on a night train)',118],['miejscówka','a seat reservation (on a train)',118],['wagon','a carriage (of a train)',118],
+ ['bilet zwykły','a standard (full-price) ticket',118],['lot','a flight',118],['bagaż podręczny','hand luggage',118],['karta pokładowa','a boarding pass',118],['dowód osobisty','an ID card',118],
+ ['granica','a border',118],['biuro podróży','a travel agency',118],['ciężki','heavy',118]];
+const POZ13=[['pozdrowienia','greetings · regards (in a letter)',122],['serdeczny','warm · cordial',122],['gorący','hot',122],['kochany','dear (to family, in a letter)',122]];
+const NOTE13={'za granicę':'za granicę = going abroad (Dokąd?); za granicą = being abroad (Gdzie?)',wieś:'na wsi (in the countryside), na wieś (to the countryside)',fryzjer:'u fryzjera (at the hairdresser’s), do fryzjera (to the hairdresser’s)',
+ zimą:'zima (winter) → zimą: “in winter”',latem:'lato (summer) → latem: “in summer”',kąpielówki:'plural only: te kąpielówki',Tatry:'plural: w Tatry (where to), w Tatrach (where)',Mazury:'plural: na Mazury (where to), na Mazurach (where)',
+ 'pełne wyżywienie':'z pełnym wyżywieniem = with full board','bilet zwykły':'zwykły = ordinary: bilet zwykły (full price), not ulgowy (reduced)',przytulny:'przytulny pokój, przytulny pensjonat'};
+const wordTerms13=(deck,pre,list,eyebrow)=>list.forEach(([pl,en,pg,more])=>say13(deck,`${pre}:${pl}`,pg,pl,en,list,eyebrow,{note:NOTE13[pl]||noteOf(pl),accept:[pl,...(more||[])]},/^(przytulny|serdeczny|gorący|kochany|ciężki|deszczowy|słoneczny)$/.test(pl)?'masculine form':''));
+wordTerms13('urlop13','ur13',UR13,'Urlop · say it in Polish');
+wordTerms13('urlop13','noc13',NOC13,'Nocleg · say it in Polish');
+wordTerms13('urlop13','bag13',BAG13,'Co bierzesz ze sobą? · say it in Polish');
+wordTerms13('urlop13','dw13',DW13,'Na dworcu, na lotnisku · say it in Polish');
+wordTerms13('urlop13','poz13',POZ13,'Pozdrowienia · say it in Polish');
+
+/* Gdzie? (being somewhere) and Dokąd? (going somewhere), p. 123 ex. 9a–9e: one term per pair of prepositions, each draws a
+   place and a person. [noun, English “where”, English “where to”, 1 = nearby (iść or jechać) / 0 = far (jechać), number, “my” may be added] */
+const P13={
+ u:[['kolega','at a friend’s (a man)','to a friend’s (a man)',1],['przyjaciel','at my friends’','to my friends’',1,'pl',1],['rodzina','at my family’s','to my family',0,'sg',1],['fryzjer','at the hairdresser’s','to the hairdresser’s',1],
+  ['rodzice','at my parents’','to my parents’',0,'pl',1],['dentysta','at the dentist’s','to the dentist’s',1]],
+ w:[['Polska','in Poland','to Poland',0],['Kraków','in Kraków','to Kraków',0],['dom','at home','home',1],['kawiarnia','in the café','to the café',1],['kino','at the cinema','to the cinema',1],['park','in the park','to the park',1],['teatr','at the theatre','to the theatre',1]],
+ na:[['plac','on the square','to the square',1],['peron','on the platform','to the platform',1],['parking','in the car park','to the car park',1],['Mazury','in Masuria','to Masuria',0,'pl'],['wyspa','on the island','to the island',0],
+  ['poczta','at the post office','to the post office',1],['uniwersytet','at the university','to the university',1],['dworzec','at the station','to the station',1]],
+ ev:[['kawa','out for a coffee','for a coffee',1],['piwo','out for a beer','for a beer',1],['spacer','on a walk','for a walk',1],['wykład','at a lecture','to a lecture',1],['kurs','on a course','to a course',1],['obiad','at lunch','to lunch',1],['urlop','on holiday','on holiday',0]],
+ gory:[['góra','in the mountains','to the mountains',0,'pl'],['Tatry','in the Tatras','to the Tatras',0,'pl']],
+ nad:[['morze','at the seaside','to the seaside',0],['jezioro','at the lake','to the lake',0],['rzeka','by the river','to the river',0],['Bałtyk','on the Baltic','to the Baltic',0],['Wisła','on the Vistula','to the Vistula',0]],
+ za:[['granica','abroad','abroad',0]]};
+/* the two phrases of a pair, [where, where to]; pos = a possessive in the genitive (mojej, naszych, jego …) put before the noun */
+const ph13=(k,n,num,pos)=>{const f=c=>(pos?pos+' ':'')+form(n,c,num||'sg');
+ return k==='u'?[`u ${f('gen')}`,`do ${f('gen')}`]:k==='w'?[`w ${f('loc')}`,`do ${f('gen')}`]:k==='na'||k==='ev'?[`na ${f('loc')}`,`na ${f('acc')}`]:k==='gory'?[`w ${f('loc')}`,`w ${f('acc')}`]:k==='nad'?[`nad ${f('ins')}`,`nad ${f('acc')}`]:[`za ${f('ins')}`,`za ${f('acc')}`]};
+const RULE13={u:['u + genitive','do + genitive'],w:['w + locative','do + genitive'],na:['na + locative','na + accusative'],ev:['na + locative','na + accusative'],gory:['w + locative','w + accusative'],nad:['nad + instrumental','nad + accusative'],za:['za + instrumental','za + accusative']};
+/* [subject + verb, the same with jechać (nearby places), English, whose (my / our / his / her), possessive lemma or word] */
+const BE13=[['(Ja) jestem','','I am','my','mój'],['(My) jesteśmy','','We are','our','nasz'],['On jest','','He is','his','jego'],['Ona jest','','She is','her','jej']];
+const GO13L=[['(Ja) idę','(Ja) jadę','I am going','my','mój'],['(My) idziemy','(My) jedziemy','We are going','our','nasz'],['Ona idzie','Ona jedzie','She is going','her','jej'],['On idzie','On jedzie','He is going','his','jego']];
+const GO13F=[['(Ja) jadę','','I am going','my','mój'],['(My) jedziemy','','We are going','our','nasz'],['On jedzie','','He is going','his','jego'],['Ona jedzie','','She is going','her','jej']];
+const poss13=(p,n,num)=>/^(jego|jej)$/.test(p)?p:agree(p,num==='pl'?'pl':gOf(n),'gen');
+const gdk13=(k,dyn)=>()=>{const [n,ew,ed,local,num,my]=pick(P13[k]),[s,s2,se,en1,p1]=pick(dyn?(local?GO13L:GO13F):BE13);
+ const ph=ph13(k,n,num)[dyn?1:0],php=my?ph13(k,n,num,poss13(p1,n,num))[dyn?1:0]:null;
+ const pl=`${s} ${ph}.`,acc=accOf(pl,...[s2&&`${s2} ${ph}.`,php&&`${s} ${php}.`,php&&s2&&`${s2} ${php}.`].filter(Boolean)),en=`${se} ${(dyn?ed:ew).replace(/\bmy\b/,en1)}.`;
+ return{eyebrow:`${dyn?'Dokąd?':'Gdzie?'} · translate`,prompt:en,en,sub:`${dyn?'where you are going':'where you are'} · ${num==='pl'?form(n,'nom','pl'):n}`,answer:acc[0],accept:acc,sayAns:acc[0],note:`${dyn?'Dokąd?':'Gdzie?'} ${RULE13[k][dyn?1:0]}: ${n} → ${ph}`}};
+Object.keys(P13).forEach(k=>{add13('gdzie13',`gd13:${k}`,123,gdk13(k,0));add13('gdzie13',`dk13:${k}`,123,gdk13(k,1))});
+/* the question words (p. 124 ex. 9d–9e): [Polish, English, more accepted] */
+const GDQ13=[['Dokąd (ty) idziesz?','Where are you going? (to a friend)',['Dokąd (ty) jedziesz?']],['Gdzie (ty) jesteś?','Where are you? (to a friend)'],['Do kogo (ty) idziesz?','Whose place are you going to? (to a friend)',['Do kogo (ty) jedziesz?']],
+ ['U kogo (ty) nocujesz?','Whose place are you staying at? (to a friend)'],['Dokąd (ty) jedziesz na urlop?','Where are you going on holiday? (to a friend)',['Dokąd jedziesz na wakacje?','Na urlop dokąd jedziesz?']],['Gdzie (wy) będziecie czekać?','Where will you wait? (to several friends)',['Gdzie (wy) będziecie czekali?']]];
+add13('gdzie13','gd13:q',124,()=>{const [pl,en,more]=pick(GDQ13),acc=accOf(pl,...(more||[]));
+ return{eyebrow:'Gdzie? Dokąd? · translate',prompt:en,en,answer:acc[0],accept:acc,sayAns:acc[0],note:'Gdzie? = where (being there) · Dokąd? = where to (going there) · U kogo? = at whose place · Do kogo? = to whose place'}});
+
+/* the holiday questions (p. 116 ex. 1a–2a, zeszyt p. 80 ex. 10) */
+const URQ13={
+ 'urq13:jak':[['(My) jedziemy na urlop na tydzień.','We are going on holiday for a week.',['(My) jedziemy na tydzień na urlop.']],['(Ja) jadę na urlop na dwa tygodnie.','I am going on holiday for two weeks.',['(Ja) jadę na dwa tygodnie na urlop.']],
+  ['Oni jadą do Krakowa na weekend.','They are going to Kraków for the weekend.',['Oni jadą na weekend do Krakowa.']],['(Ja) jadę do Polski na miesiąc.','I am going to Poland for a month.',['(Ja) jadę na miesiąc do Polski.']]],
+ 'urq13:za':[['(My) jedziemy na urlop za tydzień.','We are going on holiday in a week.',['Za tydzień (my) jedziemy na urlop.','(My) jedziemy za tydzień na urlop.']],['(Ja) jadę na urlop za dwa tygodnie.','I am going on holiday in two weeks.',['Za dwa tygodnie (ja) jadę na urlop.','(Ja) jadę za dwa tygodnie na urlop.']],
+  ['Ona jedzie do Polski za miesiąc.','She is going to Poland in a month.',['Za miesiąc ona jedzie do Polski.','Ona jedzie za miesiąc do Polski.']]],
+ 'urq13:czym':[['(My) jedziemy pociągiem.','We are going by train.'],['(Ja) podróżuję samochodem.','I travel by car.'],['(My) lecimy samolotem.','We are flying (by plane).'],['On jedzie autostopem.','He is hitch-hiking.',['On podróżuje autostopem.']],
+  ['(Ja) jadę autobusem.','I am going by bus.'],['(Ja) idę pieszo.','I am going on foot.']],
+ 'urq13:zkim':[['(Ja) jadę na urlop z rodziną.','I am going on holiday with my family.',['(Ja) jadę z rodziną na urlop.','(Ja) jadę na urlop z moją rodziną.','(Ja) jadę z moją rodziną na urlop.']],
+  ['(Ja) jadę na urlop ze znajomymi.','I am going on holiday with friends.',['(Ja) jadę ze znajomymi na urlop.','(Ja) jadę na urlop z przyjaciółmi.','(Ja) jadę z przyjaciółmi na urlop.']],
+  ['(Ja) jadę na urlop sam.','I am going on holiday alone. (you are a man)',['(Ja) jadę sam na urlop.']],['(Ja) jadę na urlop sama.','I am going on holiday alone. (you are a woman)',['(Ja) jadę sama na urlop.']],
+  ['Ona jedzie na urlop z przyjaciółką.','She is going on holiday with a friend (a woman).',['Ona jedzie z przyjaciółką na urlop.']],['On jedzie na urlop z przyjacielem.','He is going on holiday with a friend (a man).',['On jedzie z przyjacielem na urlop.']]],
+ 'urq13:noc':[['(My) nocujemy pod namiotem.','We stay overnight in a tent.',['(My) śpimy pod namiotem.']],['(Ja) nocuję w pensjonacie.','I stay overnight in a guest house.',['(Ja) śpię w pensjonacie.']],
+  ['(My) nocujemy u znajomych.','We stay overnight at our friends’.',['(My) śpimy u znajomych.','(My) nocujemy u przyjaciół.','(My) śpimy u przyjaciół.']],['Oni nocują w hotelu.','They stay overnight in a hotel.',['Oni śpią w hotelu.']],
+  ['(Ja) nocuję u rodziny.','I stay overnight with my family.',['(Ja) śpię u rodziny.','(Ja) nocuję u mojej rodziny.']],['(My) nocujemy na kempingu.','We stay overnight at a campsite.',['(My) śpimy na kempingu.']]]};
+const URQ13_NOTE={'urq13:jak':'Na jak długo? na + accusative: na tydzień, na dwa tygodnie, na weekend','urq13:za':'Kiedy? za + accusative = in (… from now): za tydzień, za dwa tygodnie; na tydzień = for a week',
+ 'urq13:czym':'Czym? the instrumental: samochodem, pociągiem, autobusem; a plane: lecieć samolotem; pieszo = on foot','urq13:zkim':'Z kim? z + instrumental: z rodziną, ze znajomymi, z przyjacielem; alone: sam (a man), sama (a woman)',
+ 'urq13:noc':'Gdzie nocujesz? w hotelu, w pensjonacie, na kempingu (locative), pod namiotem (instrumental), u znajomych (genitive)'};
+Object.entries(URQ13).forEach(([id,list])=>add13('urlop13',id,116,()=>{const [pl,en,more]=pick(list),acc=accOf(pl,...(more||[]));
+ return{eyebrow:'Urlop · translate',prompt:en,en,...(SENT_WHO(pl)?{sub:SENT_WHO(pl)}:{}),answer:acc[0],accept:acc,sayAns:acc[0],note:URQ13_NOTE[id]}}));
+
+/* phrases (dialogues p. 118, booking p. 119, letters p. 122, p. 124 ex. 9c): [Polish, English, page, more accepted] */
+const FR13=[['Gdzie chętnie spędzasz urlop?','Where do you like to spend your holiday? (to a friend)',116,['Gdzie lubisz spędzać urlop?','Gdzie ty chętnie spędzasz urlop?']],['Lubisz jeździć za granicę?','Do you like going abroad? (to a friend)',116,['Czy lubisz jeździć za granicę?']],
+ ['Czym wolisz podróżować?','How do you prefer to travel? (by what; to a friend)',116,['Czym ty wolisz podróżować?']],['Co bierzesz ze sobą na urlop?','What do you take with you on holiday? (to a friend)',116,['Co bierzesz na urlop ze sobą?','Co ty bierzesz ze sobą na urlop?']],
+ ['Na jak długo?','For how long?',116],['Proszę jeden bilet zwykły do Gdyni.','One standard ticket to Gdynia, please.',118,['Poproszę jeden bilet zwykły do Gdyni.','Jeden bilet zwykły do Gdyni, proszę.','Proszę bilet zwykły do Gdyni.','Poproszę bilet zwykły do Gdyni.']],
+ ['Przykro mi, ale nie można.','I’m sorry, but you can’t.',118,['Przykro mi, ale tu nie można.']],['Ile płacę?','How much do I pay?',118],
+ ['Mam nadzieję, że nie jest za ciężka.','I hope it isn’t too heavy. (the suitcase: walizka)',118,['Mam nadzieję, że ona nie jest za ciężka.']],['Czy ma pani bagaż podręczny?','Do you have hand luggage? (formal, to a woman)',118,['Ma pani bagaż podręczny?','Czy pani ma bagaż podręczny?','Pani ma bagaż podręczny?']],
+ ['Proszę dowód osobisty.','Your ID card, please.',118,['Poproszę dowód osobisty.','Dowód osobisty, proszę.']],['Czy ma pan coś do oclenia?','Do you have anything to declare? (formal, to a man)',118,['Ma pan coś do oclenia?','Czy pan ma coś do oclenia?']],
+ ['Z którego stanowiska odjeżdża autobus?','Which bay does the bus leave from?',118,['Z którego stanowiska odjeżdża ten autobus?']],['Słucham.','Hello? (answering the phone)',119],
+ ['Jan Kowalski z tej strony.','This is Jan Kowalski speaking. (on the phone)',119,['Tu Jan Kowalski.']],['Czy mają państwo jeszcze wolne pokoje?','Do you still have free rooms? (formal, to the hotel)',119,['Mają państwo jeszcze wolne pokoje?','Czy państwo mają jeszcze wolne pokoje?','Czy mają państwo wolne pokoje?']],
+ ['Jaki termin pana interesuje?','What dates are you interested in? (formal, to a man)',119,['Jaki termin interesuje pana?']],['Chciałbym zarezerwować pokój dwuosobowy z łazienką.','I would like to book a double room with a bathroom. (you are a man)',119,['Chciałbym zarezerwować dwuosobowy pokój z łazienką.']],
+ ['Chciałabym zarezerwować pokój jednoosobowy.','I would like to book a single room. (you are a woman)',119,['Chciałabym zarezerwować jednoosobowy pokój.']],['Czy w cenie jest śniadanie?','Is breakfast included in the price?',119,['W cenie jest śniadanie?','Czy śniadanie jest w cenie?','Śniadanie jest w cenie?']],
+ ['pokój z widokiem na morze','a room with a sea view',119],['Czy mogę prosić o telefon kontaktowy?','Could I have a contact phone number?',119,['Czy mogę prosić o numer telefonu?','Mogę prosić o telefon kontaktowy?']],['Do zobaczenia w piątek.','See you on Friday.',119],
+ ['Szanowni Państwo,','Dear Sir or Madam, (starting a formal letter)',122],['Jestem zainteresowany Państwa ofertą.','I am interested in your offer. (formal letter, you are a man)',122],['Będę wdzięczna za szybką odpowiedź.','I would be grateful for a quick reply. (formal letter, you are a woman)',122],
+ ['Z poważaniem','Yours faithfully (ending a formal letter)',122],['Pozdrawiam serdecznie.','Warm regards. (ending a letter to a friend)',122,['Serdecznie pozdrawiam.','Serdeczne pozdrowienia.']],
+ ['Gorąco pozdrawiamy ze stolicy Czech.','Warm greetings from the Czech capital. (a postcard from us)',122,['Pozdrawiamy gorąco ze stolicy Czech.']],['Ludzie są tu bardzo sympatyczni.','People here are very nice.',122,['Ludzie tu są bardzo sympatyczni.','Tu ludzie są bardzo sympatyczni.']],
+ ['Masz ochotę iść ze mną na spacer?','Do you feel like going for a walk with me? (to a friend)',124,['Czy masz ochotę iść ze mną na spacer?','Masz ochotę pójść ze mną na spacer?','Czy masz ochotę pójść ze mną na spacer?']]];
+FR13.forEach(([pl,en,pg,more],i)=>add13('urlop13',`fr13:${i}`,pg,()=>({eyebrow:'Say it in Polish',prompt:en,en,answer:pl,accept:[...acceptOf(pl),...(more||[]).flatMap(acceptOf)],options:mc(pl,FR13.map(c=>c[0])),sayAns:sp(pl)})));
+
+/* the lesson 13 verbs, asked from the meaning (lecieć: -ę / -isz with t → c; the -ować verbs; the -am / -asz verbs) */
+const VERBS13=['lecieć','nocować','opalać się','rezerwować','pozdrawiać','przesyłać'];
+VERBS13.forEach(l=>{const e=LEMMA.get(l),fam=e.cls;VERBS[l]={en:e.en,f:e.f.map(x=>e.refl?x+' się':x),fam,les:13,
+ stem:fam==='am'?e.f[0].slice(0,-2):fam==='esz'?l.replace(/ować$/,''):e.f[1].slice(0,-3),note:e.vnote||e.note}});
+/* verbs whose verb card needs its own line about a changing consonant (the card is the usual one with that line swapped in) */
+const VALT={lecieć:'No i before -ę and -ą: lecę, lecą (but lecisz, leci, lecimy)'};
+VERBS13.forEach(inf=>{const v=VERBS[inf];v.f.forEach((f,i)=>{add13('verbs',`v:${inf}:${i}`,LEMMA.get(inf).pg||116,()=>{const p=pick(PERS[i]),[s,d]=PRON_EN[p],en=enVerb(inf,s);
+ const acc=[f,`${p} ${f}`];if(f.endsWith(' się'))acc.push(`${p} się ${f.replace(' się','')}`);
+ const others=Object.keys(VERBS).filter(x=>x!==inf&&VERBS[x].les<=v.les).map(x=>VERBS[x].f[i]);
+ const q={eyebrow:`${inf} · ${v.en} · ${FAM_LBL[v.fam]}`,prompt:en,en,sub:d,answer:f,accept:acc,options:shuffle([f,...shuffle(v.f.filter(x=>x!==f)).slice(0,2),pick(others)]),sayAns:`${p} ${f}`,note:v.note};
+ q.hints=verbHints(inf,v,firstLetters(f.replace(' się',''))+(f.endsWith(' się')?' się':''));return q});
+ ITEMS[ITEMS.length-1].group=`${VALT[inf]?'valt':'verb'}:${inf}:${i<3?'sg':'pl'}`})});
+/* whole sentences (p. 116–124, zeszyt p. 76–80): [Polish, English, verb, the verb's form, page, more accepted] */
+const SENT13=[['W zeszłym roku (my) byliśmy nad morzem.','Last year we were at the seaside.','być','byliśmy',123,['(My) byliśmy nad morzem w zeszłym roku.','W zeszłym roku (my) byłyśmy nad morzem.','(My) byłyśmy nad morzem w zeszłym roku.']],
+ ['Zimą (my) jesteśmy w górach, a latem jeździmy nad morze.','In winter we are in the mountains, and in summer we go to the seaside.','jeździć','jeździmy',123,['Zimą (my) jesteśmy w górach, latem jeździmy nad morze.','Zimą (my) jesteśmy w górach i latem jeździmy nad morze.','Zimą (my) jesteśmy w górach, a latem (my) jeździmy nad morze.']],
+ ['Renata była u fryzjera.','Renata was at the hairdresser’s.','być','była',123],['(Ja) muszę iść na pocztę.','I have to go to the post office.','musieć','muszę',123,['(Ja) muszę pójść na pocztę.']],
+ ['W piątek (ja) idę z kolegami na piwo.','On Friday I am going for a beer with friends.','iść','idę',123,['W piątek (ja) idę na piwo z kolegami.','W piątek (ja) idę ze znajomymi na piwo.','W piątek (ja) idę na piwo ze znajomymi.','W piątek (ja) idę z przyjaciółmi na piwo.','W piątek (ja) idę na piwo z przyjaciółmi.']],
+ ['(Ja) jadę do Polski na tydzień.','I am going to Poland for a week.','jechać','jadę',116,['(Ja) jadę na tydzień do Polski.']],
+ ['(My) jedziemy za granicę za dwa tygodnie.','We are going abroad in two weeks.','jechać','jedziemy',116,['Za dwa tygodnie (my) jedziemy za granicę.']],
+ ['Czy (ty) wolisz urlop w górach czy nad morzem?','Do you prefer a holiday in the mountains or at the seaside?','woleć','wolisz',116,['Czy (ty) wolisz urlop w górach, czy nad morzem?']],
+ ['Na urlopie (my) nocujemy pod namiotem.','On holiday we stay overnight in a tent.','nocować','nocujemy',116,['(My) nocujemy pod namiotem na urlopie.','Na urlopie (my) śpimy pod namiotem.']],
+ ['Kraków i Warszawa leżą nad Wisłą.','Kraków and Warsaw lie on the Vistula.','leżeć','leżą',124],
+ ['(My) lecimy samolotem do Hiszpanii.','We are flying to Spain (by plane).','lecieć','lecimy',116,['(My) lecimy do Hiszpanii samolotem.','(My) lecimy do Hiszpanii.']],
+ ['(Ja) zawsze biorę ze sobą paszport i kartę kredytową.','I always take a passport and a credit card with me.','brać','biorę',116,['Zawsze (ja) biorę ze sobą paszport i kartę kredytową.','(Ja) zawsze biorę paszport i kartę kredytową ze sobą.']],
+ ['Ona rezerwuje pokój w hotelu.','She is booking a room in a hotel.','rezerwować','rezerwuje',118],
+ ['Serdecznie pozdrawiamy z Zakopanego.','Warm greetings from Zakopane. (from us)','pozdrawiać','pozdrawiamy',122,['Pozdrawiamy serdecznie z Zakopanego.']],
+ ['Oni przesyłają pozdrowienia z Mazur.','They send greetings from Masuria.','przesyłać','przesyłają',122],
+ ['Czy (ty) opalasz się na plaży?','Do you sunbathe on the beach?','opalać się','opalasz',116]];
+/* the hint ladder for a sentence: the verb, its family (or the past tense), the sentence with the verb left out */
+const FAMH13={am:'-am / -asz family: -am, -asz, -a, -amy, -acie, -ają',isz:'-ę / -isz family: -ę, -isz, -i, -imy, -icie, -ą (after cz, sz, rz, ż: -ysz, -y …)',ow:'-ować verbs: -uję, -ujesz, -uje, -ujemy, -ujecie, -ują',
+ esz:'-ę / -esz family: -ę, -esz, -e, -emy, -ecie, -ą',past:'the past tense: -łem, -łeś, -ł · -łam, -łaś, -ła · -liśmy, -liście, -li (women only: -łyśmy, -łyście, -ły)'};
+const hints13=(v,a,ans)=>{const e=LEMMA.get(v),x=lookup(a).find(y=>y.e===e&&y.pos==='verb');
+ return [`${v} · ${e.en}`,x&&x.vf==='past'?FAMH13.past:e.cls==='esz'?(/ować( się)?$/.test(v)?FAMH13.ow:FAMH13.esz):FAMH13[e.cls]||'irregular: learn its forms',ans.replace(new RegExp(`(^|\\s)${a}(?=[\\s.?!,])`,'i'),'$1___')]};
+SENT13.forEach(([pl,en,v,a,pg,more],i)=>add13('verbs',`s13:${i}`,pg,()=>{const acc=accOf(pl,...(more||[])),ans=acc[0];
+ const q={eyebrow:`${v} · translate the sentence`,prompt:en,en,sub:SENT_WHO(pl),answer:ans,accept:acc,sayAns:ans,note:(VERBS[v]&&VERBS[v].note)||noteOf(v)};
+ q.hints=hints13(v,a,ans);return q}));
 /*L13:terms:end*/
 /*L14:terms*/
 /*L14:terms:end*/
@@ -3907,6 +4086,11 @@ ITEMS.forEach(it=>{let m;
  /*L12:patterns*/
  /*L12:patterns:end*/
  /*L13:patterns*/
+ /* lesson 13 patterns: one concept card, then straight to writing */
+ if(/^(gd13|dk13):(u|w|na|ev|q)$/.test(it.id)){it.pattern=1;it.block='cf:gdk13'}
+ if(/^(gd13|dk13):(gory|nad|za)$/.test(it.id)){it.pattern=1;it.block='cf:nad13'}
+ if(/^urq13:/.test(it.id)){it.pattern=1;it.block='cf:urq13'}
+ if(/^s13:/.test(it.id)){it.pattern=1;it.block='cf:sentence'}
  /*L13:patterns:end*/
  /*L14:patterns*/
  /*L14:patterns:end*/
@@ -3947,6 +4131,7 @@ const LES_IDS={pre:['nar','zaw','jez','jez3','cz3','ins','insp','tj3','cech','in
 /*L12:ids*/
 /*L12:ids:end*/
 /*L13:ids*/
+LES_IDS.pre.push('ur13','noc13','bag13','dw13','poz13','gd13','dk13','urq13','fr13','s13');LES_IDS.verbs.push(...VERBS13);
 /*L13:ids:end*/
 /*L14:ids*/
 /*L14:ids:end*/
@@ -4017,6 +4202,15 @@ const STAGES=[
  /*L12:stages*/
  /*L12:stages:end*/
  /*L13:stages*/
+ /* lesson 13 */
+ {n:'Urlop',en:'holiday words · Na jak długo? Kiedy? Czym? Z kim?',les:13,m:/^(ur13:|urq13:(jak|za|czym|zkim)$|fr13:[0-4]$)/},
+ {n:'Gdzie? Dokąd?',en:'u / do, w / do, na + locative / na + accusative',les:13,m:/^(gd13|dk13):(u|w|na|ev|q)$/},
+ {n:'W górach · nad morzem',en:'w góry, nad morze, za granicę · and where you are',les:13,m:/^(gd13|dk13):(gory|nad|za)$/},
+ {n:'Co bierzesz ze sobą?',en:'packing · rain and sun',les:13,m:/^bag13:/},
+ {n:'Na dworcu, na lotnisku',en:'travel dialogues · lecieć',les:13,m:/^(dw13:|v:lecieć:|fr13:([5-9]|1[0-2])$)/},
+ {n:'Rezerwacja · pocztówka',en:'a room, a booking, postcards and letters',les:13,m:/^(noc13:|poz13:|urq13:noc$|fr13:(1[3-9]|2\d|30)$)/},
+ {n:'nocować · opalać się · rezerwować',en:'the new verbs · pozdrawiać, przesyłać',les:13,m:/^v:(nocować|opalać się|rezerwować|pozdrawiać|przesyłać):/},
+ {n:'Jadę na urlop! · zdania',en:'whole sentences',les:13,m:/^s13:/},
  /*L13:stages:end*/
  /*L14:stages*/
  /*L14:stages:end*/
@@ -4146,6 +4340,10 @@ const ENGINE=(()=>{
   /*L12:families*/
   /*L12:families:end*/
   /*L13:families*/
+  ['where13',/^(gd13|dk13):/,'Gdzie? Dokąd? (lesson 13)'],
+  ['word13',/^(ur13|noc13|bag13|dw13|poz13):/,'holiday words (lesson 13)'],
+  ['phrase13',/^(urq13|fr13):/,'holiday phrases (lesson 13)'],
+  ['sentence13',/^s13:/,'sentences (lesson 13)'],
   /*L13:families:end*/
   /*L14:families*/
   /*L14:families:end*/
@@ -5435,6 +5633,12 @@ const BLOCKS={
  /*L12:blocks*/
  /*L12:blocks:end*/
  /*L13:blocks*/
+ /* lesson 13 */
+ 'cf:gdk13':{eyebrow:'Pattern · Gdzie? or Dokąd?',title:'Jestem u kolegi · Idę do kolegi',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>Gdzie? · jestem</th><th>Dokąd? · idę, jadę</th></tr></thead><tbody>${[['u kolegi','do kolegi'],['u fryzjera','do fryzjera'],['w Polsce','do Polski'],['w kinie','do kina'],['w domu','do domu'],['na poczcie','na pocztę'],['na dworcu','na dworzec'],['na kawie','na kawę'],['na wykładzie','na wykład']].map(([a,b])=>`<tr><td class="say" data-say="${esc(a)}">${gl(a)}</td><td class="say" data-say="${esc(b)}">${gl(b)}</td></tr>`).join('')}</tbody></table></div><div class="fam"><p><b>Gdzie?</b> (being there: jestem, mieszkam, czekam): <b>u</b> + genitive for people, <b>w</b> or <b>na</b> + locative for places.</p><p><b>Dokąd?</b> (going there: idę, jadę, lecę): <b>do</b> + genitive; with places that take na (poczta, dworzec, uniwersytet, plac) and events (kawa, spacer, wykład) <b>na</b> + accusative.</p></div>`},
+ 'cf:nad13':{eyebrow:'Pattern · mountains, water, abroad',title:'w górach · w góry · nad morzem · nad morze',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>Gdzie? · jestem</th><th>Dokąd? · jadę</th></tr></thead><tbody>${[['w górach','w góry'],['w Tatrach','w Tatry'],['nad morzem','nad morze'],['nad jeziorem','nad jezioro'],['nad Wisłą','nad Wisłę'],['na Mazurach','na Mazury'],['za granicą','za granicę']].map(([a,b])=>`<tr><td class="say" data-say="${esc(a)}">${gl(a)}</td><td class="say" data-say="${esc(b)}">${gl(b)}</td></tr>`).join('')}</tbody></table></div><div class="fam"><p>Mountains: <b>w</b> + locative (where) · <b>w</b> + accusative (where to). Water: <b>nad</b> + instrumental (where) · <b>nad</b> + accusative (where to).</p><p>${gl('Kraków i Warszawa leżą nad Wisłą.')}</p></div>`},
+ 'cf:urq13':{eyebrow:'Pattern · holiday questions',title:'Na jak długo? Czym? Z kim?',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Na jak długo?','na weekend · na tydzień · na miesiąc'],['Kiedy?','latem · zimą · za tydzień · za dwa tygodnie'],['Czym?','samochodem · pociągiem · autobusem · samolotem · autostopem'],['Z kim?','z rodziną · ze znajomymi · z przyjacielem · sam · sama'],['Gdzie nocujesz?','w hotelu · w pensjonacie · na kempingu · pod namiotem · u znajomych']].map(([a,b])=>ROWSAY(a,gl(a),gl(b))).join('')}</tbody></table></div><div class="fam"><p><b>na</b> + accusative = for how long (na tydzień); <b>za</b> + accusative = in … from now (za tydzień). How you travel is the instrumental: jadę pociągiem, lecę samolotem; on foot: <b>pieszo</b>.</p></div>`},
+ /* verbs whose stem consonant changes (VALT): the usual verb card with its own line about that */
+ ...Object.fromEntries(Object.keys(VALT).flatMap(v=>['sg','pl'].map(h=>{const B=verbBlock(`${v}:${h}`);return [`valt:${v}:${h}`,{eyebrow:B.eyebrow,title:B.title,html:()=>verbBlock(`${v}:${h}`).html.replace(/\. After \S+ an i comes before -ę and -ą too: [^<]*?\.<\/p>/,`. ${esc(VALT[v])}.</p>`)}]}))),
  /*L13:blocks:end*/
  /*L14:blocks*/
  /*L14:blocks:end*/
@@ -5960,6 +6164,9 @@ const RULE_DRILLS=[
  /*L14:drills*/
  /*L14:drills:end*/
  /*L13:drills*/
+ {k:'gdk13',les:13,pl:'Gdzie? · Dokąd?',en:'u / do · w / do · na + locative / accusative',ic:'globe',b:['cf:gdk13'],m:/^(gd13|dk13):(u|w|na|ev|q)$/},
+ {k:'nad13',les:13,pl:'w górach · nad morze',en:'mountains, water, abroad',ic:'globe',b:['cf:nad13'],m:/^(gd13|dk13):(gory|nad|za)$/},
+ {k:'urq13',les:13,pl:'Na jak długo? Czym? Z kim?',en:'holiday questions',ic:'talk',b:['cf:urq13'],m:/^urq13:/},
  /*L13:drills:end*/
  /*L12:drills*/
  /*L12:drills:end*/
@@ -6081,6 +6288,7 @@ function sheet(){
  ${''+/*L14:sheet*/
  /*L14:sheet:end*/''}
  ${''+/*L13:sheet*/
+ (TL>=13?sheet13(t):'')+
  /*L13:sheet:end*/''}
  ${''+/*L12:sheet*/
  /*L12:sheet:end*/''}
@@ -6178,6 +6386,19 @@ function sheet(){
 /*L12:sheetfn*/
 /*L12:sheetfn:end*/
 /*L13:sheetfn*/
+/* the cheat sheet for lesson 13 */
+function sheet13(t){return `<details open><summary>Lekcja 13 · Jadę na urlop!</summary>
+  ${t(['Gdzie? · jestem','Dokąd? · idę, jadę','how'],[['u kolegi','do kolegi','people: u / do + genitive'],['w Polsce','do Polski','w + locative / do + genitive'],['w kinie','do kina',''],['na poczcie','na pocztę','na + locative / na + accusative'],['na kawie','na kawę','events'],['w górach','w góry','w + locative / w + accusative'],['nad morzem','nad morze','nad + instrumental / nad + accusative'],['za granicą','za granicę','za + instrumental / za + accusative']],[0,1])}
+  ${t(['pytanie','odpowiedź'],[['Na jak długo?','na weekend, na tydzień, na miesiąc'],['Kiedy?','latem, zimą, za tydzień, za dwa tygodnie'],['Czym?','samochodem, pociągiem, samolotem, autostopem, pieszo'],['Z kim?','z rodziną, ze znajomymi, sam, sama'],['Gdzie nocujesz?','w hotelu, w pensjonacie, pod namiotem, u znajomych']],[0,1])}
+  <p class="tip"><b>idę / chodzę, jadę / jeżdżę, lecę / latam</b> go with Dokąd?; <b>jestem, mieszkam, czekam, nocuję</b> with Gdzie?</p>
+ </details>
+ <details><summary>Na dworcu · w hotelu · pocztówka</summary>
+  ${t(['po polsku','meaning'],[...DW13,...NOC13.slice(0,9)].map(([pl,en])=>[pl,en]),[0])}
+  ${t(['zwrot','meaning'],[['Proszę jeden bilet zwykły do Gdyni.','One standard ticket to Gdynia, please.'],['Chciałbym zarezerwować pokój dwuosobowy.','I would like to book a double room.'],['Czy w cenie jest śniadanie?','Is breakfast included?'],['Pozdrawiam serdecznie.','Warm regards.'],['Z poważaniem','Yours faithfully']],[0])}
+ </details>
+ <details><summary>Czasowniki · lekcja 13</summary>
+  ${t(['',...VERBS13],PERS_LBL.map((p,i)=>[p,...VERBS13.map(v=>VERBS[v].f[i])]),[1,2,3,4,5,6])}
+ </details>`}
 /*L13:sheetfn:end*/
 /*L14:sheetfn*/
 /*L14:sheetfn:end*/
