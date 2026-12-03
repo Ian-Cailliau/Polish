@@ -127,6 +127,7 @@ function createController(deps) {
       } catch (e) { session.diag({kind: 'erase', erased: false, why: String(e && e.message || e), ms: now() - t0}); }
       s.lastAnswer = null;
     }
+    session.warm();
     await persist();
     return panelOpen;
   }

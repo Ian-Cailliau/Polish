@@ -10,7 +10,10 @@ progress in the web app's format, so it syncs through the same private gist.
 
 1. Open a note. A dedicated "Polski" note is best: the plugin erases its own answers, but never other ink (see step 5).
 2. In the toolbar, tap **Polski** (the ą icon). A panel shows the next question: the mode, the English cue, and the
-   person or form when the English is ambiguous (*one person, informal · ty*). This works like the app.
+   person or form when the English is ambiguous (*one person, informal · ty*). This works like the app: the mode line
+   follows the app's question head (TŁUMACZENIE, ROZMOWA · PEŁNYM ZDANIEM for a Polish question you answer in Polish,
+   PRZEKSZTAŁCENIE, KONIUGACJA, DEKLINACJA). Only questions answered by writing Polish are asked (the core's
+   `input: 'write'`): the Dźwięki choices (they need audio), tables and Polish → English cards stay in the app.
 3. Tap **Piszę na stronie ✎**. The panel closes. Write the Polish answer anywhere on the page.
 4. Check your answer in one of three ways:
    - tap **✓ Sprawdź** in the toolbar;
@@ -41,18 +44,25 @@ shows the answer and records the question as wrong.
 - **On the device.** The plugin stores everything in one file, `state.json`, in its own folder. It writes the file
   atomically and keeps a daily backup, `state.bak.json`. This needs `react-native-fs` (a native module), because the SDK
   cannot write text files. A package built without the native step says *NOT saved on the device* in the panel.
-- **Format.** `S` (term id → state) is changed only through `PolskiCore.record` and `PolskiCore.mergeS`. Term ids the
-  plugin doesn't know are kept unchanged, and so are `_` keys. Nothing is ever renamed or dropped. Answers go into the app's
-  answer log (`answers.json` wire form) through the core's log codec. If the core has no codec, or the log comes from a
+- **Format.** `S` (term id → state) is changed only through `PolskiCore.record`, `PolskiCore.endRound` (once at the end
+  of each round, as the app does) and `PolskiCore.mergeS`. Term ids the plugin doesn't know are kept unchanged, and so are
+  `_` keys (`mergeS` keeps `_scope`, `_cal`, `_exk`). Nothing is ever renamed or dropped. `record` gets what `check`
+  returned (right / accent / wrong); Źle odczytane records `right`, Nie wiem `wrong`.
+- **Answer log.** Answers go into the app's own answer log (`answers.json` wire form) through the core's log codec
+  (`PolskiCore.engine.log`, the app's `ENGINE.log`), so they sync through the gist like the browser's: one `answer`
+  event per question, `kind: 'type'`, `mode: 'learn'`, with `x.pen = 1`, `x.read` (what was read), `x.mr = 1` for
+  Źle odczytane and `x.dk = 1` for Nie wiem. If the core has no codec (the stub without `log`), or the log comes from a
   newer app version, answers go to `supernote-answers.json` instead, and the newer log is never written over.
+- **Question variants.** The core draws one of several variants per term (another noun, another person). Each place in
+  the round gets a seed, so the question checked is exactly the one shown, also after a restart.
 - **Gist sync** (Więcej › Synchronizuj teraz; also automatic at the end of each round):
   - It uses the same gist as the web app (description `polski-test-1 progress`). It pulls and merges first, then writes
     only the files whose content changed.
   - Requests go through `XMLHttpRequest` with `withCredentials = false`, so the token never touches the host app's
     cookie store. The plugin needs the INTERNET permission.
   - The plugin never creates the gist. Sync once in the web app first.
-  - **With the stub core it only pulls**, because the stub's `mergeS` doesn't know newer synced keys such as `_scope`,
-    `_cal` and `_exk`.
+  - With the real core (`dist/core.js`) it pulls and pushes. **With the stub core it only pulls**, because the stub's
+    `mergeS` doesn't know newer synced keys such as `_scope`, `_cal` and `_exk`.
 - **Token.** Either type it under Więcej › GitHub token, or put `polski-sync.json` with `{"token": "ghp_…"}` in
   `MyStyle/Polski/` and tap Import. The plugin deletes that file after reading it.
 - **Files.**
@@ -85,6 +95,7 @@ reverse is also true.
 cd devices/supernote-plugin
 npm ci
 npm test          # Node tests: quiz flow, stroke diff, erase safety, gist sync, core contract (no device needed)
+POLSKI_CORE=$PWD/core-stub.js npm test   # the same tests against the stub (they must pass with both cores)
 npm run build     # the real package: bundle + native react-native-fs (Android SDK, NDK, Gradle) -> build/outputs/PolskiSupernote.snplg
 npm run build:js  # same package WITHOUT native code (no saving on the device): for machines without the Android SDK
 ```
@@ -164,6 +175,9 @@ the device language both English and Polish.
 - [ ] `check` ms per call, `plan` ms per round, `mergeS` ms, and `save` ms (JSON of the whole state) with a real log of
       several thousand events.
 - [ ] Is anything over ~200 ms? If so, note it. The core's model fit should run on another device and sync.
+- [ ] The first Sprawdź of a session: the core builds two caches on its first wrong-sentence check (~0.3 s in Node
+      without JIT). The plugin does that once while you write (`warm` in Diagnostyka, with `ms`); is the first
+      `checkMs` then no slower than the later ones? In Node without JIT a wrong answer takes 35–120 ms to explain.
 
 **Sync and files**
 - [ ] Gist sync with the token (XMLHttpRequest, HTTPS): the first pull, then a push after a round.
@@ -179,9 +193,8 @@ the device language both English and Polish.
 - Whether the plugin's own folder survives a plugin update.
 - Whether `getElements` uuids are stable between two reads. If not, the numInPage fallback is used; it is weaker if you
   erase older ink while answering.
-- The real core's `item()` shape and `record(S, id, result)` argument. The plugin reads `prompt / sub / answer / mode`
-  from the item or from its write question. It passes `result` as `{res, ok, near, verdict, why, given, misread, kind,
-  mode}`, where `res` is the app's `right | wrong | accent | hint`. If the real core expects something else, adjust
-  `resolve()` in `src/session.js` (one place).
-- Whether the core will expose the log codec (`PolskiCore.log`, which is `ENGINE.log`). Without it, plugin answers go to
-  `supernote-answers.json`, and the web app doesn't read that file yet.
+- The core on Hermes. The whole bundle with the real core compiles with the Hermes compiler of RN 0.79
+  (`hermesc -emit-binary`, which also validates the regex literals: `\p{L}`, `\p{Lu}`, `\p{Ll}` and lookbehind
+  compile). The core's `class Date extends …` is turned into a `Reflect.construct` call by Metro's Babel preset (raw
+  `dist/core.js` does not compile with `hermesc`: no classes). Not run in a Hermes VM yet: the device test is the first
+  run. The runtime-built regexes (`new RegExp(…, 'u')` with `\p{L}` and `(?<=…)`) use the same regex engine.
