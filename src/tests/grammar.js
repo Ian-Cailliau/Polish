@@ -70,6 +70,9 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    ...S9.map(t=>t[0]),...FR9.map(t=>t[0].replace('pan / pani','pani').replace('pana / pani','pani')),
    /*L09:gltexts:end*/
    /*L10:gltexts*/
+   /* lesson 10 */...VP10C.flatMap(v=>VP10S(v).map(sl=>past10(v,sl))),...VP10O.flatMap(v=>[2,3,9,12].map(sl=>past10(v,sl))),...MIES10.flatMap(m=>[m[0],m[2]]),...KD10.map(t=>t[0]),...W10.map(t=>t[0]),
+   ...Object.values(JD10).flat().map(t=>t[0]),...PT10.map(([t,v,r])=>`${t} ${past10(v,0)} ${r}.`),...EC10.map(([v,r])=>`Oni ${past10(v,9)} ${r}.`),...IR10.map(t=>t[0]),...S10.map(t=>t[0]),...FR10.map(t=>t[0]),
+   ...VN10.map(v=>LEMMA.get(v).f.join(' ')),
    /*L10:gltexts:end*/
    /*L11:gltexts*/
    /*L11:gltexts:end*/
@@ -108,6 +111,7 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    /* lesson 9 */'cf:ile9','cf:gp9','cf:nm9','cf:nl9','cf:nos9','cf:pod9','st9',...VERBS9.flatMap(v=>[`verb:${v}:sg`,`verb:${v}:pl`]),
    /*L09:glcards:end*/
    /*L10:glcards*/
+   /* lesson 10 */...VP10C.flatMap(v=>['m','f','vir','nonvir'].map(h=>`vp10:${v}:${h}`)),'cf:past10','cf:pt10','cf:ec10','cf:irr10','cf:vn10','mies10','cf:mc10','cf:jd10','cf:dlugo10',...VERBS10.flatMap(v=>[`verb:${v}:sg`,`verb:${v}:pl`]),
    /*L10:glcards:end*/
    /*L11:glcards*/
    /*L11:glcards:end*/
@@ -143,6 +147,7 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    +sheet9(T)
    /*L09:glsheets:end*/
    /*L10:glsheets*/
+   +sheet10(T)
    /*L10:glsheets:end*/
    /*L11:glsheets*/
    /*L11:glsheets:end*/

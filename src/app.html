@@ -1436,6 +1436,9 @@ lxAdd('robić',{past:'robił robiła robili'},'verb');lxAdd('interesować się',
 lxAdd('szukać',{L:1,les:10,pg:92,pfv:'poszukać'});
 lxAdd('widzieć',{L:1,les:10,pg:94,pfv:'zobaczyć'});
 lxAdd('gotować',{L:1,les:10});
+/* lesson 10 · the English the verb drills ask (“he has to”, not “he must · to have tos”) */
+lxAdd('musieć',{vb:'have to',s3:'has to'},'verb');lxAdd('leżeć',{vb:'lie (in bed)',s3:'lies (in bed)'},'verb');lxAdd('szukać',{s3:'looks for'},'verb');
+lxAdd('zwiedzać',{vb:'visit (a place)',s3:'visits (a place)'},'verb');lxAdd('relaksować się',{s3:'relaxes'},'verb');
 /*L10:lex:end*/
 /*L11:lex*/
 /* lesson 11 · Jakie masz plany? (podręcznik p. 100–107, zeszyt ćwiczeń p. 66–70) */
@@ -2386,6 +2389,13 @@ const RULES={
  stopien9:{t:'większy, mniejszy, droższy, tańszy · za duży',m:5,L:1,x:'duży – większy – największy, mały – mniejszy – najmniejszy, drogi – droższy – najdroższy, tani – tańszy – najtańszy. They take the usual endings: większa, tańsze. za + adjective = too …: za duży, za drogi. Czy jest mniejszy? Czy są tańsze swetry?'},
  /*L09:rules:end*/
  /*L10:rules*/
+ /* lesson 10: To już było! */
+ past10:{t:'the past tense: byłem, byłam, byliśmy',m:3,L:1,x:'Take the infinitive, drop -ć and add the ending; the ending shows the person and the gender, so ja, ty, my, wy are usually left out. A man: -łem, -łeś, -ł (byłem, byłeś, był). A woman: -łam, -łaś, -ła (byłam, byłaś, była); ono: -ło (było). Men or a mixed group: -liśmy, -liście, -li (byliśmy, byliście, byli). Women only (and things, animals): -łyśmy, -łyście, -ły (byłyśmy, byłyście, były). robić → robiłem, robiłam, robiliśmy; pracować → pracowałem; czytać → czytałam.'},
+ past_ec10:{t:'-eć verbs in the past: e → a',m:3,L:1,x:'Verbs in -eć change e to a, except for men or a mixed group: mieć → miałem, miałam, miały, but mieliśmy, mieli. The same: chcieć (chciał, chcieli), musieć (musiał, musieli), widzieć, wiedzieć, rozumieć, umieć, leżeć, myśleć.'},
+ past_irr10:{t:'móc, jeść, iść (pójść) in the past',m:3,L:1,x:'móc: mógł for on, but mogłem, mogła, mogli (o, not ó). jeść: jadłem, jadła, but jedliśmy, jedli. iść: szedłem, szedł for a man, but szłam, szła, szliśmy, szli. pójść (go, once) like iść: poszedłem, poszłam, poszliśmy. być is regular: byłem, była, byli.'},
+ mies10:{t:'W którym miesiącu? w styczniu …',m:10,L:1,x:'In which month: w + the locative: w styczniu, w lutym, w marcu, w kwietniu, w maju, w czerwcu, w lipcu, w sierpniu, we wrześniu (we before wrz-), w październiku, w listopadzie, w grudniu.',why:'after <b>{w}</b> a month is in the <b>locative</b> (w styczniu, w lutym, we wrześniu)',gl:'locative: w + a month (when?)'},
+ czas10:{t:'Kiedy? Jak często? (the past)',m:10,L:1,x:'When: wczoraj (wieczorem), ostatnio, dawno, dawniej, w zeszłym tygodniu / miesiącu / roku (w + the locative), tydzień temu, dwa tygodnie temu, rok temu (temu comes after). How often: codziennie, co tydzień, co miesiąc, co rok, raz w tygodniu, dwa razy w miesiącu, trzy razy dziennie.',why:'after <b>{w}</b> a time (w zeszłym tygodniu, raz w tygodniu) is in the <b>locative</b>',gl:'locative: w + a time (when? how often?)'},
+ dlugo10:{t:'Jak długo? jedną godzinę, dwie godziny, pięć godzin',m:8,L:1,x:'How long something took is in the accusative: jedną godzinę, jedną minutę. 2, 3, 4 (22–24 …): dwie godziny, trzy minuty. 5–21 (25–31 …): pięć godzin, dwadzieścia minut. Half an hour: pół godziny; an hour and a half: półtorej godziny. From … to …: od ósmej do ósmej.'},
  /*L10:rules:end*/
  /*L11:rules*/
  /*L11:rules:end*/
@@ -2754,6 +2764,59 @@ function gpHow9(e,t){const L=e.lemma,T=lo(t);
  return ` The genitive plural of ${esc(L)} is ${ital(t)}.`}
 /*L09:diagfn:end*/
 /*L10:diagfn*/
+/* lesson 10: the past tense. A past form is read with its person and gender (byłam = I was, a woman) in glosses and in
+   “you said”, gets its subject like a present form, and a wrong past form is explained by who does it and the ending.
+   anMean, formLbl and analyse are extended here (wrapped), not rewritten. */
+const PAST_SLOT10=['ja (a man)','ty (to a man)','on','ja (a woman)','ty (to a woman)','ona','ono','my (men, or a mixed group)','wy (men, or a mixed group)','oni (men, or a mixed group)','my (women only)','wy (women only)','one (no men)'];
+const PAST_END10=['-łem','-łeś','-ł','-łam','-łaś','-ła','-ło','-liśmy','-liście','-li','-łyśmy','-łyście','-ły'];
+const pastSlot10=an=>{const k=(an.pers||3)-1;if(an.num!=='pl')return an.g==='f'?3+k:an.g==='n'?6:k;return (an.g==='vir'?7:10)+k};
+const EN_PAST10={be:'was',have:'had',can:'could',must:'had to',eat:'ate',go:'went',do:'did',make:'made',take:'took',drink:'drank',write:'wrote',read:'read',sleep:'slept',see:'saw',know:'knew',
+ understand:'understood',think:'thought',buy:'bought',get:'got',wake:'woke',meet:'met',teach:'taught',swim:'swam',run:'ran',ride:'rode',lie:'lay',find:'found',come:'came',give:'gave',say:'said',
+ tell:'told',speak:'spoke',sing:'sang',sit:'sat',stand:'stood',begin:'began',feel:'felt',pay:'paid',leave:'left',wear:'wore',hear:'heard',fly:'flew',forget:'forgot',lose:'lost',win:'won',put:'put',
+ cost:'cost',choose:'chose',spend:'spent',send:'sent',bring:'brought',keep:'kept',break:'broke',steal:'stole',fall:'fell',drive:'drove',sell:'sold',become:'became',grow:'grew',hang:'hung',
+ quarrel:'quarrelled',travel:'travelled',plan:'planned',stop:'stopped',shop:'shopped',jog:'jogged',chat:'chatted',try:'tried',study:'studied',worry:'worried'};
+function enPast10(e){const b=(e.vb||e.en||'').replace(/^to /,'').split(' · ')[0],m=b.match(/^(\S+)(.*)$/);if(!m)return b;let w=m[1];
+ w=EN_PAST10[w]||(/e$/.test(w)?w+'d':/[^aeiou]y$/.test(w)?w.slice(0,-1)+'ied':w+'ed');return w+m[2]}
+const subjEn10=an=>an.num==='pl'?['we','you (all)','they'][(an.pers||3)-1]:(an.pers||3)===3?(an.g==='f'?'she':an.g==='n'?'it':'he'):['I','you'][an.pers-1];
+function pastMean10(an){const s=subjEn10(an);let p=enPast10(an.e);if(/^was\b/.test(p)&&/^(you|we|they)/.test(s))p=p.replace(/^was/,'were');
+ const tag=an.num==='pl'?(an.g==='vir'?' (men, or a mixed group)':' (no men)'):(an.pers||3)<3?(an.g==='f'?' (a woman)':' (a man)'):'';return `${s} ${p}${tag}`}
+{const m0=anMean;anMean=an=>an&&an.pos==='verb'&&an.vf==='past'?pastMean10(an):m0(an)}
+{const f0=formLbl;formLbl=an=>an&&an.pos==='verb'&&an.vf==='past'?`${an.e.lemma}, the past tense: ${PAST_SLOT10[pastSlot10(an)]}`:f0(an)}
+const MONTHS10=/^(styczeń|luty|marzec|kwiecień|maj|czerwiec|lipiec|sierpień|wrzesień|październik|listopad|grudzień)$/;
+{const base10=analyse;analyse=function(toks){const A=base10(toks),cl=b=>b.t.cl||0;
+ A.forEach(a=>{const an=a.an;if(!an||!an.e)return;
+  if(an.pos==='verb'&&an.vf==='past'&&!a.subj){a.subj=subjOf(A,a.i);a.rule=a.subj&&a.subj.kind==='formal'?'formal':'subj'}
+  /* temu after a time (dwa tygodnie temu, rok temu) is “ago”, not ten / to in the dative */
+  if(a.t.w==='temu'){const adv=a.c.find(x=>x.pos==='adv'),nx=A[a.i+1];if(adv&&!(nx&&cl(nx)===cl(a)&&nx.an&&nx.an.pos==='noun')){a.an=adv;a.head=null;a.rule=null;a.gov=null}}
+  if(a.rule==='w_loc'&&a.gov&&a.gov.k==='prep'){if(an.pos==='noun'&&MONTHS10.test(an.e.lemma))a.rule='mies10';else if(an.pos==='noun'&&/^(tydzień|miesiąc|rok)$/.test(an.e.lemma))a.rule='czas10'}});
+ return A}}
+const IRR10={móc:'móc: mógł for on, but mogłem, mogła, mogli (o, not ó).',jeść:'jeść: jadł, jadła, but jedli, jedliśmy (e for men or a mixed group).',iść:'iść: szedł, szedłem for a man, but szła, szłam, szli.',pójść:'pójść: poszedł, poszedłem, but poszła, poszli (like iść).'};
+/* a wrong past form, or a present form or infinitive where the past is needed (and back) */
+function pastNote10(g,t,ga,ta,a,A){const L=ta.e.lemma,sie=t=>t;
+ if(ta.vf==='past'){const sl=pastSlot10(ta),who=PAST_SLOT10[sl],end=PAST_END10[sl],s=a.subj&&a.subj.kind!=='none'?a.subj:null;
+  const why=!s?'':s.kind==='group'?`${esc(s.words.join(' i '))}: ${s.vir?'a man is in the group':'no man in the group'}`:`the subject is ${esc(shown(s.raw||s.word))}`;
+  const ec=/eć$/.test(L.replace(/ się$/,''))&&sl>=7&&sl<=9?` -eć verbs keep the <b>e</b> only for men or a mixed group: ${ital(t)}, but ${esc(pastForms(ta.e)[12][0])}.`:/eć$/.test(L.replace(/ się$/,''))&&ga.vf==='past'&&pastSlot10(ga)>=7&&pastSlot10(ga)<=9?' -eć verbs have <b>a</b> in every other form: miał, miała, miały (mieli only for men).':'';
+  const irr=IRR10[L]&&ga.vf==='past'?' '+IRR10[L]:'';
+  if(ga.vf==='past')return ['past tense',`${ital(g)} is the past for <b>${PAST_SLOT10[pastSlot10(ga)]}</b>; here it is <b>${who}</b>${why?' ('+why+')':''}, so <b>${end}</b> → ${ital(t)}.${ec}${irr}`];
+  if(ga.vf==='fin')return ['past tense',`${ital(g)} is the present (${PERS_FORM[pi(ga)]}); this is about the past, so the past form for <b>${who}</b> (${end}) → ${ital(t)}.${IRR10[L]?' '+IRR10[L]:''}`];
+  if(ga.vf==='inf')return ['past tense',`${ital(g)} is the infinitive; here you need the past form for <b>${who}</b> (${end}) → ${ital(t)}.`];
+  if(ga.vf==='fut')return ['past tense',`${ital(g)} is the future; this is about the past → ${ital(t)} (${who}).`]}
+ if(ga.vf==='past'&&ta.vf==='fin')return ['tense',`${ital(g)} is the past (${PAST_SLOT10[pastSlot10(ga)]}); here the present: ${subjWhy(a,ta)} → ${ital(t)}.`];
+ if(ga.vf==='past'&&ta.vf==='inf')return ['tense',`${ital(g)} is the past (${PAST_SLOT10[pastSlot10(ga)]}); here the verb stays in the <b>infinitive</b> → ${ital(t)}.`];
+ return null}
+/* a past form that is not a word: name the person and ending wanted (not “the infinitive”); a stem change on a verb no longer
+   ends in “Here it has to be the undefined” */
+{const s0=spellNote;spellNote=function(g,t,a,A){const r=s0(g,t,a,A),ta=a&&a.an;if(!r)return r;
+ if(ta&&ta.pos==='verb'&&ta.vf==='past'&&r[0]==='ending')return ['ending',`Right word, wrong ending: ${ital(g)} is not a form of ${esc(ta.e.lemma)}. Here you need the past for <b>${PAST_SLOT10[pastSlot10(ta)]}</b> (${PAST_END10[pastSlot10(ta)]}): ${ital(t)}.`];
+ if(ta&&ta.pos==='verb')return [r[0],r[1].replace(/ Here it has to be the undefined\./,'')];return r}}
+/* the gloss of a past form: its ending and why (who does it), instead of the verb's present-tense note */
+{const g0=glossAt;glossAt=function(A,i){const r=g0(A,i),a=A[i];if(!r||!a||!a.an||a.an.pos!=='verb'||a.an.vf!=='past')return r;const p=r.split('|'),sl=pastSlot10(a.an),s=a.subj;
+ const why=s&&s.kind==='group'?` (${s.words.join(' i ')}: ${s.vir?'a man in the group':'no man'})`:s&&(s.kind==='name'||s.kind==='pron'||s.kind==='formal')?` (${s.raw||s.word})`:'';
+ p[2]=`past: ${PAST_END10[sl]} for ${PAST_SLOT10[sl]}${why}`+(IRR10[a.an.e.lemma]?' · '+IRR10[a.an.e.lemma]:'');return p.map(x=>String(x).replace(/\|/g,'/')).join('|')}}
+/* “you said”: a past form reads with its person (byłam = I was), without repeating a subject already in the sentence (Ona była = she was) */
+{const l0=litOf;litOf=function(A,i){const a=A[i];if(!a||a.t.hint||!a.an||a.an.pos!=='verb'||a.an.vf!=='past')return l0(A,i);
+ const s=a.subj||{kind:'none'},cl=a.t.cl||0,shownSubj=s.kind!=='none'&&!s.hint||A.some(b=>b!==a&&!b.t.hint&&(b.t.cl||0)===cl&&b.an&&b.an.pos==='pron'&&b.an.case==='nom'&&b.an.e.lemma!=='się');
+ const m=enClean(pastMean10(a.an));return shownSubj?m.replace(/^(I|you|he|she|it|we|they) /,''):m}}
 /*L10:diagfn:end*/
 /*L11:diagfn*/
 /*L11:diagfn:end*/
@@ -2909,6 +2972,8 @@ function explainSub2(g,t,i,A,C,gc,a,ta){
    if(D.includes('case')&&ta.pos==='adj'&&ta.case==='gen'&&ta.num==='pl'&&a.head!=null&&/^(ile_gen|nie_ma|neg_gen|num5)$/.test(A[a.head].rule||'')){const n=featNote(g,t,ga,a,A,D);if(n)return [n[0],n[1]+' In the genitive plural every adjective ends in <b>-ych</b> (-ich after k and g), whatever the gender.']}
    /*L09:diag:end*/
    /*L10:diag*/
+   /* lesson 10: the past tense (who does it, the ending; present or infinitive instead of the past) */
+   if(ta.pos==='verb'&&(ta.vf==='past'||ga.vf==='past')&&lo(g)!==lo(t)){const r=pastNote10(g,t,ga,ta,a,A);if(r)return r}
    /*L10:diag:end*/
    /*L11:diag*/
    /*L11:diag:end*/
@@ -2996,6 +3061,14 @@ const PHRASE_TRAPS=[
  [/\bnosi(ę|ą)(?![a-ząćęłńóśźż])/,()=>'nosić: <b>s → sz</b> before -ę and -ą: <i>noszę, noszą</i> (but nosisz, nosi, nosimy, nosicie).'],
  /*L09:traps:end*/
  /*L10:traps*/
+ /* lesson 10 */
+ [/\b(byłem|byłam|byłeś|byłaś|był|była|byliśmy|byłyśmy|byli|były) (\S+ )?(lat|lata|rok)\b/,()=>'Age goes with <b>mieć</b>, also in the past: <i>Kiedy miałem szesnaście lat …</i> (not był … lat).'],
+ [/\btemu (\S+ )?(rok|lata|lat|tydzień|tygodnie|tygodni|miesiąc|miesiące|miesięcy|dni|dzień)(?![a-ząćęłńóśźż])/,()=>'<b>temu</b> (ago) comes after the time: <i>dwa tygodnie temu, rok temu, trzy lata temu</i>.'],
+ [/\b(jadli|jadliśmy|jadliście)(?![a-ząćęłńóśźż])/,()=>'jeść: <b>jedli, jedliśmy, jedliście</b> (e for men or a mixed group), but jadł, jadła, jadły.'],
+ [/\b(szedłam|szedłaś|szedła|szedło|szedli|szedliśmy|szedliście|szedły|szedłyśmy|szedłyście)(?![a-ząćęłńóśźż])/,()=>'iść: <b>szedł, szedłem, szedłeś</b> only for a man; every other form is szł-: <i>szłam, szła, szli, szły</i>.'],
+ [/\b(mógłem|mógłeś|mógłam|mógła|mógli|mógliśmy|mógły)(?![a-ząćęłńóśźż])/,()=>'móc: only <b>mógł</b> (on) has ó; every other form has o: <i>mogłem, mogła, mogli</i>.'],
+ [/\bmusi(ę|ą)(?![a-ząćęłńóśźż])/,()=>'musieć: <b>s → sz</b> before -ę and -ą: <i>muszę, muszą</i> (but musisz, musi).'],
+ [/\bwidzi(ę|ą)(?![a-ząćęłńóśźż])/,()=>'widzieć: <b>dzi → dz</b> before -ę and -ą: <i>widzę, widzą</i> (but widzisz, widzi).'],
  /*L10:traps:end*/
  /*L11:traps*/
  /*L11:traps:end*/
@@ -3233,6 +3306,7 @@ const DECKS={
  ubrania:{pl:'Ubrania',en:'clothes and colours · mam na sobie, noszę · podoba mi się · większy · lekcja 9'},
  /*L09:decks:end*/
  /*L10:decks*/
+ przeszly:{pl:'To już było!',en:'the past tense: byłem, byłam, byliśmy · months · Kiedy? Jak długo? · lekcja 10'},
  /*L10:decks:end*/
  /*L11:decks*/
  /*L11:decks:end*/
@@ -4028,6 +4102,168 @@ FR9.forEach(([pl,en,tag,more],i)=>add9(tag==='sh'||tag==='nm'?'zakupy':'ubrania'
 const fr9Of=tag=>FR9.map((f,i)=>f[2]===tag?i:-1).filter(i=>i>=0).join('|');
 /*L09:terms:end*/
 /*L10:terms*/
+/* ---------- lesson 10 · To już było! (podręcznik p. 92–99, zeszyt ćwiczeń p. 59–65) ----------
+   the past tense: the core verbs być, mieć, móc, jeść, iść, robić, chcieć form by form (a man, a woman, ono; men or a mixed
+   group, women only), every other verb of the lesson as one term that draws a person · patterns: the past for men / women /
+   groups, -eć verbs (mieli / miały), móc, jeść, iść · the months and w + the locative · Kiedy? Jak często? Jak długo? · the new
+   verbs in the present (musieć, widzieć, leżeć, myśleć form by form, the regular ones as one term each) · words · whole
+   sentences · phrases. Where the English does not say who speaks, both the man's and the woman's form count. */
+const pg10=p=>{ITEMS[ITEMS.length-1].pg=p};
+const add10=(deck,id,p,make)=>{add(deck,id,make);pg10(p)};
+const PRON10=['ja','ty','on','ja','ty','ona','ono','my','wy','oni','my','wy','one'];
+const SUBJ10=['I','you','he','I','you','she','it','we','you','they','we','you','they'];
+const WHO10=['you are a man','to one friend, a man','','you are a woman','to one friend, a woman','','ono: e.g. the child, the weather','men, or a mixed group','several friends: men, or a mixed group','oni: men, or a mixed group','women only','several friends: women only','one: no men in the group'];
+/* the English past of each verb as the drills ask it */
+const PV10={być:'was',mieć:'had',móc:'could',jeść:'ate',iść:'walked · was going (on foot)',robić:'did',chcieć:'wanted',leżeć:'was lying (in bed, in hospital)',szukać:'looked for',pamiętać:'remembered',
+ 'relaksować się':'relaxed',spacerować:'went for a walk',zwiedzać:'went sightseeing · visited','spóźniać się':'was late',pójść:'went (on foot, once)',rozmawiać:'talked',pracować:'worked',oglądać:'watched',
+ słuchać:'listened (to)',pisać:'wrote','uczyć się':'studied · learned',myśleć:'thought',dzwonić:'phoned',spać:'slept',planować:'planned',musieć:'had to',widzieć:'saw',wiedzieć:'knew (a fact)',
+ rozumieć:'understood',umieć:'knew how (to)',chodzić:'went (on foot, regularly)',jeździć:'went · rode (by vehicle, regularly)',jechać:'went · was driving (by vehicle, once)',grać:'played',
+ pływać:'swam',biegać:'ran · jogged',mieszkać:'lived',studiować:'studied (at university)',tańczyć:'danced',pić:'drank',gotować:'cooked',czytać:'read',brać:'took',myć:'washed',lubić:'liked',
+ wstawać:'got up','spotykać się':'met (up)','budzić się':'woke up',kupować:'bought',uczyć:'taught'};
+const pEn10=(v,sl)=>{let p=PV10[v];if(/^was\b/.test(p)&&/^(you|we|they)$/.test(SUBJ10[sl]))p=p.replace(/^was/,'were');return `${SUBJ10[sl]} ${p}`};
+const past10=(v,sl)=>{const e=LEMMA.get(v);return pastForms(e)[sl][0]+(e.refl?' się':'')};
+const pastAcc10=(v,sl)=>{const f=past10(v,sl),p=PRON10[sl];return f.endsWith(' się')?[f,`${p} ${f}`,`${p} się ${f.replace(' się','')}`]:[f,`${p} ${f}`]};
+const PGV10=v=>(LEMMA.get(v).pg>=92&&LEMMA.get(v).pg<=99)?LEMMA.get(v).pg:94;
+const pastHints10=(v,sl)=>{const e=LEMMA.get(v),inf=v.replace(/ się$/,'');return [`${v} · ${e.en}`,`past: drop -ć, then ${PAST_END10[sl]} (${PAST_SLOT10[sl]})`+(/eć$/.test(inf)?' · -eć: e → a, but -eli for men':'')+(IRR10[v]?' · '+IRR10[v]:''),firstLetters(past10(v,sl).replace(' się',''))+(e.refl?' się':'')]};
+/* the core verbs, form by form (the table on p. 94); ono only for być (było) */
+const VP10C=['być','mieć','robić','chcieć','móc','jeść','iść'];
+const VP10S=v=>v==='być'?[0,1,2,3,4,5,6,7,8,9,10,11,12]:[0,1,2,3,4,5,7,8,9,10,11,12];
+const VP10H=sl=>sl<=2?'m':sl<=6?'f':sl<=9?'vir':'nonvir';
+VP10C.forEach(v=>VP10S(v).forEach(sl=>{add10('przeszly',`vp10:${v}:${sl}`,94,()=>{const f=past10(v,sl),en=pEn10(v,sl),others=VP10C.filter(x=>x!==v).map(x=>past10(x,sl));
+ const q={eyebrow:`${v} · the past tense`,konj:1,prompt:en,en,sub:WHO10[sl]||(sl===2?'a man':sl===5?'a woman':''),answer:f,accept:pastAcc10(v,sl),options:shuffle([f,...shuffle(VP10S(v).filter(k=>k!==sl).map(k=>past10(v,k))).slice(0,2),pick(others)]),sayAns:`${PRON10[sl]} ${f}`,
+  note:IRR10[v]||(/eć$/.test(v)?RULES.past_ec10.x.split('. ')[0]+'.':`${v} → ${pastForms(LEMMA.get(v))[2][0]}, ${pastForms(LEMMA.get(v))[5][0]}, ${pastForms(LEMMA.get(v))[9][0]}`)};
+ q.hints=pastHints10(v,sl);return q});
+ ITEMS[ITEMS.length-1].group=`vp10:${v}:${VP10H(sl)}`}));
+/* every other verb of the lesson: one term each, a person drawn each time (ja, ty, on, ona, my, wy, oni, one; the gender in the line under it) */
+const VP10O=['leżeć','szukać','pamiętać','relaksować się','spacerować','zwiedzać','spóźniać się','pójść','rozmawiać','pracować','oglądać','słuchać','pisać','uczyć się','myśleć','dzwonić','spać',
+ 'planować','musieć','widzieć','wiedzieć','rozumieć','umieć','chodzić','jeździć','jechać','grać','pływać','biegać','mieszkać','studiować','tańczyć','pić','gotować','czytać','brać','myć','lubić',
+ 'wstawać','spotykać się','budzić się','kupować','uczyć'];
+VP10O.forEach(v=>add10('przeszly',`vp10:${v}`,PGV10(v),()=>{const sl=pick([0,1,2,3,4,5,7,8,9,10,11,12]),f=past10(v,sl),en=pEn10(v,sl);
+ const q={eyebrow:`${v} · the past tense`,konj:1,prompt:en,en,sub:WHO10[sl]||(sl===2?'a man':'a woman'),answer:f,accept:pastAcc10(v,sl),sayAns:`${PRON10[sl]} ${f}`,note:`${v} → ${pastForms(LEMMA.get(v))[2][0]}, ${pastForms(LEMMA.get(v))[5][0]}, ${pastForms(LEMMA.get(v))[9][0]}`+(IRR10[v]?' · '+IRR10[v]:'')};
+ q.hints=pastHints10(v,sl);return q}));
+/* the new verbs in the present: musieć, widzieć, leżeć, myśleć form by form (cards), the regular ones one term each */
+const VERBS10=['musieć','widzieć','leżeć','myśleć'];
+const FAMX10={musieć:'s becomes sz before -ę and -ą: muszę, muszą (musisz, musi, musimy, musicie keep the s)',widzieć:'dzi becomes dz before -ę and -ą: widzę, widzą (widzisz, widzi …)',
+ leżeć:'after ż the i is written y: leżysz, leży, leżymy, leżycie',myśleć:'the stem is myśl-: myślę, myślisz, myśli, myślimy, myślicie, myślą'};
+VERBS10.forEach(l=>{const e=LEMMA.get(l);VERBS[l]={en:e.en,f:e.f.slice(),fam:'isz',les:10,stem:{musieć:'mus',widzieć:'widz',leżeć:'leż',myśleć:'myśl'}[l],note:e.note,famx:FAMX10[l]}});
+VERBS10.forEach(inf=>{const v=VERBS[inf];v.f.forEach((f,i)=>{add10('verbs',`v:${inf}:${i}`,PGV10(inf),()=>{const p=pick(PERS[i]),[s,d]=PRON_EN[p],en=enVerb(inf,s);
+ const others=Object.keys(VERBS).filter(x=>x!==inf&&VERBS[x].les<=v.les).map(x=>VERBS[x].f[i]);
+ const q={eyebrow:`${inf} · ${v.en} · ${FAM_LBL[v.fam]}`,prompt:en,en,sub:d,answer:f,accept:[f,`${p} ${f}`],options:shuffle([f,...shuffle(v.f.filter(x=>x!==f)).slice(0,2),pick(others)]),sayAns:`${p} ${f}`,note:v.note};
+ q.hints=verbHints(inf,v,firstLetters(f));return q});
+ ITEMS[ITEMS.length-1].group=`verb:${inf}:${i<3?'sg':'pl'}`})});
+const VN10=['szukać','pamiętać','zwiedzać','spóźniać się','relaksować się','spacerować','planować','gotować','uczyć','tańczyć','cieszyć się'];
+const FAMN10={am:'-am / -asz family: -am, -asz, -a, -amy, -acie, -ają',esz:'-ować verbs: -uję, -ujesz, -uje, -ujemy, -ujecie, -ują',isz:'-ę / -isz family; after cz the i is written y: -ę, -ysz, -y, -ymy, -ycie, -ą'};
+VN10.forEach(v=>add10('verbs',`vn10:${v}`,PGV10(v),()=>{const e=LEMMA.get(v),i=Math.random()*6|0,p=pick(PERS[i]),[s,d]=PRON_EN[p],f=e.f[i]+(e.refl?' się':''),en=enVerb(v,s);
+ const acc=[f,`${p} ${f}`];if(e.refl)acc.push(`${p} się ${e.f[i]}`);
+ return{eyebrow:`${v} · ${e.en} · the present`,konj:1,prompt:en,en,sub:d,answer:f,accept:acc,sayAns:`${p} ${f}`,note:e.note||FAMN10[e.cls],hints:[`${v} · ${e.en}`,FAMN10[e.cls],firstLetters(e.f[i])+(e.refl?' się':'')]}}));
+/* the months (p. 96): a set with its card, then w + the locative in three groups */
+const MIES10=[['styczeń','January','w styczniu'],['luty','February','w lutym'],['marzec','March','w marcu'],['kwiecień','April','w kwietniu'],['maj','May','w maju'],['czerwiec','June','w czerwcu'],
+ ['lipiec','July','w lipcu'],['sierpień','August','w sierpniu'],['wrzesień','September','we wrześniu'],['październik','October','w październiku'],['listopad','November','w listopadzie'],['grudzień','December','w grudniu']];
+MIES10.forEach(([pl,en])=>add10('przeszly',`mies10:${pl}`,96,()=>({eyebrow:'Miesiące · say it in Polish',prompt:en,en,answer:pl,accept:[pl],options:mc(pl,MIES10.map(m=>m[0])),sayAns:pl,note:noteOf(pl)})));
+const MC10={'mc10:niu':['styczeń','kwiecień','sierpień','wrzesień','grudzień'],'mc10:u':['marzec','maj','czerwiec','lipiec','październik'],'mc10:x':['luty','listopad']};
+const MC10_HOW={'mc10:niu':'-eń → -niu (the e drops): styczeń → w styczniu','mc10:u':'-u: marzec → w marcu (the e drops), maj → w maju','mc10:x':'luty is like an adjective: w lutym · listopad → w listopadzie'};
+Object.entries(MC10).forEach(([id,list])=>add10('przeszly',id,96,()=>{const k=pick(list),m=MIES10.find(x=>x[0]===k);
+ return{eyebrow:'W którym miesiącu? · translate',prompt:`in ${m[1]}`,en:`in ${m[1]}`,sub:'w + the locative',answer:m[2],accept:[m[2]],sayAns:m[2],note:`${m[0]} → ${m[2]} · ${MC10_HOW[id]}`}}));
+/* time words (p. 92–98): [Polish, English, page] */
+const KD10=[['wczoraj','yesterday',93],['ostatnio','recently · lately',96],['dawno','a long time ago · for a long time',92],['dawniej','in the past · formerly',99],['temu','ago',96],['zeszły','last (zeszły tydzień = last week)',95],
+ ['dziennie','a day (dwa razy dziennie)',97],['długo','(for) a long time',93],['prawie','almost',96],['miesiąc','a month',96],['minuta','a minute',98],['półtorej','one and a half (półtorej godziny)',98],
+ ['co tydzień','every week',97],['co miesiąc','every month',97],['co rok','every year',97]];
+KD10.forEach(([pl,en,p])=>{sayItem('przeszly',`kd10:${pl}`,pl,en,KD10,'Kiedy? · say it in Polish',{note:noteOf(pl)},pl==='zeszły'?'masculine form':'');pg10(p)});
+/* time patterns (p. 96–98, zeszyt p. 60, 64): [Polish, English, note, digits variant] */
+const JD10={'jd10:temu':[['dwa tygodnie temu','two weeks ago','temu comes after: dwa tygodnie temu'],['rok temu','a year ago','temu comes after'],['trzy lata temu','three years ago','3 lata (2, 3, 4: lata)','3 lata temu'],
+  ['miesiąc temu','a month ago','temu comes after'],['tydzień temu','a week ago','temu comes after'],['pięć lat temu','five years ago','5 lat','5 lat temu'],['dwa dni temu','two days ago','dzień → dni','2 dni temu']],
+ 'jd10:zeszly':[['w zeszłym tygodniu','last week','w + the locative: tydzień → w tygodniu'],['w zeszłym miesiącu','last month','miesiąc → w miesiącu'],['w zeszłym roku','last year','rok → w roku']],
+ 'jd10:raz':[['raz w tygodniu','once a week','raz = once'],['dwa razy w miesiącu','twice a month','dwa razy = two times','2 razy w miesiącu'],['trzy razy dziennie','three times a day','dziennie = a day','3 razy dziennie'],
+  ['co tydzień','every week','co + the time'],['raz w roku','once a year','w roku'],['co miesiąc','every month','co miesiąc']],
+ 'jd10:dlugo':[['jedną godzinę','(for) one hour','the accusative: godzina → godzinę'],['dwie godziny','(for) two hours','2, 3, 4: godziny','2 godziny'],['pięć godzin','(for) five hours','5 and up: godzin','5 godzin'],
+  ['pół godziny','(for) half an hour','pół + the genitive'],['półtorej godziny','(for) an hour and a half','półtorej + the genitive'],['jedną minutę','(for) one minute','minuta → minutę'],
+  ['trzy minuty','(for) three minutes','2, 3, 4: minuty','3 minuty'],['dwadzieścia minut','(for) twenty minutes','5 and up: minut','20 minut']],
+ 'jd10:kiedy':[['wczoraj wieczorem','yesterday evening','wczoraj + wieczorem'],['wczoraj rano','yesterday morning','wczoraj + rano'],['dziś rano','this morning','dziś (dzisiaj) + rano']]};
+const JD10_ACC={'dziś rano':['dzisiaj rano']};
+Object.entries(JD10).forEach(([id,list])=>add10('przeszly',id,id==='jd10:dlugo'?98:id==='jd10:temu'?96:97,()=>{const [pl,en,n,dg]=pick(list),acc=[pl,...(dg?[dg]:[]),...(JD10_ACC[pl]||[])];
+ return{eyebrow:id==='jd10:dlugo'?'Jak długo? · translate':id==='jd10:raz'?'Jak często? · translate':'Kiedy? · translate',prompt:en,en,answer:pl,accept:acc,sayAns:pl,note:n}}));
+/* words (p. 92–99): [Polish, English, page] */
+const W10=[['pogoda','the weather',92],['urlop','a holiday (leave from work)',97],['wycieczka','a trip · an excursion',92],['szpital','a hospital',96],['raport','a report',96],['roczny','annual',96],
+ ['zadanie domowe','homework',93],['szczęście','luck · happiness',92],['pech','bad luck',99],['na szczęście','fortunately',96],['poważnie','seriously',96],['pyszny','delicious',93],['fantastycznie','fantastic(ally)',96],
+ ['egzamin','an exam',92],['kurs','a course',96],['ludzie','people',99],['zwierzę','an animal',99],['chomik','a hamster',99],['strażak','a firefighter',99],['piosenkarz','a singer (a man)',99],
+ ['pisarka','a writer (a woman)',99],['malarka','a painter (a woman)',99]];
+W10.forEach(([pl,en,p])=>{sayItem('przeszly',`w10:${pl}`,pl,en,W10,'Słowa · say it in Polish',{note:noteOf(pl)},/^(roczny|pyszny)$/.test(pl)?'masculine form':'');pg10(p)});
+/* the past for men, women and groups (p. 93 ex. 1b, p. 95 ex. 2–3, zeszyt p. 60–61): [time, verb, rest, English with I, English question with you] */
+const PT10=[['Wczoraj','oglądać','telewizję','watched TV','Did you watch TV yesterday?'],['Wczoraj wieczorem','czytać','gazetę','read the newspaper','Did you read the newspaper yesterday evening?'],
+ ['W zeszłym tygodniu','być','w Krakowie','was in Kraków','Were you in Kraków last week?'],['Wczoraj','robić','zadanie domowe','did my homework','Did you do your homework yesterday?'],
+ ['W sobotę','grać','w tenisa','played tennis','Did you play tennis on Saturday?'],['Wczoraj','rozmawiać','przez telefon','talked on the phone','Did you talk on the phone yesterday?'],
+ ['W lipcu','mieszkać','w Gdańsku','lived in Gdańsk','Did you live in Gdańsk in July?'],['Dwa lata temu','studiować','w Warszawie','studied in Warsaw','Did you study in Warsaw two years ago?'],
+ ['W zeszłym roku','uczyć się','polskiego','studied Polish','Did you study Polish last year?'],['Wczoraj','pójść','do kina','went to the cinema','Did you go to the cinema yesterday?']];
+const PT10_EN={'did my homework':{he:'did his homework',she:'did her homework',we:'did our homework',they:'did their homework'}};
+const enPT10=(x,s)=>(PT10_EN[x]&&PT10_EN[x][s])||(s!=='I'&&/^was /.test(x)&&/^(we|they)$/.test(s)?x.replace(/^was/,'were'):x);
+const lc10=s=>s[0].toLowerCase()+s.slice(1);
+const PT10S={'pt10:ja':[[0,'(Ja)','I'],[3,'(Ja)','I']],'pt10:on':[[2,'Jan','Jan'],[5,'Anna','Anna'],[2,'Piotrek','Piotrek'],[5,'Ewa','Ewa']],
+ 'pt10:my':[[7,'(My)','we'],[10,'(My)','we']],'pt10:oni':[[9,'Jan i Andrzej','Jan and Andrzej'],[12,'Anna i Ewa','Anna and Ewa'],[9,'Anna i Piotrek','Anna and Piotrek'],[9,'Oni','they'],[12,'One','they']]};
+Object.entries(PT10S).forEach(([id,subs])=>add10('przeszly',id,93,()=>{const [t,v,r,x,xq]=pick(PT10),[sl,s,se]=pick(subs),f=past10(v,sl),sie=f.endsWith(' się'),ff=f.replace(' się','');
+ const S0=/^\(/.test(s)?s:'';const body=`${ff}${sie?' się':''} ${r}`;
+ const pl=S0?`${t} ${S0.toLowerCase()} ${body}.`:`${t} ${s} ${body}.`,more=S0?[`${S0} ${lc10(t)} ${body}.`]:[`${s} ${lc10(t)} ${body}.`];
+ const key=sl===0||sl===3?'I':sl===2?'he':sl===5?'she':sl===7||sl===10?'we':'they';
+ const en=`${t==='Wczoraj'?'Yesterday':t==='Wczoraj wieczorem'?'Yesterday evening':t==='W zeszłym tygodniu'?'Last week':t==='W sobotę'?'On Saturday':t==='W lipcu'?'In July':t==='Dwa lata temu'?'Two years ago':'Last year'} ${se} ${enPT10(x,key)}.`;
+ const acc=accOf(pl,...more,...(S0?[`${capF9(ff)}${sie?' się':''} ${lc10(t)} ${r}.`]:[]));
+ return{eyebrow:'Co robiłeś? · translate',prompt:en,en,sub:WHO10[sl]||(sl===2?'a man':'a woman'),answer:acc[0],accept:acc,sayAns:acc[0],note:`${v} → ${f} (${PAST_SLOT10[sl]}: ${PAST_END10[sl]})`}}));
+add10('przeszly','pt10:ty',93,()=>{const [t,v,r,x,xq]=pick(PT10),sl=pick([1,4]),f=past10(v,sl),body=`${f} ${r}`,pl=`Czy (ty) ${lc10(t)} ${body}?`,acc=accOf(pl,`Czy (ty) ${body} ${lc10(t)}?`);
+ return{eyebrow:'Co robiłeś? · translate',prompt:xq,en:xq,sub:WHO10[sl],answer:acc[0],accept:acc,sayAns:acc[0],note:`${v} → ${f} (${PAST_SLOT10[sl]}: ${PAST_END10[sl]})`}});
+/* -eć verbs: mieli / miały (p. 94, zeszyt p. 61 ex. 8) */
+const EC10=[['mieć','problem','had a problem'],['chcieć','iść do kina','wanted to go to the cinema'],['musieć','pracować','had to work'],['wiedzieć','gdzie to jest','knew where it was'],['rozumieć','wszystko','understood everything'],['widzieć','ten film','saw this film'],['umieć','grać w tenisa','knew how to play tennis']];
+const EC10S=[[9,'Oni','They','men, or a mixed group'],[12,'One','They','women only'],[7,'(My)','We','men, or a mixed group'],[10,'(My)','We','women only']];
+add10('przeszly','pt10:ec',94,()=>{const [v,r,x]=pick(EC10),[sl,s,se,who]=pick(EC10S),f=past10(v,sl),pl=v==='wiedzieć'?`${s} ${f}, ${r}.`:`${s} ${f} ${r}.`,acc=accOf(pl);
+ return{eyebrow:'mieli · miały · translate',prompt:`${se} ${x}.`,en:`${se} ${x}.`,sub:who,answer:acc[0],accept:acc,sayAns:acc[0],note:`-eć: ${past10(v,9)} (men, or a mixed group), but ${past10(v,12)} (women only)`}});
+/* móc, jeść, iść, pójść (p. 94, zeszyt p. 62 ex. 9–12): [Polish, English, who, more accepted] */
+const IR10=[['Wczoraj nie mogłem spać.','I couldn’t sleep yesterday.','you are a man',['Nie mogłem wczoraj spać.']],['Wczoraj nie mogłam spać.','I couldn’t sleep yesterday.','you are a woman',['Nie mogłam wczoraj spać.']],
+ ['Ona nie mogła spać.','She couldn’t sleep.',''],['On nie mógł spać.','He couldn’t sleep.',''],['(My) nie mogliśmy spać.','We couldn’t sleep.','men, or a mixed group'],
+ ['Co (ty) jadłeś na obiad?','What did you have for lunch?','to one friend, a man'],['Co (ty) jadłaś na obiad?','What did you have for lunch?','to one friend, a woman'],
+ ['Oni jedli pizzę.','They ate pizza.','men, or a mixed group'],['One jadły pizzę.','They ate pizza.','women only'],
+ ['Szłam wczoraj piętnaście minut do szkoły.','Yesterday it took me fifteen minutes to walk to school.','you are a woman',['Wczoraj szłam do szkoły piętnaście minut.','Wczoraj szłam piętnaście minut do szkoły.','Wczoraj szłam do szkoły 15 minut.','Szłam wczoraj 15 minut do szkoły.']],
+ ['Szedłem wczoraj piętnaście minut do szkoły.','Yesterday it took me fifteen minutes to walk to school.','you are a man',['Wczoraj szedłem do szkoły piętnaście minut.','Wczoraj szedłem piętnaście minut do szkoły.','Wczoraj szedłem do szkoły 15 minut.','Szedłem wczoraj 15 minut do szkoły.']],
+ ['O której (ty) poszedłeś wczoraj spać?','What time did you go to bed yesterday?','to one friend, a man',['O której wczoraj poszedłeś spać?']],['O której (ty) poszłaś wczoraj spać?','What time did you go to bed yesterday?','to one friend, a woman',['O której wczoraj poszłaś spać?']]];
+add10('przeszly','pt10:irr',94,()=>{const [pl,en,who,more]=pick(IR10),acc=accOf(pl,...(more||[]));
+ return{eyebrow:'mógł · jadł · szedł · translate',prompt:en,en,...(who?{sub:who}:{}),answer:acc[0],accept:acc,sayAns:acc[0],note:RULES.past_irr10.x.split('. ').slice(0,3).join('. ')+'.'}});
+/* whole sentences (p. 92–99, zeszyt p. 59–63): [Polish, English, page, who, the words to recall, note, more accepted]; both genders count where the English does not say */
+const S10=[['Wczoraj byłem bardzo zajęty.','Yesterday I was very busy.',92,'a man or a woman: both count','być · zajęty (busy)','a man: byłem zajęty · a woman: byłam zajęta',['Wczoraj byłam bardzo zajęta.','Byłem wczoraj bardzo zajęty.','Byłam wczoraj bardzo zajęta.']],
+ ['Przepraszam, że nie dzwoniłem.','Sorry I didn’t call.',92,'a man or a woman: both count','przepraszam, że … · dzwonić','a man: dzwoniłem · a woman: dzwoniłam',['Przepraszam, że nie dzwoniłam.']],
+ ['Dawno nie rozmawialiśmy.','We haven’t talked for ages.',92,'men, or a mixed group','dawno (for a long time) · rozmawiać','my, men or mixed: -liśmy',['Dawno już nie rozmawialiśmy.']],
+ ['Dawno nie rozmawiałyśmy.','We haven’t talked for ages.',92,'women only','dawno (for a long time) · rozmawiać','my, women only: -łyśmy'],
+ ['Co robiłeś wczoraj?','What did you do yesterday?',93,'to one friend, a man','robić · wczoraj','ty, a man: -łeś',['Co wczoraj robiłeś?','Co ty robiłeś wczoraj?','Co ty wczoraj robiłeś?']],
+ ['W marcu mój tata był bardzo chory.','In March my dad was very ill.',96,'','w marcu · być · chory','w + the locative: marzec → w marcu',['Mój tata był bardzo chory w marcu.','W marcu mój tata był poważnie chory.']],
+ ['Leżał w szpitalu prawie dwa miesiące.','He was in hospital for almost two months.',96,'','leżeć (lie) · w szpitalu · prawie','leżeć → leżał (he); in hospital = lying in hospital',['On leżał w szpitalu prawie dwa miesiące.','Prawie dwa miesiące leżał w szpitalu.','Był w szpitalu prawie dwa miesiące.','On był w szpitalu prawie dwa miesiące.']],
+ ['W kwietniu uczyłam się do egzaminu z angielskiego.','In April I studied for an English exam.',96,'you are a woman','w kwietniu · uczyć się do egzaminu z …','uczyć się → uczyłam się (a woman)',['W kwietniu uczyłam się do egzaminu z języka angielskiego.']],
+ ['Egzamin był dwa tygodnie temu.','The exam was two weeks ago.',96,'','być · dwa tygodnie temu','temu comes after the time'],
+ ['W zeszłym tygodniu byłem w Zakopanem ze znajomymi.','Last week I was in Zakopane with friends.',92,'a man or a woman: both count','w zeszłym tygodniu · być · ze znajomymi','w Zakopanem (Zakopane is like an adjective)',['W zeszłym tygodniu byłam w Zakopanem ze znajomymi.']],
+ ['Pogoda była bardzo ładna.','The weather was very nice.',92,'','pogoda (feminine) · być','pogoda is feminine: była, ładna'],
+ ['Codziennie chodziliśmy po górach.','We walked in the mountains every day.',97,'men, or a mixed group','codziennie · chodzić po górach','chodzić → chodziliśmy (men or mixed)',['Chodziliśmy codziennie po górach.','Chodziliśmy po górach codziennie.']],
+ ['Wieczorem graliśmy w karty.','In the evening we played cards.',97,'men, or a mixed group','wieczorem · grać w karty','grać → graliśmy',['Graliśmy wieczorem w karty.','Graliśmy w karty wieczorem.']],
+ ['Wczoraj długo spałem i oglądałem telewizję.','Yesterday I slept for a long time and watched TV.',93,'you are a man','długo · spać · oglądać','spać → spałem · oglądać → oglądałem',['Wczoraj spałem długo i oglądałem telewizję.']],
+ ['Co jadłeś na obiad?','What did you have for lunch?',94,'to one friend, a man','jeść → jadł … · na obiad','jeść: jadłeś (a man), jadłaś (a woman)',['Co ty jadłeś na obiad?','Co na obiad jadłeś?']],
+ ['W zeszłym roku chodziłem do kina co miesiąc.','Last year I went to the cinema every month.',97,'a man or a woman: both count','w zeszłym roku · chodzić do kina · co miesiąc','regularly: chodzić (not iść)',
+  ['W zeszłym roku chodziłam do kina co miesiąc.','W zeszłym roku co miesiąc chodziłem do kina.','W zeszłym roku co miesiąc chodziłam do kina.']],
+ ['One były w Berlinie trzy dni.','They were in Berlin for three days.',95,'two women','być · w Berlinie · trzy dni','women only: były',['Były w Berlinie trzy dni.','One były trzy dni w Berlinie.','Były trzy dni w Berlinie.']],
+ ['Trzy lata temu mieszkaliśmy w Niemczech.','Three years ago we lived in Germany.',95,'men, or a mixed group','trzy lata temu · mieszkać · w Niemczech','Niemcy → w Niemczech',['Mieszkaliśmy w Niemczech trzy lata temu.']],
+ ['Kiedy miałem szesnaście lat, chciałem być muzykiem.','When I was sixteen, I wanted to be a musician.',99,'you are a man','mieć … lat (age) · chcieć być + the instrumental','age: mieć → miałem · być muzykiem (instrumental)',['Kiedy miałem 16 lat, chciałem być muzykiem.']],
+ ['Dawniej kobiety nie studiowały, a dzisiaj studiują.','In the past women didn’t study, and today they do.',99,'','dawniej · studiować','kobiety: women only → studiowały',['Dawniej kobiety nie studiowały, a teraz studiują.','Dawniej kobiety nie studiowały, a dziś studiują.']]];
+S10.forEach(([pl,en,p,who,h1,n,more],i)=>add10('przeszly',`s10:${i}`,p,()=>{const acc=accOf(pl,...(more||[])),ans=acc[0];
+ return{eyebrow:'To już było! · translate the sentence',prompt:en,en,...(who?{sub:who}:{}),answer:ans,accept:acc,sayAns:ans,note:n,hints:[h1,n,ans.split(' ').map(w=>w.length>3?w.slice(0,2)+'…':w).join(' ')]}}));
+/* phrases (the dialogue p. 92 ex. 1a, the e-mail p. 96 ex. 5a, p. 99, zeszyt p. 64): [Polish, English, more accepted] */
+const FR10=[['Dawno nie dzwoniłaś.','You haven’t called for ages. (to a woman)'],['Cieszę się, że dzwonisz.','I’m glad you’re calling.'],['Byłem zajęty. / Byłam zajęta.','I was busy. (a man / a woman)'],
+ ['Nie miałem czasu. / Nie miałam czasu.','I didn’t have time. (a man / a woman)'],['Uczyłem się do egzaminu.','I was studying for an exam. (a man)'],['Dobrze pamiętam?','Do I remember correctly?',['Czy dobrze pamiętam?']],
+ ['Szukałaś nowej pracy, kiedy ostatnio się widzieliśmy.','You were looking for a new job when we last saw each other. (to a woman)'],['Nie miałam szczęścia.','I wasn’t lucky. (a woman)'],
+ ['Pracuję dalej tam, gdzie pracowałam.','I still work where I worked before. (a woman)'],['Dawno z nią nie rozmawiałem.','I haven’t talked to her for ages. (a man)',['Dawno nie rozmawiałem z nią.']],
+ ['Jak było w Zakopanem?','How was it in Zakopane?'],['Jaka była pogoda?','What was the weather like?'],['Z kim byłaś na wycieczce?','Who were you on the trip with? (to a woman)'],
+ ['Było fantastycznie!','It was fantastic!'],['Przepraszam, że tak długo nie pisałam.','Sorry I haven’t written for so long. (a woman)'],['Widziałeś się z nią ostatnio?','Have you seen her lately? (to a man)',['Czy widziałeś się z nią ostatnio?']],
+ ['Pozdrawiam serdecznie','Best wishes (at the end of a letter)'],['Mam szczęście!','I’m lucky!'],['Miałem pecha.','I was unlucky. (a man)'],['Co za pech!','What bad luck!'],['Co za szczęście!','What luck!'],
+ ['Nie wiem, czy dobrze pamiętam.','I don’t know if I remember correctly.']];
+const FR10_PG=[92,92,92,92,92,92,92,92,92,92,92,92,92,96,96,96,96,99,99,99,99,92];
+FR10.forEach(([pl,en,more],i)=>add10('przeszly',`fr10:${i}`,FR10_PG[i]||92,()=>({eyebrow:'Say it in Polish',prompt:en,en,answer:pl,accept:[...acceptOf(pl),...(more||[]).flatMap(acceptOf)],options:mc(pl,FR10.map(c=>c[0])),sayAns:sp(pl)})));
+/* the card of a past set: the forms with their person, the ending in bold */
+const PH10={m:'a man',f:'a woman',vir:'men, or a mixed group',nonvir:'women only'};
+function pastBlock10(v,h){const rows=VP10S(v).filter(sl=>VP10H(sl)===h).map(sl=>{const f=past10(v,sl),e=PAST_END10[sl].slice(1),k=f.lastIndexOf(e);
+  return ROWSAY(`${PRON10[sl]} ${f}`,esc(PAST_SLOT10[sl]),k>0?`${esc(f.slice(0,k))}<b class="end">${esc(f.slice(k))}</b>`:`<b class="end">${esc(f)}</b>`)}).join('');
+ const x=IRR10[v]||(/eć$/.test(v)?RULES.past_ec10.x.split('. ')[0]+'.':'');
+ return `<div class="tw"><table class="btab"><tbody>${rows}</tbody></table></div><div class="fam"><p>${h==='m'?'A man: <b>-łem, -łeś, -ł</b>.':h==='f'?'A woman: <b>-łam, -łaś, -ła</b>'+(v==='być'?'; ono: <b>-ło</b> (było).':'.'):h==='vir'?'Men, or a mixed group: <b>-liśmy, -liście, -li</b>.':'Women only (and things, animals): <b>-łyśmy, -łyście, -ły</b>.'} ${esc(x)}</p><p>The ending shows the person, so ja, ty, my, wy are usually left out.</p></div>`}
 /*L10:terms:end*/
 /*L11:terms*/
 /*L11:terms:end*/
@@ -4108,6 +4344,16 @@ ITEMS.forEach(it=>{let m;
  if(/^st9:/.test(it.id)){it.group='st9';it.block='st9';it.member=1}
  /*L09:patterns:end*/
  /*L10:patterns*/
+ /* lesson 10 patterns: one concept card, then straight to writing */
+ if(/^vp10:[^:]+$/.test(it.id)){it.pattern=1;it.block='cf:past10'}
+ if(/^vn10:/.test(it.id)){it.pattern=1;it.block='cf:vn10'}
+ if(/^mies10:/.test(it.id)){it.group='mies10';it.block='mies10';it.member=1}
+ if(/^mc10:/.test(it.id)){it.pattern=1;it.block='cf:mc10'}
+ if(/^jd10:/.test(it.id)){it.pattern=1;it.block=it.id==='jd10:dlugo'?'cf:dlugo10':'cf:jd10'}
+ if(/^pt10:(ja|ty|on|my|oni)$/.test(it.id)){it.pattern=1;it.block='cf:pt10'}
+ if(it.id==='pt10:ec'){it.pattern=1;it.block='cf:ec10'}
+ if(it.id==='pt10:irr'){it.pattern=1;it.block='cf:irr10'}
+ if(/^s10:/.test(it.id)){it.pattern=1;it.block='cf:sentence'}
  /*L10:patterns:end*/
  /*L11:patterns*/
  /*L11:patterns:end*/
@@ -4149,6 +4395,7 @@ const LES_IDS={pre:['nar','zaw','jez','jez3','cz3','ins','insp','tj3','cech','in
 LES_IDS.pre.push('sk9','ms9','jd9','ub9','kl9','op9','zk9','st9','ile9','nm9','nl9','nos9','pod9','s9','fr9');LES_IDS.verbs.push('nosić','wyglądać');
 /*L09:ids:end*/
 /*L10:ids*/
+LES_IDS.pre.push('vp10','vn10','mies10','mc10','kd10','jd10','w10','pt10','s10','fr10');LES_IDS.verbs.push('musieć','widzieć','leżeć','myśleć');
 /*L10:ids:end*/
 /*L11:ids*/
 /*L11:ids:end*/
@@ -4229,6 +4476,16 @@ const STAGES=[
  {n:'Podoba mi się',en:'compliments · podobać się + mi, ci, mu … · wyglądać',les:9,m:new RegExp(`^(pod9:|v:wyglądać:|s9:(1[67])$|fr9:(${fr9Of('kp')}|${fr9Of('id')})$)`)},
  /*L09:stages:end*/
  /*L10:stages*/
+ /* lesson 10 (after the lesson 9 stages) */
+ {n:'Byłem, byłam · miałem',en:'the past of być and mieć',les:10,m:/^(vp10:(być|mieć):\d+|fr10:(2|3|10|11|13))$/},
+ {n:'Robiłem, robiłam',en:'the past: men, women, groups',les:10,m:/^(vp10:(robić|chcieć):\d+|pt10:(ja|ty|on|my|oni))$/},
+ {n:'mógł · jadł · szedł',en:'móc, jeść, iść · -eć verbs (mieli, miały)',les:10,m:/^(vp10:(móc|jeść|iść):\d+|pt10:(ec|irr))$/},
+ {n:'Co robiłeś wczoraj?',en:'the past of every verb of the lesson',les:10,m:/^vp10:[^:]+$/},
+ {n:'musieć · widzieć · leżeć',en:'the new verbs in the present',les:10,m:/^(v:(musieć|widzieć|leżeć|myśleć):|vn10:)/},
+ {n:'W którym miesiącu?',en:'the months · w + the locative',les:10,m:/^(mies10:|mc10:)/},
+ {n:'Kiedy? Jak często? Jak długo?',en:'wczoraj, temu, w zeszłym roku, dwie godziny',les:10,m:/^(kd10:|jd10:)/},
+ {n:'Pogoda, urlop, egzamin',en:'the words of the lesson',les:10,m:/^w10:/},
+ {n:'To już było! · zdania',en:'whole sentences · phrases',les:10,m:/^(s10:|fr10:)/},
  /*L10:stages:end*/
  /*L11:stages*/
  /*L11:stages:end*/
@@ -4360,6 +4617,8 @@ const ENGINE=(()=>{
   ['wear',/^(nos9|pod9):/,'mam na sobie · podoba mi się'],
   /*L09:families:end*/
   /*L10:families*/
+  ['past',/^(vp10|pt10):/,'the past tense'],
+  ['time10',/^(mc10|jd10):/,'months, Kiedy? Jak długo?'],
   /*L10:families:end*/
   /*L11:families*/
   /*L11:families:end*/
@@ -5658,6 +5917,20 @@ const BLOCKS={
  st9:{eyebrow:'Duży – większy – największy',title:'większy, tańszy, najdroższy',html:()=>`<div class="tw"><table class="btab"><thead><tr><th></th><th>-szy</th><th>naj-</th></tr></thead><tbody>${[['duży','większy','największy'],['mały','mniejszy','najmniejszy'],['drogi','droższy','najdroższy'],['tani','tańszy','najtańszy']].map(r=>`<tr>${r.map(c=>`<td>${gl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="fam"><p>bigger, smaller, more expensive, cheaper: learn these four. The superlative is <b>naj-</b> + the comparative. They take the usual endings: większa, tańsze.</p><p>${gl('Jest za duży. Czy jest mniejszy?')} <span class="muted">za + adjective = too</span></p></div>`},
  /*L09:blocks:end*/
  /*L10:blocks*/
+ /* lesson 10: one card per past set of the core verbs (a man, a woman, men or mixed, women only), then the patterns */
+ ...Object.fromEntries(VP10C.flatMap(v=>['m','f','vir','nonvir'].map(h=>[`vp10:${v}:${h}`,{eyebrow:`Czas przeszły · ${v} · ${LEMMA.get(v).en}`,title:`${v} · ${PH10[h]}`,html:()=>pastBlock10(v,h)}]))),
+ 'cf:past10':{eyebrow:'Pattern · the past tense',title:'robiłem, robiłam, robiliśmy',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th></th><th>a man</th><th>a woman</th></tr></thead><tbody>${[['ja','robiłem','robiłam'],['ty','robiłeś','robiłaś'],['on / ona','robił','robiła']].map(r=>`<tr>${r.map(c=>`<td>${gl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <div class="tw"><table class="btab"><thead><tr><th></th><th>men, mixed</th><th>women only</th></tr></thead><tbody>${[['my','robiliśmy','robiłyśmy'],['wy','robiliście','robiłyście'],['oni / one','robili','robiły']].map(r=>`<tr>${r.map(c=>`<td>${gl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <div class="fam"><p>Drop <b>-ć</b> from the infinitive and add the ending: robić → robi- → <b>robiłem</b>. pracować → pracowałam, czytać → czytaliśmy. Each verb of the lesson asks you one person at a time; the line under it says who.</p></div>`},
+ 'cf:pt10':{eyebrow:'Pattern · men, women, groups',title:'Wczoraj oglądałem / oglądałam telewizję',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Wczoraj oglądałem telewizję.','a man: -łem'],['Wczoraj oglądałam telewizję.','a woman: -łam'],['Jan i Andrzej mieszkali w Gdańsku.','a man in the group: -li'],['Anna i Ewa mieszkały w Gdańsku.','no man: -ły'],['Pogoda była ładna.','pogoda is feminine: -ła']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>Singular: the speaker's own gender (byłem, a man · byłam, a woman). Plural: <b>-li</b> as soon as one man is in the group (byliśmy, byli), <b>-ły</b> for women only, and for things and animals (byłyśmy, były).</p></div>`},
+ 'cf:ec10':{eyebrow:'Pattern · -eć verbs',title:'mieli, but miały',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th></th><th>men, mixed</th><th>women only</th></tr></thead><tbody>${[['mieć','mieli','miały'],['chcieć','chcieli','chciały'],['musieć','musieli','musiały'],['wiedzieć','wiedzieli','wiedziały'],['widzieć','widzieli','widziały'],['rozumieć','rozumieli','rozumiały']].map(r=>`<tr>${r.map(c=>`<td>${gl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="fam"><p>Verbs in <b>-eć</b> change e to <b>a</b> in the past (miałem, miała, miały), except for men or a mixed group: <b>mieliśmy, mieli</b>.</p></div>`},
+ 'cf:irr10':{eyebrow:'Pattern · móc, jeść, iść',title:'mógł · jadł · szedł',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th></th><th>on</th><th>ona</th><th>oni</th></tr></thead><tbody>${['móc','jeść','iść','pójść'].map(v=>`<tr><td>${gl(v)}</td>${[2,5,9].map(sl=>`<td>${gl(past10(v,sl))}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="fam"><p>móc: <b>mógł</b>, but mogłem, mogła. jeść: jadł, jadła, but <b>jedli</b>. iść: <b>szedł</b>, szedłem for a man, but szła, szli. pójść (go, once) like iść: poszedł, poszła.</p><p>${gl('Wczoraj nie mogłem spać.')} ${gl('Co jadłeś na obiad?')}</p></div>`},
+ 'cf:vn10':{eyebrow:'Pattern · new verbs, the present',title:'szukam, gotuję, uczę',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${VN10.map(v=>{const e=LEMMA.get(v);return ROWSAY(`${e.f[0]}${e.refl?' się':''}`,`${gl(v)} <span class="muted">· ${esc(e.en)}</span>`,gl(e.f[0]+(e.refl?' się':'')+', '+e.f[1]+(e.refl?' się':'')))}).join('')}</tbody></table></div><div class="fam"><p>-am / -asz like czytać (szukam, pamiętam, zwiedzam, spóźniam się); -ować like pracować (gotuję, planuję, spaceruję, relaksuję się); uczyć, tańczyć, cieszyć się like uczyć się (uczę, uczysz).</p></div>`},
+ mies10:{eyebrow:'Miesiące',title:'styczeń … grudzień',html:()=>`<div class="tw"><table class="btab"><tbody>${MIES10.map(([pl,en,w])=>ROWSAY(pl,`${esc(en)}`,`<b class="end">${esc(pl)}</b>`)).join('')}</tbody></table></div><div class="fam"><p>Months are masculine and written with a small letter: styczeń, luty, marzec.</p></div>`},
+ 'cf:mc10':{eyebrow:'Pattern · W którym miesiącu?',title:'w styczniu, w lutym, we wrześniu',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${MIES10.map(([pl,en,w])=>ROWSAY(w,gl(pl),`<b class="end">${esc(w)}</b>`)).join('')}</tbody></table></div><div class="fam"><p>In a month: <b>w + the locative</b>. -eń → -niu (styczeń → w styczniu), -ec → -cu (marzec → w marcu), maj → w maju, październik → w październiku, listopad → w listopadzie; luty is like an adjective: <b>w lutym</b>; before wrz-: <b>we wrześniu</b>.</p></div>`},
+ 'cf:jd10':{eyebrow:'Pattern · Kiedy? Jak często?',title:'dwa tygodnie temu · w zeszłym roku',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['dwa tygodnie temu','two weeks ago'],['rok temu','a year ago'],['w zeszłym tygodniu','last week'],['w zeszłym roku','last year'],['wczoraj wieczorem','yesterday evening'],['co tydzień','every week'],['raz w tygodniu','once a week'],['dwa razy w miesiącu','twice a month'],['trzy razy dziennie','three times a day']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p><b>temu</b> (ago) comes after the time. <b>w zeszłym</b> + the locative: tygodniu, miesiącu, roku.</p></div>`},
+ 'cf:dlugo10':{eyebrow:'Pattern · Jak długo?',title:'jedną godzinę · dwie godziny · pięć godzin',concept:1,plain:1,html:()=>picRows([['thing','Jak długo czytała gazetę?','Czytała gazetę jedną godzinę.'],['thing','Jak długo pracowałeś?','Pracowałem pięć godzin.'],['thing','Jak długo brał prysznic?','Brał prysznic pół godziny.']])
+  +ruleTiles([['thing','jedną godzinę','one: the accusative'],['thing','dwie godziny','2, 3, 4 (22–24 …)'],['thing','pięć godzin','5–21, 25–31 …'],['thing','półtorej godziny','pół godziny: half an hour',1]])},
  /*L10:blocks:end*/
  /*L11:blocks*/
  /*L11:blocks:end*/
@@ -5770,7 +6043,7 @@ function modeOf(it,q){const id=it.id,eb=String(q.eyebrow||'');
  if(/^qa:[a-z]+:form$/.test(id)){const g=/\bpani\b/i.test(String(q.answer))?'pani':'pan';return {m:'przeksz',d:[`na ${g}`,`make it formal, to a ${g==='pan'?'man':'woman'}`]}}
  if(/^(qa:[a-z]+:inf$|tmp:inf:)/.test(id))return {m:'przeksz',d:['na ty','make it informal, to a friend']};
  /* verbs: no plate with the infinitive: finding the verb from the meaning is part of the exercise (Podpowiedź shows it) */
- if(/^v:/.test(id))return {m:'konj'};
+ if(/^v:/.test(id)||q.konj)return {m:'konj'};
  if(/^vs:/.test(id))return {m:'tlum',d:['całe zdanie','the whole sentence']};
  if(/^kr:/.test(id)){const nom=id.split(':')[1].split(' · ')[0],c=COUNTRIES.find(x=>x[1].split(' · ')[0]===nom);return {m:'dekl',plate:{w:nom,en:c?c[0]:'',tag:['z + dopełniacz','z (from) + the genitive']}}}
  if(/^oni:/.test(id))return {m:'dekl',d:['oni czy one?','oni: men or a mixed group · one: no men']};
@@ -6195,6 +6468,10 @@ const RULE_DRILLS=[
  /*L11:drills*/
  /*L11:drills:end*/
  /*L10:drills*/
+ {k:'past10',les:10,pl:'byłem · byłam · byliśmy · były',en:'the past tense: men, women, groups',ic:'verb',b:['cf:past10','cf:pt10'],m:/^(pt10:(ja|ty|on|my|oni)|vp10:[^:]+)$/},
+ {k:'ec10',les:10,pl:'mieli · miały · mógł · jadł · szedł',en:'-eć verbs, móc, jeść, iść',ic:'verb',b:['cf:ec10','cf:irr10'],m:/^pt10:(ec|irr)$/},
+ {k:'mc10',les:10,pl:'w styczniu · w lutym · we wrześniu',en:'the months with w + the locative',ic:'globe',b:['mies10','cf:mc10'],m:/^mc10:/},
+ {k:'jd10',les:10,pl:'dwa tygodnie temu · dwie godziny',en:'Kiedy? Jak często? Jak długo?',ic:'num',b:['cf:jd10','cf:dlugo10'],m:/^jd10:/},
  /*L10:drills:end*/
  /*L09:drills*/
  {k:'ile9',les:9,pl:'kilo pomidorów · butelkę wody',en:'a quantity + the genitive',ic:'num',b:['cf:ile9','cf:gp9'],m:/^ile9:/},
@@ -6320,6 +6597,7 @@ function sheet(){
  ${''+/*L11:sheet*/
  /*L11:sheet:end*/''}
  ${''+/*L10:sheet*/
+ (TL>=10?sheet10(t):'')+
  /*L10:sheet:end*/''}
  ${''+/*L09:sheet*/
  (TL>=9?sheet9(t):'')+
@@ -6423,6 +6701,19 @@ function sheet9(t){
  </details>`}
 /*L09:sheetfn:end*/
 /*L10:sheetfn*/
+/* the cheat sheet for lesson 10, first while it is the lesson you are learning for */
+Object.assign(DECK_IC,{przeszly:'verbs'});
+function sheet10(t){
+ return `<details open><summary>Lekcja 10 · To już było! · czas przeszły</summary>
+  ${t(['','a man','a woman','men, mixed','women only'],[['być','byłem','byłam','byliśmy','byłyśmy'],['','byłeś','byłaś','byliście','byłyście'],['','był','była (było)','byli','były'],['mieć','miałem','miałam','mieliśmy','miałyśmy'],['','miał','miała','mieli','miały']],[1,2,3,4])}
+  <p class="tip"><b>Drop -ć, add -łem / -łam …</b>: robiłem, robiłam, robiliśmy, robiłyśmy. <b>-eć</b>: miał, miała, but mieli. <b>móc</b>: mógł, mogłem · <b>jeść</b>: jadł, jedli · <b>iść</b>: szedł, szła, szli · <b>pójść</b>: poszedł, poszła.</p>
+  ${t(['','on','ona','oni','one'],VP10C.map(v=>[v,past10(v,2),past10(v,5),past10(v,9),past10(v,12)]),[1,2,3,4])}
+ </details>
+ <details><summary>Miesiące · Kiedy? Jak długo?</summary>
+  ${t(['miesiąc','w …'],MIES10.map(([pl,en,w])=>[pl,w]),[0,1])}
+  ${t(['po polsku','meaning'],[['wczoraj (wieczorem)','yesterday (evening)'],['ostatnio','recently'],['dawno','a long time ago'],['dawniej','in the past'],['dwa tygodnie temu','two weeks ago'],['w zeszłym tygodniu','last week'],['w zeszłym roku','last year'],['co tydzień','every week'],['raz w tygodniu','once a week'],['dwa razy w miesiącu','twice a month'],['jedną godzinę','for an hour'],['dwie godziny','two hours'],['pięć godzin','five hours'],['pół godziny','half an hour'],['półtorej godziny','an hour and a half']],[0])}
+  ${t(['po polsku','meaning'],FR10.map(([pl,en])=>[pl,en]),[0])}
+ </details>`}
 /*L10:sheetfn:end*/
 /*L11:sheetfn*/
 /*L11:sheetfn:end*/

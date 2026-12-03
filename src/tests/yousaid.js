@@ -52,6 +52,9 @@ const CASES=[
  [Q('There are no bananas.',null,'Nie ma bananów.'),'Nie ma banany','','form','Same meaning, only the ending.'],
  /*L09:ysaid:end*/
  /*L10:ysaid*/
+ // lesson 10
+ [Q('Yesterday I watched TV.',null,'Wczoraj oglądałem telewizję.'),'Wczoraj oglądam telewizję','','meaning','Yesterday I watch TV.'],
+ [Q('They had a problem.',null,'Oni mieli problem.'),'Oni miały problem','','form','Same meaning, only the form.'],
  /*L10:ysaid:end*/
  /*L11:ysaid*/
  /*L11:ysaid:end*/

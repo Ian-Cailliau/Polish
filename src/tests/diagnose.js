@@ -79,6 +79,16 @@ const TERMS=[
  ['s9:14','Ile kosztuje te buty?','','verb number','oni / one-form'],
  /*L09:dterms:end*/
  /*L10:dterms*/
+ /* lesson 10 */
+ ['vp10:być:3','byłem','','past tense','ja \\(a man\\).*ja \\(a woman\\).*-łam → byłam'],
+ ['vp10:mieć:9','miały','','past tense','-eć verbs keep the e only for men'],
+ ['vp10:robić:0','robię','','past tense','present.*past form for ja \\(a man\\)'],
+ ['vp10:jeść:9','jadli','','^phrase$','jedli'],
+ ['pt10:ec','One mieli problem.','One miały','past tense','one \\(no men\\).*-ły'],
+ ['s10:10','Pogoda był bardzo ładna.','','past tense','subject is Pogoda.*-ła → była'],
+ ['s10:16','One byli w Berlinie trzy dni.','','past tense','subject is One'],
+ ['s10:5','W marzec mój tata był bardzo chory.','','^case$','after w a month is in the locative'],
+ ['s10:18','Kiedy byłem szesnaście lat, chciałem być muzykiem.','','^phrase$','mieć'],
  /*L10:dterms:end*/
  /*L11:dterms*/
  /*L11:dterms:end*/
@@ -246,6 +256,17 @@ const SYN=[
  [S('Six eggs, please.','Proszę sześć jajek.'),'Proszę sześć jajka','^case$','after sześć.*genitive plural.*an e slips in'],
  /*L09:dsyn:end*/
  /*L10:dsyn*/
+ // lesson 10: the past tense (person, gender, -eć, irregular), w + months, temu
+ [S('Yesterday I watched TV. (a woman)','Wczoraj oglądałam telewizję.'),'Wczoraj oglądałem telewizję','past tense','ja \\(a man\\).*ja \\(a woman\\).*-łam'],
+ [S('Anna and Ewa lived in Gdańsk.','Anna i Ewa mieszkały w Gdańsku.'),'Anna i Ewa mieszkali w Gdańsku','past tense','no man in the group.*-ły'],
+ [S('Jan and Anna lived in Gdańsk.','Jan i Anna mieszkali w Gdańsku.'),'Jan i Anna mieszkały w Gdańsku','past tense','a man is in the group.*-li'],
+ [S('They had a problem. (men)','Oni mieli problem.'),'Oni miali problem','.','.'],
+ [S('He could not sleep.','On nie mógł spać.'),'On nie może spać','past tense','present.*past form for on'],
+ [S('I was in Kraków. (a man)','Byłem w Krakowie.'),'Jestem w Krakowie','past tense','present.*past'],
+ [S('In January.','W styczniu.'),'W styczeń','^case$','styczeń is the nominative.*a month is in the locative'],
+ [S('in January','w styczniu'),'w stycznia','^case$','locative'],
+ [S('We walked to school. (women)','Szłyśmy do szkoły.'),'Szedłyśmy do szkoły','^phrase$','szł-'],
+ [S('He could not sleep.','On nie mógł spać.'),'On nie mogłem spać','past tense','ja \\(a man\\).*on'],
  /*L10:dsyn:end*/
  /*L11:dsyn*/
  /*L11:dsyn:end*/
