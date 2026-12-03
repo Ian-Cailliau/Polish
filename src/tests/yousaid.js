@@ -54,6 +54,9 @@ const CASES=[
  [Q('I go to work by tram.',null,'Jeżdżę do pracy tramwajem.'),'Jeżdżę do pracy tramwaj','','form','Same meaning, only the ending.'],
  /*L07:ysaid:end*/
  /*L08:ysaid*/
+ // lesson 8
+ [Q('I do not like tea.',null,'Nie lubię herbaty.'),'Nie lubię herbatę','','form','Same meaning, only the ending.'],
+ [{...Q('Shall we go to the cinema?',null,'Może pójdziemy do kina?'),en:'Shall we go to the cinema?'},'Może pójdziemy do teatru?','','meaning','Shall we go to the theatre?'],
  /*L08:ysaid:end*/
  /*L09:ysaid*/
  /*L09:ysaid:end*/

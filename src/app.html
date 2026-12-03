@@ -1294,6 +1294,14 @@ lxAdd('dla',{L:1,les:6,pg:56}); /* Co dla pana? Reszta dla pana (lesson 6); dla 
 lxAdd('o',{L:1,les:7,pg:64}); /* o północy (lesson 7); o + the hour: lesson 8 */
 lxAdd('kiedy',{L:1,les:7,pg:64}); /* Kiedy? (lesson 7: times of day, days) */
 lxAdd('który',{L:1,les:7,pg:67}); /* Która (jest) godzina? (lesson 7) */
+/* lesson 8 build: cues for the verbs */
+lxAdd('woleć',{s3:'prefers'});lxAdd('proponować',{vb:'suggest',s3:'suggests'});lxAdd('zamawiać',{vb:'order',s3:'orders'});
+/* lesson 8 build: cues for the verbs */
+lxAdd('woleć',{s3:'prefers'});lxAdd('proponować',{vb:'suggest',s3:'suggests'});lxAdd('zamawiać',{vb:'order',s3:'orders'});
+/* lesson 8 build: cues for the verbs */
+lxAdd('woleć',{s3:'prefers'});lxAdd('proponować',{vb:'suggest',s3:'suggests'});lxAdd('zamawiać',{vb:'order',s3:'orders'});
+/* lesson 8 build: cues for the verbs */
+lxAdd('woleć',{s3:'prefers'});lxAdd('proponować',{vb:'suggest',s3:'suggests'});lxAdd('zamawiać',{vb:'order',s3:'orders'});
 /*L08:lex:end*/
 /*L09:lex*/
 /* lesson 9 · Robimy zakupy. (podręcznik p. 82–91, zeszyt ćwiczeń p. 54–58) */
@@ -2445,6 +2453,13 @@ const RULES={
  przez_acc:{t:'przez + accusative',m:4,L:1,x:'przez (through, by) takes the accusative: rozmawiać przez telefon (on the phone).',why:'after <b>przez</b> you need the <b>accusative</b>',gl:'accusative because of przez'},
  /*L07:rules:end*/
  /*L08:rules*/
+ /* lesson 8: Może pójdziemy do kina? */
+ ok8:{t:'O której? o + -ej · od … do …',m:10,L:1,x:'At what time: o + the hour in -ej (locative): o pierwszej, o siódmej, o dwudziestej pierwszej; o siedemnastej trzydzieści; informal o wpół do ósmej. From … to …: od + the hour in -ej, do + the hour in -ej (genitive): od dziewiątej do trzynastej. Ask: O której (godzinie)? Od której do której?'},
+ ok_o:{sub:'ok8',why:'after <b>o</b> (at) the hour is in the <b>-ej</b> form (locative): o siódmej',gl:'the hour after o: -ej'},
+ ok_od:{sub:'ok8',why:'after <b>od</b> (from) the hour is in the <b>-ej</b> form (genitive): od dziewiątej',gl:'the hour after od: -ej'},
+ gen8:{t:'Kogo? Czego? the genitive singular',m:8,L:1,x:'Masculine: people, animals and some places -a (kuzyna, brata, psa, Krakowa, dworca), most things -u (klubu, teatru, sportu, czasu). Feminine (and men in -a): -y (szkoły, kawy, dentysty), -i after k, g, l, j and soft consonants (dyskoteki, kolegi, babci, kawiarni, restauracji). Neuter: -a (kina, mleka, piwa); -um does not change (do muzeum). Adjectives: -ego (do nowego klubu, do polskiego kina), feminine -ej (do polskiej szkoły); mój → mojego, mojej; ten → tego, tej.'},
+ dokad8:{t:'Dokąd? do + genitive · Na co? na + accusative',m:8,L:1,x:'The place or person you are going to: do + genitive: do kina, do teatru, do kawiarni, do Krakowa, do babci. What you are going for (an event, an activity): na + accusative: na kawę, na koncert, na film, na spacer. Both: Idziemy do kawiarni na kawę. Shall we …? Może pójdziemy do kina? Może pójdziemy na kawę?'},
+ gp8:{t:'mnie, cię, go, jej … (pronouns in the genitive)',m:8,L:1,x:'ja → mnie, ty → cię (ciebie), on / ono → go (niego, jego), ona → jej (niej), my → nas, wy → was, oni / one → ich (nich). After a verb the short form: Nie lubię go, Nie lubię jej. After a preposition the n- form: do niego, do niej, dla nich (but dla mnie, dla ciebie). At the start or stressed the long form: Jego nie lubię, ale lubię ją. Like the accusative, except ona: jej (accusative ją) and one: ich (accusative je).'},
  /*L08:rules:end*/
  /*L09:rules*/
  /*L09:rules:end*/
@@ -2833,6 +2848,20 @@ function time7Why(a,A){const an=a&&a.an,g=a&&a.gov;if(!an||!an.e)return null;
  return null}
 /*L07:diagfn:end*/
 /*L08:diagfn*/
+/* lesson 8: od, dla + genitive and na + accusative (where to) are lesson rules now */
+RULES.od_gen.L=1;RULES.dla_gen.L=1;RULES.na_acc.L=1;
+/* how the genitive singular you needed is made (kuzyn → kuzyna, klub → klubu, szkoła → szkoły, babcia → babci, kino → kina) */
+function genEnd8(ta,t){if(!ta||ta.case!=='gen'||ta.num!=='sg'||ta.pos!=='noun'||ta.e.indecl||ta.e.para==='pan'||ta.e.adjn)return '';const e=ta.e,L=e.lemma;
+ if(e.g==='f'||/a$/.test(L))return /i$/.test(t)?` Feminine (and men in -a) take <b>-i</b> after k, g, l, j and soft consonants: ${esc(L)} → ${ital(t)}.`:` Feminine (and men in -a) take <b>-y</b>: ${esc(L)} → ${ital(t)}.`;
+ if(e.g==='n')return /um$/.test(L)?` -um nouns do not change: ${ital(t)}.`:` Neuter nouns take <b>-a</b>: ${esc(L)} → ${ital(t)}.`;
+ if(e.g==='m1'||e.g==='m2')return ` A man or an animal takes <b>-a</b>: ${esc(L)} → ${ital(t)}.`;
+ if(e.g==='m3')return /a$/.test(t)?` This masculine thing takes <b>-a</b> (like Krakowa, dworca): ${esc(L)} → ${ital(t)}.`:` Most masculine things take <b>-u</b>: ${esc(L)} → ${ital(t)}.`;
+ return ''}
+/* o + the hour (o siódmej), od + the hour (od dziewiątej) */
+function hour8Why(a,A){const an=a&&a.an;if(!an||!an.e)return null;const w1=A[a.i-1]&&A[a.i-1].t.w,w2=A[a.i-2]&&A[a.i-2].t.w,o=an.e.ord||(A[a.i-1]&&A[a.i-1].an&&A[a.i-1].an.e&&A[a.i-1].an.e.ord);
+ if(!o)return null;if(w1==='o'||w2==='o'&&!(A[a.i-1]&&A[a.i-1].t.w==='wpół'))return RULES.ok_o.why;if(w1==='od'||w2==='od')return RULES.ok_od.why;
+ if(w1==='do'&&w2==='wpół'&&A[a.i-3]&&A[a.i-3].t.w==='o')return 'after <b>o wpół do</b> the next hour is in the <b>-ej</b> form: o wpół do ósmej';
+ if(w1==='do'||w2==='do'&&A[a.i-1]&&A[a.i-1].an&&A[a.i-1].an.e&&A[a.i-1].an.e.ord)return 'after <b>do</b> (until) the hour is in the <b>-ej</b> form (genitive): od dziewiątej do trzynastej';return null}
 /*L08:diagfn:end*/
 /*L09:diagfn*/
 /*L09:diagfn:end*/
@@ -2995,6 +3024,10 @@ function explainSub2(g,t,i,A,C,gc,a,ta){
    {const tw=(D.includes('case')||D.includes('g'))&&time7Why(a,A);if(tw)return ['case',`${ital(g)} is the ${caseLbl(ga)}; ${tw}: ${ital(phraseOf(a,A))}.`]}
    /*L07:diag:end*/
    /*L08:diag*/
+   /* lesson 8: the hour after o / od; how the genitive singular is made (do kina, nie lubię herbaty) */
+   {const hw=(D.includes('case')||D.includes('g'))&&hour8Why(a,A);if(hw)return ['case',`${ital(g)} is the ${caseLbl(ga)}; ${hw}: ${ital(phraseOf(a,A))}.`];
+    const ge=D.includes('case')&&ga.case!=='gen'&&a.gov&&(a.rule==='neg_gen'||a.gov.k==='prep'&&/^(do|od|dla)$/.test(a.gov.e.lemma))&&genEnd8(ta,t);
+    if(ge)return ['case',`${ital(g)} is the ${caseLbl(ga)}; ${caseWhy(a,A)}: ${ital(phraseOf(a,A))}.${ge}`]}
    /*L08:diag:end*/
    /*L09:diag*/
    /*L09:diag:end*/
@@ -3088,6 +3121,9 @@ const PHRASE_TRAPS=[
  [KNOW7.umieć,q=>know7('umieć')(q)], /* umieć for wiedzieć / znać (wiedzieć and znać are older words: their mix-ups keep the usual note) */
  /*L07:traps:end*/
  /*L08:traps*/
+ /* lesson 8 */
+ [/\b(może )?pójdziemy na (kina|kino|teatru|teatr|kawiarni|kawiarnię|restauracji|restaurację|muzeum|park|parku|klubu|klub)(?![a-ząćęłńóśźż])/,()=>'A place takes <b>do</b> + the genitive: <i>do kina, do teatru, do kawiarni</i>. <b>na</b> + the accusative is for what you go for: <i>na kawę, na koncert, na film</i>.'],
+ [/\b(może )?pójdziemy do (kawę|kawy|koncert|koncertu|film|filmu|spacer|spaceru|piwo|piwa)(?![a-ząćęłńóśźż])/,()=>'What you go for (an event, an activity) takes <b>na</b> + the accusative: <i>na kawę, na koncert, na film, na spacer</i>. <b>do</b> is for a place: <i>do kawiarni</i>.'],
  /*L08:traps:end*/
  /*L09:traps*/
  /*L09:traps:end*/
@@ -3326,6 +3362,7 @@ const DECKS={
  dzien:{pl:'Co dzisiaj robisz?',en:'my day · iść / chodzić · czym? · Która godzina? · lekcja 7'},
  /*L07:decks:end*/
  /*L08:decks*/
+ spotkanie:{pl:'Może pójdziemy do kina?',en:'o której? · do + genitive · na kawę · nie lubię herbaty · lekcja 8'},
  /*L08:decks:end*/
  /*L09:decks*/
  /*L09:decks:end*/
@@ -4322,6 +4359,102 @@ const SENT7=[['(Ja) budzę się, wstaję i biorę prysznic.','I wake up, get up 
 addSent5('s7',SENT7);
 /*L07:terms:end*/
 /*L08:terms*/
+/* ---------- lesson 8 · Może pójdziemy do kina? (podręcznik p. 70–81, zeszyt ćwiczeń p. 48–53) ----------
+   words: places and events, meeting, the station · patterns: O której? (o siódmej), Od której do której?, Dokąd? do + genitive
+   (one term per ending, with adjectives, mój, ten), Na co? na + accusative, do kawiarni na kawę, nie + genitive (and what does not change),
+   pronouns in the genitive (Nie lubię jej, do niego) · verbs proponować, woleć, zamawiać · phrases for arranging to meet · sentences.
+   Left out: miejsce przy oknie (przy: lesson 12), bilet w jedną stronę (strona: lesson 12), Proszę mnie obudzić (obudzić: lesson 16),
+   prezent (lesson 19), the genitive plural (filmów japońskich: lesson 9). Chciałbyś pójść …? is left to the conditional. */
+/* a noun phrase in another case (adjectives agree with the noun): casePh8('nowy klub','gen') → nowego klubu */
+const casePh8=(ph,c)=>{const W=ph.split(' '),R=W.map(w=>lookup(w).find(x=>x.case==='nom'&&(x.pos==='noun'||x.pos==='adj'||x.pos==='name'))),h=R.find(x=>x&&(x.pos==='noun'||x.pos==='name'));
+ return W.map((w,k)=>{const r=R[k];if(!r)return w;if(r.pos==='noun'||r.pos==='name')return form(r.e.lemma,c,r.num==='pl'?'pl':undefined)||w;if(!h)return w;
+  const g=h.num==='pl'?(h.e.g==='m1'?'vir':'nonvir'):h.e.g==='f'?'f':h.e.g==='n'?'n':'m',an=h.e.g==='m1'||h.e.g==='m2'?'anim':'inan';
+  const t=adjTable(r.e).find(x=>x[1]===c&&x[2]===g&&(g!=='m'||c!=='acc'||!x[3]||x[3]===an))||(r.e.forms||[]).map(f=>Array.isArray(f)?f:[f]).find(x=>x[1]===c&&x[2]===g);return t?t[0]:w}).join(' ')};
+/* words: places and events (p. 73 ex. 6c), meeting (p. 73 box), the station and the phone (p. 78–79) */
+const WORDS8=[['pub','a pub',73],['klub','a club',73],['park','a park',73],['impreza','a party',73],['wystawa','an exhibition',73],['spektakl','a show (in a theatre)',73],['lekcja','a lesson',73],['masaż','a massage',73],
+ ['pomysł','an idea',73],['plan','a plan',73],['spotkanie','a meeting · an appointment',81],['termin','a date · a (free) slot',81],['bilet','a ticket',78],['miejsce','a seat · a place',79],['kasa','a ticket office',78],
+ ['informacja','the information desk',78],['dworzec','a (railway) station',70],['rynek','a market square',72],['pomyłka','a wrong number · a mistake',79],['recepcja','a reception desk',79]];
+WORDS8.forEach(([pl,en,pg])=>say5('spotkanie',`slowa8:${pl}`,pg,pl,en,WORDS8,'Słowa · say it in Polish',{note:noteOf(pl)}));
+const ADJ8=[['zajęty','busy',73],['nudny','boring',73],['inny','other · different',73],['fajny','cool · nice (informal)',73],['specjalny','special',72]];
+ADJ8.forEach(([pl,en,pg])=>say5('spotkanie',`slowa8:${pl}`,pg,pl,en,ADJ8,'Jaki? · say it in Polish',{note:noteOf(pl)},'masculine form'));
+const PH8=[['bilet normalny','a full-price ticket',78],['bilet ulgowy','a reduced ticket (students, children)',78],['pociąg osobowy','a slow (stopping) train',78],['pociąg pospieszny','a fast train',78,['pociąg pośpieszny']],['pociąg ekspresowy','an express train',78],
+ ['dziś','today (= dzisiaj)',72,['dzisiaj']],['może','maybe · perhaps',72],['jasne','sure (informal)',72],['pa','bye (informal)',72],['halo','hello (on the phone)',72]];
+PH8.forEach(([pl,en,pg,more])=>say5('spotkanie',`slowa8:${pl}`,pg,pl,en,PH8,'Say it in Polish',{accept:[pl,...(more||[])],note:noteOf(pl.split(' ').pop())}));
+/* O której? Od której do której? (p. 70 ex. 1a–1b, p. 71 ex. 2a–2c; zeszyt p. 49 ex. 5) */
+const at8=h=>[`o ${hour7(h,'loc')}`,...(h>12?[`o ${hour7(h-12,'loc')}`]:[])];
+const OK8={'ok8:o':()=>{const h=1+Math.floor(Math.random()*23),w=at8(h);return [`at ${h}:00`,'O której? · official or informal',w,'o + the hour in -ej (locative)']},
+ 'ok8:min':()=>{const h=6+Math.floor(Math.random()*17),m=pick([15,20,30,45,10,40]),w=[`o ${hour7(h,'loc')} ${numWord(m)}`];if(m===30)w.push(`o wpół do ${hour7(h%12+1,'gen')}`);return [`at ${h}:${m}`,'O której? · official: the hour in -ej + the minutes',w,'o + the hour in -ej, then the minutes as a number']},
+ 'ok8:wpol':()=>{const h=1+Math.floor(Math.random()*12),n=h%12+1;return [`at ${h}:30`,'O której? · informal: o wpół do …',[`o wpół do ${hour7(n,'gen')}`],'o wpół do + the NEXT hour in -ej']},
+ 'ok8:od':()=>{const a=7+Math.floor(Math.random()*6),b=a+2+Math.floor(Math.random()*7),w=[`od ${hour7(a,'gen')} do ${hour7(b,'gen')}`];if(b>12)w.push(`od ${hour7(a,'gen')} do ${hour7(b-12,'gen')}`);return [`from ${a}:00 to ${b}:00`,'Od której do której?',w,'od + the hour in -ej, do + the hour in -ej (genitive)']}};
+Object.entries(OK8).forEach(([id,f])=>add5('spotkanie',id,id==='ok8:od'?71:70,()=>{const [en,sub,ws,note]=f();return{eyebrow:'O której? · say it in Polish',prompt:en,en,sub,answer:ws[0],accept:ws,sayAns:ws[0],note}}));
+const OK8S=[['(Ja) wstaję o siódmej.','I get up at seven.'],['W piątek (ja) mam lekcję o trzynastej.','On Friday I have a lesson at 13:00.',['W piątek (ja) mam lekcję o pierwszej.']],
+ ['Zwykle (ja) robię zakupy o piętnastej.','I usually do the shopping at 15:00.',['Zwykle (ja) robię zakupy o trzeciej.']],['W niedzielę (ja) chodzę na spacer o siedemnastej.','On Sundays I go for a walk at 17:00.',['W niedzielę (ja) chodzę na spacer o piątej.']],
+ ['(Ja) oglądam telewizję o dwudziestej.','I watch television at 20:00.',['(Ja) oglądam telewizję o ósmej.']],['(Ja) chodzę spać o dwudziestej trzeciej.','I go to bed at 23:00.',['(Ja) chodzę spać o jedenastej.']],
+ ['Lekcje są od dziewiątej do trzynastej.','The lessons are from 9:00 to 13:00.',['Lekcje są od dziewiątej do pierwszej.']],['Przerwa jest od dziesiątej do wpół do jedenastej.','The break is from 10:00 to 10:30.',['Przerwa jest od dziesiątej do dziesiątej trzydzieści.']],
+ ['O której jest pociąg do Krakowa?','What time is the train to Kraków?',['O której godzinie jest pociąg do Krakowa?']],['Od której do której (ty) pracujesz?','From what time to what time do you work?']];
+add5('spotkanie','ok8:s',70,()=>{const [pl,en,more]=pick(OK8S),acc=accOf(pl,...(more||[]));return{eyebrow:'O której? · translate',prompt:en,en,...(SENT_WHO(pl)?{sub:SENT_WHO(pl)}:{}),answer:acc[0],accept:acc,sayAns:acc[0],note:'o + the hour in -ej · od … do … + the hour in -ej'}});
+/* Dokąd? do + genitive, one term per ending (DOPEŁNIACZ p. 75; p. 73 ex. 6c; zeszyt p. 50 ex. 7) */
+const DOK8F=[['Może pójdziemy do','Shall we go to','?'],['(Ja) idę do','I am going to','.'],['(My) idziemy do','We are going to','.']];
+const DOK8={'dok8:mu':[['klub','the club'],['teatr','the theatre'],['pub','the pub'],['park','the park'],['rynek','the market square']],
+ 'dok8:ma':[['kuzyn','my cousin’s',['mój kuzyn']],['brat','my brother’s',['mój brat']],['dworzec','the station'],['Kraków','Kraków',null,1],['Gdańsk','Gdańsk',null,1],['Wrocław','Wrocław',null,1]],
+ 'dok8:f':[['szkoła','school'],['dyskoteka','the disco'],['babcia','my grandmother’s',['moja babcia']],['kawiarnia','the café'],['restauracja','the restaurant'],['filharmonia','the philharmonic'],['galeria','the gallery'],['koleżanka','my friend’s (a woman)',['moja koleżanka']],
+  ['kolega','my friend’s (a man)',['mój kolega']],['dentysta','the dentist']],
+ 'dok8:n':[['kino','the cinema'],['muzeum','the museum'],['Zakopane','Zakopane',null,1]]};
+const DOK8_HOW={'dok8:mu':'most masculine things: -u','dok8:ma':'people and animals, and some places: -a','dok8:f':'feminine and men in -a: -y, -i after k, g, l, j and soft consonants','dok8:n':'neuter: -a; -um does not change'};
+Object.entries(DOK8).forEach(([id,list])=>add5('spotkanie',id,75,()=>{const [n,ne,more,city]=pick(list),[s,se,end]=city?['(My) jedziemy do','We are going to','.']:pick(DOK8F),G=form(n,'gen');
+ const pl=`${s} ${G}${end}`,alt=(more||[]).map(m=>`${s} ${casePh8(m,'gen')}${end}`),acc=accOf(pl,...alt,...(/^Może /.test(s)?[pl.replace(/^Może p/,'P')]:[]));
+ return{eyebrow:'Dokąd? · translate',prompt:`${se} ${ne}${end}`,en:`${se} ${ne}${end}`,sub:[city?'by vehicle':'',`noun: ${n}`].filter(Boolean).join(' · '),answer:acc[0],accept:acc,sayAns:acc[0],note:`do + the genitive: ${n} → do ${G} (${DOK8_HOW[id]})`}}));
+const DOKA8=[['nowy klub','a new club'],['polska szkoła','a Polish school'],['włoska kawiarnia','an Italian café'],['dobra restauracja','a good restaurant'],['duży park','a big park'],['nowe kino','the new cinema'],
+ ['ta galeria','this gallery'],['ten klub','this club'],['mój kuzyn','my cousin’s'],['moja babcia','my grandmother’s'],['nowa dyskoteka','a new disco']];
+add5('spotkanie','dok8:adj',75,()=>{const [ph,en]=pick(DOKA8),[s,se,end]=pick(DOK8F),G=casePh8(ph,'gen'),pl=`${s} ${G}${end}`,acc=accOf(pl,...(/^Może /.test(s)?[pl.replace(/^Może p/,'P')]:[]));
+ return{eyebrow:'Dokąd? · translate',prompt:`${se} ${en}${end}`,en:`${se} ${en}${end}`,sub:ph,answer:acc[0],accept:acc,sayAns:acc[0],note:`do + the genitive: ${ph} → do ${G} (adjectives -ego, feminine -ej)`}});
+/* Na co? na + accusative (p. 73 ex. 6c and box) and both: do kawiarni na kawę */
+const NAC8=[['kawa','for a coffee'],['piwo','for a beer'],['obiad','for lunch'],['kolacja','for supper'],['koncert','to a concert'],['film','to see a film'],['spektakl','to a show'],['spacer','for a walk'],['impreza','to a party'],
+ ['wystawa','to an exhibition'],['dyskoteka','to the disco'],['lekcja','to a lesson']];
+add5('spotkanie','nac8:',73,()=>{const [n,en]=pick(NAC8),A=form(n,'acc'),pl=`Może pójdziemy na ${A}?`,acc=accOf(pl,`Pójdziemy na ${A}?`);
+ return{eyebrow:'Na co? · translate',prompt:`Shall we go ${en}?`,en:`Shall we go ${en}?`,sub:`noun: ${n}`,answer:pl,accept:acc,sayAns:pl,note:`na + the accusative: ${n} → na ${A}`}});
+const NACD8=[['kawiarnia','kawa','to the café for a coffee'],['pub','piwo','to the pub for a beer'],['restauracja','obiad','to a restaurant for lunch'],['restauracja','kolacja','to a restaurant for supper'],['filharmonia','koncert','to the philharmonic for a concert'],
+ ['kino','film','to the cinema to see a film'],['teatr','spektakl','to the theatre for a show'],['galeria','wystawa','to the gallery for an exhibition'],['park','spacer','to the park for a walk'],['klub','impreza','to the club for a party']];
+add5('spotkanie','nac8:do',73,()=>{const [p,n,en]=pick(NACD8),G=form(p,'gen'),A=form(n,'acc'),pl=`(My) idziemy do ${G} na ${A}.`,acc=accOf(pl,`(My) idziemy na ${A} do ${G}.`);
+ return{eyebrow:'Dokąd? Na co? · translate',prompt:`We are going ${en}.`,en:`We are going ${en}.`,sub:`${p} · ${n}`,answer:acc[0],accept:acc,sayAns:acc[0],note:`do + genitive (the place): do ${G} · na + accusative (what for): na ${A}`}});
+/* nie + genitive (tak + biernik / nie + dopełniacz p. 76 ex. 8a–8b, UWAGA; zeszyt p. 51) */
+const NIE8F=[['(Ja) nie lubię','I do not like'],['On nie lubi','He does not like'],['(My) nie lubimy','We do not like']];
+const NIE8={'nie8:f':[['herbata','tea'],['kawa','coffee'],['telewizja','television'],['muzyka','music'],['zupa','soup'],['ryba','fish'],['polityka','politics']],
+ 'nie8:m':[['sport','sport'],['teatr','the theatre'],['makaron','pasta'],['ryż','rice'],['ser','cheese']],
+ 'nie8:n':[['mięso','meat'],['piwo','beer'],['wino','wine'],['mleko','milk'],['kino','the cinema']],
+ 'nie8:adj':[['japońska kuchnia','Japanese cuisine'],['francuskie wino','French wine'],['czerwone wino','red wine'],['zupa pomidorowa','tomato soup'],['woda mineralna','mineral water'],['czarna kawa','black coffee'],
+  ['niemieckie piwo','German beer'],['polskie kino','Polish cinema'],['włoski makaron','Italian pasta'],['francuska kuchnia','French cuisine']]};
+const NIE8M=[['(Ja) nie mam','I do not have',[['brat','a brother'],['siostra','a sister'],['pies','a dog'],['samochód','a car'],['czas','time'],['komputer','a computer']]]];
+Object.entries(NIE8).forEach(([id,list])=>add5('spotkanie',id,76,()=>{let s,se,n,ne;if(id==='nie8:m'&&Math.random()<.5){[s,se]=NIE8M[0];[n,ne]=pick(NIE8M[0][2])}else{[s,se]=pick(NIE8F);[n,ne]=pick(list)}
+ const G=casePh8(n,'gen'),pl=`${s} ${G}.`,acc=accOf(pl);return{eyebrow:'Nie lubię … · translate',prompt:`${se} ${ne}.`,en:`${se} ${ne}.`,sub:`${n}`,answer:acc[0],accept:acc,sayAns:acc[0],note:`after nie the object is in the genitive: ${n} → ${G}`}}));
+const NIEB8=[['(Ja) nie interesuję się sportem.','I am not interested in sport.'],['(Ja) nie jestem Polakiem.','I am not a Pole. (a man)'],['To nie jest francuska kuchnia.','This is not French cuisine.'],['On nie interesuje się polityką.','He is not interested in politics.'],['(Ja) nie jestem studentką.','I am not a student. (a woman)']];
+add5('spotkanie','nie8:ale',76,()=>{const [pl,en]=pick(NIEB8),acc=accOf(pl);return{eyebrow:'Nie … · translate',prompt:en,en,answer:acc[0],accept:acc,sayAns:acc[0],note:'only the accusative object changes after nie; the instrumental (sportem, Polakiem) and the nominative after to stay'}});
+/* pronouns in the genitive (ZAIMKI OSOBOWE – DOPEŁNIACZ p. 77 ex. 9a–9b; zeszyt p. 50 ex. 9) */
+const GP8={'gp8:sh':[['(Ja) nie lubię jej.','I do not like her.',['(Ja) jej nie lubię.']],['(Ja) nie znam go.','I do not know him.',['(Ja) go nie znam.']],['(Ja) nie rozumiem cię.','I do not understand you.',['(Ja) cię nie rozumiem.']],
+  ['On nie lubi ich.','He does not like them.',['On ich nie lubi.']],['Oni nas nie znają.','They do not know us.',['Oni nie znają nas.']],['Ona go nie lubi.','She does not like him.',['Ona nie lubi go.']],['(My) ciebie też nie lubimy.','We do not like you either.',['(My) też cię nie lubimy.','(My) też ciebie nie lubimy.']]],
+ 'gp8:n':[['(Ja) idę do niej.','I am going to her place.'],['To jest dla niego.','This is for him.',['To dla niego.']],['(My) idziemy do nich.','We are going to their place.'],['Czy to jest dla mnie?','Is this for me?'],['(Ja) jadę do niego.','I am going to his place.'],['To jest dla ciebie.','This is for you.',['To dla ciebie.']]]};
+Object.entries(GP8).forEach(([id,list])=>add5('spotkanie',id,77,()=>{const [pl,en,more]=pick(list),acc=accOf4(pl,...(more||[]));
+ return{eyebrow:'Nie lubię jej · translate',prompt:en,en,sub:[SENT_WHO(pl),/ ich| nich/.test(pl)?'them: men, or a mixed group':'',/ cię| ciebie/.test(pl)?'you: one friend':''].filter(Boolean).join(' · '),answer:acc[0],accept:acc,sayAns:acc[0],note:id==='gp8:sh'?'after a verb the short form: mnie, cię, go, jej, nas, was, ich':'after a preposition the n- form: do niego, do niej, dla nich (but dla mnie, dla ciebie)'}}));
+/* arranging to meet (Umawiamy się na spotkanie p. 73, zeszyt p. 52): [Polish, English, page, more accepted] */
+const FR8=[['Kiedy masz czas?','When do you have time? (to a friend)',73,['Kiedy ty masz czas?']],['O której masz czas?','What time are you free? (to a friend)',73],['Gdzie się spotkamy?','Where shall we meet?',73],['O której się spotkamy?','What time shall we meet?',73],
+ ['To dobry pomysł!','That is a good idea!',73,['Dobry pomysł!']],['Dobrze, dlaczego nie?','OK, why not?',73],['To interesujące.','That is interesting.',73],['Jeszcze nie wiem.','I do not know yet.',73],
+ ['Niestety, nie mogę. Jestem zajęty.','Unfortunately I cannot. I am busy. (a man)',73],['Przepraszam, ale nie mam czasu.','Sorry, but I do not have time.',73],['To nudne.','That is boring.',73],['Mam inne plany.','I have other plans.',73],
+ ['Nic specjalnego.','Nothing special.',72],['Na razie!','See you! (bye)',72],['Dzwonię w sprawie spotkania.','I am calling about the meeting.',81],['Lubię kawę. Nie lubię herbaty.','I like coffee. I do not like tea.',76],
+ ['O której są pociągi do Krakowa?','What time are the trains to Kraków?',78],['Proszę bilet ulgowy do Krakowa.','A reduced ticket to Kraków, please.',79],['Nie, pomyłka.','No, wrong number. (on the phone)',79],
+ ['Proszę taksówkę na ulicę Mickiewicza.','A taxi to Mickiewicza Street, please.',79]];
+FR8.forEach(([pl,en,pg,more],i)=>add5('spotkanie',`fr8:${i}`,pg,()=>({eyebrow:'Say it in Polish',prompt:en,en,answer:pl,accept:[...acceptOf(pl),...(more||[]).flatMap(acceptOf)],options:mc(pl,FR8.map(c=>c[0])),sayAns:sp(pl)})));
+/* the verbs of lesson 8 (pójść and spotkać się are used only in Może pójdziemy …? and Gdzie się spotkamy?) */
+const VERBS8=['proponować','woleć','zamawiać'];
+addVerbs5(VERBS8,8,{proponować:'proponować + accusative: Proponuję spacer, kino.',woleć:'wolę, wolisz … wolą (-ę / -isz); woleć + accusative or infinitive: Wolę kino. Wolę pójść do teatru.',zamawiać:'zamawiać taksówkę, obiad (accusative).'},{woleć:'-ę / -isz family: wolę, wolisz, woli, wolimy, wolicie, wolą'});
+const SENT8=[['Nie, (ja) wolę kino.','No, I prefer the cinema.','woleć','wolę',[],73],['Co (ty) wolisz: kawę czy herbatę?','What do you prefer: coffee or tea?','woleć','wolisz',[],73],
+ ['Co (ty) proponujesz?','What do you suggest?','proponować','proponujesz',[],72],['(Ja) proponuję spacer.','I suggest a walk.','proponować','proponuję',[],73],['Oni proponują kino.','They suggest the cinema.','proponować','proponują',[],73],
+ ['(Ja) zamawiam taksówkę na ulicę Mickiewicza.','I am ordering a taxi to Mickiewicza Street.','zamawiać','zamawiam',[],79],['(My) zamawiamy obiad.','We are ordering lunch.','zamawiać','zamawiamy',[],79],
+ ['We wtorek o osiemnastej (ja) idę do dentysty.','On Tuesday at 18:00 I am going to the dentist.','iść','idę',['We wtorek o szóstej (ja) idę do dentysty.','We wtorek (ja) idę do dentysty o osiemnastej.'],75],
+ ['Jutro (ja) jadę do Gdańska.','Tomorrow I am going to Gdańsk.','jechać','jadę',[],75],['Czy (ty) masz czas w poniedziałek o piątej?','Do you have time on Monday at five?','mieć','masz',['Czy (ty) masz czas w poniedziałek o siedemnastej?'],73],
+ ['(Ja) pracuję od dziewiątej do siedemnastej.','I work from nine to five.','pracować','pracuję',['(Ja) pracuję od dziewiątej do piątej.'],71],['O której (ty) wracasz do domu?','What time do you come back home?','wracać','wracasz',[],70],
+ ['(My) spotykamy się na rynku o szóstej.','We are meeting on the market square at six.','spotykać się','spotykamy',['(My) spotykamy się o szóstej na rynku.','(My) spotykamy się na rynku o osiemnastej.'],72],
+ ['Czy (ty) idziesz z nami do kina?','Are you coming to the cinema with us?','iść','idziesz',['Czy (ty) idziesz do kina z nami?'],73],['Anna dzwoni do Andrzeja.','Anna is calling Andrzej.','dzwonić','dzwoni',[],72]];
+addSent5('s8',SENT8);
 /*L08:terms:end*/
 /*L09:terms*/
 /*L09:terms:end*/
@@ -4422,6 +4555,13 @@ ITEMS.forEach(it=>{let m;
  if(/^s7:/.test(it.id)){it.pattern=1;it.block='cf:sentence'}
  /*L07:patterns:end*/
  /*L08:patterns*/
+ /* lesson 8 patterns */
+ if(/^ok8:/.test(it.id)){it.pattern=1;it.block='cf:ok8'}
+ if(/^dok8:/.test(it.id)){it.pattern=1;it.block='cf:dok8'}
+ if(/^nac8:/.test(it.id)){it.pattern=1;it.block='cf:nac8'}
+ if(/^nie8:/.test(it.id)){it.pattern=1;it.block='cf:nie8'}
+ if(/^gp8:/.test(it.id)){it.pattern=1;it.block='cf:gp8'}
+ if(/^s8:/.test(it.id)){it.pattern=1;it.block='cf:sentence'}
  /*L08:patterns:end*/
  /*L09:patterns*/
  /*L09:patterns:end*/
@@ -4468,6 +4608,8 @@ LES_IDS.pre.push('dzien7','kiedy7','dni7','naj7','ruch7','czym7','wuz7','zn7','s
 LES_IDS.verbs.push('budzić się','wstawać','myć','brać','ubierać się','rozbierać się','spać','wracać','wychodzić','rozmawiać','iść','jechać','umieć','kupować');
 /*L07:ids:end*/
 /*L08:ids*/
+LES_IDS.pre.push('slowa8','ok8','dok8','nac8','nie8','gp8','fr8','s8');
+LES_IDS.verbs.push('proponować','woleć','zamawiać');
 /*L08:ids:end*/
 /*L09:ids*/
 /*L09:ids:end*/
@@ -4564,6 +4706,13 @@ const STAGES=[
  {n:'Co dzisiaj robisz? · zdania',en:'whole sentences',les:7,m:/^s7:/},
  /*L07:stages:end*/
  /*L08:stages*/
+ /* lesson 8 */
+ {n:'O której? Od której do której?',en:'o siódmej · od dziewiątej do trzynastej',les:8,m:/^ok8:/},
+ {n:'Dokąd? Na co?',en:'do kina (genitive) · na kawę (accusative)',les:8,m:/^(dok8:|nac8:|slowa8:)/},
+ {n:'Umawiamy się',en:'proponować, woleć, zamawiać · arranging to meet',les:8,m:/^(v:(proponować|woleć|zamawiać):|fr8:)/},
+ {n:'Nie lubię herbaty',en:'nie + genitive',les:8,m:/^nie8:/},
+ {n:'Nie lubię jej',en:'pronouns in the genitive',les:8,m:/^gp8:/},
+ {n:'Może pójdziemy do kina? · zdania',en:'whole sentences',les:8,m:/^s8:/},
  /*L08:stages:end*/
  /*L09:stages*/
  /*L09:stages:end*/
@@ -4699,6 +4848,8 @@ const ENGINE=(()=>{
   ['pattern7',/^(naj7|ruch7|czym7|wuz7|zn7|spot7|zegar7|s7):/,'motion verbs, czym, wiem / umiem / znam, the time, sentences (lesson 7)'],
   /*L07:families:end*/
   /*L08:families*/
+  ['words8',/^(slowa8|fr8):/,'places, meeting, the station (lesson 8)'],
+  ['pattern8',/^(ok8|dok8|nac8|nie8|gp8|s8):/,'o której, do + genitive, nie + genitive, sentences (lesson 8)'],
   /*L08:families:end*/
   /*L09:families*/
   /*L09:families:end*/
@@ -6017,6 +6168,14 @@ const BLOCKS={
  ...Object.fromEntries(VERBS7.flatMap(v=>['sg','pl'].map(h=>[`vb5:${v}:${h}`,{eyebrow:`Czasownik · ${VFAM5[VERBS[v].fam][0]}`,title:`${v} · ${VERBS[v].en} · ${h==='sg'?'singular':'plural'}`,html:()=>vbCard5(v,h)}]))),
  /*L07:blocks:end*/
  /*L08:blocks*/
+ /* lesson 8 */
+ ...(Object.assign(DECK_IC,{spotkanie:'qa'}),{}), /* the deck's icon on the home screen */
+ 'cf:ok8':{eyebrow:'Pattern · O której?',title:'o siódmej · od dziewiątej do trzynastej',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th></th><th>official</th><th>informal</th></tr></thead><tbody>${[['12:00','o dwunastej','o dwunastej'],['12:15','o dwunastej piętnaście','piętnaście po dwunastej'],['12:30','o dwunastej trzydzieści','o wpół do pierwszej'],['13:00','o trzynastej','o pierwszej']].map(([n,a,b])=>`<tr><td>${n}</td><td>${gl(a)}</td><td>${gl(b)}</td></tr>`).join('')}</tbody></table></div><div class="tw"><table class="btab"><tbody>${[['Lekcje są od dziewiątej do trzynastej.','9:00–13:00'],['Przerwa jest od dziesiątej do wpół do jedenastej.','10:00–10:30']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>At a time: <b>o</b> + the hour in -ej. From … to …: <b>od</b> … <b>do</b> … + the hour in -ej. Ask: <b>O której?</b> <b>Od której do której?</b></p></div>`},
+ 'cf:dok8':{eyebrow:'Pattern · Dokąd? do + dopełniacz',title:'do kina · do klubu · do szkoły',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>Kto? Co?</th><th>do …</th></tr></thead><tbody>${[['klub','do klubu','a thing: -u'],['kuzyn','do kuzyna','a person: -a'],['Kraków','do Krakowa','some places: -a'],['szkoła','do szkoły','-a → -y'],['babcia','do babci','-i after k, g, l, j, soft'],['kolega','do kolegi','a man in -a: like feminine'],['kino','do kina','neuter: -a'],['muzeum','do muzeum','-um: no change'],['nowy klub','do nowego klubu','adjective: -ego'],['polska szkoła','do polskiej szkoły','adjective: -ej']].map(([a,b,w])=>ROWSAY(b,`${gl(a)} <span class="muted">· ${esc(w)}</span>`,gl(b))).join('')}</tbody></table></div><div class="fam"><p>The place or person you are going to: <b>do</b> + the genitive. <b>Może pójdziemy do kina?</b> = Shall we go to the cinema?</p></div>`},
+ 'cf:nac8':{eyebrow:'Pattern · Na co? na + biernik',title:'na kawę · na koncert · na spacer',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Może pójdziemy na kawę?','for a coffee'],['Chcesz pójść na film?','to a film'],['Idziemy do kawiarni na kawę.','the place: do + genitive · what for: na + accusative'],['Proponuję spacer.','proponować + accusative']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>What you go for (an event, an activity): <b>na</b> + the accusative: na kawę, na piwo, na obiad, na koncert, na spacer, na imprezę.</p></div>`},
+ 'cf:nie8':{eyebrow:'Pattern · tak + biernik, nie + dopełniacz',title:'Lubię kawę. Nie lubię herbaty.',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>tak</th><th>nie</th></tr></thead><tbody>${[['Lubię kawę.','Nie lubię herbaty.'],['Lubię japońską kuchnię.','Nie lubię francuskiej kuchni.'],['Mam brata.','Nie mam brata.'],['Lubię kino.','Nie lubię kina.']].map(([a,b])=>`<tr><td>${gl(a)}</td><td>${gl(b)}</td></tr>`).join('')}</tbody></table></div><div class="fam"><p><span>Only the accusative object changes. These stay:</span> ${gl('Nie interesuję się sportem.')} ${gl('Nie jestem Polakiem.')} ${gl('To nie jest francuska kuchnia.')}</p></div>`},
+ 'cf:gp8':{eyebrow:'Pattern · Nie lubię go',title:'mnie, cię, go, jej … · do niego',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>Kto?</th><th>Nie lubię …</th><th>do …</th></tr></thead><tbody>${[['ja','mnie','do mnie'],['ty','cię','do ciebie'],['on','go','do niego'],['ona','jej','do niej'],['my','nas','do nas'],['wy','was','do was'],['oni','ich','do nich']].map(r=>`<tr>${r.map(c=>`<td>${gl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="fam"><p>After a verb the short form: <b>Nie lubię go.</b> After a preposition the n- form: <b>To jest dla niego.</b> At the start the long form: <b>Jego nie lubię, ale lubię ją.</b></p></div>`},
+ ...Object.fromEntries(VERBS8.flatMap(v=>['sg','pl'].map(h=>[`vb5:${v}:${h}`,{eyebrow:`Czasownik · ${VFAM5[VERBS[v].fam][0]}`,title:`${v} · ${VERBS[v].en} · ${h==='sg'?'singular':'plural'}`,html:()=>vbCard5(v,h)}]))),
  /*L08:blocks:end*/
  /*L09:blocks*/
  /*L09:blocks:end*/
@@ -6562,6 +6721,11 @@ const RULE_DRILLS=[
  /*L09:drills*/
  /*L09:drills:end*/
  /*L08:drills*/
+ {k:'ok8',les:8,pl:'o siódmej · od … do …',en:'O której? Od której do której?',ic:'num',b:['cf:ok8'],m:/^ok8:/},
+ {k:'dok8',les:8,pl:'do kina · do klubu · do szkoły',en:'do + the genitive singular',ic:'thing',b:['cf:dok8'],m:/^dok8:/},
+ {k:'nac8',les:8,pl:'na kawę · do kawiarni na kawę',en:'na + accusative',ic:'talk',b:['cf:nac8'],m:/^nac8:/},
+ {k:'nie8',les:8,pl:'Nie lubię herbaty',en:'nie + genitive',ic:'no',b:['cf:nie8'],m:/^nie8:/},
+ {k:'gp8',les:8,pl:'Nie lubię jej · do niego',en:'pronouns in the genitive',ic:'person',b:['cf:gp8'],m:/^gp8:/},
  /*L08:drills:end*/
  /*L07:drills*/
  {k:'ruch7',les:7,pl:'idę · chodzę · jadę · jeżdżę',en:'iść / chodzić · jechać / jeździć',ic:'verb',b:['cf:ruch7'],m:/^ruch7:/},
@@ -6696,6 +6860,7 @@ function sheet(){
  ${''+/*L09:sheet*/
  /*L09:sheet:end*/''}
  ${''+/*L08:sheet*/
+ (TL>=8?sheet8(t):'')+
  /*L08:sheet:end*/''}
  ${''+/*L07:sheet*/
  (TL>=7?sheet7(t):'')+
@@ -6851,6 +7016,21 @@ function sheet7(t){return `<details open><summary>Lekcja 7 · Co dzisiaj robisz?
  </details>`}
 /*L07:sheetfn:end*/
 /*L08:sheetfn*/
+/* the cheat sheet for lesson 8, first while it is the lesson you are learning for */
+function sheet8(t){return `<details open><summary>Lekcja 8 · Może pójdziemy do kina?</summary>
+  ${t(['Kto? Co?','do …'],[['klub','do klubu'],['teatr','do teatru'],['kuzyn','do kuzyna'],['Kraków','do Krakowa'],['szkoła','do szkoły'],['babcia','do babci'],['kawiarnia','do kawiarni'],['kino','do kina'],['muzeum','do muzeum'],['nowy klub','do nowego klubu'],['polska szkoła','do polskiej szkoły']],[0,1])}
+  <p class="tip"><b>do</b> + genitive: the place (do kina) · <b>na</b> + accusative: what for (na kawę, na koncert, na spacer). Idziemy do kawiarni na kawę.</p>
+ </details>
+ <details><summary>O której? · nie + dopełniacz · zaimki</summary>
+  ${t(['','O której?'],[['7:00','o siódmej'],['13:00','o trzynastej · o pierwszej'],['17:30','o siedemnastej trzydzieści'],['7:30','o wpół do ósmej'],['9–13','od dziewiątej do trzynastej']],[1])}
+  ${t(['tak','nie'],[['Lubię kawę.','Nie lubię herbaty.'],['Mam brata.','Nie mam brata.'],['Lubię polskie kino.','Nie lubię francuskiego kina.']],[0,1])}
+  ${t(['','Nie lubię …','do …'],[['ja','mnie','do mnie'],['ty','cię','do ciebie'],['on','go','do niego'],['ona','jej','do niej'],['my','nas','do nas'],['wy','was','do was'],['oni','ich','do nich']],[0,1,2])}
+ </details>
+ <details><summary>Słowa · umawiamy się</summary>
+  ${t(['słowo','meaning'],[...WORDS8,...ADJ8,...PH8].map(([pl,en])=>[pl,en]),[0])}
+  ${t(['','proponować','woleć','zamawiać'],PERS_LBL.map((p,i)=>[p,...VERBS8.map(v=>VERBS[v].f[i])]),[1,2,3])}
+  ${t(['po polsku','meaning'],FR8.map(([pl,en])=>[pl,en]),[0])}
+ </details>`}
 /*L08:sheetfn:end*/
 /*L09:sheetfn*/
 /*L09:sheetfn:end*/

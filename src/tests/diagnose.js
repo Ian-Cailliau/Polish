@@ -88,6 +88,11 @@ const TERMS=[
  ['v:iść:0','idzie','','verb person','ja-form'],
  /*L07:dterms:end*/
  /*L08:dterms*/
+ /* lesson 8 */
+ ['ok8:wpol','o wpół do ósma','ósmej','^case$','-ej'],
+ ['dok8:f','Może pójdziemy do szkoła?','szkoły','^case$','after do you need the genitive.*-y'],
+ ['nie8:f','Nie lubię herbatę.','herbaty','^case$','after nie, the object goes into the genitive'],
+ ['gp8:sh','Nie lubię ją.','jej','^case$','genitive'],
  /*L08:dterms:end*/
  /*L09:dterms*/
  /*L09:dterms:end*/
@@ -277,6 +282,19 @@ const SYN=[
  [S('He gets up.','On wstaje.'),'On wstawa','.','wstaje'],
  /*L07:dsyn:end*/
  /*L08:dsyn*/
+ // lesson 8: o + hour, od … do …, do + genitive (endings), na + accusative, nie + genitive, genitive pronouns
+ [S('I get up at seven.','Wstaję o siódmej.'),'Wstaję o siódma','^case$','after o \\(at\\) the hour is in the -ej form'],
+ [S('from nine to one','od dziewiątej do trzynastej'),'od dziewiąta do trzynastej','^case$','after od \\(from\\)'],
+ [S('Shall we go to the club?','Może pójdziemy do klubu?'),'Może pójdziemy do klub?','^case$','Most masculine things take -u'],
+ [S('I am going to my cousin’s.','Idę do kuzyna.'),'Idę do kuzyn','^case$','A man or an animal takes -a'],
+ [S('Shall we go to the disco?','Może pójdziemy do dyskoteki?'),'Może pójdziemy do dyskoteka?','^case$','-i after k, g'],
+ [S('Shall we go to the cinema?','Może pójdziemy do kina?'),'Może pójdziemy na kino?','^phrase$','A place takes do'],
+ [S('Shall we go for a coffee?','Może pójdziemy na kawę?'),'Może pójdziemy do kawy?','^phrase$','na \\+ the accusative'],
+ [S('Shall we go for a coffee?','Może pójdziemy na kawę?'),'Może pójdziemy na kawa?','^case$','accusative'],
+ [S('I do not like French cuisine.','Nie lubię francuskiej kuchni.'),'Nie lubię francuską kuchnię','^case$','after nie, the object goes into the genitive'],
+ [S('I am not interested in sport.','Nie interesuję się sportem.'),'Nie interesuję się sportu','^case$','instrumental'],
+ [S('I do not like her.','Nie lubię jej.'),'Nie lubię ona','^case$','genitive'],
+ [S('This is for him.','To jest dla niego.'),'To jest dla go','^phrase$','n- form'],
  /*L08:dsyn:end*/
  /*L09:dsyn*/
  /*L09:dsyn:end*/
