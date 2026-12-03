@@ -59,7 +59,39 @@ const TERMS=[
  ['rodz:0','Mam jeden brat.','','number word|case','jednego'],
  ['accp:na','Czekam na on.','niego','^case$','czekać na.*accusative'],
  ['v:kochać:0','kochasz','','verb person','ty-form kochasz'],
- ['s4:12','Nasz syn ma osiem lata.','osiem lat','^case$','after osiem the years are lat']
+ ['s4:12','Nasz syn ma osiem lata.','osiem lat','^case$','after osiem the years are lat'],
+ /*L05:dterms*/
+ /*L05:dterms:end*/
+ /*L06:dterms*/
+ /*L06:dterms:end*/
+ /*L07:dterms*/
+ /*L07:dterms:end*/
+ /*L08:dterms*/
+ /*L08:dterms:end*/
+ /*L09:dterms*/
+ /*L09:dterms:end*/
+ /*L10:dterms*/
+ /*L10:dterms:end*/
+ /*L11:dterms*/
+ /*L11:dterms:end*/
+ /*L12:dterms*/
+ /*L12:dterms:end*/
+ /*L13:dterms*/
+ /*L13:dterms:end*/
+ /*L14:dterms*/
+ /*L14:dterms:end*/
+ /*L15:dterms*/
+ /*L15:dterms:end*/
+ /*L16:dterms*/
+ /*L16:dterms:end*/
+ /*L17:dterms*/
+ /*L17:dterms:end*/
+ /*L18:dterms*/
+ /*L18:dterms:end*/
+ /*L19:dterms*/
+ /*L19:dterms:end*/
+ /*L20:dterms*/
+ /*L20:dterms:end*/
 ];
 /* 2. one or more wrong answers for every grammatical feature, on made-up questions */
 const SYN=[
@@ -182,6 +214,38 @@ const SYN=[
  [S('I have three children.','Mam troje dzieci.'),'Mam trzy dzieci','number word','dwoje, troje, czworo'],
  [S('What is your e-mail address?','Jaki masz adres e-mailowy?'),'Jaki masz adres e-mailowa?','^gender$','e-mailowa is feminine; it agrees with adres'],
 
+ /*L05:dsyn*/
+ /*L05:dsyn:end*/
+ /*L06:dsyn*/
+ /*L06:dsyn:end*/
+ /*L07:dsyn*/
+ /*L07:dsyn:end*/
+ /*L08:dsyn*/
+ /*L08:dsyn:end*/
+ /*L09:dsyn*/
+ /*L09:dsyn:end*/
+ /*L10:dsyn*/
+ /*L10:dsyn:end*/
+ /*L11:dsyn*/
+ /*L11:dsyn:end*/
+ /*L12:dsyn*/
+ /*L12:dsyn:end*/
+ /*L13:dsyn*/
+ /*L13:dsyn:end*/
+ /*L14:dsyn*/
+ /*L14:dsyn:end*/
+ /*L15:dsyn*/
+ /*L15:dsyn:end*/
+ /*L16:dsyn*/
+ /*L16:dsyn:end*/
+ /*L17:dsyn*/
+ /*L17:dsyn:end*/
+ /*L18:dsyn*/
+ /*L18:dsyn:end*/
+ /*L19:dsyn*/
+ /*L19:dsyn:end*/
+ /*L20:dsyn*/
+ /*L20:dsyn:end*/
 ];
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||'/opt/pw-browsers/chromium'});const p=await b.newPage();
  const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto('http://127.0.0.1:'+PORT+'/');await p.waitForTimeout(400);
