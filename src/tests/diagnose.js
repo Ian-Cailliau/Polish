@@ -95,12 +95,42 @@ const TERMS=[
  ['gp8:sh','Nie lubię ją.','jej','^case$','genitive'],
  /*L08:dterms:end*/
  /*L09:dterms*/
+ /* lesson 9 */
+ ['ile9:pl','Proszę kilo pomidory.','pomidorów','^case$','quantity \\(kilo\\).*genitive.*-ów.*pomidor → pomidorów'],
+ ['ile9:pl','Proszę kilo jabłka.','jabłek','^case$','an e slips in.*jabłko → jabłek'],
+ ['nm9:pl','Nie ma banany.','bananów','^case$','nie ma \\(there is no …\\).*genitive'],
+ ['nl9:adj','Nie noszę niebieskie spódnice.','niebieskich','^case$','-ych \\(-ich after k and g\\)'],
+ ['pod9:pl','Podoba mi się te buty.','Podobają mi się te buty','verb person','thing you like is the subject.*more than one thing'],
+ ['v:nosić:5','nosią','','^phrase$','s → sz'],
+ ['s9:14','Ile kosztuje te buty?','','verb number','oni / one-form'],
  /*L09:dterms:end*/
  /*L10:dterms*/
+ /* lesson 10 */
+ ['vp10:być:3','byłem','','past tense','ja \\(a man\\).*ja \\(a woman\\).*-łam → byłam'],
+ ['vp10:mieć:9','miały','','past tense','-eć verbs keep the e only for men'],
+ ['vp10:robić:0','robię','','past tense','present.*past form for ja \\(a man\\)'],
+ ['vp10:jeść:9','jadli','','^phrase$','jedli'],
+ ['pt10:ec','One mieli problem.','One miały','past tense','one \\(no men\\).*-ły'],
+ ['s10:10','Pogoda był bardzo ładna.','','past tense','subject is Pogoda.*-ła → była'],
+ ['s10:16','One byli w Berlinie trzy dni.','','past tense','subject is One'],
+ ['s10:5','W marzec mój tata był bardzo chory.','','^case$','after w a month is in the locative'],
+ ['s10:18','Kiedy byłem szesnaście lat, chciałem być muzykiem.','','^phrase$','mieć'],
  /*L10:dterms:end*/
  /*L11:dterms*/
+ /* lesson 11 */
+ ['vfb11:0','będziesz','','verb person','future of być'],
+ ['vf11:ja','Będę robię zakupy.','robić zakupy','future','infinitive'],
+ ['vfm11:móc:1','będę mogę','','future','past form'],
+ ['s11:13','W niedzielę odpoczywam.','odpoczywać','future','future needs'],
+ ['s11:4','Przepraszam, ale nie jestem dziś na imprezie.','','future','present.*future'],
  /*L11:dterms:end*/
  /*L12:dterms*/
+ /* lesson 12 */
+ ['loc12:ie','w sklep','w sklepie','^case$','locative.*-ie'],
+ ['loc12:e','na stół','na stole','^case$','locative.*ł → le'],
+ ['loc12:u','w dom','w domu','^case$','locative.*-u'],
+ ['loc12:adj','w stary domu','starym domu','^case$','agrees with domu.*locative.*-ym'],
+ ['zl12:ty','o ty','','^phrase$','o tobie'],
  /*L12:dterms:end*/
  /*L13:dterms*/
  /*L13:dterms:end*/
@@ -297,12 +327,54 @@ const SYN=[
  [S('This is for him.','To jest dla niego.'),'To jest dla go','^phrase$','n- form'],
  /*L08:dsyn:end*/
  /*L09:dsyn*/
+ // lesson 9: a quantity + the genitive, nie ma, nie + the genitive plural, Proszę + the accusative, mam na sobie, podobać się
+ [S('A bottle of mineral water, please.','Proszę butelkę wody mineralnej.'),'Proszę butelkę woda mineralna','^case$','quantity \\(butelkę\\).*genitive'],
+ [S('A bottle of mineral water, please.','Proszę butelkę wody mineralnej.'),'Proszę butelka wody mineralnej','^case$','after proszę.*accusative.*-ę'],
+ [S('A kilo of lemons, please.','Proszę kilo cytryn.'),'Proszę kilo cytryny','^case$','Feminine nouns drop their ending.*cytryna → cytryn'],
+ [S('There is no bread.','Nie ma chleba.'),'Nie ma chleb','^case$','nie ma.*genitive'],
+ [S('There is no bread.','Nie ma chleba.'),'Nie jest chleba','^phrase$','nie ma'],
+ [S('There are no cheap tomatoes.','Nie ma tanich pomidorów.'),'Nie ma tanie pomidorów','^case$','agrees with pomidorów.*genitive.*-ych'],
+ [S('I don’t eat fish.','Nie jem ryb.'),'Nie jem ryby','^case$','after nie.*genitive.*ryba → ryb'],
+ [S('I am wearing a white blouse.','Mam na sobie białą bluzkę.'),'Mam na sobie białą bluzka','^case$','mam na sobie.*accusative.*bluzka → bluzkę'],
+ [S('I like this sweater.','Podoba mi się ten sweter.'),'Podoba ja się ten sweter','^case$','podobać się.*dative'],
+ [S('I like these shoes.','Podobają mi się te buty.'),'Podoba mi się te buty','verb person','buty is more than one thing.*podobają'],
+ [S('I like this sweater.','Podoba mi się ten sweter.'),'Podobają mi się ten sweter','verb person','sweter is one thing.*podoba się'],
+ [S('Six eggs, please.','Proszę sześć jajek.'),'Proszę sześć jajka','^case$','after sześć.*genitive plural.*an e slips in'],
  /*L09:dsyn:end*/
  /*L10:dsyn*/
+ // lesson 10: the past tense (person, gender, -eć, irregular), w + months, temu
+ [S('Yesterday I watched TV. (a woman)','Wczoraj oglądałam telewizję.'),'Wczoraj oglądałem telewizję','past tense','ja \\(a man\\).*ja \\(a woman\\).*-łam'],
+ [S('Anna and Ewa lived in Gdańsk.','Anna i Ewa mieszkały w Gdańsku.'),'Anna i Ewa mieszkali w Gdańsku','past tense','no man in the group.*-ły'],
+ [S('Jan and Anna lived in Gdańsk.','Jan i Anna mieszkali w Gdańsku.'),'Jan i Anna mieszkały w Gdańsku','past tense','a man is in the group.*-li'],
+ [S('They had a problem. (men)','Oni mieli problem.'),'Oni miali problem','.','.'],
+ [S('He could not sleep.','On nie mógł spać.'),'On nie może spać','past tense','present.*past form for on'],
+ [S('I was in Kraków. (a man)','Byłem w Krakowie.'),'Jestem w Krakowie','past tense','present.*past'],
+ [S('In January.','W styczniu.'),'W styczeń','^case$','styczeń is the nominative.*a month is in the locative'],
+ [S('in January','w styczniu'),'w stycznia','^case$','locative'],
+ [S('We walked to school. (women)','Szłyśmy do szkoły.'),'Szedłyśmy do szkoły','^phrase$','szł-'],
+ [S('He could not sleep.','On nie mógł spać.'),'On nie mogłem spać','past tense','ja \\(a man\\).*on'],
  /*L10:dsyn:end*/
  /*L11:dsyn*/
+ // lesson 11: the future (będę …, będę + the infinitive, będę mógł / mogła), za + time, lata after a number
+ [S('I will be at home.','Będę w domu.'),'Będziesz w domu','verb person','future of być for ty-form'],
+ [S('She will work at home.','Ona będzie pracować w domu.','Ona będzie pracowała w domu.'),'Ona będzie pracuje w domu','future','infinitive'],
+ [S('She will work at home.','Ona będzie pracowała w domu.'),'Ona będzie pracował w domu','future','subject is Ona'],
+ [S('I will be able to work. (a woman)','Będę mogła pracować.'),'Będę mogę pracować','future','past form'],
+ [S('I will be able to work. (a man)','Będę mógł pracować.'),'Będę móc pracować','^phrase$','będę mógł'],
+ [S('I am 24.','Mam dwadzieścia cztery lata.','Mam 24 lata.'),'Mam dwadzieścia cztery lat','^case$','after dwadzieścia cztery the years are lata'],
+ [S('Three years ago we lived in Gdańsk.','Trzy lata temu mieszkaliśmy w Gdańsku.'),'Trzy lat temu mieszkaliśmy w Gdańsku','^case$','lata'],
  /*L11:dsyn:end*/
  /*L12:dsyn*/
+ // lesson 12: the locative after w, na, przy, po, o; adjectives; the plural; pronouns; po prawej stronie
+ [S('I work at the university.','Pracuję na uniwersytecie.'),'Pracuję na uniwersytet','^case$','after na .*locative.*t → cie'],
+ [S('I live in the town.','Mieszkam w mieście.'),'Mieszkam w miasto','^case$','locative.*st → ście'],
+ [S('I am at work.','Jestem w pracy.'),'Jestem w praca','^case$','locative.*-y'],
+ [S('We talk about sport.','Rozmawiamy o sporcie.'),'Rozmawiamy o sport','^case$','after o \\(about\\).*locative'],
+ [S('After work I go home.','Po pracy idę do domu.'),'Po praca idę do domu','^case$','after po \\(after · around\\).*locative'],
+ [S('He lives in a Polish company.','On pracuje w polskiej firmie.'),'On pracuje w polska firmie','^case$','agrees with firmie.*locative.*-ej'],
+ [S('We were in the Polish mountains.','Byliśmy w polskich górach.'),'Byliśmy w polskich góry','^case$','-ach'],
+ [S('I am thinking about you.','Myślę o tobie.'),'Myślę o ciebie','^case$','o mnie, o tobie'],
+ [S('The hotel is on the right.','Hotel jest po prawej stronie.'),'Hotel jest po prawej strona','^case$','po prawej / lewej stronie.*locative'],
  /*L12:dsyn:end*/
  /*L13:dsyn*/
  /*L13:dsyn:end*/

@@ -59,12 +59,22 @@ const CASES=[
  [{...Q('Shall we go to the cinema?',null,'Może pójdziemy do kina?'),en:'Shall we go to the cinema?'},'Może pójdziemy do teatru?','','meaning','Shall we go to the theatre?'],
  /*L08:ysaid:end*/
  /*L09:ysaid*/
+ // lesson 9
+ [Q('A kilo of tomatoes, please.',null,'Proszę kilo pomidorów.'),'Proszę kilo pomidory','','form','Same meaning, only the ending.'],
+ [Q('There are no bananas.',null,'Nie ma bananów.'),'Nie ma banany','','form','Same meaning, only the ending.'],
  /*L09:ysaid:end*/
  /*L10:ysaid*/
+ // lesson 10
+ [Q('Yesterday I watched TV.',null,'Wczoraj oglądałem telewizję.'),'Wczoraj oglądam telewizję','','meaning','Yesterday I watch TV.'],
+ [Q('They had a problem.',null,'Oni mieli problem.'),'Oni miały problem','','form','Same meaning, only the form.'],
  /*L10:ysaid:end*/
  /*L11:ysaid*/
+ // lesson 11
+ [Q('I will clean.',null,'Będę sprzątać.'),'Będziesz sprzątać','','meaning','You will clean.'],
  /*L11:ysaid:end*/
  /*L12:ysaid*/
+ // lesson 12
+ [Q('I work at school.',null,'Pracuję w szkole.'),'Pracuję w szkoła','','form','Same meaning, only the ending.'],
  /*L12:ysaid:end*/
  /*L13:ysaid*/
  /*L13:ysaid:end*/

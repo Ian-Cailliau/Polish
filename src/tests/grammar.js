@@ -78,12 +78,22 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    ...Object.values(NIE8).flat().map(([n])=>'Nie lubię '+casePh8(n,'gen')),...NIEB8.map(t=>t[0]),...Object.values(GP8).flat().map(t=>t[0]),...FR8.map(t=>t[0]),...SENT8.map(t=>t[0]),
    /*L08:gltexts:end*/
    /*L09:gltexts*/
+   /* lesson 9 */...[...SK9,...MS9,...JD9,...UB9,...KL9,...OP9,...ZK9,...ST9].map(t=>t[0]),...Object.values(ILE9).flat().map(t=>`Proszę ${t[0]}.`),...Object.values(NM9).flat().map(t=>t[0]),
+   ...Object.values(NL9).flat().map(t=>t[0]),...NOS9M.map(t=>`Mam na sobie ${t[0]}.`),...NOS9N.map(t=>t[0]),...PD9S.map(t=>`Podoba mi się ${t[0]}.`),...PD9P.map(t=>`Podobają im się ${t[0]}.`),...PD9Q.map(t=>t[0]),
+   ...S9.map(t=>t[0]),...FR9.map(t=>t[0].replace('pan / pani','pani').replace('pana / pani','pani')),
    /*L09:gltexts:end*/
    /*L10:gltexts*/
+   /* lesson 10 */...VP10C.flatMap(v=>VP10S(v).map(sl=>past10(v,sl))),...VP10O.flatMap(v=>[2,3,9,12].map(sl=>past10(v,sl))),...MIES10.flatMap(m=>[m[0],m[2]]),...KD10.map(t=>t[0]),...W10.map(t=>t[0]),
+   ...Object.values(JD10).flat().map(t=>t[0]),...PT10.map(([t,v,r])=>`${t} ${past10(v,0)} ${r}.`),...EC10.map(([v,r])=>`Oni ${past10(v,9)} ${r}.`),...IR10.map(t=>t[0]),...S10.map(t=>t[0]),...FR10.map(t=>t[0]),
+   ...VN10.map(v=>LEMMA.get(v).f.join(' ')),
    /*L10:gltexts:end*/
    /*L11:gltexts*/
+   /* lesson 11 */...BEDE11,...VF11.map(([v,,r])=>`Będę ${v}${r?' '+r:''}.`),...VFN11.map(t=>t[0]),...VFM11.flatMap(v=>VFM11S.map(([i,sl])=>`${BEDE11[i]} ${pastForms(LEMMA.get(v))[sl][0]}`)),
+   ...KD11.map(t=>t[0]),...Object.values(JD11).flat().map(t=>t[0]),...W11.map(t=>t[0]),...TEL11.map(t=>t[0]),...VN11.map(v=>LEMMA.get(v).f.join(' ')),...CZ11.map(t=>t[0]),...S11.map(t=>t[0]),...FR11.map(t=>t[0]),
    /*L11:gltexts:end*/
    /*L12:gltexts*/
+   /* lesson 12 */...[...KR12,...MP12,...MIA12,...ZAB12,...DR12].map(t=>t[0]),...NA12.map(t=>t[0]),...Object.values(LOC12).flat().map(t=>t[0]),...LA12.map(t=>t[0]),...Object.values(PP12).flat().map(t=>t[0]),
+   ...Object.values(LP12).flat().map(t=>t[0]),...ZL12.map(t=>t[0]),...S12.map(t=>t[0]),...FR12.map(t=>t[0]),'Gdzie znajduje się poczta?','Gdzie znajdują się zabytki?',
    /*L12:gltexts:end*/
    /*L13:gltexts*/
    /*L13:gltexts:end*/
@@ -119,12 +129,16 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    /* lesson 8 */'cf:ok8','cf:dok8','cf:nac8','cf:nie8','cf:gp8',...VERBS8.flatMap(v=>[`vb5:${v}:sg`,`vb5:${v}:pl`]),
    /*L08:glcards:end*/
    /*L09:glcards*/
+   /* lesson 9 */'cf:ile9','cf:gp9','cf:nm9','cf:nl9','cf:nos9','cf:pod9','st9',...VERBS9.flatMap(v=>[`verb:${v}:sg`,`verb:${v}:pl`]),
    /*L09:glcards:end*/
    /*L10:glcards*/
+   /* lesson 10 */...VP10C.flatMap(v=>['m','f','vir','nonvir'].map(h=>`vp10:${v}:${h}`)),'cf:past10','cf:pt10','cf:ec10','cf:irr10','cf:vn10','mies10','cf:mc10','cf:jd10','cf:dlugo10',...VERBS10.flatMap(v=>[`verb:${v}:sg`,`verb:${v}:pl`]),
    /*L10:glcards:end*/
    /*L11:glcards*/
+   /* lesson 11 */'vfb11:sg','vfb11:pl',...VFM11.flatMap(v=>[`vfm11:${v}:sg`,`vfm11:${v}:pl`]),'cf:fut11','cf:postan11','cf:kiedy11','cf:vn11','cf:cz11',
    /*L11:glcards:end*/
    /*L12:glcards*/
+   /* lesson 12 */'cf:kier12','cf:loc12','cf:locadj12','cf:pp12','cf:locp12','zl12','cf:droga12',...VERBS12.flatMap(v=>[`verb:${v}:sg`,`verb:${v}:pl`]),
    /*L12:glcards:end*/
    /*L13:glcards*/
    /*L13:glcards:end*/
@@ -157,12 +171,16 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    +sheet8(T)
    /*L08:glsheets:end*/
    /*L09:glsheets*/
+   +sheet9(T)
    /*L09:glsheets:end*/
    /*L10:glsheets*/
+   +sheet10(T)
    /*L10:glsheets:end*/
    /*L11:glsheets*/
+   +sheet11(T)
    /*L11:glsheets:end*/
    /*L12:glsheets*/
+   +sheet12(T)
    /*L12:glsheets:end*/
    /*L13:glsheets*/
    /*L13:glsheets:end*/
