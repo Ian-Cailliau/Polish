@@ -1948,6 +1948,9 @@ lxAdd('robić',{pfv:'zrobić'});
 lxAdd('uczyć się',{pfv:'nauczyć się'});
 lxAdd('prosić',{pfv:'poprosić'});
 lxAdd('pomagać',{pfv:'pomóc'});
+/* lesson 16: the two verbs of an aspect pair share a para (asp:<imperfective>), so the explainer can tell czytałem from przeczytałem
+   as the same pair (an aspect note) and not as two unrelated verbs */
+LEX.forEach(e=>{if(e.pos!=='verb'||!e.pfv||e.para)return;const p=LEX.find(x=>x.pos==='verb'&&x.lemma===e.pfv);if(p&&!p.para&&(p.les||0)<=16&&(e.les||0)<=16)e.para=p.para='asp:'+e.lemma});
 /*L16:lex:end*/
 /*L17:lex*/
 /* lesson 17 · Sport to zdrowie? (podręcznik p. 152–159, zeszyt ćwiczeń p. 102–105) */
@@ -2413,6 +2416,12 @@ const RULES={
  rada15:{t:'można · trzeba · nie wolno + infinitive',m:3,L:1,x:'można (one can, it is allowed), trzeba (one has to) and nie wolno (one must not) never change and take the infinitive: Trzeba pić mleko. Można dużo spacerować. Nie wolno palić. To one person, formally: Musi pan / pani + infinitive: Musi pani uprawiać sport.'},
  /*L15:rules:end*/
  /*L16:rules*/
+ /* lesson 16: Urodziłem się w Polsce */
+ aspekt16:{t:'imperfective or perfective? (czytałem · przeczytałem)',m:3,L:1,x:'Most verbs come in pairs. The imperfective (czytać) is an action as a process: how long (dwie godziny, przez godzinę), how often (często, zwykle, codziennie), a habit. The perfective (przeczytać) is one finished action with a result: done to the end, once, often with nagle, nareszcie, wreszcie, w końcu. In a story the background is imperfective, the event perfective: Czytałam gazetę i nagle zadzwonił telefon. A perfective verb has no present: “I am reading” is always czytam.'},
+ pary16:{t:'aspect pairs: napisać, kupić, powiedzieć',m:3,L:1,x:'The perfective is made 1) with a prefix: pisać → napisać, czytać → przeczytać, robić → zrobić, pić → wypić, jeść → zjeść, rozmawiać → porozmawiać, pytać → zapytać, czekać → poczekać, kończyć → skończyć, uczyć się → nauczyć się; 2) by changing the middle: kupować → kupić, otwierać → otworzyć, wstawać → wstać, dawać → dać, wracać → wrócić, zamykać → zamknąć, zaczynać → zacząć; 3) with another verb: mówić → powiedzieć, brać → wziąć, oglądać → obejrzeć, widzieć → zobaczyć, iść → pójść. Some verbs have no pair: być, mieć, mieszkać, pracować, musieć.'},
+ past16:{t:'tricky past forms (wziął, poszedł, zjadł)',m:3,L:1,x:'wziąć: wziąłem, wziął, wzięła, wzięli · zacząć: zacząłem, zaczął, zaczęła · zamknąć: zamknął, zamknęła · pójść: poszedłem, poszedł, poszła, poszli · przyjść: przyszedł, przyszła · zjeść: zjadłem, zjadł, zjedli · umrzeć: umarł, umarła · znaleźć: znalazł, znaleźli · ukraść: ukradł. -eć verbs: -eli for men (obejrzeli, zapomnieli, powiedzieli). Endings as in the past of lesson 10: wstałem / wstałam, wstałeś / wstałaś, wstaliśmy, wstaliście.'},
+ kilka16:{t:'kilka, kilkanaście, kilkadziesiąt, kilkaset + genitive plural',m:8,L:1,x:'After kilka (a few), kilkanaście (a dozen or so), kilkadziesiąt (several dozen), kilkaset (several hundred) and wiele (many) the noun is in the genitive plural, as after 5 and up: kilka książek, kilkanaście razy, kilkaset osób. Ile książek przeczytałeś? After nie: nie przeczytałem żadnej książki.'},
+ slub16:{t:'ożenić się z … · wyjść za mąż za …',m:9,L:1,x:'A man ożenił się z + instrumental (Józef ożenił się z Marią); a woman wyszła za mąż za + accusative (Maria wyszła za mąż za Józefa).'},
  /*L16:rules:end*/
  /*L17:rules*/
  /*L17:rules:end*/
@@ -2878,8 +2887,8 @@ function spellNote(g,t,a,A){const ta=a&&a.an;const L=ta&&ta.e?lo(ta.e.lemma):'';
  if(/[ij]i$/.test(t)&&g.replace(/j/g,'i')===t.replace(/j/g,'i'))return ['-ii / -ji',`${ital(t)}, not ${ital(g)}. ${RULES.sp_ij.x}`];
  if(ta&&(ta.pos==='noun'||ta.pos==='name'||ta.pos==='adj'||ta.pos==='verb')){const stem=(L||t).slice(0,Math.max(3,Math.min(5,(L||t).length-2)));
   if(g.startsWith(stem.slice(0,Math.min(stem.length,t.length-1)))&&g.length>=3){
-   const what=ta.pos==='verb'?(ta.vf==='fin'?`the ${PERS_FORM[pi(ta)]}`:'the infinitive (dictionary form)'):ta.case?`the ${caseLbl(ta)}`:'this form';
-   const why=ta.pos==='verb'?(ta.vf==='fin'?subjWhy(a,ta):a.rule?RULES[a.rule].why:''):a.rule?caseWhy(a,A):'';
+   const what=ta.pos==='verb'?(ta.vf==='fin'?`the ${PERS_FORM[pi(ta)]}`:ta.vf==='past'?`the past tense, ${PERS_FORM[pi(ta)]}`:'the infinitive (dictionary form)'):ta.case?`the ${caseLbl(ta)}`:'this form';
+   const why=ta.pos==='verb'?(ta.vf==='fin'?subjWhy(a,ta):ta.vf==='past'?`the <b>past tense</b> is needed, and ${subjWhy(a,ta)}`:a.rule?RULES[a.rule].why:''):a.rule?caseWhy(a,A):'';
    return ['ending',`Right word, wrong ending: ${ital(g)} is not a form of ${esc(ta.e.lemma)}. ${why?cap(why):'Here you need '+what}: ${ital(ta.pos==='verb'?t:phraseOf(a,A))}.`]}}
  const d=editOps([...g],[...t]).dist;
  if(d<=2&&t.length>=4)return ['spelling',`Close: check the spelling of ${ital(t)}.`];
@@ -2936,6 +2945,16 @@ function explainSub2(g,t,i,A,C,gc,a,ta){
     return ['case',`${ital(g)} is the ${caseLbl(ga)}; with <b>boli / bolą</b> what hurts is the subject, in the <b>nominative</b>: ${ital(t)}. The person is in the accusative: Boli mnie ${esc(t)}.`];
    /*L15:diag:end*/
    /*L16:diag*/
+   /* lesson 16: the other verb of an aspect pair (czytałem for przeczytałem, napisał for pisał) */
+   if(ga.pos==='verb'&&ga.e!==ta.e&&ga.e.para&&ga.e.para===ta.e.para&&/^asp:/.test(ta.e.para)){const pf=!!ta.e.pf,ws=' '+A.map(b=>b.t.w).join(' ')+' ';
+    const cue=(pf?ws.match(/ (nagle|nareszcie|wreszcie|w końcu|jeden raz|raz) /):ws.match(/ (często|zwykle|codziennie|rzadko|godzinę|godziny|godzin|długo|przez) /))||[];
+    return ['aspect',`${ital(g)} is from <b>${esc(ga.e.lemma)}</b> (${pf?'imperfective: a process, how long, how often':'perfective: one finished action'}); here you need <b>${esc(ta.e.lemma)}</b> (${pf?'perfective: done, finished, once':'imperfective: a process or a habit'})${cue[1]?`, as <i>${esc(cue[1])}</i> shows`:''}: ${ital(t)}.`]}
+   /* lesson 16: kilka, kilkanaście … + genitive plural */
+   if(ta.pos==='noun'&&a.gov&&a.gov.k==='num'&&/^(kilka|kilkanaście|kilkadziesiąt|kilkaset|wiele)$/.test(a.gov.w)&&(ga.case!=='gen'||ga.num!=='pl'))
+    return ['case + number',`${ital(g)} is the ${CASE_EN[ga.case]} ${ga.num==='pl'?'plural':'singular'}; after <b>${esc(a.gov.w)}</b> the noun is in the <b>genitive plural</b>: ${ital(a.gov.w+' '+t)}.`];
+   /* lesson 16: a present form or the infinitive where the past is needed (ożeni, ożenić for ożenił) */
+   if(ta.pos==='verb'&&ta.vf==='past'&&ga.pos==='verb'&&ga.vf!=='past'&&ga.e===ta.e)
+    return ['tense',`${ital(g)} is ${ga.vf==='inf'?'the infinitive (dictionary form)':ga.vf==='fin'?`the present${ta.e.pf?' (for a perfective verb: the future)':''}, ${PERS_FORM[pi(ga)]}`:'not the past'}; here it is the <b>past tense</b>: ${ital(t)} (${PERS_FORM[pi(ta)]}${ta.g==='f'?', a woman':ta.g==='nonvir'?', no men':ta.g==='m'?', a man':ta.g==='vir'?', men or a mixed group':''}).`];
    /*L16:diag:end*/
    /*L17:diag*/
    /*L17:diag:end*/
@@ -3270,6 +3289,7 @@ const DECKS={
  zdrowie15:{pl:'Wszystko mnie boli!',en:'the body, at the doctor’s, Boli mnie …, trzeba / nie wolno · lekcja 15'},
  /*L15:decks:end*/
  /*L16:decks*/
+ bio16:{pl:'Urodziłem się w Polsce',en:'a life story, the past of perfective verbs, aspect pairs, kilka … · lekcja 16'},
  /*L16:decks:end*/
  /*L17:decks*/
  /*L17:decks:end*/
@@ -4280,6 +4300,102 @@ SENT15.forEach(([pl,en,v,a,pg,more],i)=>add15('verbs',`s15:${i}`,pg,()=>{const a
  q.hints=hints13(v,a,ans);return q}));
 /*L15:terms:end*/
 /*L16:terms*/
+/* ---------- lesson 16 · Urodziłem się w Polsce (podręcznik p. 142–151, zeszyt ćwiczeń p. 95–101) ----------
+   words: a life story, time words (nagle, wreszcie, w końcu), kilka … kilkaset · patterns: the past of the perfective verbs of a
+   life story and of a day (urodziłem się, wstałem, wziąłem prysznic, poszedłem …), aspect pairs (pisać → napisać, kupować → kupić,
+   mówić → powiedzieć), imperfective or perfective in a sentence (process or fact: czytał / przeczytał), kilka … + genitive plural ·
+   phrases (collocations of a biography and a day, Myślę, że …) · whole sentences. The book's long lists (≈ 450 items: every past
+   form of every verb) are trimmed to the core: the gap-fills, the pairs the book prints, one past-form term per useful verb. */
+const add16=(deck,id,pg,make)=>{add(deck,id,make);ITEMS[ITEMS.length-1].pg=pg};
+const CZAS16=[['nagle','suddenly',145],['w końcu','finally · in the end',145],['wreszcie','at last · finally',145],['kilka','a few · several',146],['kilkanaście','a dozen or so (11–19)',146],['kilkadziesiąt','several dozen',146],['kilkaset','several hundred',146],
+ ['wiele razy','many times',146],['żaden','no · not a single (one)',146]];
+const BIO16=[['biografia','a biography',142],['życiorys','a CV · a life story',142],['matura','the school-leaving exam',142],['liceum','a secondary school (high school)',142],['szkoła podstawowa','a primary school',142],['studia','studies (at university)',142],
+ ['nagroda','a prize · an award',142],['ślub','a wedding',142],['sukces','a success',142]];
+const NOTE16={'w końcu':'koniec (end) → w końcu',żaden:'with nie: Nie przeczytałem żadnej książki.',kilka:'kilka + genitive plural: kilka książek',kilkanaście:'kilkanaście razy, kilkanaście filmów',liceum:'-um: the same in every singular case (w liceum)',studia:'plural only: skończyć studia',matura:'zdać maturę = to pass the school-leaving exam'};
+[['czas16',CZAS16,'Kiedy? Ile? · say it in Polish'],['bio16',BIO16,'Biografia · say it in Polish']].forEach(([pre,list,eb])=>list.forEach(([pl,en,pg])=>{sayItem('bio16',`${pre}:${pl}`,pl,en,list,eb,{note:NOTE16[pl]||noteOf(pl)},pl==='żaden'?'masculine form':'');ITEMS[ITEMS.length-1].pg=pg}));
+
+/* the past of the perfective verbs (podr. p. 142–148, zeszyt p. 97 ex. 3a, p. 100 list): one term per verb, drawing a person.
+   [verb, English past (with “|” the plural form), Polish rest of the sentence, page, persons (indexes into P16), English rest] */
+const P16=[['(Ja)','I',0,'you are a man'],['(Ja)','I',3,'you are a woman'],['On','He',2,''],['Ona','She',5,''],['Oni','They',9,'men, or a mixed group'],['(My)','We',7,'men, or a mixed group']];
+const PF16=[['urodzić się','was born|were born','w Polsce',142,[0,1,2,3,4,5],'in Poland'],['skończyć','finished','szkołę',142,[0,1,2,3,4,5],'school'],['zdać','passed','maturę',142,[0,1,2,3,4,5],'the school-leaving exam'],
+ ['zacząć','started','studiować',142,[0,1,2,3,4,5],'studying'],['poznać','met','nowych ludzi',142,[0,1,2,3,4,5],'new people'],['przerwać','dropped out of','studia',142,[0,1,2,3],'university (studies)'],
+ ['wyemigrować','emigrated','do Ameryki',142,[2,3,4],'to America'],['wrócić','came back','do Polski',142,[0,1,2,3,4,5],'to Poland'],['otworzyć','opened','bar',142,[0,1,2,3,4],'a bar'],['zarobić','earned','dużo pieniędzy',142,[0,1,2,3,4],'a lot of money'],
+ ['ożenić się','got married','',142,[0,2],'(a man)'],['wyjść','got married','za mąż',142,[1,3],'(a woman: wyjść za mąż)'],['zachorować','fell ill','',142,[0,1,2,3],''],['zestarzeć się','grew old','',142,[2,3,4],''],['umrzeć','died','',142,[2,3],''],
+ ['obudzić się','woke up','o siódmej',145,[0,1,2,3],'at seven'],['wstać','got up','o szóstej',145,[0,1,2,3,4,5],'at six'],['umyć','brushed','zęby',145,[0,1,2,3],'(my, his …) teeth'],['wziąć','took','prysznic',145,[0,1,2,3],'a shower'],
+ ['ubrać się','got dressed','',145,[0,1,2,3,4,5],''],['zjeść','had','śniadanie',145,[0,1,2,3,4,5],'breakfast'],['wypić','drank','kawę',145,[0,1,2,3],'a coffee'],['pójść','went','do pracy',145,[0,1,2,3,4,5],'to work (on foot)'],
+ ['pojechać','went','do Krakowa',145,[0,1,2,3,4,5],'to Kraków (by car, by train)'],['obejrzeć','watched','film',145,[0,1,2,3,4,5],'a film'],['zrobić','did','zakupy',145,[0,1,2,3,4,5],'the shopping'],['przeczytać','read','książkę',146,[0,1,2,3],'a book (to the end)'],
+ ['napisać','wrote','zadanie',147,[0,1,2,3,5],'the homework (to the end)'],['zadzwonić','phoned','do mamy',145,[0,1,2,3],'Mum'],['kupić','bought','chleb',147,[0,1,2,3,4],'bread'],['powiedzieć','told','prawdę',147,[0,1,2,3,4],'the truth'],
+ ['znaleźć','found','mieszkanie',147,[0,1,2,3,4,5],'a flat'],['zamknąć','closed','okno',147,[0,1,2,3],'the window'],['zapomnieć','forgot','',147,[0,1,2,3,4],''],['przyjść','came','na imprezę',148,[0,1,2,3,4,5],'to the party'],
+ ['ukraść','stole','samochód',147,[2,4],'a car'],['porozmawiać','talked','z bratem',145,[0,1,2,3,4,5],'to (my, his …) brother']];
+const PAST16_NOTE={wziąć:'wziąć: wziąłem, wziął · wzięłam, wzięła · wzięli',zacząć:'zacząć: zacząłem, zaczął · zaczęłam, zaczęła · zaczęli',zamknąć:'zamknąć: zamknąłem, zamknął · zamknęłam · zamknęli',pójść:'pójść: poszedłem, poszedł · poszłam, poszła · poszli',
+ przyjść:'przyjść: przyszedłem, przyszedł · przyszłam · przyszli',wyjść:'wyjść za mąż (a woman): wyszłam, wyszła za mąż',zjeść:'zjeść: zjadłem, zjadł · zjadłam · zjedli',umrzeć:'umrzeć: umarł, umarła, umarli',znaleźć:'znaleźć: znalazłem, znalazł · znalazłam · znaleźli',
+ ukraść:'ukraść: ukradł, ukradła, ukradli',obejrzeć:'-eć: obejrzał, obejrzała, but obejrzeli',zapomnieć:'-eć: zapomniał, zapomniała, but zapomnieli',zestarzeć:'-eć: zestarzał się, but zestarzeli się',powiedzieć:'-eć: powiedział, powiedziała, but powiedzieli',
+ 'ożenić się':'a man ożenił się (z + instrumental); a woman wyszła za mąż (za + accusative)'};
+const enPast16=(en,i)=>{const [sg,pl]=en.split('|');return i>=4&&pl?pl:i<=1&&sg==='was born'?'was born':sg};
+PF16.forEach(([v,en,rest,pg,who,enr])=>add16('bio16',`pf16:${v}`,pg,()=>{const e=LEMMA.get(v),k=pick(who),[s,se,ix,sub]=P16[k],f=pastForms(e)[ix][0],sie=e.refl?' się':'';
+ const pl=`${s} ${f}${sie}${rest?' '+rest:''}.`,acc=accOf(pl),en1=`${se} ${enPast16(en,k)}${enr?' '+enr.replace(/\(my, his …\) /,{0:'my ',1:'my ',2:'his ',3:'her ',4:'their ',5:'our '}[k]):''}.`.replace(' .','.');
+ const q={eyebrow:'Co się stało? · translate',prompt:en1,en:en1,...(sub?{sub}:{}),answer:acc[0],accept:acc,sayAns:acc[0],note:PAST16_NOTE[v]||PAST16_NOTE[v.replace(' się','')]||`${v} (perfective: done, finished): ${pastForms(e)[2][0]}, ${pastForms(e)[5][0]}, ${pastForms(e)[9][0]}`};
+ q.hints=[`${v} · ${e.en} (perfective)`,PAST16_NOTE[v]||FAMH13.past,acc[0].replace(new RegExp(`(^|\\s)${f}(?=[\\s.?!,])`,'i'),'$1___')];return q}));
+
+/* aspect pairs (zeszyt p. 96 ex. 2a, podr. p. 144 ex. 2b–2c, p. 147 ex. 5a): [imperfective, perfective] */
+const ASP16={'asp16:pre':[['pisać','napisać'],['czytać','przeczytać'],['robić','zrobić'],['rozmawiać','porozmawiać'],['pytać','zapytać'],['czekać','poczekać'],['pić','wypić'],['jeść','zjeść'],['kończyć','skończyć'],['uczyć się','nauczyć się'],
+  ['dzwonić','zadzwonić'],['jechać','pojechać'],['kraść','ukraść'],['słuchać','posłuchać'],['szukać','poszukać'],['myśleć','pomyśleć'],['starzeć się','zestarzeć się'],['żenić się','ożenić się'],['emigrować','wyemigrować'],['decydować się','zdecydować się'],
+  ['próbować','spróbować'],['sprzątać','posprzątać'],['pukać','zapukać'],['chorować','zachorować']],
+ 'asp16:mid':[['kupować','kupić'],['otwierać','otworzyć'],['wstawać','wstać'],['dawać','dać'],['dostawać','dostać'],['wracać','wrócić'],['znajdować','znaleźć'],['zamykać','zamknąć'],['zaczynać','zacząć'],['odpowiadać','odpowiedzieć'],
+  ['opowiadać','opowiedzieć'],['spotykać się','spotkać się'],['wybierać','wybrać'],['ubierać się','ubrać się'],['zarabiać','zarobić'],['zmieniać','zmienić'],['sprawdzać','sprawdzić'],['używać','użyć'],['przerywać','przerwać'],['wymyślać','wymyślić']],
+ 'asp16:inny':[['mówić','powiedzieć'],['brać','wziąć'],['oglądać','obejrzeć'],['widzieć','zobaczyć'],['iść','pójść']]};
+const ASP16_HOW={'asp16:pre':'a prefix is added','asp16:mid':'the middle of the verb changes','asp16:inny':'a different verb'};
+Object.entries(ASP16).forEach(([id,list])=>add16('bio16',id,144,()=>{const [a,b]=pick(list);
+ return{eyebrow:'Para aspektowa · the perfective',prompt:`${a} → ?`,sub:`${LEMMA.get(a).en} · the perfective (done, finished)`,answer:b,accept:[b],options:mc(b,list.map(x=>x[1])),sayAns:`${a}, ${b}`,note:`${a} – ${b}: ${ASP16_HOW[id]}`}}));
+
+/* imperfective or perfective? gap-fills (podr. p. 145 ex. 3a–3b, p. 146 ex. 4a, zeszyt p. 97–98 ex. 3a, 4): [sentence, answer, the pair · who] */
+const ASC16={'asc16:ipf':[['Wczoraj Marek dwie godziny ___ książkę.','czytał','czytać / przeczytać'],['Jak często ___ w zeszłym roku drogie książki?','kupowałaś','kupować / kupić · ty, a woman'],
+  ['Wczoraj ___ zadanie przez dwie godziny.','pisaliśmy','pisać / napisać · my, men'],['Andrzej często ___ e-maile do przyjaciół.','pisał','pisać / napisać'],['Marzena ___ wczoraj dwie godziny języka niemieckiego.','uczyła się','uczyć się / nauczyć się'],
+  ['Czy często ___ o urlopie?','myślałeś','myśleć / pomyśleć · ty, a man'],['Jak często Paweł ___ prysznic na wakacjach?','brał','brać / wziąć'],['Nauczycielka zwykle ___ do studentów po polsku.','mówiła','mówić / powiedzieć']],
+ 'asc16:pf':[['We wtorek Tomek jeden raz ___ do Marty.','zadzwonił','dzwonić / zadzwonić'],['Czytałam gazetę i nagle ___ telefon.','zadzwonił','dzwonić / zadzwonić'],['Nareszcie ___ do mnie e-mail!','napisałeś','pisać / napisać · ty, a man'],
+  ['W zeszłym tygodniu Marek ___ z Krystyną.','ożenił się','żenić się / ożenić się'],['Wczoraj nagle sąsiad ___ do drzwi.','zapukał','pukać / zapukać'],['Wczoraj wreszcie ___ tę książkę.','przeczytałem','czytać / przeczytać · ja, a man'],
+  ['Nareszcie ___ zima.','skończyła się','kończyć się / skończyć się'],['Najpierw ___ mieszkanie, a potem przyszli do nich znajomi.','posprzątali','sprzątać / posprzątać · oni'],['O której godzinie ___ wczoraj do domu?','wróciliście','wracać / wrócić · wy, men'],
+  ['O której godzinie Paweł ___ wczoraj prysznic?','wziął','brać / wziąć']],
+ 'asc16:mix':[['Mariusz ___ ten e-mail godzinę i w końcu go napisał.','pisał','pisać / napisać'],['Mariusz pisał ten e-mail godzinę i w końcu go ___.','napisał','pisać / napisać'],
+  ['Pan Kowalski zwykle ___ chleb w małym sklepie, ale dzisiaj kupił go w sklepie spożywczym.','kupował','kupować / kupić'],['Pan Kowalski zwykle kupował chleb w małym sklepie, ale dzisiaj ___ go w sklepie spożywczym.','kupił','kupować / kupić'],
+  ['Nauczycielka zwykle mówiła do studentów po polsku, ale dzisiaj ___ jedno zdanie po angielsku.','powiedziała','mówić / powiedzieć'],['W zimie często ___ wieczorem telewizję i obejrzeliśmy kilkanaście dobrych filmów.','oglądaliśmy','oglądać / obejrzeć · my'],
+  ['W zimie często oglądaliśmy wieczorem telewizję i ___ kilkanaście dobrych filmów.','obejrzeliśmy','oglądać / obejrzeć · my']]};
+const ASC16_NOTE={'asc16:ipf':'a process: how long (dwie godziny), how often (często, zwykle) → imperfective','asc16:pf':'one finished action, a result, once, suddenly (nagle, nareszcie, wreszcie) → perfective','asc16:mix':'the background or a habit: imperfective · the finished event: perfective'};
+Object.entries(ASC16).forEach(([id,list])=>add16('bio16',id,145,()=>{const [p,a,sub]=pick(list),acc=[a,...(/ się$/.test(a)?['się '+a.replace(/ się$/,'')]:[])];
+ return{eyebrow:'Proces czy fakt? · fill the gap',prompt:p,sub,answer:a,accept:acc,sayAns:p.replace('___',a),note:ASC16_NOTE[id]}}));
+
+/* kilka … + genitive plural (podr. p. 146 ex. 4b–4c): [English, Polish] */
+const KIL16=[['a few books','kilka książek'],['a dozen or so times','kilkanaście razy'],['several dozen books','kilkadziesiąt książek'],['several hundred people','kilkaset osób'],['a few days','kilka dni'],['many times','wiele razy'],
+ ['a few films','kilka filmów'],['several dozen delicious dinners','kilkadziesiąt pysznych obiadów'],['a few hours','kilka godzin'],['two, three, four times','dwa, trzy, cztery razy']];
+add16('bio16','kil16:0',146,()=>{const [en,pl]=pick(KIL16);return{eyebrow:'Ile? · say it in Polish',prompt:en,en,answer:pl,accept:[pl],sayAns:pl,note:'kilka, kilkanaście, kilkadziesiąt, kilkaset, wiele (and 5 and up) + the genitive plural; 2, 3, 4 razy: nominative plural'}});
+
+/* phrases: the collocations of a life story and of a day (zeszyt p. 100–101 list), opinions (podr. p. 143) */
+const FR16=[['skończyć szkołę podstawową','to finish primary school',142],['zdać maturę','to pass the school-leaving exam',142],['pójść na studia','to go to university',142,['pójść na uniwersytet']],['przerwać studia','to drop out of university',142],
+ ['poznać nowych ludzi','to meet new people',151],['zarobić pierwsze pieniądze','to earn your first money',142],['otworzyć firmę','to open a company',142],['otrzymać nagrodę','to receive an award',142,['dostać nagrodę']],
+ ['ożenić się z Marią','to marry Maria (said of a man)',142],['wyjść za mąż za Józefa','to marry Józef (said of a woman)',142],['spodziewać się dziecka','to expect a baby',142],['mieszkać za granicą','to live abroad',142],
+ ['wziąć prysznic','to take a shower',145],['umyć zęby','to brush your teeth',145],['zjeść kolację','to have supper',145],['zrobić zakupy','to do the shopping',145],['pójść na zakupy','to go shopping',145],['wrócić do domu','to come back home',145],
+ ['porozmawiać przez telefon','to talk on the phone',145],['pójść spać','to go to bed',145],['przez dwie godziny','for two hours',146,['dwie godziny']],['Urodziłem się w Polsce.','I was born in Poland. (a man)',142],
+ ['Gdzie się pani urodziła?','Where were you born? (formal, to a woman)',150,['Gdzie pani się urodziła?','Gdzie urodziła się pani?']],['Ile książek przeczytałaś w zeszłym roku?','How many books did you read last year? (to a woman friend)',146],
+ ['W zeszłym roku nie przeczytałam żadnej książki.','Last year I did not read a single book. (a woman)',146,['Nie przeczytałam żadnej książki w zeszłym roku.']],['Jak długo wczoraj pisał pan zadanie z polskiego?','How long did you spend writing your Polish homework yesterday? (formal, to a man)',147,['Jak długo pisał pan wczoraj zadanie z polskiego?']],
+ ['O której godzinie napisał pan zadanie z polskiego?','At what time did you finish writing your Polish homework? (formal, to a man)',147,['O której napisał pan zadanie z polskiego?']],['Myślę, że …','I think that …',143],['Wydaje mi się, że …','It seems to me that …',143],['Naszym zdaniem …','In our opinion …',143]];
+FR16.forEach(([pl,en,pg,more],i)=>add16('bio16',`fr16:${i}`,pg,()=>({eyebrow:'Say it in Polish',prompt:en,en,answer:pl,accept:[...acceptOf(pl),...(more||[]).flatMap(acceptOf)],options:mc(pl,FR16.map(c=>c[0])),sayAns:sp(pl)})));
+
+/* whole sentences (podr. p. 142–151, zeszyt p. 95–101): [Polish, English, verb, the verb's form, page, more accepted] */
+const SENT16=[['Mikołaj urodził się w Polsce.','Mikołaj was born in Poland.','urodzić się','urodził',142],['Kiedy miał dziesięć lat, jego rodzice wyemigrowali do Ameryki.','When he was ten, his parents emigrated to America.','wyemigrować','wyemigrowali',142,['Kiedy miał 10 lat, jego rodzice wyemigrowali do Ameryki.','Kiedy miał dziesięć lat, rodzice wyemigrowali do Ameryki.','Kiedy miał 10 lat, rodzice wyemigrowali do Ameryki.']],
+ ['Skończył studia i wrócił do Polski.','He finished his studies and came back to Poland.','wrócić','wrócił',142,['On skończył studia i wrócił do Polski.']],['Maria wyszła za mąż za Józefa.','Maria married Józef.','wyjść','wyszła',142],['Józef ożenił się z Marią.','Józef married Maria.','ożenić się','ożenił',142],
+ ['Wczoraj (ja) uczyłem się dwie godziny.','Yesterday I studied for two hours. (a man)','uczyć się','uczyłem',145,['Wczoraj (ja) uczyłem się przez dwie godziny.','Wczoraj (ja) się uczyłem dwie godziny.','Wczoraj (ja) się uczyłem przez dwie godziny.']],
+ ['Czytałam gazetę i nagle zadzwonił telefon.','I was reading the paper and suddenly the phone rang. (a woman)','zadzwonić','zadzwonił',145,['Czytałam gazetę i nagle telefon zadzwonił.']],['Nareszcie zadzwoniłaś!','At last you called! (to a woman friend)','zadzwonić','zadzwoniłaś',145,['Nareszcie do mnie zadzwoniłaś!','Wreszcie zadzwoniłaś!','Wreszcie do mnie zadzwoniłaś!']],
+ ['Wstałem o szóstej, wziąłem prysznic i ubrałem się.','I got up at six, took a shower and got dressed. (a man)','wziąć','wziąłem',145,['Wstałem o szóstej, wziąłem prysznic i się ubrałem.']],
+ ['Wypił dwie kawy, zjadł małe śniadanie i poszedł do pracy.','He drank two coffees, ate a small breakfast and went to work (on foot).','pójść','poszedł',145,['On wypił dwie kawy, zjadł małe śniadanie i poszedł do pracy.']],
+ ['Wrócił do domu i dał żonie kwiaty.','He came back home and gave his wife flowers.','dać','dał',145,['Wrócił do domu i dał kwiaty żonie.']],
+ ['W zeszłym roku (ja) przeczytałem piętnaście książek.','Last year I read fifteen books. (a man)','przeczytać','przeczytałem',146,['W zeszłym roku (ja) przeczytałem 15 książek.']],['W zeszłym roku (ja) nie przeczytałem żadnej książki.','Last year I did not read a single book. (a man)','przeczytać','przeczytałem',146],
+ ['O której godzinie (ty) poszedłeś wczoraj spać?','What time did you go to bed yesterday? (to a man friend)','pójść','poszedłeś',147,['O której (ty) poszedłeś wczoraj spać?','O której godzinie wczoraj (ty) poszedłeś spać?','O której wczoraj (ty) poszedłeś spać?']],
+ ['Marian zachorował i musiał pojechać do szpitala.','Marian fell ill and had to go to hospital.','zachorować','zachorował',142],['Zdał maturę i poszedł na studia.','He passed the school-leaving exam and went to university.','zdać','zdał',142,['Zdał maturę i poszedł na uniwersytet.']],
+ ['Bardzo szybko się zestarzała i nagle umarła.','She grew old very quickly and died suddenly.','umrzeć','umarła',142,['Zestarzała się bardzo szybko i nagle umarła.','Bardzo szybko zestarzała się i nagle umarła.','Ona bardzo szybko się zestarzała i nagle umarła.']],
+ ['Kiedy (ty) zacząłeś uczyć się polskiego?','When did you start learning Polish? (to a man friend)','zacząć','zacząłeś',142,['Kiedy (ty) zacząłeś się uczyć polskiego?']],['(Ja) kupiłam tylko kilka książek.','I bought only a few books. (a woman)','kupić','kupiłam',146,['(Ja) kupiłam kilka książek.']]];
+SENT16.forEach(([pl,en,v,a,pg,more],i)=>add16('verbs',`s16:${i}`,pg,()=>{const acc=accOf(pl,...(more||[])),ans=acc[0];
+ const q={eyebrow:`${v} · translate the sentence`,prompt:en,en,sub:SENT_WHO(pl),answer:ans,accept:acc,sayAns:ans,note:PAST16_NOTE[v]||noteOf(v)};
+ q.hints=hints13(v,a,ans);return q}));
 /*L16:terms:end*/
 /*L17:terms*/
 /*L17:terms:end*/
@@ -4373,6 +4489,12 @@ ITEMS.forEach(it=>{let m;
  if(/^s15:/.test(it.id)){it.pattern=1;it.block='cf:sentence'}
  /*L15:patterns:end*/
  /*L16:patterns*/
+ /* lesson 16 patterns */
+ if(/^pf16:/.test(it.id)){it.pattern=1;it.block='cf:pf16'}
+ if(/^asp16:/.test(it.id)){it.pattern=1;it.block='cf:asp16'}
+ if(/^asc16:/.test(it.id)){it.pattern=1;it.block='cf:asc16'}
+ if(/^kil16:0$/.test(it.id)){it.pattern=1;it.block='cf:kil16'}
+ if(/^s16:/.test(it.id)){it.pattern=1;it.block='cf:sentence'}
  /*L16:patterns:end*/
  /*L17:patterns*/
  /*L17:patterns:end*/
@@ -4416,6 +4538,7 @@ LES_IDS.pre.push('pk14','mb14','wy14','lm14','slw14','pp14','fr14','s14');LES_ID
 LES_IDS.pre.push('pog15','pr15','jak15w','jak15','cial15','lek15','bol15','rada15','fr15','s15');LES_IDS.verbs.push(...VERBS15);
 /*L15:ids:end*/
 /*L16:ids*/
+LES_IDS.pre.push('czas16','bio16','pf16','asp16','asc16','kil16','fr16','s16');
 /*L16:ids:end*/
 /*L17:ids*/
 /*L17:ids:end*/
@@ -4514,6 +4637,13 @@ const STAGES=[
  {n:'Wszystko mnie boli! · zdania',en:'whole sentences',les:15,m:/^s15:/},
  /*L15:stages:end*/
  /*L16:stages*/
+ /* lesson 16 */
+ {n:'Biografia',en:'a life story: urodziłem się, skończyłem, zdałem',les:16,m:/^(bio16:|pf16:(urodzić się|skończyć|zdać|zacząć|poznać|przerwać|wyemigrować|wrócić|otworzyć|zarobić|ożenić się|wyjść|zachorować|zestarzeć się|umrzeć)$|fr16:([0-9]|1[01]|2[12])$)/},
+ {n:'Mój dzień',en:'what I did: wstałem, wziąłem prysznic, poszedłem',les:16,m:/^(pf16:|fr16:1[2-9]$)/},
+ {n:'Pary aspektowe',en:'pisać → napisać, kupować → kupić, mówić → powiedzieć',les:16,m:/^asp16:/},
+ {n:'Jak długo? Ile razy?',en:'nagle, wreszcie · kilka, kilkanaście + genitive plural',les:16,m:/^(czas16:|kil16:0$|fr16:(2[0-9]|3\d)$)/},
+ {n:'Proces czy fakt?',en:'choosing the aspect',les:16,m:/^asc16:/},
+ {n:'Urodziłem się w Polsce · zdania',en:'whole sentences',les:16,m:/^s16:/},
  /*L16:stages:end*/
  /*L17:stages*/
  /*L17:stages:end*/
@@ -4658,6 +4788,11 @@ const ENGINE=(()=>{
   ['sentence15',/^s15:/,'sentences (lesson 15)'],
   /*L15:families:end*/
   /*L16:families*/
+  ['past16',/^pf16:/,'the past of perfective verbs (lesson 16)'],
+  ['aspect16',/^(asp16|asc16):/,'aspect pairs and choice (lesson 16)'],
+  ['word16',/^(czas16|bio16|kil16)/,'life-story and time words (lesson 16)'],
+  ['phrase16',/^fr16:/,'phrases (lesson 16)'],
+  ['sentence16',/^s16:/,'sentences (lesson 16)'],
   /*L16:families:end*/
   /*L17:families*/
   /*L17:families:end*/
@@ -5966,6 +6101,11 @@ const BLOCKS={
  ...Object.fromEntries(Object.keys(VIRR).flatMap(v=>['sg','pl'].map(h=>{const B=verbBlock(`${v}:${h}`);return [`virr:${v}:${h}`,{eyebrow:B.eyebrow.replace('irregular verb','-ę / -esz verb'),title:B.title,html:()=>verbBlock(`${v}:${h}`).html.replace(/<p><b>Irregular\.<\/b>[^<]*<\/p>/,`<p>${esc(VIRR[v])}.</p>`)}]}))),
  /*L15:blocks:end*/
  /*L16:blocks*/
+ /* lesson 16 */
+ 'cf:pf16':{eyebrow:'Pattern · what happened',title:'Urodziłem się · Wstałem · Poszedłem',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Urodziłem się w Polsce.','I was born (a man)'],['Urodziłam się w Polsce.','I was born (a woman)'],['Skończył studia.','he finished'],['Wstałam o szóstej.','I got up (a woman)'],['Wziąłem prysznic.','wziąć: wziąłem, wzięła, wzięli'],['Poszła do pracy.','pójść: poszedł, poszła, poszli'],['Zjedli kolację.','zjeść: zjadł, zjedli'],['Obejrzeli film.','-eć: obejrzał, but obejrzeli']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>A finished event (a life story, the steps of a day) is <b>perfective</b>. The past endings are those of lesson 10: -łem / -łam, -łeś / -łaś, -ł / -ła, -liśmy, -liście, -li (-ły).</p></div>`},
+ 'cf:asp16':{eyebrow:'Pattern · aspect pairs',title:'pisać → napisać · kupować → kupić',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>process</th><th>done</th></tr></thead><tbody>${[['pisać','napisać'],['czytać','przeczytać'],['robić','zrobić'],['kupować','kupić'],['wstawać','wstać'],['wracać','wrócić'],['mówić','powiedzieć'],['brać','wziąć'],['oglądać','obejrzeć']].map(([a,b])=>`<tr><td class="say" data-say="${esc(a)}">${gl(a)}</td><td class="say" data-say="${esc(b)}">${gl(b)}</td></tr>`).join('')}</tbody></table></div><div class="fam"><p>A prefix (na-, prze-, z-, wy-, po-, za-), a changed middle (kupować → kupić), or another verb (mówić → powiedzieć). Learn the two verbs together.</p></div>`},
+ 'cf:asc16':{eyebrow:'Pattern · process or fact?',title:'czytałam · przeczytałam',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Wczoraj uczyłem się dwie godziny.','how long: imperfective'],['Często pisał e-maile.','how often: imperfective'],['Czytałam gazetę i nagle zadzwonił telefon.','background · event'],['Nareszcie napisałeś!','finished, at last: perfective'],['Wczoraj przeczytałem tę książkę.','to the end: perfective']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p><b>Imperfective</b>: how long, how often, the background. <b>Perfective</b>: one finished action, its result; nagle, nareszcie, wreszcie, w końcu.</p></div>`},
+ 'cf:kil16':{eyebrow:'Pattern · a few …',title:'kilka książek · kilkanaście razy',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['kilka książek','a few books'],['kilkanaście razy','a dozen or so times'],['kilkadziesiąt książek','several dozen books'],['kilkaset osób','several hundred people'],['wiele razy','many times'],['dwa, trzy, cztery razy','2, 3, 4 times']].map(([a,e])=>ROWSAY(a,gl(a),esc(e))).join('')}</tbody></table></div><div class="fam"><p>After kilka, kilkanaście, kilkadziesiąt, kilkaset and wiele, as after 5 and up: the <b>genitive plural</b>.</p></div>`},
  /*L16:blocks:end*/
  /*L17:blocks*/
  /*L17:blocks:end*/
@@ -6479,6 +6619,10 @@ const RULE_DRILLS=[
  /*L17:drills*/
  /*L17:drills:end*/
  /*L16:drills*/
+ {k:'pf16',les:16,pl:'Urodziłem się · Wstałem',en:'the past of perfective verbs',ic:'verb',b:['cf:pf16'],m:/^pf16:/},
+ {k:'asp16',les:16,pl:'pisać → napisać',en:'aspect pairs',ic:'verb',b:['cf:asp16'],m:/^asp16:/},
+ {k:'asc16',les:16,pl:'czytałam · przeczytałam',en:'process or fact?',ic:'verb',b:['cf:asc16'],m:/^asc16:/},
+ {k:'kil16',les:16,pl:'kilka książek',en:'kilka … + genitive plural',ic:'num',b:['cf:kil16'],m:/^kil16:0$/},
  /*L16:drills:end*/
  /*L15:drills*/
  {k:'adv15',les:15,pl:'zimny → zimno',en:'adjective or adverb',ic:'adj',b:['cf:adv15'],m:/^jak15:/},
@@ -6610,6 +6754,7 @@ function sheet(){
  ${''+/*L17:sheet*/
  /*L17:sheet:end*/''}
  ${''+/*L16:sheet*/
+ (TL>=16?sheet16(t):'')+
  /*L16:sheet:end*/''}
  ${''+/*L15:sheet*/
  (TL>=15?sheet15(t):'')+
@@ -6756,6 +6901,15 @@ function sheet15(t){return `<details open><summary>Lekcja 15 · Jest zimno i wsz
  </details>`}
 /*L15:sheetfn:end*/
 /*L16:sheetfn*/
+/* the cheat sheet for lesson 16 */
+function sheet16(t){return `<details open><summary>Lekcja 16 · Urodziłem się w Polsce</summary>
+  ${t(['niedokonany','dokonany'],[...ASP16['asp16:pre'].slice(0,10),...ASP16['asp16:mid'].slice(0,10),...ASP16['asp16:inny']],[0,1])}
+  <p class="tip"><b>Imperfective</b>: a process, how long, how often (Czytałem dwie godziny). <b>Perfective</b>: one finished action (Przeczytałem książkę); nagle, nareszcie, wreszcie, w końcu.</p>
+ </details>
+ <details><summary>Czas przeszły · biografia</summary>
+  ${t(['on','ona','oni'],PF16.map(([v])=>{const P=pastForms(LEMMA.get(v)),s=LEMMA.get(v).refl?' się':'';return [P[2][0]+s,P[5][0]+s,P[9][0]+s]}),[0,1,2])}
+  ${t(['ile?','+ genitive plural'],[['kilka','kilka książek'],['kilkanaście','kilkanaście razy'],['kilkadziesiąt','kilkadziesiąt książek'],['kilkaset','kilkaset osób'],['wiele','wiele razy']],[0,1])}
+ </details>`}
 /*L16:sheetfn:end*/
 /*L17:sheetfn*/
 /*L17:sheetfn:end*/

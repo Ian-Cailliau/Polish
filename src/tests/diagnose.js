@@ -120,6 +120,14 @@ const TERMS=[
  ['pr15:kiedy','W grudzień jest zimno.','W grudniu','^case$','grudzień is the nominative.*w.*locative'],
  /*L15:dterms:end*/
  /*L16:dterms*/
+ /* lesson 16: aspect, past forms, kilka + genitive plural */
+ ['asc16:pf','czytałem','przeczytałem','^aspect$','czytać.*imperfective.*przeczytać.*perfective.*wreszcie'],
+ ['asc16:ipf','przeczytał','czytał','^aspect$','perfective.*czytać.*imperfective.*godziny'],
+ ['asc16:pf','dzwonił','zadzwonił','^aspect$','dzwonić.*imperfective.*zadzwonić.*perfective'],
+ ['pf16:wziąć','Wzięłam prysznic.','Wziąłem prysznic','gender|verb','wziąłem'],
+ ['pf16:pójść','Ona poszedła do pracy.','Ona poszła do pracy','.','poszła'],
+ ['kil16:0','kilka książki','kilka książek','case','after kilka.*genitive plural'],
+ ['s16:12','W zeszłym roku czytałem piętnaście książek.','','^aspect$','przeczytać'],
  /*L16:dterms:end*/
  /*L17:dterms*/
  /*L17:dterms:end*/
@@ -285,6 +293,9 @@ const SYN=[
  [S('Mum has a headache.','Mamę boli głowa.'),'Mama boli głowa.','^case$','mama is the nominative.*accusative'],
  /*L15:dsyn:end*/
  /*L16:dsyn*/
+ /* lesson 16 */
+ [S('I was reading the paper and suddenly the phone rang.','Czytałam gazetę i nagle zadzwonił telefon.'),'Czytałam gazetę i nagle dzwonił telefon.','^aspect$','zadzwonić.*nagle'],
+ [S('Yesterday I studied for two hours.','Wczoraj uczyłem się dwie godziny.'),'Wczoraj nauczyłem się dwie godziny.','^aspect$','uczyć się.*imperfective'],
  /*L16:dsyn:end*/
  /*L17:dsyn*/
  /*L17:dsyn:end*/

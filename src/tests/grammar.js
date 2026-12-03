@@ -85,6 +85,8 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    ...BOL15S.map(([n])=>`Boli mnie ${n}.`),...BOL15P.map(([n])=>`Bolą mnie ${n}.`),...RADA15.map(t=>t[0]),...FR15.map(t=>t[0]),...SENT15.map(t=>t[0]),...W15.map(([a])=>`Jutro będzie ${a}.`),
    /*L15:gltexts:end*/
    /*L16:gltexts*/
+   /* lesson 16 */...[...CZAS16,...BIO16].map(t=>t[0]),...FR16.map(t=>t[0]),...SENT16.map(t=>t[0]),...KIL16.map(t=>t[1]),...Object.values(ASP16).flat().flat(),
+   ...Object.values(ASC16).flat().map(([p,a])=>p.replace('___',a)),...PF16.flatMap(([v,,rest])=>{const P=pastForms(LEMMA.get(v)),s=LEMMA.get(v).refl?' się':'';return [0,2,3,5,9].map(i=>`${P[i][0]}${s}${rest?' '+rest:''}`)}),
    /*L16:gltexts:end*/
    /*L17:gltexts*/
    /*L17:gltexts:end*/
@@ -125,6 +127,7 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    /* lesson 15 */'cf:adv15','cf:pog15','cf:bol15','cf:lek15',...VERBS15.flatMap(v=>[`${VIRR[v]?'virr':'verb'}:${v}:sg`,`${VIRR[v]?'virr':'verb'}:${v}:pl`]),
    /*L15:glcards:end*/
    /*L16:glcards*/
+   /* lesson 16 */'cf:pf16','cf:asp16','cf:asc16','cf:kil16',
    /*L16:glcards:end*/
    /*L17:glcards*/
    /*L17:glcards:end*/
@@ -162,6 +165,7 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    +sheet15(T)
    /*L15:glsheets:end*/
    /*L16:glsheets*/
+   +sheet16(T)
    /*L16:glsheets:end*/
    /*L17:glsheets*/
    /*L17:glsheets:end*/

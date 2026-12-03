@@ -71,6 +71,8 @@ const CASES=[
  [Q('My head hurts.',null,'Boli mnie głowa.'),'Boli mnie noga','','meaning','My leg hurts.'],
  /*L15:ysaid:end*/
  /*L16:ysaid*/
+ // lesson 16
+ [Q('I got up at six.',null,'Wstałem o szóstej.'),'Wstałam o szóstej','','form','Same meaning, only the form.'],
  /*L16:ysaid:end*/
  /*L17:ysaid*/
  /*L17:ysaid:end*/
