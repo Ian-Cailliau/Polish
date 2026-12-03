@@ -9,6 +9,7 @@ import React, {useEffect, useState} from 'react';
 import {Pressable, StyleSheet, Text, TextInput, View} from 'react-native';
 import {controller} from './src/instance';
 import {ui} from './src/device';
+import RecogProbe from './src/pad/RecogProbe'; // part B: Diagnostyka › Test rozpoznawania
 
 const C = controller;
 
@@ -271,6 +272,7 @@ function Diag({v}) {
     <View style={s.page}>
       <View style={s.top}><Text style={s.h1}>Diagnostyka</Text></View>
       <View style={s.menuRow}><Btn flex={1} label="Test szybkości (core)" onPress={() => C.speedTest()} /><Btn flex={1} label="← Wróć" onPress={() => C.go('menu')} /></View>
+      <RecogProbe />
       {sp ? <Text style={s.small}>check {sp.checkMs} ms · plan {sp.planMs} ms · mergeS {sp.mergeMs} ms · save {sp.saveMs} ms ({sp.items} items, {sp.logEvents} log events)</Text> : null}
       <Text style={s.label}>LAST EVENTS (newest first)</Text>
       {v.diag.slice(0, 14).map((d, i) => <Text key={i} style={s.mono} numberOfLines={2}>{fmt(d)}</Text>)}
