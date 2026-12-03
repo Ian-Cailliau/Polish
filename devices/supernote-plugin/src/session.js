@@ -166,7 +166,7 @@ function createSession({core, now = Date.now, state}) {
   }
 
   function screen() {
-    if (st.pending) return {name: 'result', ...resultView()};
+    if (st.pending) return {name: 'result', ...roundView(), ...resultView()};
     const c = current();
     if (!c) return st.queue.length ? {name: 'roundEnd', ...roundView()} : {name: 'empty'};
     return {name: 'question', q: shown(c), ...roundView()};
@@ -182,28 +182,49 @@ function createSession({core, now = Date.now, state}) {
     const p = st.pending; const q0 = question(p.id, p.seed) || {id: p.id, mode: '', prompt: p.id, sub: '', answer: ''};
     /* the correct answer closest to what was written (check().answer), as the app's result sheet shows it */
     const q = p.check.answer ? {...q0, answer: p.check.answer} : q0;
-    return {q, read: p.read, given: p.given, check: p.check, canMisread: !p.check.ok && !!p.check.near && !p.dontKnow, dontKnow: !!p.dontKnow, source: p.source};
+    const first = st.cur && st.cur.id === p.id && st.cur.first || null;
+    return {q, read: p.read, given: p.given, check: p.check, canMisread: !p.check.ok && !!p.check.near && !p.dontKnow && !first, dontKnow: !!p.dontKnow, source: p.source,
+      retry: !!first, tries: p.tries || 1, first};
   }
 
-  /* text read from the strokes -> checked, shown, not yet recorded */
-  function submit(text, meta) {
+  /* text read from the strokes -> checked (nothing changes: the pad looks at it before showing it) */
+  function checkText(text) {
     const c = current(); if (!c) return null;
     const given = cleanRead(text);
     const t0 = now(); let check;
     try { check = core.check(c.id, given, {seed: c.seed, S: st.S}) || {}; } catch (e) { check = {ok: false, near: false, verdict: 'wrong', why: 'The core failed on this answer: ' + String(e && e.message || e)}; }
-    const checkMs = now() - t0;
-    check = keepCheck(check);
-    st.pending = {id: c.id, seed: c.seed, read: String(text == null ? '' : text), given, check, at: now(), source: meta && meta.source || 'page'};
-    diag({kind: 'check', id: c.id, source: st.pending.source, read: given, verdict: check.verdict, checkMs, ...(meta && meta.timing || {})});
+    return {id: c.id, seed: c.seed, text: String(text == null ? '' : text), given, check: keepCheck(check), checkMs: now() - t0};
+  }
+
+  /* text read from the strokes -> checked, shown, not yet recorded. `pre`: what checkText() already returned for it */
+  function submit(text, meta, pre) {
+    const c = current(); if (!c) return null;
+    const k = pre && pre.id === c.id && pre.seed === c.seed ? pre : checkText(text);
+    const tries = (c.tries | 0) + 1;
+    st.pending = {id: c.id, seed: c.seed, read: k.text, given: k.given, check: k.check, at: now(), source: meta && meta.source || 'page', ...(c.first ? {retry: true, tries} : {})};
+    diag({kind: 'check', id: c.id, source: st.pending.source, read: k.given, verdict: k.check.verdict, checkMs: k.checkMs, ...(c.first ? {try: tries} : {}), ...(meta && meta.timing || {})});
     return resultView();
   }
 
+  /* Popraw: the result is put away and the same question (same variant) is written again. As in the app, the FIRST
+     answer is what counts (a retry is practice: the answer was already shown), so the first result is kept on the
+     question and recorded on Dalej, whatever the retries read. Źle odczytane is for the first result only. */
+  function retake() {
+    const p = st.pending, c = st.cur; if (!p || !c || p.id !== c.id) return null;
+    if (!c.first) c.first = p.dontKnow ? {dontKnow: true, given: '', verdict: 'wrong'} : {given: p.given, verdict: p.check.verdict, ok: p.check.ok, near: p.check.near, answer: p.check.answer || null};
+    c.tries = (c.tries | 0) + 1;
+    st.pending = null;
+    diag({kind: 'retake', id: c.id, tries: c.tries});
+    return c;
+  }
+
   /* Nie wiem: shown as wrong with the answer, recorded on Dalej */
-  function dontKnow() {
+  function dontKnow(meta) {
     const c = current(); if (!c) return null;
     let check; try { check = core.check(c.id, '', {seed: c.seed, S: st.S}) || {}; } catch (e) { check = {}; }
     const answer = (question(c.id, c.seed) || {}).answer || null;      // the question's own answer, not the one closest to ''
-    st.pending = {id: c.id, seed: c.seed, read: '', given: '', check: {...keepCheck(check), ok: false, near: false, verdict: 'wrong', said: null, notes: [], answer}, at: now(), source: 'dontknow', dontKnow: true};
+    st.pending = {id: c.id, seed: c.seed, read: '', given: '', check: {...keepCheck(check), ok: false, near: false, verdict: 'wrong', said: null, notes: [], answer}, at: now(), source: 'dontknow', dontKnow: true,
+      ...(meta && meta.pad ? {pad: true} : {}), ...(c.first ? {retry: true, tries: (c.tries | 0) + 1} : {})};
     return resultView();
   }
 
@@ -218,22 +239,27 @@ function createSession({core, now = Date.now, state}) {
      through answers.json like the browser's answers; x.pen marks a pen answer, x.mr a misread, x.dk “Nie wiem”. */
   function resolve(choice) {
     const p = st.pending; if (!p) return null;
-    const misread = choice === 'misread' && !p.check.ok && p.check.near && !p.dontKnow;
-    const res = misread ? 'right' : p.dontKnow ? 'wrong' : RESULTS.includes(p.check.verdict) ? p.check.verdict : p.check.ok ? 'right' : 'wrong';
+    /* after Popraw the first answer counts (retake()) */
+    const first = st.cur && st.cur.id === p.id && st.cur.first || null;
+    const misread = !first && choice === 'misread' && !p.check.ok && p.check.near && !p.dontKnow;
+    const dk = first ? !!first.dontKnow : !!p.dontKnow;
+    const verdict = first ? first.verdict : p.check.verdict, okv = first ? !!first.ok : p.check.ok;
+    const res = misread ? 'right' : dk ? 'wrong' : RESULTS.includes(verdict) ? verdict : okv ? 'right' : 'wrong';
     const t0 = now();
-    const result = misread || p.dontKnow ? res : {...p.check, res, given: p.given};
+    const result = misread || dk ? res : first ? res : {...p.check, res, given: p.given};
     /* given credits other terms with the same answer: on a misread, what was meant (the answer), not what was read */
-    const given = misread ? (p.check.answer || undefined) : p.given;
+    const given = misread ? (p.check.answer || undefined) : first ? (first.given || undefined) : p.given;
     try {
       const out = core.record(st.S, p.id, result, {now: now(), given});
       if (out && typeof out === 'object') st.S = out;          // a core that changes S in place and returns nothing is fine too
     } catch (e) { diag({kind: 'error', where: 'record', msg: String(e && e.message || e)}); }
     const att = st.queue.slice(0, st.qi).filter(id => id === p.id).length + 1;
     addEvent({id: newId(), t: now(), term: p.id, ev: 'answer', kind: 'type', res, sid: st.sid || undefined, att, mode: 'learn',
-      x: {pen: 1, read: p.given.slice(0, 120), ...(misread ? {mr: 1} : {}), ...(p.dontKnow ? {dk: 1} : {})}});
+      x: {pen: 1, read: (first ? first.given || '' : p.given).slice(0, 120), ...(misread ? {mr: 1} : {}), ...(dk ? {dk: 1} : {}),
+        ...(first ? {tries: p.tries || 2} : {}), ...(p.source === 'pad' || p.pad ? {pad: 1} : {})}});
     if (misread) { st.misreads.push({t: now(), id: p.id, read: p.given, answer: p.check.answer || (question(p.id, p.seed) || {}).answer || ''}); if (st.misreads.length > MAX_MISREADS) st.misreads.shift(); }
     st.marks[st.qi] = res === 'right' ? 'r' : res === 'accent' ? 'a' : 'w';
-    diag({kind: 'record', id: p.id, res, misread, ms: now() - t0});
+    diag({kind: 'record', id: p.id, res, misread, ...(first ? {tries: p.tries || 2} : {}), ms: now() - t0});
     st.pending = null; st.qi++; st.cur = null;
     if (st.qi >= st.queue.length) endRound();
     return current();
@@ -294,7 +320,7 @@ function createSession({core, now = Date.now, state}) {
   function snapshotState() { if (codec && logMem && !logFrozen) st.log = codec.encode(logMem); return st; }
 
   return {
-    state: () => st, screen, current, newRound, submit, dontKnow, resolve, mergeRemote, exportData, snapshotState, diag, warm,
+    state: () => st, screen, current, newRound, checkText, submit, retake, dontKnow, resolve, mergeRemote, exportData, snapshotState, diag, warm,
     hasLogCodec: !!codec, logFrozen: () => logFrozen, logCount: () => (logMem ? logMem.events.length : 0),
   };
 }
