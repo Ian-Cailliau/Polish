@@ -11,6 +11,11 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
+<script>/* setup link …/#token=…(&gist=…): the sync token is saved on this device and taken out of the address bar at once */
+(function(){try{var h=location.hash||'',m=/[#&]token=([^&]*)/.exec(h);if(!m)return;var t=decodeURIComponent(m[1]).trim(),g=/[#&]gist=([^&]*)/.exec(h);
+ if(/^[A-Za-z0-9_-]{20,255}$/.test(t)){localStorage.setItem('pl-gh-token',t);localStorage.removeItem('pl-gh-synced');if(g&&/^[0-9a-f]{20,40}$/i.test(g[1]))localStorage.setItem('pl-gh-gist',g[1]);else localStorage.removeItem('pl-gh-gist')}
+ var rest=h.replace(/^#/,'').split('&').filter(function(p){return p&&!/^(token|gist)=/.test(p)}).join('&');
+ history.replaceState(history.state,'',location.pathname+location.search+(rest?'#'+rest:''))}catch(e){}})();</script>
 <style>
 :root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{-webkit-text-size-adjust:100%;background:#F2EDE5}
@@ -454,6 +459,7 @@ details.later{margin-top:12px;background:var(--paper)}
 </nav>
 
 <script>
+/*CORE:BEGIN helpers*/
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -480,6 +486,8 @@ function closeDiff(given,cands){const g=norm(given);if(!g)return null;let best=n
 
 
 
+/*CORE:END helpers*/
+/*CORE:BEGIN lex*/
 /* ======================================================================
    GRAMMAR LAYER · the app knows Polish grammar as data
    LEX        the word list: every word the app uses (plus module vocabulary for later lessons), with its type,
@@ -912,6 +920,8 @@ W('trochę','adv','a little · a bit',{les:3,note:'Mówię trochę po polsku = I
 W('dlaczego','wh','why',{les:3,role:'why'});
 W('naprawdę','adv','really',{les:4,note:'Naprawdę? = Really?'});
 W('ul','abbr','street',{full:'ulica'});W('al','abbr','avenue',{full:'aleja'});W('os','abbr','housing estate',{full:'osiedle'});W('pl','abbr','square',{full:'plac'});
+/*CORE:END lex*/
+/*CORE:BEGIN rules*/
 /* ---------- construction rules (from the grammar modules) ----------
    t: name · x: the explanation you read (cheat sheet) · why: the reason given when a word breaks the rule ({v} = the verb, {w} = the word)
    gl: the reason shown when you tap a word · m: module · L: 1 = lessons 0–1, 'later' = later lessons
@@ -1007,6 +1017,8 @@ const RULES={
  dat_verbs:{t:'verbs that take the dative',m:11,L:'later',x:'dziękować (thank), pomagać (help), wierzyć (believe) take the dative: Dziękuję bratu. Pomagam mamie.',why:'the person after <b>{w}</b> goes into the <b>dative</b>',gl:'dative because of {w}'},
  motion_rest:{t:'where to or where? (do / na / w)',m:12,L:'later',x:'Going somewhere: do + genitive (Idę do kuchni) or na + accusative (Idę na obiad). Being somewhere: w + locative (Jestem w kuchni) or na + locative (Jestem na obiedzie).'}
 };
+/*CORE:END rules*/
+/*CORE:BEGIN forms*/
 /* ---------- every form of every word, tagged ---------- */
 const FORMS=new Map();
 const lo=s=>String(s).toLowerCase();
@@ -1170,6 +1182,8 @@ function subjOf(A,i){const cl=A[i].t.cl||0;A=A.filter(b=>(b.t.cl||0)===cl||b.t.h
   const d=(a.t.hint?0:Math.abs(i-a.i))+(kind==='name'?.5:0);if(!best||d<best.d)best={d,a,x,kind}});
  if(!best)return {kind:'none'};const x=best.x;
  return {kind:best.kind,word:best.a.t.w,raw:best.a.t.raw,hint:!!best.a.t.hint,pers:x.pos==='pron'?x.e.person:3,num:x.pos==='pron'?x.num:(x.e.g==='pl'||x.num==='pl'?'pl':'sg'),g:x.g||x.e.g}}
+/*CORE:END forms*/
+/*CORE:BEGIN explain*/
 /* ---------- labels ---------- */
 const Lm=e=>e?e.lemma:'';
 /* words are compared in lower case but shown as they were written (Polski, not polski) */
@@ -1567,6 +1581,8 @@ function youSaid0(given,q){given=String(given==null?'':given);if(!q||q.table||q.
  let want=esc(enOrder(tParts.join(' ')));if(tParts.length>1)want=cap(want)+(isQ?'?':'.');
  return {kind:'meaning',html,want:E?(/\s/.test(E)?esc(cap(E)):esc(E)):want}}
 
+/*CORE:END explain*/
+/*CORE:BEGIN content*/
 /* ---------- content (from the Test 1 overview slide + lessons 0–1) ----------
    Verb forms, countries, cities, numbers and the answers to sentence gaps come from the word list (LEX) and the rules. */
 const QA=[
@@ -1641,6 +1657,8 @@ const DECKS={
  biernik:{pl:'Kogo? Co?',en:'the accusative: Mam brata, Kocham cię, Czekam na niego · lekcja 4'}
 };
 
+/*CORE:END content*/
+/*CORE:BEGIN items*/
 /* ---------- items ----------
    Every item can be asked three ways, from easy to hard:
    intro (see it) → options (pick it, when the item has them) → write it.
@@ -2340,7 +2358,9 @@ ITEMS.forEach((it,i)=>{it.stage=STAGES.findIndex(s=>s.m.test(it.id));it.pos=i});
 /* the learning order: by stage, Bonus last (its place in STAGES stays 14, so saved stage numbers keep their meaning) */
 const STAGE_RANK=STAGES.map((s,i)=>s.bonus?STAGES.length:i),LAST_STAGE=STAGES.findIndex(s=>s.bonus);
 const ORDER=ITEMS.slice().sort((a,b)=>STAGE_RANK[a.stage]-STAGE_RANK[b.stage]||a.pos-b.pos);
+/*CORE:END items*/
 
+/*CORE:BEGIN engine*/
 /* ========== ENGINE:BEGIN ==========
    The learning engine. Pure functions only: no DOM, no localStorage and no app globals, so it runs (and is tested) on its own
    (tests/engine.js reads this block out of app.html). The app wraps it in two services further down: AL (the answer log on
@@ -2586,6 +2606,7 @@ const ENGINE=(()=>{
   nut:{step:nutStep,CFG:NUT}};
 })();
 /* ========== ENGINE:END ========== */
+/*CORE:END engine*/
 /* the engine's own source, so the slow part (the fit) can run in a background worker; read while this script first runs */
 const ENGINE_SRC=(()=>{try{const t=document.currentScript&&document.currentScript.textContent||'';const m=t.match(/\/\* ========== ENGINE:BEGIN[\s\S]*?ENGINE:END ========== \*\//);return m?m[0]:null}catch(e){return null}})();
 
@@ -2606,6 +2627,7 @@ async function pushCloud(){
   if(c==='unavailable'&&!cloudRetried){cloudRetried=true;cloudDirty=true;cloudBusy=false;setTimeout(pushCloud,1500+Math.random()*1500);return}
   syncState='local';if(c&&c!=='unavailable'&&c!=='resource_exhausted')cloud=null}
  cloudBusy=false;updSync();if(cloudDirty)scheduleSync()}
+/*CORE:BEGIN merge*/
 /* a reset is a time stamp (_z): when one copy was reset after the other, the newer copy wins whole, so a reset reaches every
    device instead of being undone by the next sync */
 function mergeS(a,b){const za=a._z||0,zb=b._z||0;if(za!==zb)return JSON.parse(JSON.stringify(za>zb?a:b));const out={};if(za)out._z=za;
@@ -2619,6 +2641,7 @@ function mergeS(a,b){const za=a._z||0,zb=b._z||0;if(za!==zb)return JSON.parse(JS
  if(a._bk||b._bk)out._bk={...(a._bk||{}),...(b._bk||{})};const sd=a._seed||b._seed;if(sd)out._seed=sd;
  /* the target lesson chosen by hand: the one set last wins, so it follows you to every device */
  {const ga=a._goal,gb=b._goal,g=!ga?gb:!gb?ga:(gb.set||0)>(ga.set||0)?gb:ga;if(g)out._goal={...g}}return out}
+/*CORE:END merge*/
 function updSync(){const el=document.getElementById('sync');if(el)el.textContent=syncState==='cloud'?'Progress saved to your Claude account, so it follows you to any device.':'Progress saved on this device only.'}
 (async()=>{try{
  if(!window.claude||!window.claude.use)return;
@@ -2631,6 +2654,7 @@ function updSync(){const el=document.getElementById('sync');if(el)el.textContent
  if(changed){cloudDirty=true;pushCloud()}
  if(view==='home'&&!sess)home();else updSync();
 }catch(e){}})();
+/*CORE:BEGIN scoring*/
 const box=id=>S[id]?S[id].b:-1;
 const weight=id=>{const b=box(id);return b<0?2.5:[4,2.5,1,.5,.25][Math.min(b,4)]};
 /* a term counts as known at level 2+, and only fully while it has no fresh mistakes */
@@ -2661,6 +2685,17 @@ function record(id,res,given){const s=S[id]||{b:0,n:0,w:0,f:dayKey()};s.n++;
 const dueNow=it=>S[it.id]&&(S[it.id].due??0)<=round();
 function wsample(items,n){const pool=items.map(it=>({it,w:weight(it.id)}));const out=[];
  while(out.length<n&&pool.length){let t=pool.reduce((s,p)=>s+p.w,0),r=Math.random()*t,k=0;for(;k<pool.length-1;k++){r-=pool[k].w;if(r<=0)break}out.push(pool.splice(k,1)[0].it)}return out}
+/* checking a written answer (the same on every device: the quiz here, and dist/core.js on the Supernote and the Boox):
+   right, accent (only ogonki differ) or wrong; an open question uses its own checker, which can add a message (msg).
+   A table checks row by row: the worst row decides, and an empty box is wrong (never only an accent). */
+function judge(q,given){const g=norm(String(given==null?'':given));if(q.check)return q.check(g);
+ const acc=q.accept.map(norm);return {res:acc.includes(g)?'right':acc.map(strip).includes(strip(g))?'accent':'wrong'}}
+/* (rows without a value, values[i] === undefined, were not asked: half of a first table is filled in for you) */
+function judgeTable(q,values){let res='right';const rows=q.rows.map((r,i)=>{if(values[i]===undefined)return null;const g=norm(String(values[i]==null?'':values[i])),acc=r.accept.map(norm);
+  const st=acc.includes(g)?'right':acc.map(strip).includes(strip(g))&&g?'accent':'wrong';
+  if(st==='wrong')res='wrong';else if(st==='accent'&&res==='right')res='accent';return st});return {res,rows}}
+/*CORE:END scoring*/
+/*CORE:BEGIN target*/
 /* the target: the next lesson (Mondays at 9:00, from the course calendar 2026–27; Test 1 was 26.10). Its day drives the
    countdown and the daily goal, and its time is when the memory model's readiness is measured. It moves on by itself. */
 const LESSONS=[[2026,10,9],[2026,10,16],[2026,10,23],[2026,10,30],[2026,11,7],[2026,11,14],[2027,0,4],[2027,0,11],[2027,0,18],[2027,0,25]];
@@ -2692,6 +2727,7 @@ let TGT_C=null;
 function TGT(){const now=Date.now(),g=S._goal||null,k=(g?`${g.les}:${g.at||''}:${g.set||''}`:'-')+'@'+Math.floor(now/6e4);
  if(!TGT_C||TGT_C.k!==k)TGT_C={k,t:targetOf({now,lessons:LES_IN_APP,DUE,LESSONS,goal:g})};return TGT_C.t}
 const inTarget=it=>lesOf(it)<=TGT().les;
+/*CORE:END target*/
 /* lessons 0–1 are one block: “Lekcje 0–3”, and lesson 1 alone is still “lekcje 0–1” */
 const lesRange=n=>`0–${n}`;
 const EXAM={};
@@ -2801,6 +2837,40 @@ function loadVoices(){try{plVoices=speechSynthesis.getVoices().filter(x=>/^pl/i.
  plVoice=plVoices.find(x=>x.voiceURI===want)||plVoices[0]||null;
  const sel=document.getElementById('voicesel');if(sel&&!sel.dataset.filled&&plVoices.length)settingsView()}catch(e){}}
 if(canSpeak){loadVoices();try{speechSynthesis.onvoiceschanged=loadVoices}catch(e){}}
+/* ---------- the device: which screen this is (for the e-ink theme and pen mode later; nothing switches on it yet) ----------
+   device() → {kind: 'supernote' | 'boox' | 'phone' | 'desktop', eink, polishVoice, model, why, w, h, dpr}, from the user agent,
+   the model (Chrome on Android hides it in the user agent: deviceLearn() asks navigator.userAgentData once and remembers it in
+   'pl-device-model'), the screen (Nomad 702 × 936 CSS px, Go 10.3 about 936 × 1248) and the (monochrome) / (update: slow)
+   media queries; polishVoice = a Polish speech voice is installed. A kind can be forced with localStorage 'pl-device-kind'.
+   build.py copies this block into the diagnostic page (nomad-test.html), so both detect the same way. */
+/*DEVICE:BEGIN*/
+function device(env){env=env||{};const ls=k=>{try{return localStorage.getItem(k)}catch(e){return null}},mq=q=>{try{return !!matchMedia(q).matches}catch(e){return false}};
+ const nav=typeof navigator!=='undefined'?navigator:{},scr=typeof screen!=='undefined'?screen:{};
+ const ua=env.ua!=null?env.ua:nav.userAgent||'',model=env.model!=null?env.model:ls('pl-device-model')||'';
+ const w=env.w!=null?env.w:scr.width||0,h=env.h!=null?env.h:scr.height||0,a=Math.min(w,h),b=Math.max(w,h);
+ const dpr=env.dpr!=null?env.dpr:(typeof devicePixelRatio!=='undefined'?devicePixelRatio:1);
+ const mono=env.mono!=null?env.mono:mq('(monochrome)'),slow=env.slow!=null?env.slow:mq('(update: slow)');
+ const voices=env.voices||(()=>{try{return speechSynthesis.getVoices()||[]}catch(e){return []}})();
+ const polishVoice=voices.some(v=>/^pl/i.test(v.lang||'')),id=ua+' '+model,android=/Android/i.test(ua);
+ const near=(x,y)=>Math.abs(a-x)<=8&&Math.abs(b-y)<=12;
+ const touch=(env.touch!=null?env.touch:nav.maxTouchPoints|0)>1;
+ const force=env.force!==undefined?env.force:ls('pl-device-kind');
+ let kind,why;
+ if(/^(supernote|boox|phone|desktop)$/.test(force||'')){kind=force;why='forced in pl-device-kind'}
+ else if(/supernote|ratta|\bA[56] ?X2?\b|\bnomad\b|\bmanta\b/i.test(id)){kind='supernote';why='name in the user agent or model'}
+ else if(/boox|onyx|\bGo ?(10\.?3|103|7|6)\b|\bGo ?Colou?r|Note ?Air|Note ?Max|Tab ?Ultra|Tab ?Mini ?C|\bTab ?X\b|\bPalma\b|\bLeaf ?\d|\bPoke ?\d|Nova ?Air/i.test(id)){kind='boox';why='name in the user agent or model'}
+ else if(android&&near(702,936)){kind='supernote';why='Android with a 702 × 936 screen (Nomad)'}
+ else if(android&&(near(936,1248)||near(930,1240))){kind='boox';why='Android with a 936 × 1248 screen (Go 10.3)'}
+ else if(/iPhone|iPod|iPad|Android|Mobile|Windows Phone/i.test(ua)||(/Macintosh/.test(ua)&&touch)){kind='phone';why='phone or tablet user agent'}
+ else{kind='desktop';why='no phone, tablet or e-ink signs'}
+ const eink=kind==='supernote'||kind==='boox'||mono||slow;
+ if(eink&&kind!=='supernote'&&kind!=='boox')why+=' · e-ink screen ('+(mono?'monochrome':'slow updates')+')';
+ return {kind,eink,polishVoice,model:model||null,why,w,h,dpr}}
+/* the model name (Chrome on Android only says “K” in the user agent): asked once, remembered for device() */
+function deviceLearn(){try{const d=navigator.userAgentData;if(!d||!d.getHighEntropyValues)return Promise.resolve(null);
+ return d.getHighEntropyValues(['model','platformVersion']).then(v=>{if(v&&v.model){try{localStorage.setItem('pl-device-model',v.model)}catch(e){}}return v||null},()=>null)}catch(e){return Promise.resolve(null)}}
+/*DEVICE:END*/
+deviceLearn();
 function say(t,rate){if(!canSpeak||!t)return;try{const u=new SpeechSynthesisUtterance(t);u.lang='pl-PL';if(plVoice)u.voice=plVoice;u.rate=rate||.88;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 const spkBtn=t=>canSpeak&&t?`<button class="spk" data-say="${esc(t)}" aria-label="Play audio">${SPK}</button>`:'';
@@ -2901,6 +2971,7 @@ function setTab(t){[['home','t-home'],['rule','t-rule'],['sheet','t-sheet'],['se
 function drawNav(){$('#t-home').innerHTML=ic('learn')+L('Ćwicz','practise','ćwiczyć, imperative (ty)');$('#t-rule').innerHTML=ic('rule')+L('Reguły','rules','plural of reguła');$('#t-sheet').innerHTML=ic('sheet')+L('Ściąga','cheat sheet','informal school word');$('#t-set').innerHTML=ic('set')+L('Ustawienia','settings','plural of ustawienie')}
 let sess=null;
 
+/*CORE:BEGIN plan*/
 /* new terms arrive only while few items are still shaky */
 /* today: snapshot of terms still to meet at the start of the day, spread over the days before the test */
 /* terms you chose to hide (and city-by-city locatives, hidden by default) stay out of rounds and counts */
@@ -3025,6 +3096,7 @@ function planNut(rng){rng=rng||Math.random;MEM.ensure(true);
 function currentStage(){const it=ORDER.find(it=>!hidden(it)&&!paused(it)&&inTarget(it)&&(!S[it.id]||S[it.id].b<2));return it?it.stage:LAST_STAGE}
 const hintOf=q=>{const a=q.accept?q.accept[0]:(q.mcAnswer||q.answer);const w=a.replace(/[.!?]$/,'').split(' ');
  return w.length>2?w.slice(0,Math.ceil(w.length/2)).join(' ')+' …':w.length===2?w[0]+' …':a.slice(0,Math.max(1,Math.ceil(a.length/2)))+'…'};
+/*CORE:END plan*/
 /* sound blocks: the letters that make one sound (rz, cz, sz, ch, dz, dź, dż …) with how they sound; rz after k, p, t, ch sounds like sz */
 const SND_DIG=['dzi','ch','cz','dz','dź','dż','rz','sz'];
 /* a sound block that sounds like another spelling: rz (≈ ż, or ≈ sz after k p t ch), ż, ch, h, ó, and ę at the end */
@@ -3368,11 +3440,10 @@ function showTable(cur,q,level){
  app.querySelectorAll('.keys button').forEach(k=>k.onclick=()=>{const t=last;if(!t)return;const s0=t.selectionStart??t.value.length,e0=t.selectionEnd??s0;t.value=t.value.slice(0,s0)+k.dataset.k+t.value.slice(e0);t.focus();t.setSelectionRange(s0+1,s0+1)});
  $('#tf').onsubmit=e=>{e.preventDefault();if(app.querySelector('#tf').dataset.done)return;
   if(ins.some(x=>!x.value.trim())&&!app.querySelector('#tf').dataset.warned){app.querySelector('#tf').dataset.warned=1;app.querySelector('#tf .check').textContent='Some boxes are empty · check anyway';return}
-  let worst='right';const wrongRows=[];
-  ins.forEach(x=>{const r=q.rows[+x.dataset.r],g=norm(x.value),acc=r.accept.map(norm);let st=acc.includes(g)?'right':acc.map(strip).includes(strip(g))&&g?'accent':'wrong';
+  const wrongRows=[],vals=[];ins.forEach(x=>vals[+x.dataset.r]=x.value);const J=judgeTable(q,vals),worst=J.res;
+  ins.forEach(x=>{const r=q.rows[+x.dataset.r],st=J.rows[+x.dataset.r];
    x.readOnly=true;x.classList.add(st==='right'?'ok':st==='accent'?'almost':'bad');
-   if(st!=='right'){const c=x.parentNode.querySelector('.corr');c.innerHTML=gl(r.answer);c.hidden=false;wrongRows.push(r.label)}
-   if(st==='wrong')worst='wrong';else if(st==='accent'&&worst==='right')worst='accent'});
+   if(st!=='right'){const c=x.parentNode.querySelector('.corr');c.innerHTML=gl(r.answer);c.hidden=false;wrongRows.push(r.label)}});
   app.querySelector('#tf').dataset.done=1;app.querySelector('#tf .keys').hidden=true;app.querySelector('#tf .check').hidden=true;
   finish(worst,ins.map(x=>x.value).join(', '),worst==='right'?null:`${wrongRows.length} of ${ins.length} to fix: the correct form is next to each one.`)};
 }
@@ -3513,8 +3584,7 @@ function ask(){hideTip();sheetOff();delete app.dataset.mode;
    const hb=$('#hb');if(hb)hb.onclick=()=>{usedHint=true;hintN=Math.min(HINTS_N,hintN+1);cur.hintN=hintN;const hx=$('#hintx');hx.hidden=false;hx.innerHTML=visualHint(q,hintN);
     const left=HINTS_N-hintN;if(left<=0)hb.hidden=true;else{hb.querySelector('.hn').textContent=left;hb.setAttribute('aria-label',`Podpowiedź (hint), ${left} left`)}ti.focus()};
    $('#tf').onsubmit=e=>{e.preventDefault();if(ti.readOnly){next();return}if(!ti.value.trim())return;
-     const g=norm(ti.value);let r;
-     if(q.check)r=q.check(g);else{const acc=q.accept.map(norm);r={res:acc.includes(g)?'right':acc.map(strip).includes(strip(g))?'accent':'wrong'}}
+     const r=judge(q,ti.value);
      if(usedHint&&r.res==='right')r.res='hint';
      ti.readOnly=true;app.querySelector('.keys').hidden=true;app.querySelector('#tf .two2').hidden=true;if(hb)hb.hidden=true;finish(r.res,ti.value,r.msg)};
    /* “Nie wiem”: a miss, then straight into writing the answer 3 times (in the practice test: the result sheet) */
@@ -4019,6 +4089,7 @@ function sheet3(t){const ins=n=>form(n,'ins'),Z=[['nauczyciel','nauczycielka','t
 const ROD=pl=>({m1:'męski',m2:'męski',m3:'męski',f:'żeński',n:'nijaki',pl:'tylko l. mnoga'})[LEMMA.get(pl).g]||'';
 /* the grammar rules, as the cheat sheet lists them */
 const ruleList=L=>Object.values(RULES).filter(r=>r.t&&r.L===L).map(r=>`<p class="rule"><b>${esc(r.t)}</b> <span class="muted">· module ${r.m}</span><br>${esc(r.x)}</p>`).join('');
+/*CORE:BEGIN meaning*/
 /* what an option means (shown after answering a multiple-choice question) */
 let MEANS=null;
 function meanTable(){if(MEANS)return MEANS;const m=new Map(),put=(k,v)=>{if(k&&v&&!m.has(k))m.set(k,v)};
@@ -4045,6 +4116,7 @@ function meaningOf(opt,q){if(q.mean&&q.mean[opt])return q.mean[opt];if(/^\d+$/.t
  const A=analyse(tokens(opt)),g=ws.map((w,k)=>glossAt(A,k)).filter(Boolean);if(!g.length)return null;
  if(ws.length===1){const [mm,f]=g[0].split('|');return f?`${mm} · ${f}`:mm}
  return g.length===ws.length?g.map(x=>x.split('|')[0].split(' · ')[0]).join(' ')+' (word by word)':null}
+/*CORE:END meaning*/
 /* keyboard for multiple choice: 1–4 picks; typing letters highlights the matching option, Enter picks it */
 let kbuf='';
 document.addEventListener('keydown',e=>{
@@ -4075,6 +4147,12 @@ if(!resumeSess())home();
  const TK='pl-gh-token',GI='pl-gh-gist',DESC='polski-test-1 progress',API='https://api.github.com';
  const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
  let state={msg:'',busy:false,last:null},timer=null,form=false,showTok=false;
+ /* which answers the gist already has: after each sync, the newest answer time it holds and the answers at that time
+    ('pl-gh-synced'); pendingCount() = answers on this device that are not in the gist yet */
+ const SY='pl-gh-synced';
+ const synced=()=>{try{return JSON.parse(get(SY)||'null')}catch(e){return null}};
+ const markOf=evs=>{let t=-1;evs.forEach(e=>{if(e.t>t)t=e.t});return {t,ids:evs.filter(e=>e.t===t).map(e=>e.id)}};
+ window.pendingCount=()=>{const ev=AL.events(),m=synced();if(!m)return ev.length;const at=new Set(m.ids||[]);return ev.filter(e=>e.t>m.t||(e.t===m.t&&!at.has(e.id))).length};
  const hdr=()=>({'Authorization':'Bearer '+get(TK),'Accept':'application/vnd.github+json','Content-Type':'application/json'});
  async function gh(path,opt){const r=await fetch(API+path,{...opt,headers:hdr()});if(!r.ok){const e=new Error(r.status===401?'The token was not accepted. Create a new one and paste it again.':r.status===403||r.status===404?'The token has no access to gists. Make sure the “gist” box is ticked.':'GitHub answered '+r.status+'.');e.status=r.status;throw e}return r.json()}
  async function findGist(){let id=get(GI);if(id)return id;
@@ -4084,7 +4162,7 @@ if(!resumeSess())home();
  /* a gist file's text (GitHub cuts long files short in the API answer: the full text is at raw_url) */
  async function fileText(f){if(!f)return null;if(f.truncated){const r=await fetch(f.raw_url);if(!r.ok)throw new Error('GitHub answered '+r.status+'.');return r.text()}return f.content}
  async function syncNow(){if(!get(TK)||state.busy)return;state.busy=true;state.msg='Syncing…';draw();
-  try{const id=await findGist();let g;try{g=await gh('/gists/'+id)}catch(e){if(e.status===404){set(GI,null);state.busy=false;return syncNow()}throw e}
+  try{const id=await findGist();let g;try{g=await gh('/gists/'+id)}catch(e){if(e.status===404){set(GI,null);set(SY,null);state.busy=false;return syncNow()}throw e}
    const f=g.files&&g.files['progress.json'];let remote={};
    if(f){const txt=await fileText(f);try{remote=JSON.parse(txt)||{}}catch(e){remote={}}}
    /* the answer log (answers.json): merged as a union of events, so no answer is lost or counted twice */
@@ -4093,25 +4171,31 @@ if(!resumeSess())home();
    const merged=mergeS(S,remote);
    /* always take in the other device's progress (the more-practised copy of each term wins, so a running round is safe) */
    {const before=JSON.stringify(S),logV=AL.version();S=merged;saveLocal();
-    var aw=AL.mergeWire(ra);AL.seedFrom(S);if(aw)aw=AL.wire();
+    var aw=AL.mergeWire(ra);AL.seedFrom(S);if(aw)aw=AL.wire();var mk=aw?markOf(AL.events()):null;
     if((JSON.stringify(S)!==before||AL.version()!==logV)&&!sess&&view==='home')home()}
    const files={};
    if(JSON.stringify(merged)!==JSON.stringify(remote))files['progress.json']={content:JSON.stringify(merged)};
    /* aw is null when the remote log was written by a newer version of the app: it is left as it is */
    if(aw){const t=JSON.stringify(aw);if(t!==raTxt)files['answers.json']={content:t}}
    if(Object.keys(files).length)await gh('/gists/'+id,{method:'PATCH',body:JSON.stringify({files})});
+   /* the gist now holds every answer that was on this device when the log was merged */
+   if(mk)set(SY,JSON.stringify(mk));
    state.last=new Date();state.msg=''}
   catch(e){state.msg=e.message||'Could not reach GitHub. Progress is safe on this device and syncs next time.'}
   state.busy=false;draw()}
  window.onProgressSaved=()=>{if(!get(TK))return;clearTimeout(timer);timer=setTimeout(syncNow,4000)};
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow()});
- function draw(){const el=document.getElementById('sync');if(!el)return;const on=!!get(TK);
+ /* back online (the Nomad's Wi-Fi is often off): sync straight away */
+ addEventListener('online',()=>syncNow());
+ window.syncNow=syncNow;
+ window.syncInfo=()=>({on:!!get(TK),busy:state.busy,last:state.last,msg:state.msg,pending:window.pendingCount()});
+ function draw(){try{dispatchEvent(new Event('syncstate'))}catch(e){}const el=document.getElementById('sync');if(!el)return;const on=!!get(TK);
   if(form){el.innerHTML=`<span class="sy-box"><b>Sync between devices</b>
    <span>1. On GitHub, <a href="https://github.com/settings/tokens/new?scopes=gist&description=Polski%20sync" target="_blank" rel="noopener">create a token</a> with only the “gist” box ticked, then tap Generate token and copy it.</span>
    <span>2. Paste it here (it replaces any token saved before). Use the same token on your other device.</span>
    <input id="sy-in" type="password" autocomplete="off" placeholder="ghp_…" aria-label="GitHub token">
    <span class="sy-row"><button class="ghost" id="sy-save">Save and sync</button><button class="ghost" id="sy-x">Cancel</button></span></span>`;
-   document.getElementById('sy-save').onclick=()=>{const v=document.getElementById('sy-in').value.trim();if(!v)return;set(TK,v);set(GI,null);form=false;syncNow()};
+   document.getElementById('sy-save').onclick=()=>{const v=document.getElementById('sy-in').value.trim();if(!v)return;set(TK,v);set(GI,null);set(SY,null);form=false;syncNow()};
    document.getElementById('sy-x').onclick=()=>{form=false;draw()};return}
   const t=state.last?state.last.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):null;
   el.innerHTML=on?`${state.msg&&state.msg!=='Syncing…'?L('Problem z synchronizacją','sync problem')+': '+esc(state.msg):state.msg==='Syncing…'?L('Synchronizuję…','syncing…','synchronizować, ja-form'):L('Zsynchronizowano','synced between your devices','past passive form')+(t?' · '+L('ostatnio','last')+' '+t:'')}<br><button class="sy-link" id="sy-now">${L('Synchronizuj teraz','sync now','synchronizować, imperative')}</button> · <button class="sy-link" id="sy-tok">${L('Pokaż token','show token for another device','pokazać, imperative')}</button> · <button class="sy-link" id="sy-chg">${L('Zmień token','change token','zmienić, imperative')}</button> · <button class="sy-link" id="sy-off">${L('Wyłącz','turn off','wyłączyć, imperative')}</button>
@@ -4123,7 +4207,7 @@ if(!resumeSess())home();
   const bh=document.getElementById('sy-hide');if(bh)bh.onclick=()=>{showTok=false;draw()};
   const bc=document.getElementById('sy-copy');if(bc)bc.onclick=()=>{const v=document.getElementById('sy-tokv');navigator.clipboard&&navigator.clipboard.writeText(v.value).then(()=>{bc.textContent='Copied'},()=>{v.select()})||v.select()};
   const bg=document.getElementById('sy-chg');if(bg)bg.onclick=()=>{form=true;draw()};
-  const b3=document.getElementById('sy-off');if(b3)b3.onclick=()=>{set(TK,null);set(GI,null);state.last=null;state.msg='';draw()}}
+  const b3=document.getElementById('sy-off');if(b3)b3.onclick=()=>{set(TK,null);set(GI,null);set(SY,null);state.last=null;state.msg='';draw()}}
  /* also sync each time the home screen is shown (at most every 20 s) */
  let lastHomeSync=0;const _home=window.home;window.home=function(){const r=_home.apply(this,arguments);
   if(!get(TK)){const a=document.getElementById('app');if(a&&!document.getElementById('sy-top')){a.insertAdjacentHTML('afterbegin','<button class="sybar" id="sy-top">'+ICON.nosync.replace('<svg','<svg class="sbi"')+L('Brak synchronizacji · ustaw','this device is not synced · set up sync','brak + genitive = no …, lack of …')+'</button>');document.getElementById('sy-top').onclick=()=>{settingsView();form=true;draw();const el=document.getElementById('sync');if(el)el.scrollIntoView({behavior:'smooth',block:'center'})}}}if(get(TK)&&Date.now()-lastHomeSync>20000){lastHomeSync=Date.now();setTimeout(syncNow,50)}return r};
@@ -4193,7 +4277,23 @@ body.picking #fbk{background:var(--blue);color:var(--on-blue)}
 </style>
 
 <script>
-try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+/* persistent storage (the browser then never clears progress to make room): asked for once; the answer is kept in
+   'pl-persist' and window.persistState (granted / denied / unsupported) */
+(function(){const K='pl-persist',st=navigator.storage;let v=null;try{v=localStorage.getItem(K)}catch(e){}
+ window.persistState=v||'unknown';if(!st||!st.persist||!st.persisted){window.persistState='unsupported';return}
+ const keep=x=>{window.persistState=x;try{localStorage.setItem(K,x)}catch(e){}};
+ st.persisted().then(p=>{if(p)return keep('granted');if(v)return;return st.persist().then(g=>keep(g?'granted':'denied'))}).catch(()=>{})})();
+/* offline: sw.js serves the saved copy first and updates it in the background. window.swUpdateReady turns true (and a
+   'swupdate' event fires) when a newer version has been saved: a reload shows it (window.swUpdate()) */
+window.swUpdateReady=false;window.swUpdate=()=>location.reload();
+if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;
+ const ready=()=>{if(window.swUpdateReady)return;window.swUpdateReady=true;try{dispatchEvent(new Event('swupdate'))}catch(e){}};
+ navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='polski-update')ready()});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)ready()});
+ addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{
+  /* look for a new version when the app comes back to the front (at most hourly) and when the network returns */
+  let at=Date.now();const look=()=>{if(Date.now()-at<36e5)return;at=Date.now();reg.update().catch(()=>{})};
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')look()});
+  addEventListener('online',()=>{at=0;look()})}).catch(()=>{})})}
 </script>
 </body></html>
