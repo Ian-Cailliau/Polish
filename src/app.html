@@ -2162,6 +2162,10 @@ ADJ('łatwy','easy','łatwi',{les:17});
 ADJ('codzienny','daily · everyday','codzienni',{les:17});
 ADJ('agresywny','aggressive','agresywni',{les:17});
 lxAdd('jedenaście',{}).forms.push(['jedenastu',17]);
+lxAdd('przegrywać',{s3:'loses (a game)'});lxAdd('przegrać',{s3:'loses (a game)'});
+/* en6 of the się-verbs was split at “he / she” into two entries (7 instead of 6): put it back */
+const FIX_EN6=l=>{const e=lxAdd(l,{});if(e.en6&&e.en6.length===7&&/^he\s*$/.test(e.en6[2]))e.en6=[e.en6[0],e.en6[1],'he /'+e.en6[3],...e.en6.slice(4)]};
+['dowiedzieć się'].forEach(FIX_EN6);
 /*L17:lex:end*/
 /*L18:lex*/
 /* lesson 18 · Czy lubisz uczyć się języka polskiego? (podręcznik p. 160–165, zeszyt ćwiczeń p. 106–110) */
@@ -2226,6 +2230,11 @@ W('żeby','conj','(so) that · to',{les:18,note:'ważne jest, żeby … = it is 
 N('materiał','m3','material','materiał materiału materiałowi materiał materiałem materiale materiale','materiały materiałów materiałom materiały materiałami materiałach',{les:18});
 N('stres','m3','stress','stres stresu stresowi stres stresem stresie stresie',null,{les:18});
 N('proces','m3','process','proces procesu procesowi proces procesem procesie procesie','procesy procesów procesom procesy procesami procesach',{les:18});
+/* lesson 18: the verbs as the app asks them from English; studiować and zapominać take the accusative (studiuję historię, zapominam nowe słowa) */
+['zajmować się','zapisywać się','zapisać się','zwracać się','zwrócić się'].forEach(FIX_EN6);
+lxAdd('zajmować się',{vb:'deal with',s3:'deals with'});lxAdd('zwracać się',{vb:'turn (to someone)',s3:'turns (to someone)'});
+lxAdd('powtarzać',{vb:'repeat',s3:'repeats'});lxAdd('notować',{vb:'take notes',s3:'takes notes'});
+lxAdd('studiować',{gov:'acc'});lxAdd('zapominać',{gov:'gen'});
 /*L18:lex:end*/
 /*L19:lex*/
 /* lesson 19 · Wszystkiego najlepszego! (podręcznik p. 166–171, zeszyt ćwiczeń p. 111–114) */
@@ -2296,6 +2305,7 @@ ADJ('nieznany','unknown','nieznani',{les:19});
 N('żołnierz','m1','soldier','żołnierz żołnierza żołnierzowi żołnierza żołnierzem żołnierzu żołnierzu','żołnierze żołnierzy żołnierzom żołnierzy żołnierzami żołnierzach',{les:19});
 V('wierzyć','isz','to believe','wierzę wierzysz wierzy wierzymy wierzycie wierzą',{les:19,pg:168,note:'wierzyć w + accusative: Wierzysz w Świętego Mikołaja?',past:'wierzył wierzyła wierzyli'});
 ADJ('wigilijny','Christmas Eve (adj.)','wigilijni',{les:19,note:'kolacja wigilijna = Christmas Eve supper'});
+['dzielić się'].forEach(FIX_EN6);
 /*L19:lex:end*/
 /*L20:lex*/
 /* lesson 20 · To jest moja wizytówka (podręcznik p. 172–177, zeszyt ćwiczeń p. 115–118) */
@@ -2394,6 +2404,8 @@ N('maszyna','f','machine','maszyna maszyny maszynie maszynę maszyną maszynie m
 PREP('około','about · around (a number)',{},{les:20,note:'około pięciu tysięcy osób',takes:['gen']});
 N('atut','m3','asset · trump card','atut atutu atutowi atut atutem atucie atucie','atuty atutów atutom atuty atutami atutach',{les:20});
 PREP('przeciw','against',{},{les:20,note:'przeciw konkurencji',takes:['dat']});
+['zepsuć się','zawiesić się','zalogować się','logować się','zawirusować się'].forEach(FIX_EN6);
+lxAdd('zatrudniać',{s3:'employs'});
 /*L20:lex:end*/
 /*CORE:END lex*/
 /*CORE:BEGIN rules*/
@@ -2581,12 +2593,33 @@ const RULES={
  slub16:{t:'ożenić się z … · wyjść za mąż za …',m:9,L:1,x:'A man ożenił się z + instrumental (Józef ożenił się z Marią); a woman wyszła za mąż za + accusative (Maria wyszła za mąż za Józefa).'},
  /*L16:rules:end*/
  /*L17:rules*/
+ /* lesson 17: Sport to zdrowie? */
+ grac_w:{t:'grać w + accusative · jeździć na + locative',m:12,L:1,x:'A game or a ball sport: grać w + the accusative: grać w tenisa, w piłkę nożną, w koszykówkę, w siatkówkę, w szachy. A sport on skis, a board or a bike: jeździć na + the locative: na nartach, na snowboardzie, na rowerze; a horse: jeździć konno. Swimming and running have their own verbs: pływać, biegać. In general: uprawiać sport.',why:'a game goes with <b>grać w</b> + the <b>accusative</b>',gl:'accusative: grać w + accusative (a game)'},
+ sport_fem:{t:'piłkarz → piłkarka (sportswomen)',m:2,L:1,x:'-arz → -arka: piłkarz → piłkarka, koszykarz, siatkarz, narciarz. -ista → -istka: tenisista → tenisistka, szachista, snowboardzista. -acz, -ak → -aczka: biegacz → biegaczka, pływak → pływaczka. zawodnik → zawodniczka. The -ista words end in -a but are masculine: On jest tenisistą.'},
+ vn17:{t:'pływanie, robienie, mycie: nouns from verbs',m:5,L:1,x:'A verb becomes a neuter noun (“…ing”). -ać, -ować, -eć → -nie: pływać → pływanie, podróżować → podróżowanie, rozumieć → rozumienie. -ić, -yć → -enie: robić → robienie, tańczyć → tańczenie (chodzić → chodzenie, jeździć → jeżdżenie). Short verbs and -ąć → -cie: myć → mycie, pić → picie, zamknąć → zamknięcie. Some verbs have an everyday noun instead: praca, podróż, choroba, jazda. The noun is neuter singular: Pływanie jest zdrowe.'},
+ zajmuje:{t:'Coś zajmuje mi … (it takes me …)',m:11,L:1,x:'What takes the time is the subject of zajmuje; the person is in the dative (mi, ci, panu, pani); the time is in the accusative: Praca zajmuje mi dużo czasu. Sprzątanie zajmuje mi godzinę. Ile czasu zajmuje ci bieganie? Co zajmuje panu najwięcej czasu?',why:'with <b>zajmuje</b> the person is in the <b>dative</b>: zajmuje mi (me), ci (you), panu, pani',gl:'dative: zajmuje mi = (it) takes me'},
+ polite17:{t:'Chciałbym się dowiedzieć, … (polite questions)',m:6,L:1,x:'Put a polite opening before the question, then a comma and the question word: Chciałbym (a man) / Chciałabym (a woman) się dowiedzieć, kiedy zaczyna się kurs. Chciałbym zapytać, czy siłownia jest otwarta. Proszę mi powiedzieć, ile kosztuje bilet. Czy może mi pan / pani powiedzieć, ile kosztuje kurs? The question itself does not change.'},
  /*L17:rules:end*/
  /*L18:rules*/
+ /* lesson 18: Czy lubisz uczyć się języka polskiego? */
+ rekcja18:{t:'which case after the verb (rekcja)',m:8,L:1,x:'Learn each verb with its case. Genitive (czego?): uczyć się (Uczę się historii), uczyć się do (do egzaminu), mieć pamięć do (do dat). Accusative (co?): studiować (Studiuję historię), znać, poznawać, pamiętać, zapamiętywać, zapominać, chodzić na / zapisać się na (na kurs). Instrumental (czym?): interesować się, zajmować się (Zajmuję się polityką), zwracać się z (z prośbą). Locative (o czym? gdzie?): rozmawiać o (o gramatyce), na kursie, na uniwersytecie, w grupie.'},
+ ucz_stud:{t:'uczyć się + genitive · studiować + accusative',m:8,L:1,x:'uczyć się (learn: at school, on a course, on your own) takes the genitive: Uczę się historii, matematyki, polskiego. studiować (study at university) takes the accusative: Studiuję historię, matematykę, politologię. Ask: Czego się uczysz? · Co studiujesz?'},
+ pyt18:{t:'Czego? Czym? O czym? (question words in the case of the verb)',m:6,L:1,x:'The question word takes the case the verb needs: Czego się uczysz? (genitive) · Co studiujesz? (accusative) · Czym się zajmujesz? (instrumental) · O czym rozmawiasz? (o + locative) · Na jaki kurs chodzisz? (na + accusative) · Kogo chciałbyś poznać? (accusative) · Do czego się uczysz? (do + genitive).'},
+ trzeba18:{t:'trzeba · można · warto · nie wolno + infinitive',m:3,L:1,x:'These four never change and take the infinitive: Trzeba powtarzać nowe słowa (you have to). Można uczyć się przez internet (you can). Warto chodzić na kursy (it is worth it). Nie wolno mówić po angielsku (you must not).',why:'after <b>{w}</b> the verb stays in the <b>infinitive</b>',gl:'infinitive after {w}'},
+ kurs18:{t:'kurs + genitive (kurs tańca)',m:8,L:1,x:'What the course is in goes into the genitive: kurs tańca (taniec), kurs samoobrony, kurs fotografii, kurs prawa jazdy, kurs języka polskiego. With an adjective the adjective agrees: kurs językowy, intensywny kurs.'},
  /*L18:rules:end*/
  /*L19:rules*/
+ /* lesson 19: Wszystkiego najlepszego! */
+ zyczyc:{t:'życzyć + dative + genitive (Życzę ci zdrowia)',m:11,L:1,x:'The person you wish something is in the dative: ci (a friend), wam (friends), panu, pani, państwu. What you wish is in the genitive: Życzę ci wszystkiego najlepszego, dużo zdrowia, spokoju i radości, wielu sukcesów. In cards Ci, Wam, Panu, Pani are often written with a capital letter.',why:'what you wish (after <b>życzyć</b>) goes into the <b>genitive</b>',gl:'genitive: what you wish (życzyć + genitive)'},
+ wish_gen:{t:'Wesołych Świąt! (short wishes are in the genitive)',m:8,L:1,x:'A short wish leaves out życzę, but keeps the genitive: Wesołych Świąt! Szczęśliwego Nowego Roku! Wszystkiego najlepszego! Dużo zdrowia! Wielu sukcesów! Mokrego śmigusa-dyngusa! Only Sto lat! is a fixed phrase.'},
+ z_okazji:{t:'z okazji + genitive (on the occasion of)',m:8,L:1,x:'z okazji is followed by the genitive: urodziny → z okazji urodzin, imieniny → z okazji imienin, Nowy Rok → z okazji Nowego Roku, Święta → z okazji Świąt Bożego Narodzenia.',why:'after <b>z okazji</b> the occasion is in the <b>genitive</b>',gl:'genitive after z okazji (on the occasion of)'},
+ wolacz:{t:'the vocative in greetings (Drogi Pawle! Szanowny Panie Profesorze!)',m:5,L:1,x:'When you address someone, Polish uses the vocative. Formal: Szanowny Panie + a title or name in the vocative: Panie Profesorze, Panie Karolu. A woman’s title does not change: Szanowna Pani Profesor, Pani Doktor, Pani Inżynier. Informal: Drogi / Kochany + a man’s name (Drogi Pawle, Piotrze, Michale), Droga / Kochana + a woman’s name (Droga Kasiu, Aniu, Kochana Zosiu, Aneto). A group: Szanowni Państwo, Moi Kochani, Moi Drodzy.'},
  /*L19:rules:end*/
  /*L20:rules*/
+ /* lesson 20: To jest moja wizytówka */
+ obce20:{t:'borrowed words decline like Polish words',m:8,L:1,x:'A borrowed noun gets a gender from its ending and then takes the usual endings: komputer, skaner, router, smartfon (masculine): bez skanera, w komputerze, w smartfonie; drukarka, klawiatura, ładowarka (feminine): nie mam drukarki, w drukarce; ksero (neuter) does not change. Borrowed verbs end in -ować and go like pracować: drukuję, faksujesz, kseruje, mailujemy, negocjujecie, resetują.'},
+ zepsul:{t:'Komputer się zepsuł · nie działa · jest zepsuty',m:5,L:1,x:'Something has broken: the past of zepsuć się, agreeing with the machine: telefon się zepsuł, drukarka się zepsuła, ksero się zepsuło; komputer się zawiesił (froze). Not working: nie działa (one), nie działają (several). A state: telefon jest zepsuty, drukarka jest zepsuta. A phone line in use: Telefon jest zajęty.'},
+ speech20:{t:'a short formal speech',m:6,L:1,x:'The opening: Szanowni Państwo! Koleżanki i Koledzy! Panie Ministrze! (the vocative) Witam Państwa na konferencji. The first sentence: To ważny moment dla naszej firmy (dla + genitive). The company: Przedsiębiorstwo nasze powstało dwadzieścia lat temu. Obecnie produkujemy / eksportujemy … The end: Mam nadzieję, że nasza współpraca będzie owocna. Dziękuję Państwu za uwagę.'},
  /*L20:rules:end*/
  /* spelling (module 1) */
  sp_acc:{t:'ogonki (accents)',m:1,L:1,x:'ą ę ć ł ń ó ś ź ż are letters of their own. Without the mark it is a different spelling, and sometimes a different word. They count on the test.'},
@@ -2706,8 +2739,8 @@ function analyse(toks){
  /* verbs first: the reflexive one (nazywać się, mieć się) when się is in the sentence */
  A.forEach(a=>{const v=a.c.filter(x=>x.pos==='verb');
   if(v.length&&a.c.some(x=>x.pos==='pron')&&A.some(b=>b!==a&&same(b,a)&&b.c.length&&b.c.every(x=>x.pos==='verb')))return;
-  /* right after a number or a preposition a noun reading wins (pięćdziesiąt cztery lata: rok, not latać) */
-  if(v.length&&a.c.some(x=>x.pos==='noun')&&a.i>0&&same(A[a.i-1],a)&&(P(a.i-1).has('num')||P(a.i-1).has('prep')))return;
+  /* right after a number, a preposition or a verb, a word that is also a noun is that noun (pięćdziesiąt cztery lata, Mam 24 lata, Ile masz lata?: years, not latać) */
+  {const p=A[a.i-1];if(v.length&&a.c.some(x=>x.pos==='noun')&&p&&same(p,a)&&!p.t.hint&&p.c.length&&(P(a.i-1).has('num')||P(a.i-1).has('prep')||p.c.every(x=>x.pos==='verb')))return}
   if(v.length)a.an=v.find(x=>!!x.e.refl===sie(a.t.cl||0))||v.find(x=>!x.e.refl)||v[0]});
  A.forEach(a=>{if(!a.an&&a.c.length&&a.c.every(x=>x.pos===a.c[0].pos)&&!NOMINAL(a.c[0])&&a.c[0].pos!=='adj')a.an=a.c[0]});
  const govOf=i=>govL(i)||govR(i);
@@ -2749,6 +2782,10 @@ function analyse(toks){
  /* czekać na: the preposition right after czekać (Czekam na ciebie) */
  const czNa=g=>g&&g.k==='prep'&&g.e.lemma==='na'&&g.j>0&&A[g.j-1].an&&A[g.j-1].an.pos==='verb'&&A[g.j-1].an.e.lemma==='czekać';
  const RANK={noun:0,name:1,pron:2,wh:3,adj:4};
+ /* on a tie, a word of lessons 0–4 comes first, then the later lessons in order (lata: rok before lato) */
+ const LESR=x=>x.e.les>4?x.e.les:0;
+ /* a card's greeting (Szanowny Panie Profesorze, Drogi Pawle, Droga Kasiu, Panie Ministrze!): there a vocative reading comes first */
+ const greet=cl=>{const C=A.filter(b=>(b.t.cl||0)===cl&&!b.t.hint),f=C[0];return !!f&&(/^(szanown|drog|drodz|kochan)/.test(f.t.w)||f.t.w==='panie'&&C.length>1&&/^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(C[1].t.raw))};
  const ruleOf=(g,an)=>{if(!g)return null;
   if(g.k==='prep')return czNa(g)&&an.case==='acc'?'czekac_na':g.e.lemma==='na'&&an.case==='acc'&&/^(imię|nazwisko)$/.test(an.e.lemma)?'na_imie':g.e.cases[an.case]||null;
   if(g.k==='num')return g.vir?'num_vir':g.coll?'num_coll':an.e.lemma==='rok'?(an.case==='gen'?'wiek5':'wiek24'):an.case==='gen'?'num5':'num24';
@@ -2761,12 +2798,13 @@ function analyse(toks){
   if(a.t.hint){a.an=nom.find(x=>x.case==='nom')||nom[0];return}
   if(nom[0].e.lemma==='się'){a.an=nom[0];return} /* part of the verb, not its object */
   const adjFit=a.c.filter(x=>x.pos==='adj');
+  if(adjFit.length&&greet(a.t.cl||0)&&A.find(b=>(b.t.cl||0)===(a.t.cl||0)&&!b.t.hint)===a)return; /* Drogi Pawle, Droga Kasiu: the adjective, not droga (road) */
   /* an adjective that agrees with the noun right after it is that noun's adjective (polską historią: not Polska, the country) */
   {const nx=A[a.i+1];if(adjFit.length&&nx&&same(nx,a)&&!nx.t.hint&&nx.c.some(y=>y.pos==='noun'&&y.e.para!=='pan'&&adjFit.some(x=>adjAgrees(x,y))))return}
   const g=govOf(a.i)||(nom.every(x=>x.pos==='pron')?govClitic(a.i):null)||(nom.some(x=>x.pos==='wh')||A[a.i-1]&&same(A[a.i-1],a)&&A[a.i-1].c.some(x=>x.pos==='adj'&&x.e.wh)?govWh(a.i):null),E=want(g),m=E?nom.filter(x=>fits(x,E)):[];
   if(!m.length&&adjFit.length&&(A[a.i+1]&&same(A[a.i+1],a)&&!A[a.i+1].t.hint&&P(a.i+1).has('noun')||A[a.i-1]&&same(A[a.i-1],a)&&P(a.i-1).has('noun')))return; // an adjective after all (decided below)
   const ord=x=>E?E.findIndex(w=>w.case===x.case):0;
-  const pool=(m.length?m:nom).slice().sort((x,y)=>(RANK[x.pos]-RANK[y.pos])||(m.length?ord(x)-ord(y):0)||((x.case==='voc')-(y.case==='voc'))||((x.num==='sg'?0:1)-(y.num==='sg'?0:1))||(CASES.indexOf(x.case)-CASES.indexOf(y.case)));
+  const vs=greet(a.t.cl||0)?-1:1,pool=(m.length?m:nom).slice().sort((x,y)=>(RANK[x.pos]-RANK[y.pos])||(m.length?ord(x)-ord(y):0)||(LESR(x)-LESR(y))||((x.case==='voc')-(y.case==='voc'))*vs||((x.num==='sg'?0:1)-(y.num==='sg'?0:1))||(CASES.indexOf(x.case)-CASES.indexOf(y.case)));
   a.an=pool[0];a.gov=g;if(m.length)a.rule=ruleOf(g,a.an)});
  /* adjectives and jaki: the form that agrees with their noun */
  const isN=(j,i)=>A[j]&&same(A[j],A[i])&&!A[j].t.hint&&A[j].an&&(A[j].an.pos==='noun'&&A[j].an.e.para!=='pan'||A[j].an.pos==='name');
@@ -2812,8 +2850,10 @@ const gLbl=an=>an.pos==='noun'||an.pos==='name'?GEN_EN[an.e.g]||'':GEN_EN[an.g]|
 /* the 3rd-person pronoun's dictionary form for a gender: jej → ona */
 const pronNom=an=>an.e.lemma!=='on'?an.e.lemma:({m:'on',f:'ona',n:'ono',vir:'oni',nonvir:'one',pl:'oni / one'})[an.g]||'on';
 function verbEn(e,i){if(e.en6)return e.en6[i];const base=e.en.replace(/^to /,'');if(e.pf)return `${EN_SUBJ[i]} will ${base}`;return `${EN_SUBJ[i]} ${i===2?(e.s3||base.replace(/^(\S+)/,w=>/(s|sh|ch|x)$/.test(w)?w+'es':w+'s')):base}`}
+/* the past, the conditional and the future of być (forms of later lessons) */
+const VF_EN={past:'past tense',cond:'would …',fut:'future'},VF_G={m:'masculine',f:'feminine',n:'neuter',vir:'men or a mixed group',nonvir:'no men'};
 function anMean(an){const e=an.e;
- if(an.pos==='verb')return an.vf==='fin'?((e.fm&&e.fm[e.f[pi(an)]])||verbEn(e,pi(an))):e.en;
+ if(an.pos==='verb')return an.vf==='fin'?((e.fm&&e.fm[e.f[pi(an)]])||verbEn(e,pi(an))):an.vf==='cond'?(e.lemma==='chcieć'?'would like':`would ${(e.vb||e.en).replace(/^to /,'')}`):VF_EN[an.vf]?`${e.en.replace(/^to /,'')} (${VF_EN[an.vf]})`:e.en;
  if(an.pos==='noun')return an.num==='pl'&&e.g!=='pl'?(e.enpl||e.en+' (plural)'):e.en;
  if(an.pos==='pron')return an.en||(an.case==='nom'?({on:'he',ona:'she',ono:'it',oni:'they (men, or a mixed group)',one:'they (no men in the group)'})[pronNom(an)]||e.en:e.en);
  return e.en}
@@ -2822,7 +2862,7 @@ function formLbl(an){const e=an.e;
   case 'noun':if(e.indecl)return `noun, ${GEN_EN[e.g]}, does not change form`;
    return an.case==='nom'&&(an.num==='sg'||e.g==='pl')?(e.g==='pl'?'noun, plural only':`noun, ${GEN_EN[e.g]}`):`${e.lemma} in the ${CASE_EN[an.case]}${an.num==='pl'?(e.g!=='pl'?' plural':' (plural)'):''}${an.num==='sg'&&lo(e.sg[0])===lo(e.sg[CASES.indexOf(an.case)])?' (same as the dictionary form)':''}`;
   case 'name':return an.case==='nom'?'name':`${e.lemma} in the ${CASE_EN[an.case]}`;
-  case 'verb':return an.vf==='fin'?`${e.lemma}, ${PERS_FORM[pi(an)]}${e.pf?' (future: this verb has no present)':''}`:`infinitive (dictionary form), ${VCLASS[e.cls]} verb`;
+  case 'verb':return an.vf==='fin'?`${e.lemma}, ${PERS_FORM[pi(an)]}${e.pf?' (future: this verb has no present)':''}`:VF_EN[an.vf]?`${e.lemma}, ${VF_EN[an.vf]}${an.g?`, ${VF_G[an.g]||an.g}`:''}${an.pers&&an.pers<3?` (${an.num==='pl'?['my','wy'][an.pers-1]:['ja','ty'][an.pers-1]})`:''}`:`infinitive (dictionary form), ${VCLASS[e.cls]} verb`;
   case 'impers':return 'impersonal verb form';
   case 'adj':return e.wh?`question word, ${GEN_EN[an.g]} form`:`${e.lemma}, ${GEN_EN[an.g]}${an.case!=='nom'?' '+CASE_EN[an.case]:''}`;
   case 'pron':return an.case==='nom'?(e.refl?'reflexive pronoun, the same for every person':e.para?'personal pronoun':'pronoun'):e.refl?'reflexive pronoun, the same for every person':`${pronNom(an)} in the ${CASE_EN[an.case]}`;
@@ -3163,12 +3203,44 @@ function gdkNote13(q){const m=GDK13||{};let r=null;
 /*L16:diagfn*/
 /*L16:diagfn:end*/
 /*L17:diagfn*/
+/* lesson 17: grać w + accusative, jeździć na + locative, zajmuje mi (dative), jedenastu (a group of men) */
+function diag17(g,t,a,A,ga,ta,D){const lem=k=>A[k]&&A[k].an&&A[k].an.e?A[k].an.e.lemma:'';
+ if(D.includes('case')&&a.gov&&a.gov.k==='prep'&&(ta.pos==='noun'||ta.pos==='name')){const j=a.gov.j,p=a.gov.e.lemma,v=lem(j-1);
+  if(p==='w'&&v==='grać'&&ta.case==='acc')return ['case',`${ital(g)} is the ${caseLbl(ga)}; a game goes with <b>grać w</b> + the <b>accusative</b>: ${ital(phraseOf(a,A))}.`+(ta.e.lemma==='tenis'?' tenis takes -a, like a person or an animal: w tenisa.':accEnd(ga,ta,t))];
+  if(p==='na'&&v==='jeździć'&&ta.case==='loc')return ['case',`${ital(g)} is the ${caseLbl(ga)}; a sport on skis, a board or a bike goes with <b>jeździć na</b> + the <b>locative</b>: ${ital(phraseOf(a,A))}.`]}
+ if(D.includes('case')&&ta.case==='dat'&&(ta.pos==='pron'||ta.e.para==='pan')&&A.some(b=>b.an&&b.an.e&&b.an.e.lemma==='zajmować'))
+  return ['case',`${ital(g)} is the ${CASE_EN[ga.case]||'nominative'}; ${RULES.zajmuje.why}: ${ital('zajmuje '+t)}.`];
+ if(ta.pos==='num'&&/u$/.test(lo(t))&&lo(g)!==lo(t))return ['number word',`${ital(t)}, not ${ital(g)}: a group of men is counted with the -u form: <b>jedenastu</b> zawodników, <b>pięciu</b> braci.`];
+ return null}
 /*L17:diagfn:end*/
 /*L18:diagfn*/
+/* lesson 18: uczyć się + genitive versus studiować + accusative; trzeba / można / warto + infinitive */
+function diag18(g,t,a,A,ga,ta,D){
+ if(D.includes('case')&&a.gov&&a.gov.k==='verb'&&!a.gov.neg&&(ta.pos==='noun'||ta.pos==='name')){const L=a.gov.e.lemma;
+  if((L==='uczyć się'||L==='nauczyć się')&&ta.case==='gen')return ['case',`${ital(g)} is the ${caseLbl(ga)}; <b>uczyć się</b> (learn) takes the <b>genitive</b>: ${ital(phraseOf(a,A))}. (studiować, at university, takes the accusative: studiuję historię.)`];
+  if(L==='studiować'&&ta.case==='acc')return ['case',`${ital(g)} is the ${caseLbl(ga)}; <b>studiować</b> (study at university) takes the <b>accusative</b>: ${ital(phraseOf(a,A))}. (uczyć się takes the genitive: uczę się historii.)`];
+  if(L==='zajmować się'&&ta.case==='ins')return ['case',`${ital(g)} is the ${caseLbl(ga)}; <b>zajmować się</b> takes the <b>instrumental</b>, like interesować się: ${ital(phraseOf(a,A))}.`]}
+ if(ta.pos==='verb'&&ta.vf==='inf'&&ga.vf==='fin'){const p=A[a.i-1],w=p&&p.t.w;if(/^(trzeba|można|warto|wolno)$/.test(w||''))return ['verb form',`${ital(g)} is the ${PERS_FORM[pi(ga)]}; ${fill(RULES.trzeba18.why,w)}: ${ital(w+' '+t)}.`]}
+ return null}
 /*L18:diagfn:end*/
 /*L19:diagfn*/
+/* lesson 19: życzyć + dative + genitive, short wishes in the genitive, z okazji + genitive, the vocative */
+const WISH19=/^(wszystko|wesoły|szczęśliwy|mokry|dużo|wiele|zdrowie|sukces|spokój|radość|najlepszy|życzenie)$/;
+function diag19(g,t,a,A,ga,ta,D){if(!D.includes('case'))return null;const G=a.gov;
+ if(G&&G.k==='verb'&&G.e.lemma==='życzyć'){
+  if(ta.case==='gen'&&(ta.pos==='noun'||ta.pos==='adj'||ta.pos==='pron'))return ['case',`${ital(g)} is the ${caseLbl(ga)}; ${RULES.zyczyc.why}: życzę ci ${ital(t)}.`];
+  if(ta.case==='dat')return ['case',`${ital(g)} is the ${CASE_EN[ga.case]}; the person you wish something to is in the <b>dative</b>: życzę ${ital(t)} (ci, wam, panu, pani, państwu).`]}
+ if(G&&G.k==='noun'&&G.e.lemma==='okazja'&&ta.case==='gen')return ['case',`${ital(g)} is the ${caseLbl(ga)}; ${RULES.z_okazji.why}: ${ital('z okazji '+t)}.`];
+ if(ta.case==='voc')return ['case',`${ital(g)} is the ${caseLbl(ga)}; when you address someone, Polish uses the <b>vocative</b>: ${ital(t)} (Panie Profesorze, Drogi Pawle, Droga Kasiu).`];
+ if(ta.case==='gen'&&!G&&A.some(b=>b.an&&b.an.e&&WISH19.test(b.an.e.lemma))&&!A.some(b=>b.an&&b.an.pos==='verb'&&b.an.vf==='fin'&&(b.t.cl||0)===(a.t.cl||0)))return ['case',`${ital(g)} is the ${caseLbl(ga)}; a short wish leaves out życzę but keeps the <b>genitive</b>: ${ital(t)} (Wesołych Świąt! Szczęśliwego Nowego Roku!).`];
+ return null}
 /*L19:diagfn:end*/
 /*L20:diagfn*/
+/* lesson 20: machines that broke (się zepsuł / zepsuła / zepsuło agrees with the machine) */
+function diag20(g,t,a,A,ga,ta,D){
+ if(ta.pos==='verb'&&ta.vf==='past'&&ga.vf==='past'&&(D.includes('g')||D.includes('num'))&&/^(zepsuć się|zawiesić się|zawirusować się)$/.test(ta.e.lemma)){
+  const n=A.find(b=>b.an&&(b.an.pos==='noun')&&b.an.case==='nom');if(n)return ['gender',`${ital(g)} is ${GEN_EN[ga.g]||ga.g}; the past agrees with ${ital(n.t.w)}, which is ${GEN_EN[n.an.e.g]||n.an.e.g}: ${ital(t)} (telefon się zepsuł, drukarka się zepsuła, ksero się zepsuło).`]}
+ return null}
 /*L20:diagfn:end*/
 /* lesson 4: how the accusative singular you needed is made (brat → brata, siostra → siostrę, komputer stays) */
 function accEnd(ga,ta,t){if(!ta||ta.case!=='acc'||ga.case==='acc'||ta.num!=='sg')return '';const e=ta.e,L=e.lemma;
@@ -3268,6 +3340,8 @@ function spellNote(g,t,a,A){const ta=a&&a.an;const L=ta&&ta.e?lo(ta.e.lemma):'';
  if(d<=2&&t.length>=4)return ['spelling',`Close: check the spelling of ${ital(t)}.`];
  return ['different word',`${ital(g)} is not a word from the course; here you need ${ital(t)}${ta&&ta.e&&ta.e.en?` (“${esc(anMean(ta))}”)`:''}.`]}
 function explainSub(g,t,i,A,C){if(g===t)return null;const a=A[i],ta=a&&a.an;let gc=lookup(g),fold=null;
+ /* the right word without its ogonki is a spelling slip, even when it happens to spell another word (maja for mają) */
+ if(ta&&ta.e&&gc.length&&strip(g)===strip(t)&&g.length===t.length&&!gc.some(x=>x.e===ta.e||(x.e.para&&x.e.para===ta.e.para)))return spellNote(g,t,a,A);
  if(!gc.length&&ta&&ta.e){const f=foldLookup(g).filter(x=>x.e===ta.e||(x.e.para&&x.e.para===ta.e.para));if(f.length&&strip(lo(f[0].e.lemma))!==strip(t)){if(f.some(x=>x===ta||diffs(x,ta).length===0))return spellNote(g,t,a,A);gc=f;fold=f[0]}}
  const r=explainSub2(g,t,i,A,C,gc,a,ta);
  if(r&&fold){let w=surfaceOf(fold,g);if(w&&/^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(fold.e.lemma))w=w[0].toUpperCase()+w.slice(1);if(w&&w!==g)r[1]+=` (Also check the ogonki: <i>${esc(w)}</i>.)`}
@@ -3322,7 +3396,8 @@ function explainSub2(g,t,i,A,C,gc,a,ta){
    /*L09:diag:end*/
    /*L10:diag*/
    /* lesson 10: the past tense (who does it, the ending; present or infinitive instead of the past) */
-   if(ta.pos==='verb'&&(ta.vf==='past'||ga.vf==='past')&&lo(g)!==lo(t)){const r=pastNote10(g,t,ga,ta,a,A);if(r)return r}
+   /* (the other verb of an aspect pair is lesson 16's aspect note; a machine that broke down, lesson 20's agreement note) */
+   if(ta.pos==='verb'&&(ta.vf==='past'||ga.vf==='past')&&lo(g)!==lo(t)&&!(ga.pos==='verb'&&ga.e!==ta.e&&ga.e.para&&ga.e.para===ta.e.para)){const r=(typeof diag20==='function'&&diag20(g,t,a,A,ga,ta,D))||pastNote10(g,t,ga,ta,a,A);if(r)return r}
    /*L10:diag:end*/
    /*L11:diag*/
    /* lesson 11: the future (będę …, będę + the infinitive, będę mógł) */
@@ -3361,12 +3436,16 @@ function explainSub2(g,t,i,A,C,gc,a,ta){
     return ['tense',`${ital(g)} is ${ga.vf==='inf'?'the infinitive (dictionary form)':ga.vf==='fin'?`the present${ta.e.pf?' (for a perfective verb: the future)':''}, ${PERS_FORM[pi(ga)]}`:'not the past'}; here it is the <b>past tense</b>: ${ital(t)} (${PERS_FORM[pi(ta)]}${ta.g==='f'?', a woman':ta.g==='nonvir'?', no men':ta.g==='m'?', a man':ta.g==='vir'?', men or a mixed group':''}).`];
    /*L16:diag:end*/
    /*L17:diag*/
+   {const r17=diag17(g,t,a,A,ga,ta,D);if(r17)return r17}
    /*L17:diag:end*/
    /*L18:diag*/
+   {const r18=diag18(g,t,a,A,ga,ta,D);if(r18)return r18}
    /*L18:diag:end*/
    /*L19:diag*/
+   {const r19=diag19(g,t,a,A,ga,ta,D);if(r19)return r19}
    /*L19:diag:end*/
    /*L20:diag*/
+   {const r20=diag20(g,t,a,A,ga,ta,D);if(r20)return r20}
    /*L20:diag:end*/
    if(!D.length&&ta.pos==='pron'&&ta.e.para==='pers'&&ga.e===ta.e&&lo(g)!==lo(t)){const pre=A[i-1]&&A[i-1].an&&A[i-1].an.pos==='prep';
     return ['pronoun form',pre?`After a preposition the pronoun takes its long form, with n- for on / ona / oni: ${ital(A[i-1].t.w+' '+t)} (na niego, na nią, na nich, na ciebie).`
@@ -3485,12 +3564,22 @@ const PHRASE_TRAPS=[
  /*L16:traps*/
  /*L16:traps:end*/
  /*L17:traps*/
+ /* lesson 17 */
+ [/\b(gram|grasz|gra|gramy|gracie|grają|grać) na (tenisa|tenis|piłkę|piłka|koszykówkę|koszykówka|siatkówkę|siatkówka|szachy|szachach)(?=\s|$)/,()=>'A game takes <b>grać w</b> + the accusative: <i>gram w tenisa, w szachy</i>. <b>grać na</b> is for an instrument (grać na gitarze).'],
+ [/^(pływać|biegać|czytać|pisać|palić|uprawiać|sprzątać|oglądać|robić|mówić|chodzić) (jest|zajmuje|szkodzi|to)(?=\s|$)/,()=>'When an activity is the subject, Polish uses the noun made from the verb: <i>pływać → pływanie</i>, <i>palić → palenie</i>: <i>Pływanie jest zdrowe.</i>'],
+ [/\bzajmuje (mnie|ja|ty|ciebie|cię)(?=\s|$)/,()=>'With <b>zajmuje</b> the person is in the dative: <i>zajmuje mi</i> (me), <i>ci</i> (you), <i>panu / pani</i>: <i>Praca zajmuje mi dużo czasu.</i>'],
  /*L17:traps:end*/
  /*L18:traps*/
+ /* lesson 18: uczyć się / studiować mistakes are explained word by word (diag18) */
  /*L18:traps:end*/
  /*L19:traps*/
+ /* lesson 19 */
+ [/^(wesołe święta|szczęśliwy nowy rok|wszystko najlepsze)(?=\s|$)/,()=>'A wish is in the genitive, as if after <b>życzę</b>: <i>Wesołych Świąt!</i> <i>Szczęśliwego Nowego Roku!</i> <i>Wszystkiego najlepszego!</i>'],
  /*L19:traps:end*/
  /*L20:traps*/
+ /* lesson 20 */
+ [/^(komputer|drukarka|mysz|myszka|klawiatura|ksero|telefon|skaner|router|monitor|modem|kursor|smartfon) nie (pracuje|funkcjonuje)(?=\s|$)/,()=>'A machine that is not working <b>nie działa</b>: <i>Komputer nie działa. Mysz nie działa.</i>'],
+ [/\b(jest|są) (zepsuł|zepsuła|zepsuło|zepsuli|zepsuły)(?=\s|$)/,()=>'Either the past with <b>się</b> (<i>Drukarka się zepsuła</i>) or <b>jest</b> + the adjective (<i>Drukarka jest zepsuta</i>).'],
  /*L20:traps:end*/
 ];
 function diagnose(given,q){given=String(given==null?'':given);
@@ -3542,6 +3631,7 @@ function litOf(A,i){const a=A[i];if(!a||a.t.hint)return '';const an=a.an,nx=A[i+
  /* the word for a man or for a woman (Polak / Polka): English often has one word, so the reading says which */
  if(an.pos==='noun'&&!e.kin&&(e.fem||isFemOf(e)))return enClean(anMean(an))+(e.fem?' [a man]':' [a woman]');
  if(an.pos==='prep'){if(a.t.w==='po'&&nx&&nx.an&&nx.an.pos==='lang')return 'in';
+  if(a.t.w==='w'&&pv&&pv.an&&pv.an.e&&pv.an.e.lemma==='grać')return ''; /* grać w tenisa = play tennis */
   if(a.t.w==='na'&&nx&&/^(imię|nazwisko)$/.test(nx.t.w))return 'as';
   const c=nx&&nx.an&&nx.gov&&nx.gov.j===i&&nx.rule?nx.an.case:null;
   return enClean(c&&e.mean&&e.mean[c]||(e.mean?Object.values(e.mean)[0]:e.en))}
@@ -3735,12 +3825,20 @@ const DECKS={
  bio16:{pl:'Urodziłem się w Polsce',en:'a life story, the past of perfective verbs, aspect pairs, kilka … · lekcja 16'},
  /*L16:decks:end*/
  /*L17:decks*/
+ sport17:{pl:'Sport',en:'sports, places, players · grać w, jeździć na · lekcja 17'},
+ czas17:{pl:'Zajmuje mi …',en:'pływanie, robienie, mycie · Ile czasu zajmuje ci …? · Chciałbym się dowiedzieć · lekcja 17'},
  /*L17:decks:end*/
  /*L18:decks*/
+ nauka18:{pl:'Nauka',en:'learning, memory, courses · uczyć się czego? studiować co? · lekcja 18'},
+ rek18:{pl:'Rekcja',en:'which case after the verb · Czego? Czym? O czym? · trzeba, warto · lekcja 18'},
  /*L18:decks:end*/
  /*L19:decks*/
+ swieta19:{pl:'Święta',en:'Christmas, Easter, holidays · what we do · lekcja 19'},
+ zycz19:{pl:'Życzenia',en:'Życzę ci … · Wesołych Świąt! · z okazji · Drogi Pawle! · lekcja 19'},
  /*L19:decks:end*/
  /*L20:decks*/
+ biuro20:{pl:'W biurze',en:'office machines · Komputer się zepsuł · nie działa · -ować verbs · lekcja 20'},
+ firma20:{pl:'Firma',en:'the company, people, money · a short speech · lekcja 20'},
  /*L20:decks:end*/
 };
 
@@ -3820,7 +3918,7 @@ const PRON_EN={ja:['I',''],ty:['you','one person, informal · ty'],on:['he',''],
  my:['we',''],wy:['you','several people, informal · wy'],oni:['they','men, or a mixed group · oni'],one:['they','no men in the group · one'],państwo:['you','formal, to a mixed group · państwo']};
 function enVerb(inf,subj){const e=LEMMA.get(inf),base=(e.vb||e.en).replace(/^to /,''),third=subj==='he'||subj==='she';
  if(/^be\b/.test(base))return `${subj} ${base.replace(/^be/,third?'is':subj==='I'?'am':'are')}`;
- return `${subj} ${third?(e.s3||base+'s'):base}`}
+ return `${subj} ${third?(e.s3||base.replace(/^(\S+)/,w=>/(s|sh|ch|x|z)$/.test(w)?w+'es':w+'s')):base}`}
 const famHint=v=>v.fam==='am'?'-am / -asz family: -am, -asz, -a, -amy, -acie, -ają':v.fam==='em'?'-em / -esz family: -em, -esz, -e, -emy, -ecie, -eją':v.fam==='isz'?'-ę / -isz family: -ę, -isz, -i, -imy, -icie, -ą (after cz: -ysz, -y, -ymy, -ycie)':v.fam==='esz'?'-ować verbs: -uję, -ujesz, -uje, -ujemy, -ujecie, -ują':v.les>1?'irregular, close to -m / -sz: wiem, wiesz, wie, wiemy, wiecie, wiedzą':'irregular: no family to copy from';
 /* the last step: for a form, its first letters; for a sentence, the sentence with the verb left out (you still write the form) */
 const verbHints=(inf,v,last)=>[`${inf} · ${v.en}`,famHint(v),last];
@@ -5825,12 +5923,424 @@ SENT16.forEach(([pl,en,v,a,pg,more],i)=>add16('verbs',`s16:${i}`,pg,()=>{const a
  q.hints=hints13(v,a,ans);return q}));
 /*L16:terms:end*/
 /*L17:terms*/
+/* ---------- lesson 17 · Sport to zdrowie? (podręcznik p. 152–159, zeszyt ćwiczeń p. 102–105) ----------
+   words: sports, places, players and the word for a woman (piłkarz → piłkarka), results, what sport teaches, sport phrases ·
+   patterns: grać w + accusative / jeździć na + locative, być + instrumental with the new players, verbal nouns (-nie, -enie,
+   -cie; praca, podróż, choroba, jazda), Coś zajmuje mi + time, polite questions (Chciałbym się dowiedzieć, …) · verbs trenować,
+   wygrywać, przegrywać from the meaning · whole sentences. Everything is asked from English (no Polish → English cards).
+   Lesson 5 already asks grać w tenisa, jeździć na nartach … as phrases, so here they come back only in sentences.
+   Each term carries its textbook page (pg); words only in the workbook get the lesson's first page (152). */
+const PG17=p=>{ITEMS[ITEMS.length-1].pg=p};
+/* words and phrases from English: [Polish, English, page, more accepted, note] */
+const say17=(deck,pre,list,eyebrow,sub)=>list.forEach(([pl,en,pg,more,note])=>{add(deck,`${pre}:${pl}`,()=>({eyebrow,prompt:en,en,...(sub?{sub:typeof sub==='function'?sub(pl):sub}:{}),answer:pl,accept:[pl,...(more||[])],
+ options:mc(pl,list.map(x=>x[0])),sayAns:pl,note:note||(/ /.test(pl)?null:noteOf(pl))}));PG17(pg)});
+/* hints for a verb in a sentence: the verb, its family (or its past), then the sentence with the verb left out */
+const FAMT17={am:'-am / -asz family: -am, -asz, -a, -amy, -acie, -ają',em:'-em / -esz family: -em, -esz, -e, -emy, -ecie, -eją',isz:'-ę / -isz family: -ę, -isz, -i, -imy, -icie, -ą (after cz, sz, rz, ż: -ysz, -y, -ymy, -ycie)'};
+const PAST17=/(ł|ła|ło|li|ły|łem|łam|łeś|łaś|liśmy|liście)$/;
+const famT17=(inf,w)=>{const e=LEMMA.get(inf);if(/ł[ay]?by(m|ś|śmy|ście)?$/.test(w||'')&&e.past)return `would …: ${e.past.split(' ')[0]}bym, ${e.past.split(' ')[0]}byś (a man) · ${e.past.split(' ')[1]}bym, ${e.past.split(' ')[1]}byś (a woman)`;if(PAST17.test(w)&&e.past)return `past tense: ${e.past.split(' ').join(', ')} (on, ona, oni) · ja / ty + -em / -eś (a man), -am / -aś (a woman)`;
+ if(/ować( się)?$/.test(inf))return '-ować verbs: -uję, -ujesz, -uje, -ujemy, -ujecie, -ują';return FAMT17[e.cls]||`learn its forms: ${e.f.slice(0,3).join(', ')} …`};
+const hint17=(inf,ans,w)=>[`${inf} · ${LEMMA.get(inf).en}`,famT17(inf,w),ans.replace(new RegExp(`(^|\\s)${w}(?=[\\s.?!,])`,'i'),'$1___')];
+/* whole sentences: [Polish, English, verb, the verb's form, more accepted, sub-line, page] */
+const sent17=(deck,pre,list,eyebrow)=>list.forEach(([pl,en,v,w,more,sub,pg],i)=>{add(deck,`${pre}:${i}`,()=>{const acc=accOf(pl,...(more||[])).filter(x=>!/^(Mi|Ci|Się|Go|Mu) /.test(x)),ans=acc[0];
+ const q={eyebrow:v?`${v} · translate the sentence`:(eyebrow||'Translate the sentence'),prompt:en,en,sub:sub!=null?sub:SENT_WHO(pl),answer:ans,accept:acc,sayAns:ans};
+ if(v){q.hints=hint17(v,ans,w);q.note=LEMMA.get(v).vnote||LEMMA.get(v).note||null}return q});PG17(pg)});
+
+/* sports (p. 152–153 ex. 1a–1c, zeszyt p. 102–104) */
+const SP17=[['dyscyplina sportowa','a sport (a sports discipline)',152],['siatkówka','volleyball',152],['koszykówka','basketball',152],['szachy','chess',152,[],'plural only: grać w szachy'],
+ ['narciarstwo','skiing (the sport)',152,[],'jeździć na nartach = to ski'],['pływanie','swimming',152,[],'from pływać (to swim)'],['bieganie','running',154,[],'from biegać (to run)'],['boks','boxing',152],
+ ['łyżwiarstwo','skating (the sport)',152],['jazda konna','horse riding',152,[],'jeździć konno = to ride a horse'],['jazda na rowerze','cycling',154,[],'jeździć na rowerze = to ride a bike'],['skoki narciarskie','ski jumping',153]];
+say17('sport17','sp17',SP17,'Dyscypliny sportowe · say it in Polish');
+/* places (p. 156 ex. 8a, p. 157 ex. 10, zeszyt p. 102 ex. 2a) */
+const MSC17=[['siłownia','a gym',156],['basen','a swimming pool',152,['pływalnia'],'chodzić na basen = to go swimming'],['pływalnia','an indoor swimming pool (not basen)',157,[],'na pływalni'],['lodowisko','an ice rink',156],
+ ['boisko','a sports field, a pitch',152],['kort','a (tennis) court',152,[],'na kortach = on the courts'],['stadion','a stadium',156]];
+say17('sport17','msc17',MSC17,'Gdzie? · say it in Polish');
+/* players, fans, teams (p. 152–153 ex. 1c, 4a, zeszyt p. 104–105): the men's words; the women's words are made from them (os17f) */
+const OS17=[['zawodnik','a competitor, a player (a man)',153,['gracz']],['piłkarz','a footballer (a man)',152],['koszykarz','a basketball player (a man)',153],['siatkarz','a volleyball player (a man)',153],
+ ['pływak','a swimmer (a man)',153],['tenisista','a tennis player (a man)',153,[],'ends in -a but is masculine, like artysta'],['narciarz','a skier (a man)',153],['biegacz','a runner (a man)',152],
+ ['szachista','a chess player (a man)',152,[],'ends in -a but is masculine, like artysta'],['snowboardzista','a snowboarder (a man)',152,[],'ends in -a but is masculine'],['gracz','a player (in a game)',153,['zawodnik']],
+ ['kibic','a fan, a supporter',153,[],'kibice = fans'],['drużyna','a team',153],['mistrz świata','a world champion',153,[],'świat (world) → świata: “champion of the world”']];
+say17('sport17','os17',OS17,'Zawodnicy · say it in Polish');
+/* results (p. 153 ex. 4a–4b, p. 154 ex. 5–6, zeszyt p. 102 ex. 2b) */
+const WYN17=[['mecz','a match',153],['wynik','a result, a score',153],['medal','a medal',152],['rekord','a record',152],['reguła','a rule (of a game)',154,[],'reguły gry = the rules of the game']];
+say17('sport17','wyn17',WYN17,'Mecz, wynik · say it in Polish');
+/* what sport teaches, and what goes wrong in sport (p. 153 ex. 2a–2b, zeszyt p. 104) */
+const CECH17=[['koncentracja','concentration',153],['silna wola','willpower',153,[],'silny (strong) + wola (will)'],['wytrzymałość','endurance, stamina',153],['samodyscyplina','self-discipline',153],
+ ['praca w grupie','teamwork',153,[],'“work in a group”'],['rywalizacja','competition, rivalry',153],['doping','doping',153],['korupcja','corruption',153]];
+say17('sport17','cech17',CECH17,'Czego uczy sport? · say it in Polish');
+/* sport phrases (p. 152–153, zeszyt p. 102 ex. 2b); grać w tenisa / w piłkę nożną, jeździć na nartach … are lesson 5 phrases */
+const GRA17=[['grać w koszykówkę','to play basketball',153],['grać w siatkówkę','to play volleyball',153],['grać w szachy','to play chess',152],['jeździć konno','to ride a horse',152,[],'konno = on horseback'],
+ ['wygrać mecz','to win a match',153,[],'wygrać / wygrywać + accusative'],['zdobyć medal','to win a medal',152,[],'zdobyć = to win, to gain (something)'],['pobić rekord','to break a record',152],
+ ['zająć pierwsze miejsce','to take first place',152,[],'zająć (to take) + pierwsze miejsce in the accusative']];
+say17('sport17','gra17',GRA17,'Sport · say it in Polish',pl=>/^(wygrać|zdobyć|pobić|zająć) /.test(pl)?'the infinitive (dictionary form) · perfective (once, completed)':'the infinitive (dictionary form)');
+
+/* the word for a woman (zeszyt p. 105 ZAWODNICY I ZAWODNICZKI, p. 153 ex. 1c) */
+const OS17F=[['piłkarz','piłkarka'],['koszykarz','koszykarka'],['siatkarz','siatkarka'],['narciarz','narciarka'],['pływak','pływaczka'],['biegacz','biegaczka'],['tenisista','tenisistka'],['szachista','szachistka'],['snowboardzista','snowboardzistka'],['zawodnik','zawodniczka']];
+const OS17F_HOW={piłkarz:'-arz → -arka',koszykarz:'-arz → -arka',siatkarz:'-arz → -arka',narciarz:'-arz → -arka',pływak:'-ak → -aczka',biegacz:'-acz → -aczka',tenisista:'-ista → -istka',szachista:'-ista → -istka',snowboardzista:'-ista → -istka',zawodnik:'-ik → -iczka'};
+OS17F.forEach(([m,f])=>{add('sport17',`os17f:${m}`,()=>({eyebrow:'Zawodniczka · the word for a woman',prompt:`${m} → ___`,en:enOf(f),sub:`${enOf(m).replace(/ \(a man\)/,'')}: the word for a woman`,answer:f,accept:[f],
+ options:mc(f,OS17F.map(x=>x[1])),sayAns:f,note:`${m} → ${f}: ${OS17F_HOW[m]}`}));PG17(m==='biegacz'||m==='snowboardzista'?152:153)});
+/* być + instrumental with the new words (p. 153 ex. 1c; lesson 3: Jestem Polakiem) */
+const KTO17={'kto17:m':['piłkarz','koszykarz','siatkarz','narciarz','pływak','biegacz','tenisista','szachista','snowboardzista','zawodnik'],'kto17:f':OS17F.map(x=>x[1])};
+const KTO17_EN={piłkarz:'a footballer',koszykarz:'a basketball player',siatkarz:'a volleyball player',narciarz:'a skier',pływak:'a swimmer',biegacz:'a runner',tenisista:'a tennis player',szachista:'a chess player',snowboardzista:'a snowboarder',zawodnik:'a competitor'};
+OS17F.forEach(([m,f])=>{KTO17_EN[f]=KTO17_EN[m]});
+Object.entries(KTO17).forEach(([id,list])=>{add('sport17',id,()=>{const n=pick(list),fem=id==='kto17:f',ins=form(n,'ins');
+ const [pp,pe,who]=pick(INS_WHO[fem?'f':'m']),q=/^Czy/.test(pp),pl=`${pp} ${ins}${q?'?':'.'}`,en=`${pe} ${KTO17_EN[n]}${q?'?':'.'}`,acc=accOf(pl);
+ return{eyebrow:'Kim on jest? · translate',prompt:en,en,sub:[who,`noun: ${n}`].filter(Boolean).join(' · '),answer:acc[0],accept:acc,sayAns:acc[0],note:`${n} → ${ins} (${fem?'-a → -ą':/a$/.test(n)?'a man in -a: -ą, like artysta → artystą':/k$/.test(n)?'-iem after k':'-em'})`}});PG17(153)});
+
+/* grać w + accusative · jeździć na + locative (p. 152–153 ex. 1a–1c, zeszyt p. 103 ex. 3) */
+const SUBJ17=[['(Ja)','I',0],['On','He',2],['Ona','She',2],['(My)','We',3],['Czy (ty)','Do you',1,'to one friend · ty'],['Oni','They',5,'men, or a mixed group']];
+const endQ17=(s,t)=>/^Czy/.test(s)?t+'?':t+'.';
+const GW17W=[['w tenisa','tennis','tenis → tenisa: like a man or an animal, -a'],['w piłkę nożną','football','piłka nożna → piłkę nożną (-ę, -ą)'],['w koszykówkę','basketball','koszykówka → koszykówkę'],['w siatkówkę','volleyball','siatkówka → siatkówkę'],['w szachy','chess','szachy: plural only, no change']];
+const GW17N=[['na nartach','ski','skis','narty → na nartach (locative plural)'],['na snowboardzie','snowboard','snowboards','snowboard → na snowboardzie (locative)'],['na rowerze','ride a bike','rides a bike','rower → na rowerze (locative)'],['konno','ride a horse','rides a horse','konno = on horseback (an adverb, no na)']];
+add('sport17','gw17:w',()=>{const [s,se,k,who]=pick(SUBJ17),[o,oe,how]=pick(GW17W),v=LEMMA.get('grać').f[k],pl=endQ17(s,`${s} ${v} ${o}`),acc=accOf(pl,...(o==='w piłkę nożną'?[pl.replace(' nożną','')]:[])),en=endQ17(s,`${se} ${k===2?'plays':'play'} ${oe}`);
+ return{eyebrow:'grać w + biernik · translate',prompt:en,en,sub:[who,'grać w …'].filter(Boolean).join(' · '),answer:acc[0],accept:acc,sayAns:acc[0],note:`grać w + accusative: ${how}`}});PG17(152);
+add('sport17','gw17:na',()=>{const [s,se,k,who]=pick(SUBJ17),[o,b,b3,how]=pick(GW17N),v=LEMMA.get('jeździć').f[k],pl=endQ17(s,`${s} ${v} ${o}`),acc=accOf(pl),en=endQ17(s,`${se} ${k===2?b3:b}`);
+ return{eyebrow:'jeździć na + miejscownik · translate',prompt:en,en,sub:[who,'jeździć …'].filter(Boolean).join(' · '),answer:acc[0],accept:acc,sayAns:acc[0],note:`jeździć na + locative: ${how}`}});PG17(153);
+
+/* verbal nouns (p. 155 ex. 7d–7f and the grammar box, zeszyt p. 102 ex. 1a and key): one term per ending */
+const VN17={'vn17:anie':[['pisać','pisanie'],['czytać','czytanie'],['słuchać','słuchanie'],['oglądać','oglądanie'],['pływać','pływanie'],['biegać','bieganie'],['śpiewać','śpiewanie'],['uprawiać','uprawianie'],
+  ['szukać','szukanie'],['wstawać','wstawanie'],['spać','spanie'],['sprzątać','sprzątanie'],['kochać','kochanie'],['mieszkać','mieszkanie']],
+ 'vn17:owanie':[['podróżować','podróżowanie'],['interesować się','interesowanie się']],
+ 'vn17:ienie':[['rozumieć','rozumienie'],['myśleć','myślenie'],['leżeć','leżenie']],
+ 'vn17:enie':[['robić','robienie'],['mówić','mówienie'],['lubić','lubienie'],['palić','palenie'],['dzwonić','dzwonienie'],['chodzić','chodzenie'],['jeździć','jeżdżenie'],['tańczyć','tańczenie'],['zrobić','zrobienie']],
+ 'vn17:cie':[['myć','mycie'],['pić','picie'],['być','bycie'],['zamknąć','zamknięcie'],['wejść','wejście'],['wyjść','wyjście']]};
+const VN17_HOW={'vn17:anie':'-ać → -anie','vn17:owanie':'-ować → -owanie','vn17:ienie':'-eć → -enie (rozumie-nie)','vn17:enie':'-ić, -yć → -enie','vn17:cie':'short verbs and -ąć → -cie'};
+const VN17_ALL=Object.values(VN17).flat().map(x=>x[1]);
+const VN17_NOTE={chodzić:'dzi → dz: chodzenie',jeździć:'dzi → dż: jeżdżenie (also jazda, the everyday word)',mieszkać:'mieszkanie also means a flat',kochać:'Kochanie! also means Darling!',zamknąć:'ą → ę: zamknięcie',
+ wejść:'wejście also means an entrance',wyjść:'wyjście also means an exit','interesować się':'się stays: interesowanie się',palić:'palenie = smoking'};
+Object.entries(VN17).forEach(([id,list])=>{add('czas17',id,()=>{const [v,n]=pick(list);
+ return{eyebrow:'Rzeczownik odczasownikowy · the noun from the verb',prompt:`${v} → ___`,en:enOf(n.replace(/ się$/,'')),sub:`${(v==='wejść'?'go in, enter':enOf(v)).replace(/^to /,'')}: the -nie / -enie / -cie noun`,answer:n,accept:[n],options:mc(n,VN17_ALL),sayAns:n,
+  note:`${v} → ${n}: ${VN17_HOW[id]}${VN17_NOTE[v]?' · '+VN17_NOTE[v]:''}`}});PG17(155)});
+/* the everyday nouns instead of -nie (p. 155 UWAGA!, zeszyt key p. 136 “Inne formy”) */
+const VN17X=[['pracować','praca','pracowanie'],['podróżować','podróż','podróżowanie'],['chorować','choroba','chorowanie'],['jeździć','jazda','jeżdżenie']];
+VN17X.forEach(([v,n,alt])=>{add('czas17',`vn17x:${v}`,()=>({eyebrow:'Rzeczownik · the everyday noun',prompt:`${v} → ___`,en:enOf(n),sub:`${enOf(v).replace(/^to /,'')}: the everyday noun, not ${alt}`,answer:n,accept:[n],options:mc(n,VN17X.map(x=>x[1])),sayAns:n,
+ note:`${v} → ${n} (the -nie form ${alt} exists, but ${n} is the usual word)`}));PG17(155)});
+
+/* Coś zajmuje mi … (p. 154 ex. 7a, p. 155 ex. 7c, zeszyt p. 104): the activity is the subject, the person in the dative, the time in the accusative */
+const ZAJ17A=[['sprzątanie','Cleaning'],['praca','Work'],['oglądanie telewizji','Watching TV'],['uprawianie sportu','Doing sport'],['czytanie książek','Reading books'],['robienie zakupów','Shopping'],['bieganie','Running'],['pływanie','Swimming']];
+const ZAJ17T=[['godzinę','an hour'],['dwie godziny','two hours'],['pół godziny','half an hour'],['dużo czasu','a lot of time'],['mało czasu','little time'],['najwięcej czasu','the most time']];
+const cap17=s=>s[0].toUpperCase()+s.slice(1);
+add('czas17','zaj17:mi',()=>{const [a,ae]=pick(ZAJ17A),[t,te]=pick(ZAJ17T),pl=`${cap17(a)} zajmuje mi ${t}.`,acc=accOf(pl,`${cap17(a)} mi zajmuje ${t}.`,...(t==='najwięcej czasu'?[`Najwięcej czasu zajmuje mi ${a}.`]:[]),...(a==='robienie zakupów'?[`Zakupy zajmują mi ${t}.`,`Zakupy mi zajmują ${t}.`,...(t==='najwięcej czasu'?['Najwięcej czasu zajmują mi zakupy.']:[])]:[]));
+ return{eyebrow:'Zajmuje mi … · translate',prompt:`${ae} takes me ${te}.`,en:`${ae} takes me ${te}.`,sub:'zajmować (to take time)',answer:acc[0],accept:acc,sayAns:acc[0],note:'what takes the time is the subject (zajmuje), the person is in the dative (mi), the time in the accusative (godzinę)'}});PG17(155);
+const ZAJ17Q=[['ci','you','to one friend · ty'],['panu','you','formal, to a man · pan'],['pani','you','formal, to a woman · pani']];
+add('czas17','zaj17:ile',()=>{const [d,de,who]=pick(ZAJ17Q);let pl,more,en;
+ if(Math.random()<.35){pl=`Co zajmuje ${d} najwięcej czasu?`;more=[`Co ${d} zajmuje najwięcej czasu?`];en='What takes you the most time?'}
+ else{const [a,ae]=pick(ZAJ17A);pl=`Ile czasu zajmuje ${d} ${a}?`;more=[`Ile czasu ${d} zajmuje ${a}?`,...(a==='robienie zakupów'?[`Ile czasu zajmują ${d} zakupy?`,`Ile czasu ${d} zajmują zakupy?`]:[])];en=`How much time does ${ae[0].toLowerCase()+ae.slice(1)} take you?`}
+ const acc=accOf(pl,...more);return{eyebrow:'Ile czasu zajmuje ci …? · translate',prompt:en,en,sub:who,answer:acc[0],accept:acc,sayAns:acc[0],note:'the person in the dative: ci (a friend), panu (a man, formal), pani (a woman, formal)'}});PG17(154);
+
+/* polite questions (p. 158 ex. 11b, zeszyt p. 104 “pytanie o informację”; the swimming pool call, p. 157 ex. 10): [man's form, English, more, page] */
+const PYT17=[['Chciałbym się dowiedzieć, kiedy zaczyna się kurs pływania.','I would like to find out when the swimming course starts.',['Chciałbym dowiedzieć się, kiedy zaczyna się kurs pływania.','Chciałbym się dowiedzieć, kiedy się zaczyna kurs pływania.'],158],
+ ['Chciałbym zapytać, czy w weekend siłownia jest otwarta.','I would like to ask whether the gym is open at the weekend.',['Chciałbym zapytać, czy siłownia jest otwarta w weekend.','Chciałbym zapytać, czy w weekend jest otwarta siłownia.','Chciałbym zapytać, czy w weekendy siłownia jest otwarta.','Chciałbym zapytać, czy siłownia jest otwarta w weekendy.','Chciałbym zapytać, czy w weekendy jest otwarta siłownia.'],158],
+ ['Proszę mi powiedzieć, ile kosztuje bilet ulgowy na mecz.','Please tell me how much a reduced ticket for the match costs.',['Proszę mi powiedzieć, ile kosztuje ulgowy bilet na mecz.'],158],
+ ['Czy może mi pan powiedzieć, ile kosztuje kurs?','Could you tell me how much the course costs?',['Może mi pan powiedzieć, ile kosztuje kurs?','Czy pan może mi powiedzieć, ile kosztuje kurs?'],158],
+ ['Chciałbym się dowiedzieć, ile razy w tygodniu są zajęcia.','I would like to find out how many times a week the classes are.',['Chciałbym dowiedzieć się, ile razy w tygodniu są zajęcia.'],157]];
+PYT17.forEach(([pl0,en,more,pg],i)=>{add('czas17',`pyt17:${i}`,()=>{const fem=Math.random()<.5,f=s=>{let x=s.replace(/^Chciałbym/,fem?'Chciałabym':'Chciałbym');if(/ pan /.test(x)&&fem)x=x.replace(/ pan /,' pani ');return x};
+ const pl=f(pl0),acc=accOf(pl,...more.map(f)),sub=/Chciał/.test(pl0)?(fem?'a woman speaking':'a man speaking'):/ pan /.test(pl0)?(fem?'formal, to a woman · pani':'formal, to a man · pan'):'';
+ return{eyebrow:'Pytanie o informację · translate',prompt:en,en,sub,answer:acc[0],accept:acc,sayAns:acc[0],note:'a polite opening, a comma, then the question word: kiedy, czy, ile …'}});PG17(pg)});
+
+/* the lesson 17 verbs: trenować (-ować), wygrywać and przegrywać (-am / -asz), asked from the meaning */
+const VERBS17=['trenować','wygrywać','przegrywać'];
+VERBS17.forEach(l=>{const e=LEMMA.get(l),fam=/ować$/.test(l)?'esz':'am';VERBS[l]={en:e.en,f:e.f.slice(),fam,les:17,stem:fam==='am'?e.f[0].slice(0,-2):l.replace(/ować$/,''),note:e.vnote||e.note}});
+VERBS17.forEach(inf=>{const v=VERBS[inf];v.f.forEach((f,i)=>{add('verbs',`v:${inf}:${i}`,()=>{const p=pick(PERS[i]),[s,d]=PRON_EN[p],en=enVerb(inf,s);
+ const others=Object.keys(VERBS).filter(x=>x!==inf&&VERBS[x].les<=v.les).map(x=>VERBS[x].f[i]);
+ const q={eyebrow:`${inf} · ${v.en} · ${FAM_LBL[v.fam]}`,prompt:en,en,sub:d,answer:f,accept:[f,`${p} ${f}`],options:shuffle([f,...shuffle(v.f.filter(x=>x!==f)).slice(0,2),pick(others)]),sayAns:`${p} ${f}`,note:v.note};
+ q.hints=verbHints(inf,v,firstLetters(f));return q});PG17(inf==='trenować'?152:153);
+ ITEMS[ITEMS.length-1].group=`verb:${inf}:${i<3?'sg':'pl'}`})});
+
+/* whole sentences (zeszyt p. 103 ex. 3, p. 153 ex. 4b, p. 154 ex. 6–7, p. 155 ex. 7f, p. 157 ex. 10): [Polish, English, verb, form, more, sub, page] */
+const SENT17=[['(Ja) bardzo lubię grać w tenisa.','I really like playing tennis.','lubić','lubię',['Lubię bardzo grać w tenisa.'],'',152],
+ ['(Ja) trenuję dwa razy w tygodniu.','I train twice a week.','trenować','trenuję',['Dwa razy w tygodniu (ja) trenuję.'],'',152],
+ ['Czy (ty) uprawiasz sport?','Do you do sport?','uprawiać','uprawiasz',[],'to one friend · ty',152],
+ ['Jak często (ty) grasz w piłkę nożną?','How often do you play football?','grać','grasz',['Jak często (ty) grasz w piłkę?'],'to one friend · ty',154],
+ ['W zimie (ja) jeżdżę na nartach.','In winter I ski.','jeździć','jeżdżę',['Zimą (ja) jeżdżę na nartach.','(Ja) jeżdżę na nartach w zimie.','(Ja) jeżdżę zimą na nartach.'],'',152],
+ ['W soboty (ja) chodzę na basen.','I go to the swimming pool on Saturdays.','chodzić','chodzę',['(Ja) chodzę na basen w soboty.','Na basen (ja) chodzę w soboty.','(Ja) chodzę w soboty na basen.'],'',152],
+ ['(Ja) robię to dla przyjemności i dla zdrowia.','I do it for pleasure and for my health.','robić','robię',['(Ja) robię to dla przyjemności i zdrowia.'],'',152],
+ ['W drużynie jest jedenastu zawodników.','There are eleven players in a team.','być','jest',['W drużynie jest 11 zawodników.','Jest jedenastu zawodników w drużynie.','Jest 11 zawodników w drużynie.','W drużynie gra jedenastu zawodników.','W drużynie jest jedenastu graczy.'],'',154],
+ ['Wisła wygrała mecz trzy do jednego.','Wisła won the match three to one.','wygrać','wygrała',['Wisła wygrała mecz 3:1.','Wisła wygrała mecz 3 do 1.'],'Wisła = a football club',153],
+ ['(Ty) oglądałeś mecz w telewizji? Jaki był wynik?','Did you watch the match on TV? What was the score?','oglądać','oglądałeś',['Czy (ty) oglądałeś mecz w telewizji? Jaki był wynik?'],'to one friend, a man',153],
+ ['Pływanie jest zdrowe.','Swimming is healthy.','być','jest',[],'',155],
+ ['Palenie szkodzi zdrowiu.','Smoking harms your health.','szkodzić','szkodzi',[],'zdrowie (health) in the dative',155],
+ ['Bieganie jest dobrą metodą na relaks.','Running is a good way to relax.','być','jest',['Bieganie to dobra metoda na relaks.'],'a good method (metoda) for relaxation',155],
+ ['Pisanie po polsku jest bardzo łatwe.','Writing in Polish is very easy.','być','jest',[],'',155],
+ ['Uprawianie sportu jest świetnym hobby.','Doing sport is a great hobby.','być','jest',['Uprawianie sportu to świetne hobby.'],'',155],
+ ['Codzienne sprzątanie zajmuje mi godzinę.','Daily cleaning takes me an hour.','zajmować','zajmuje',['Codzienne sprzątanie mi zajmuje godzinę.'],'',155],
+ ['Tenis to mój ukochany sport.','Tennis is my favourite sport.','',null,['Tenis jest moim ukochanym sportem.','Moim ukochanym sportem jest tenis.','Tenis to mój ulubiony sport.','Tenis jest moim ulubionym sportem.'],'ukochany = beloved, favourite',152],
+ ['Kurs zaczyna się w następny wtorek.','The course starts next Tuesday.','zaczynać się','zaczyna',['Kurs się zaczyna w następny wtorek.','W następny wtorek zaczyna się kurs.','Kurs zaczyna się w przyszły wtorek.','Kurs się zaczyna w przyszły wtorek.','W przyszły wtorek zaczyna się kurs.'],'',157],
+ ['Ile razy w tygodniu są zajęcia?','How many times a week are the classes?','być','są',[],'',157]];
+sent17('verbs','vs17',SENT17);
 /*L17:terms:end*/
 /*L18:terms*/
+/* ---------- lesson 18 · Czy lubisz uczyć się języka polskiego? (podręcznik p. 160–165, zeszyt ćwiczeń p. 106–110) ----------
+   words: learning and memory, how and where you learn, courses (kurs + genitive), the scholarship application · patterns:
+   uczyć się + genitive versus studiować + accusative, which case each verb takes (rekcja), question words in the verb's case,
+   trzeba / można / warto / nie wolno + infinitive · verbs zapominać, powtarzać, notować, analizować, zajmować się, zwracać się
+   from the meaning · whole sentences. The helpers say17 / sent17 / hint17 are lesson 17's. Words only in the workbook: p. 160. */
+/* words and phrases (p. 160–161 ex. 2–7, zeszyt p. 109 “Czy już znasz te słowa i zwroty?”) */
+const NAU18=[['nauka','learning, study (one word)',161,[],'Nauka jest dla mnie ważna.'],['uczenie się','learning (the verbal noun of uczyć się)',160,[],'from uczyć się: się stays'],['pamięć','memory',160,[],'na pamięć = by heart'],
+ ['pamięć krótkotrwała','short-term memory',161],['pamięć trwała','long-term memory',161],['słowo','a word',160],['data','a date',160,[],'mieć pamięć do dat = to have a memory for dates']];
+say17('nauka18','nau18',NAU18,'Nauka · say it in Polish');
+const JAK18=[['na pamięć','by heart',160,[],'uczyć się na pamięć'],['w grupie','in a group',160],['indywidualnie','individually, on your own',160],['przez internet','online',160,[],'przez + accusative'],
+ ['efektywnie','effectively',160],['intensywnie','intensively',161]];
+say17('nauka18','jak18',JAK18,'Jak się uczysz? · say it in Polish');
+const GDZ18=[['na kursie','on a course',160,[],'na + locative: kurs → na kursie'],['na lekcji','in class',160,['na zajęciach'],'na + locative: lekcja → na lekcji'],['na uniwersytecie','at university',160,[],'na + locative'],
+ ['do egzaminu','for an exam',160,[],'do + genitive: uczę się do egzaminu'],['do testu','for a test',160,[],'do + genitive'],['mieć dobrą pamięć','to have a good memory',160,[],'mieć + accusative: dobra pamięć → dobrą pamięć'],
+ ['mieć słabą pamięć','to have a poor memory',160],['mieć pamięć do dat','to have a memory for dates',160,[],'do + genitive plural: daty → dat']];
+say17('nauka18','gdz18',GDZ18,'Gdzie? Do czego? · say it in Polish');
+const SZK18=[['test','a test',160],['język obcy','a foreign language',161,[],'języki obce = foreign languages'],['prawo jazdy','a driving licence',161,[],'jazda → jazdy: “the right of driving”'],['szkolenie','a training course',160],
+ ['taniec','dance, dancing',161,[],'the e drops: kurs tańca'],['samoobrona','self-defence',161],['medytacja','meditation',161],['asertywność','assertiveness',161],['poezja','poetry',161],['kurs językowy','a language course',160]];
+say17('nauka18','kurs18',SZK18,'Kursy i szkolenia · say it in Polish');
+const POD18=[['podanie','a (formal) application',162],['stypendium','a scholarship, a grant',162,[],'-um: the same in every case of the singular'],['prośba','a request',162,[],'z prośbą o + accusative'],
+ ['załącznik','an enclosure, an attachment',162],['zaświadczenie','a certificate',162],['możliwość','a possibility, an opportunity',162],['znajomość języków','knowledge of languages',162,['znajomość języków obcych'],'znajomość + genitive'],
+ ['list polecający','a letter of recommendation',162]];
+say17('nauka18','pod18',POD18,'Podanie o stypendium · say it in Polish');
+
+/* kurs + genitive (p. 161 ex. 7a, zeszyt p. 109): [the course's subject, English] */
+const KG18=[['taniec','a dance course'],['samoobrona','a self-defence course'],['fotografia','a photography course'],['medytacja','a meditation course'],['asertywność','an assertiveness course'],['prawo jazdy','a driving course'],['język polski','a Polish course']];
+const genOf18=w=>w==='prawo jazdy'?'prawa jazdy':w==='język polski'?'języka polskiego':form(w,'gen');
+add('nauka18','kg18:',()=>{const [w,e]=pick(KG18),g=genOf18(w),pl=`kurs ${g}`;
+ return{eyebrow:'Kurs czego? · say it in Polish',prompt:e,en:e,sub:`kurs + ${w}`,answer:pl,accept:[pl,...(w==='język polski'?['kurs polskiego']:[])],sayAns:pl,note:`kurs + genitive: ${w} → ${g}`}});PG17(161);
+
+/* uczyć się + genitive versus studiować + accusative (p. 163 ex. 9a, p. 164 ex. 10c, zeszyt p. 109) */
+const SUBJ18=[['(Ja)','I',0],['On','He',2],['Ona','She',2],['(My)','We',3],['Oni','They',5,'men, or a mixed group']];
+const SUBJ18_EN=[['am learning','is learning','are learning'],['study','studies','study']];
+const UCZ18=[['historia','history'],['matematyka','maths'],['geografia','geography'],['filozofia','philosophy'],['chemia','chemistry'],['biologia','biology'],['fizyka','physics'],['ekonomia','economics'],['psychologia','psychology'],['socjologia','sociology']];
+const enV18=(k,which)=>SUBJ18_EN[which][k===0?0:k===2?1:2];
+add('rek18','ucz18:ucz',()=>{const [s,se,k,who]=pick(SUBJ18),[n,ne]=pick(UCZ18),v=LEMMA.get('uczyć się').f[k],G=form(n,'gen'),pl=`${s} ${v} się ${G}.`,acc=accOf(pl),en=`${se} ${k===0?'am learning':k===2?'is learning':'are learning'} ${ne}.`;
+ return{eyebrow:'uczyć się + dopełniacz · translate',prompt:en,en,sub:[who,`uczyć się · ${n}`].filter(Boolean).join(' · '),answer:acc[0],accept:acc,sayAns:acc[0],note:`uczyć się + genitive: ${n} → ${G}`}});PG17(163);
+add('rek18','ucz18:stud',()=>{const [s,se,k,who]=pick(SUBJ18),[n,ne]=pick([...UCZ18,['politologia','political science']]),v=LEMMA.get('studiować').f[k],A=form(n,'acc'),pl=`${s} ${v} ${A}.`,acc=accOf(pl),en=`${se} ${k===2?'studies':'study'} ${ne} (at university).`;
+ return{eyebrow:'studiować + biernik · translate',prompt:en,en,sub:[who,`studiować · ${n}`].filter(Boolean).join(' · '),answer:acc[0],accept:acc,sayAns:acc[0],note:`studiować + accusative: ${n} → ${A}`}});PG17(163);
+
+/* which case after the verb (p. 163 ex. 9a–9c, zeszyt p. 107 ex. 3 and key): one term per case; [Polish, English, sub, more] */
+const REK18={'rek18:gen':[['(Ja) lubię uczyć się języków obcych.','I like learning foreign languages.','języki obce',['(Ja) lubię się uczyć języków obcych.']],['(My) uczymy się języka polskiego.','We are learning Polish.','język polski',['(My) uczymy się polskiego.']],
+  ['(Ja) uczę się do egzaminu.','I am studying for an exam.','do + egzamin'],['(Ja) uczę się do testu z polskiego.','I am studying for a Polish test.','do + test, z + polski',['(Ja) uczę się do testu z języka polskiego.']],['Czy (ty) masz pamięć do dat historycznych?','Do you have a memory for historical dates?','to one friend · daty historyczne'],
+  ['(Ja) nie mam pamięci do nazwisk.','I have no memory for names.','nazwiska'],['(Ja) często zapominam nowych słów.','I often forget new words.','zapominać + genitive · nowe słowa',['(Ja) często zapominam nowe słowa.']]],
+ 'rek18:acc':[['Maksym i Anastazja studiują politologię w Polsce.','Maksym and Anastazja study political science in Poland.','politologia',['Maksym i Anastazja studiują w Polsce politologię.']],['(My) poznajemy język polski.','We are getting to know the Polish language.','język polski'],
+  ['(Ja) lubię poznawać nowych ludzi.','I like getting to know new people.','nowi ludzie'],['(Ja) zawsze zapamiętuję ważne daty.','I always memorise important dates.','zapamiętywać · ważne daty',['(Ja) zawsze pamiętam ważne daty.']],['(Ja) chodzę na kurs weekendowy.','I go to a weekend course.','na + kurs weekendowy'],['Czy (ty) znasz języki obce?','Do you know foreign languages?','to one friend · języki obce']],
+ 'rek18:ins':[['(My) zajmujemy się projektami europejskimi.','We work on European projects.','zajmować się + instrumental · projekty europejskie',['(My) pracujemy nad projektami europejskimi.']],['On zajmuje się polityką.','He works in politics.','zajmować się + instrumental · polityka'],
+  ['Do mojego profesora (ja) zwracam się tylko z ważnymi pytaniami.','I only turn to my professor with important questions.','zwracać się do + genitive, z + instrumental · ważne pytania',['(Ja) zwracam się do mojego profesora tylko z ważnymi pytaniami.','(Ja) zwracam się do profesora tylko z ważnymi pytaniami.','Do profesora (ja) zwracam się tylko z ważnymi pytaniami.']],['(Ja) zwracam się z uprzejmą prośbą.','I am turning to you with a kind request. (a formal letter)','zwracać się z + instrumental · uprzejma prośba']],
+ 'rek18:loc':[['(My) często rozmawiamy o polskiej gramatyce.','We often talk about Polish grammar.','o + polska gramatyka',['(My) rozmawiamy często o polskiej gramatyce.']],['(My) uczymy się polskiego na kursie językowym.','We learn Polish on a language course.','na + kurs językowy',['(My) uczymy się języka polskiego na kursie językowym.','Na kursie językowym (my) uczymy się polskiego.']],
+  ['(Ja) studiuję na uniwersytecie.','I study at university.','na + uniwersytet'],['(Ja) lubię uczyć się w grupie.','I like learning in a group.','w + grupa',['(Ja) lubię się uczyć w grupie.']],['Na lekcji języka polskiego mówimy tylko po polsku.','In the Polish class we only speak Polish.','na + lekcja',['Na lekcji polskiego mówimy tylko po polsku.']]]};
+const REK18_NOTE={'rek18:gen':'genitive: uczyć się czego?, do + genitive (do egzaminu), pamięć do (do dat)','rek18:acc':'accusative: studiować, poznawać, zapamiętywać, zapominać, znać co?; chodzić na + accusative (na kurs)','rek18:ins':'instrumental: zajmować się czym?, zwracać się z (z prośbą)','rek18:loc':'locative: rozmawiać o czym?, na kursie, na uniwersytecie, w grupie'};
+Object.entries(REK18).forEach(([id,list])=>{add('rek18',id,()=>{const [pl,en,sub,more]=pick(list),acc=accOf(pl,...(more||[]));
+ return{eyebrow:'Rekcja · translate',prompt:en,en,sub,answer:acc[0],accept:acc,sayAns:acc[0],note:REK18_NOTE[id]}});PG17(163)});
+
+/* question words in the case of the verb (p. 164 ex. 10a–10c, zeszyt p. 106–108): [Polish, English, sub, more, page] */
+const PYT18=[['Co (ty) studiujesz?','What do you study?','to one friend · studiować + accusative',[],164],['Czego (ty) się uczysz?','What are you learning?','to one friend · uczyć się + genitive',['Czego (ty) uczysz się?'],164],
+ ['O czym (ty) chętnie rozmawiasz?','What do you like talking about?','to one friend · rozmawiać o + locative',['O czym (ty) rozmawiasz chętnie?','O czym (ty) lubisz rozmawiać?'],164],['Na jaki kurs (ty) chodzisz?','Which course do you go to?','to one friend · chodzić na + accusative',['Na który kurs (ty) chodzisz?'],164],
+ ['Kogo (ty) chciałbyś lepiej poznać?','Who would you like to get to know better?','to one friend, a man · poznać + accusative',['Kogo (ty) chciałbyś poznać lepiej?'],164],['Czym się pan zajmuje?','What do you do (for a living)?','formal, to a man · zajmować się + instrumental',['Czym pan się zajmuje?','Czym zajmuje się pan?'],160],
+ ['Do czego (ty) się uczysz?','What (exam or test) are you studying for?','to one friend · do + genitive',['Do czego (ty) uczysz się?'],160],['Na którym (ty) jesteś roku?','Which year (of your studies) are you in?','to one friend · na + locative',['Na którym roku (ty) jesteś?','Na którym roku studiów (ty) jesteś?'],160]];
+PYT18.forEach(([pl,en,sub,more,pg],i)=>{add('rek18',`pyt18:${i}`,()=>{const acc=accOf(pl,...more);
+ return{eyebrow:'Czego? Czym? O czym? · translate',prompt:en,en,sub,answer:acc[0],accept:acc,sayAns:acc[0],note:'the question word takes the case the verb (or preposition) needs'}});PG17(pg)});
+
+/* trzeba, można, warto, nie wolno + infinitive (p. 161 ex. 5–6a) */
+const TRZ18=[['Trzeba uczyć się telefonów i adresów na pamięć.','You have to learn phone numbers and addresses by heart.',['Trzeba się uczyć telefonów i adresów na pamięć.','Trzeba uczyć się numerów telefonów i adresów na pamięć.','Trzeba się uczyć numerów telefonów i adresów na pamięć.','Trzeba uczyć się na pamięć numerów telefonów i adresów.','Trzeba uczyć się na pamięć telefonów i adresów.']],['Trzeba często powtarzać nowe słowa.','You have to revise new words often.',['Trzeba powtarzać często nowe słowa.','Często trzeba powtarzać nowe słowa.']],
+ ['Można uczyć się przez internet.','You can learn online.',['Można się uczyć przez internet.']],['Można chodzić na kursy.','You can go to courses.',[]],['Warto uczyć się w grupie.','It is worth learning in a group.',['Warto się uczyć w grupie.']],
+ ['Warto notować nowe słowa.','It is worth writing down new words.',[]],['Na lekcji nie wolno mówić po angielsku.','In class you must not speak English.',['Nie wolno mówić po angielsku na lekcji.','Nie wolno na lekcji mówić po angielsku.']]];
+add('rek18','trz18:',()=>{const [pl,en,more]=pick(TRZ18),acc=accOf(pl,...more);const w=pl.match(/^(Trzeba|Można|Warto)|nie wolno/i)[0];
+ return{eyebrow:'trzeba · można · warto · translate',prompt:en,en,sub:`${lo(w)} + infinitive`,answer:acc[0],accept:acc,sayAns:acc[0],note:'trzeba, można, warto, nie wolno never change; the verb after them is the infinitive'}});PG17(161);
+
+/* the scholarship application (p. 162 ex. 8a–8b, zeszyt p. 110): [Polish (a man), English, more, sub, woman's form] */
+const FR18=[['Szanowni Państwo,','Dear Sir or Madam, (the start of a formal letter)',[],''],['Z wyrazami szacunku','Yours faithfully (the end of a formal letter)',[],''],
+ ['Zwracam się z uprzejmą prośbą o przyznanie mi stypendium.','I kindly request to be granted a scholarship.',['Zwracam się z uprzejmą prośbą o przyznanie stypendium.'],''],
+ ['Jestem studentem drugiego roku.','I am a second-year student.',[],'a man speaking','Jestem studentką drugiego roku.'],['Uczę się polskiego od pół roku.','I have been learning Polish for half a year.',['Uczę się języka polskiego od pół roku.','Od pół roku uczę się polskiego.','Od pół roku uczę się języka polskiego.'],''],
+ ['Chciałbym przyjechać na jeden semestr do Polski.','I would like to come to Poland for one semester.',['Chciałbym przyjechać do Polski na jeden semestr.'],'a man speaking','Chciałabym przyjechać na jeden semestr do Polski.'],
+ ['Nauka jest dla mnie bardzo ważna.','Learning is very important to me.',['Dla mnie nauka jest bardzo ważna.','Nauka jest bardzo ważna dla mnie.'],'']];
+FR18.forEach(([pl0,en,more,sub,fem],i)=>{add('nauka18',`fr18:${i}`,()=>{const f=fem&&Math.random()<.5,pl=f?fem:pl0,mo=f?more.map(x=>x.replace(/^Chciałbym/,'Chciałabym')):more;
+ return{eyebrow:'Podanie · say it in Polish',prompt:en,en,sub:f?'a woman speaking':sub,answer:pl,accept:[pl,...mo],sayAns:pl}});PG17(162)});
+
+/* the lesson 18 verbs, asked from the meaning */
+const VERBS18=['zapominać','powtarzać','notować','analizować','zajmować się','zwracać się'];
+VERBS18.forEach(l=>{const e=LEMMA.get(l),fam=/ować( się)?$/.test(l)?'esz':'am';VERBS[l]={en:e.en,f:e.f.map(x=>e.refl?x+' się':x),fam,les:18,stem:fam==='am'?e.f[0].slice(0,-2):l.replace(/ować( się)?$/,''),note:e.vnote||e.note}});
+VERBS18.forEach(inf=>{const v=VERBS[inf];v.f.forEach((f,i)=>{add('verbs',`v:${inf}:${i}`,()=>{const p=pick(PERS[i]),[s,d]=PRON_EN[p],en=enVerb(inf,s);
+ const acc=[f,`${p} ${f}`];if(f.endsWith(' się'))acc.push(`${p} się ${f.replace(' się','')}`);
+ const others=Object.keys(VERBS).filter(x=>x!==inf&&VERBS[x].les<=v.les).map(x=>VERBS[x].f[i]);
+ const q={eyebrow:`${inf} · ${v.en} · ${FAM_LBL[v.fam]}`,prompt:en,en,sub:d,answer:f,accept:acc,options:shuffle([f,...shuffle(v.f.filter(x=>x!==f)).slice(0,2),pick(others)]),sayAns:`${p} ${f}`,note:v.note};
+ q.hints=verbHints(inf,v,firstLetters(f.replace(' się',''))+(f.endsWith(' się')?' się':''));return q});PG17(LEMMA.get(inf).pg||160);
+ ITEMS[ITEMS.length-1].group=`verb:${inf}:${i<3?'sg':'pl'}`})});
+
+/* whole sentences (p. 160 ex. 4, p. 161 ex. 7b, zeszyt p. 106 ex. 2a and key): [Polish, English, verb, form, more, sub, page] */
+const SENT18=[['(Ja) muszę nauczyć się tych słów na pamięć.','I have to learn these words by heart.','nauczyć się','nauczyć',['(Ja) muszę się nauczyć tych słów na pamięć.','(Ja) muszę się tych słów nauczyć na pamięć.'],'',160],
+ ['(Ja) mam słabą pamięć, często zapominam nowych słów.','I have a poor memory – I often forget new words.','zapominać','zapominam',['(Ja) mam słabą pamięć, zapominam często nowych słów.','(Ja) mam słabą pamięć, często zapominam nowe słowa.','(Ja) mam słabą pamięć, zapominam często nowe słowa.'],'',160],
+ ['Andrzej zapisał się wczoraj na kurs francuskiego.','Andrzej signed up for a French course yesterday.','zapisać się','zapisał',['Wczoraj Andrzej zapisał się na kurs francuskiego.','Andrzej wczoraj zapisał się na kurs francuskiego.','Andrzej zapisał się na kurs francuskiego wczoraj.','Andrzej wczoraj się zapisał na kurs francuskiego.','Andrzej zapisał się wczoraj na kurs języka francuskiego.','Wczoraj Andrzej zapisał się na kurs języka francuskiego.','Andrzej wczoraj zapisał się na kurs języka francuskiego.'],'',160],
+ ['(Ja) lubię uczyć się w grupie, a mój kolega woli uczyć się indywidualnie.','I like learning in a group, and my friend prefers to learn on his own.','woleć','woli',['(Ja) lubię się uczyć w grupie, a mój kolega woli się uczyć indywidualnie.','(Ja) lubię uczyć się w grupie, a mój kolega woli się uczyć indywidualnie.','(Ja) lubię się uczyć w grupie, a mój kolega woli uczyć się indywidualnie.'],'',160],
+ ['Czy (ty) pamiętasz, czego lubiłeś się uczyć w szkole podstawowej?','Do you remember what you liked learning at primary school?','pamiętać','pamiętasz',['Czy (ty) pamiętasz, czego lubiłeś uczyć się w szkole podstawowej?'],'to one friend, a man',160],
+ ['(Ja) nie mogę jeździć samochodem, bo nie mam prawa jazdy.','I can’t drive because I don’t have a driving licence.','móc','mogę',['(Ja) nie mogę jeździć samochodem, ponieważ nie mam prawa jazdy.'],'',160],
+ ['Kiedy się uczymy, ważne jest, żeby często powtarzać materiał.','When we learn, it is important to revise the material often.','powtarzać','powtarzać',['Kiedy uczymy się, ważne jest, żeby często powtarzać materiał.','Kiedy się uczymy, ważne jest, żeby powtarzać często materiał.'],'',160],
+ ['Wybrałem kurs fotografii, ponieważ interesuję się fotografią.','I chose the photography course because I am interested in photography.','wybrać','wybrałem',['Wybrałem kurs fotografii, bo interesuję się fotografią.'],'a man speaking',161],
+ ['Stres nie jest dobry w procesie uczenia się.','Stress is not good in the learning process.','być','jest',[],'',161],
+ ['(Ja) zawsze chciałem zapisać się na kurs tańca.','I have always wanted to sign up for a dance course.','chcieć','chciałem',['(Ja) zawsze chciałem się zapisać na kurs tańca.'],'a man speaking',161]];
+/* my friend: also mój przyjaciel; on his own: also sam */
+SENT18[3][4]=[...SENT18[3][4],...[SENT18[3][0],...SENT18[3][4]].map(x=>x.replace('mój kolega','mój przyjaciel')),'(Ja) lubię uczyć się w grupie, a mój kolega woli uczyć się sam.'];
+sent17('verbs','vs18',SENT18);
 /*L18:terms:end*/
 /*L19:terms*/
+/* ---------- lesson 19 · Wszystkiego najlepszego! (podręcznik p. 166–171, zeszyt ćwiczeń p. 111–114) ----------
+   words: holidays, Christmas, Easter, Independence Day, holiday phrases (verb + case) · patterns: życzyć + dative + genitive
+   (Życzę ci zdrowia, Życzę Państwu wesołych Świąt), short wishes in the genitive, z okazji + genitive, the vocative in
+   greetings (Szanowny Panie Profesorze, Drogi Pawle, Droga Kasiu) · verbs życzyć, dzielić się, obchodzić from the meaning ·
+   whole sentences. Ci / Wam / Panu / Pani / Państwu may be written with a capital (as in cards) or not: both are accepted.
+   Words only in the workbook: p. 166. Uses lesson 17's helpers (say17, sent17). */
+const SW19=[['święto','a holiday, a feast day',166,[],'Święta = Christmas or Easter'],['Wigilia','Christmas Eve',166],['Boże Narodzenie','Christmas',166],['Wielkanoc','Easter',166],['Nowy Rok','New Year',169],
+ ['Sylwester','New Year’s Eve',168,[],'na Sylwestra = for New Year’s Eve'],['imieniny','a name day',169,[],'plural only: z okazji imienin'],['urodziny','a birthday',169,[],'plural only: z okazji urodzin'],
+ ['Święto Niepodległości','Independence Day (11 November)',166],['walentynki','Valentine’s Day',168,[],'plural only'],['Dzień Babci','Grandmother’s Day',168],['Dzień Kobiet','Women’s Day',168],['Dzień Dziecka','Children’s Day',168]];
+say17('swieta19','sw19',SW19,'Święta · say it in Polish');
+const BN19=[['choinka','a Christmas tree',166],['bombka','a Christmas bauble',166],['gwiazda','a star',167],['kolęda','a Christmas carol',166],['kolędnicy','carol singers',166,[],'plural of kolędnik'],['opłatek','the Christmas wafer',166,[],'dzielić się opłatkiem'],
+ ['adwent','Advent',167],['prezent','a present, a gift',167],['Święty Mikołaj','Santa Claus, Saint Nicholas',168],['świeca','a candle',167],['karp','a carp',168,[],'karp is eaten on Christmas Eve'],['kartka świąteczna','a Christmas card',169]];
+say17('swieta19','bn19',BN19,'Boże Narodzenie · say it in Polish');
+const WN19=[['baranek','an (Easter) lamb',166],['koszyk','a basket',166],['palma','an (Easter) palm',167],['pisanka','a decorated Easter egg',167],['śmigus-dyngus','Easter Monday water fight',167,[],'Mokrego śmigusa-dyngusa!'],
+ ['lany poniedziałek','Easter Monday (“wet Monday”)',167],['Niedziela Palmowa','Palm Sunday',167],['Wielki Piątek','Good Friday',166],['Wielka Sobota','Holy Saturday',167],['Wielka Niedziela','Easter Sunday',167],['post','a fast, Lent',166]];
+say17('swieta19','wn19',WN19,'Wielkanoc · say it in Polish');
+const NZ19=[['defilada','a parade',166],['przemówienie','a speech',166],['wieniec','a wreath',167,[],'the e drops: wieńce'],['życzenia','wishes (for a holiday, a birthday)',168,[],'składać życzenia = to give one’s wishes'],['wzruszony','touched, moved (a man)',166,[],'a woman: wzruszona']];
+say17('swieta19','nz19',NZ19,'Święta · say it in Polish');
+/* what we do on holidays: verb + its case (zeszyt p. 114, p. 167–168 ex. 2–3) */
+const FR19=[['ubierać choinkę','to decorate the Christmas tree',168,[],'ubierać + accusative: choinka → choinkę'],['wieszać bombki na choince','to hang baubles on the tree',168,[],'na + locative: na choince'],
+ ['zapalać świece','to light candles',168],['śpiewać kolędy','to sing carols',168],['dzielić się opłatkiem','to share the Christmas wafer',168,[],'dzielić się + instrumental'],['składać życzenia','to offer one’s (holiday) wishes',168],
+ ['święcić koszyk','to have the Easter basket blessed',168],['oblewać wodą','to douse with water',168,[],'+ instrumental: woda → wodą'],['obchodzić Wigilię','to celebrate Christmas Eve',168,[],'obchodzić + accusative'],
+ ['oglądać defiladę wojskową','to watch the military parade',166],['słuchać przemówienia prezydenta','to listen to the president’s speech',166,[],'słuchać + genitive']];
+say17('swieta19','fr19',FR19,'Co robimy w święta? · say it in Polish');
+
+/* życzyć + dative + genitive (p. 169 grammar box, ex. 4a–4f): one term varies the person, one the wish */
+const KOMU19=[['ci','to one friend · ty'],['wam','to several friends · wy'],['panu','formal, to a man · pan'],['pani','formal, to a woman · pani'],['państwu','formal, to a group · państwo']];
+const CZEGO19=[['wszystkiego najlepszego','all the best'],['dużo zdrowia','lots of health'],['wesołych Świąt','a merry Christmas'],['szczęśliwego Nowego Roku','a happy New Year'],['wielu sukcesów','lots of success'],['spokoju i radości','peace and joy'],['wielu prezentów pod choinką','lots of presents under the tree']];
+const capW19=s=>s.replace(/^(\S+) (ci|wam|panu|pani|państwu) /,(m,v,p)=>`${v} ${p[0].toUpperCase()+p.slice(1)} `);
+/* also correct: wesołych Świąt Bożego Narodzenia, dużo sukcesów, dużo prezentów */
+const alt19=pl=>{const o=[pl];if(/wesołych Świąt!$/.test(pl))o.push(pl.replace('Świąt!','Świąt Bożego Narodzenia!'));if(/ wielu (sukcesów|prezentów)/.test(pl))o.push(pl.replace(' wielu ',' dużo '));return [...new Set(o.flatMap(x=>[x,capW19(x)]))]};
+add('zycz19','zyc19:komu',()=>{const [p,who]=pick(KOMU19),[w,we]=pick(CZEGO19.slice(0,4)),pl=`Życzę ${p} ${w}!`,acc=alt19(pl);
+ return{eyebrow:'Życzę ci … · translate',prompt:`I wish you ${we}!`,en:`I wish you ${we}!`,sub:who,answer:pl,accept:acc,sayAns:pl,note:`the person in the dative: ${p} · what you wish in the genitive: ${w}`}});PG17(169);
+add('zycz19','zyc19:czego',()=>{const [w,we]=pick(CZEGO19),[s,se,f]=pick([['Życzymy','We wish','ci'],['Życzymy','We wish','wam']]),pl=`${s} ${f} ${w}!`,acc=alt19(pl);
+ return{eyebrow:'Życzę ci … · translate',prompt:`${se} you ${we}!`,en:`${se} you ${we}!`,sub:f==='ci'?'to one friend · ty':'to several friends · wy',answer:pl,accept:acc,sayAns:pl,note:`życzyć + genitive: ${w}`}});PG17(169);
+/* z okazji + genitive (p. 169 ex. 4c–4e, p. 170 ex. 4g, zeszyt p. 112 ex. 6) */
+const OKAZ19=[['urodziny','urodzin','on your birthday',['twoich urodzin']],['imieniny','imienin','on your name day',['twoich imienin']],['Nowy Rok','Nowego Roku','for the New Year'],['Boże Narodzenie','Świąt Bożego Narodzenia','for Christmas',['Bożego Narodzenia']],['Wielkanoc','Świąt Wielkanocnych','for Easter',['Wielkanocy','Świąt Wielkanocy']]];
+add('zycz19','okaz19:',()=>{const [n,g,e,alt]=pick(OKAZ19),pl=`Wszystkiego najlepszego z okazji ${g}!`,acc=[g,...(alt||[])].flatMap(x=>[`Wszystkiego najlepszego z okazji ${x}!`,`Z okazji ${x} wszystkiego najlepszego!`]);
+ return{eyebrow:'z okazji + dopełniacz · translate',prompt:`All the best ${e}!`,en:`All the best ${e}!`,sub:`z okazji + ${n}`,answer:pl,accept:acc,sayAns:pl,note:`z okazji + genitive: ${n} → ${g}`}});PG17(169);
+/* short wishes (zeszyt p. 114 list, p. 169–170 ex. 4a–4h, zeszyt p. 112 ex. 6 key) */
+const WSZ19=[['Wszystkiego najlepszego!','All the best!',169],['Wesołych Świąt!','Merry Christmas! / Happy Easter! (short)',169],['Wesołych Świąt Bożego Narodzenia!','Merry Christmas! (the full form: name the feast)',169],['Szczęśliwego Nowego Roku!','Happy New Year!',169],
+ ['Wesołych Świąt Wielkanocnych!','Happy Easter! (the full form: name the feast)',170,['Wesołych Świąt Wielkanocy!']],['Mokrego śmigusa-dyngusa!','A wet Easter Monday!',170],['Sto lat!','May you live a hundred years! (birthday)',169,['100 lat!']],['Dużo zdrowia!','Lots of health! (to someone ill)',170],
+ ['Wszystkiego dobrego na nowej drodze życia!','All the best on your new path in life! (a wedding)',170,['Wszystkiego najlepszego na nowej drodze życia!']],['Wielu sukcesów w życiu prywatnym i zawodowym!','Lots of success in your private and professional life!',170,['Wielu sukcesów w życiu zawodowym i prywatnym!']],
+ ['Najlepsze życzenia z okazji Świąt Bożego Narodzenia i Nowego Roku!','Best wishes for Christmas and the New Year!',170,['Najlepsze życzenia z okazji Bożego Narodzenia i Nowego Roku!']]];
+say17('zycz19','wsz19',WSZ19,'Życzenia · say it in Polish','a short wish: no życzę');
+
+/* the vocative in greetings (zeszyt p. 112 ex. 3–5 and key p. 137, p. 169 ex. 4a, p. 170 ex. 4h) */
+const WOL19={'wol19:pan':[['Profesor','Profesorze','Professor'],['Karol','Karolu','Karol'],['Doktor','Doktorze','Doctor']],
+ 'wol19:pani':[['Profesor','Profesor','Professor'],['Doktor','Doktor','Doctor'],['Inżynier','Inżynier','Engineer']],
+ 'wol19:drogi':[['Paweł','Pawle'],['Piotr','Piotrze'],['Michał','Michale'],['Gustaw','Gustawie']],
+ 'wol19:droga':[['Kasia','Kasiu'],['Ania','Aniu'],['Zosia','Zosiu'],['Aneta','Aneto']]};
+add('zycz19','wol19:pan',()=>{const [n,v,e]=pick(WOL19['wol19:pan']),pl=`Szanowny Panie ${v}`;
+ return{eyebrow:'Wołacz · the start of a formal card',prompt:`Dear ${e}, (to a man, formal)`,en:`Dear ${e},`,sub:`Szanowny Pan + ${n}`,answer:pl,accept:[pl],sayAns:pl,note:`pan → Panie, ${n} → ${v}: the vocative`}});PG17(166);
+add('zycz19','wol19:pani',()=>{const [n,v,e]=pick(WOL19['wol19:pani']),pl=`Szanowna Pani ${v}`;
+ return{eyebrow:'Wołacz · the start of a formal card',prompt:`Dear ${e}, (to a woman, formal)`,en:`Dear ${e},`,sub:`Szanowna Pani + ${n}`,answer:pl,accept:[pl],sayAns:pl,note:'a woman’s title does not change: Pani Profesor, Pani Doktor'}});PG17(166);
+add('zycz19','wol19:drogi',()=>{const [n,v]=pick(WOL19['wol19:drogi']),pl=`Drogi ${v}`;
+ return{eyebrow:'Wołacz · the start of a card to a friend',prompt:`Dear ${n}, (a friend)`,en:`Dear ${n},`,sub:`Drogi + ${n}`,answer:pl,accept:[pl,`Kochany ${v}`],sayAns:pl,note:`${n} → ${v}: the vocative`}});PG17(166);
+add('zycz19','wol19:droga',()=>{const [n,v]=pick(WOL19['wol19:droga']),pl=`Droga ${v}`;
+ return{eyebrow:'Wołacz · the start of a card to a friend',prompt:`Dear ${n}, (a friend)`,en:`Dear ${n},`,sub:`Droga + ${n}`,answer:pl,accept:[pl,`Kochana ${v}`],sayAns:pl,note:`${n} → ${v}: -a → -o, -ia → -iu (Kasia → Kasiu)`}});PG17(166);
+const POCZ19=[['Szanowni Państwo,','Dear Sir or Madam, / Ladies and Gentlemen, (a formal card)',[]],['Moi Kochani,','My dears, (a card to family or friends)',['Moi Drodzy,','Kochani,','Drodzy,']]];
+POCZ19.forEach(([pl,en,more],i)=>{add('zycz19',`pocz19:${i}`,()=>({eyebrow:'Wołacz · the start of a card',prompt:en,en,answer:pl,accept:[pl,...more],sayAns:pl}));PG17(169)});
+
+/* the lesson 19 verbs, asked from the meaning */
+const VERBS19=['życzyć','dzielić się','obchodzić'];
+VERBS19.forEach(l=>{const e=LEMMA.get(l);VERBS[l]={en:e.en,f:e.f.map(x=>e.refl?x+' się':x),fam:'isz',les:19,stem:l.replace(/[iy]ć( się)?$/,''),note:e.vnote||e.note}});
+VERBS19.forEach(inf=>{const v=VERBS[inf];v.f.forEach((f,i)=>{add('verbs',`v:${inf}:${i}`,()=>{const p=pick(PERS[i]),[s,d]=PRON_EN[p],en=enVerb(inf,s);
+ const acc=[f,`${p} ${f}`];if(f.endsWith(' się'))acc.push(`${p} się ${f.replace(' się','')}`);
+ const others=Object.keys(VERBS).filter(x=>x!==inf&&VERBS[x].les<=v.les).map(x=>VERBS[x].f[i]);
+ const q={eyebrow:`${inf} · ${v.en} · ${FAM_LBL[v.fam]}`,prompt:en,en,sub:d,answer:f,accept:acc,options:shuffle([f,...shuffle(v.f.filter(x=>x!==f)).slice(0,2),pick(others)]),sayAns:`${p} ${f}`,note:v.note};
+ q.hints=verbHints(inf,v,firstLetters(f.replace(' się',''))+(f.endsWith(' się')?' się':''));return q});PG17(inf==='życzyć'?169:168);
+ ITEMS[ITEMS.length-1].group=`verb:${inf}:${i<3?'sg':'pl'}`})});
+
+/* whole sentences (p. 167–170, zeszyt p. 112–114): [Polish, English, verb, form, more, sub, page] */
+const SENT19=[['Przed kolacją wigilijną dzielimy się opłatkiem i składamy życzenia.','Before Christmas Eve supper we share the wafer and give our wishes.','dzielić się','dzielimy',['Przed kolacją wigilijną dzielimy się opłatkiem i składamy sobie życzenia.','Przed wigilijną kolacją dzielimy się opłatkiem i składamy życzenia.','Przed wigilijną kolacją dzielimy się opłatkiem i składamy sobie życzenia.'],'',168],
+ ['(My) ubieramy choinkę i śpiewamy kolędy.','We decorate the Christmas tree and sing carols.','ubierać','ubieramy',[],'',168],
+ ['(My) wieszamy bombki na choince.','We hang baubles on the Christmas tree.','wieszać','wieszamy',['Na choince (my) wieszamy bombki.'],'',168],
+ ['W Wielką Niedzielę przed śniadaniem (my) dzielimy się jajkiem.','On Easter Sunday we share an egg before breakfast.','dzielić się','dzielimy',['W Wielką Niedzielę (my) dzielimy się jajkiem przed śniadaniem.'],'',167],
+ ['W Wielką Sobotę (ja) idę do kościoła z koszykiem.','On Holy Saturday I go to church with a basket.','iść','idę',['W Wielką Sobotę (ja) idę z koszykiem do kościoła.','W Wielką Sobotę (ja) chodzę do kościoła z koszykiem.','W Wielką Sobotę (ja) chodzę z koszykiem do kościoła.'],'',167],
+ ['Czy (wy) obchodzicie Wielkanoc?','Do you celebrate Easter?','obchodzić','obchodzicie',[],'to several friends · wy',167],
+ ['Co (ty) chciałbyś dostać pod choinkę?','What would you like to get for Christmas?','chcieć','chciałbyś',['Co (ty) chciałbyś dostać w tym roku pod choinkę?'],'to one friend, a man · “under the tree”',168],
+ ['Czy (ty) wierzysz w Świętego Mikołaja?','Do you believe in Santa Claus?','wierzyć','wierzysz',[],'to one friend · ty',168],
+ ['(Ja) jestem naprawdę wzruszony.','I am really touched.','być','jestem',['Naprawdę (ja) jestem wzruszony.'],'a man speaking',166],
+ ['Och, dziękuję wam wszystkim. To bardzo miłe!','Oh, thank you all. That is very kind!','dziękować','dziękuję',['Dziękuję wam wszystkim. To bardzo miłe!','Och, dziękuję Wam wszystkim. To bardzo miłe!'],'to several friends',169],
+ ['Droga Aniu! Życzę Ci dużo zdrowia!','Dear Ania! I wish you lots of health!','życzyć','życzę',['Droga Aniu! Życzę ci dużo zdrowia!','Kochana Aniu! Życzę Ci dużo zdrowia!','Kochana Aniu! Życzę ci dużo zdrowia!'],'a card to a friend who is ill',170],
+ ['Życzę Państwu wesołych Świąt.','I wish you a merry Christmas.','życzyć','życzę',['Życzę państwu wesołych Świąt.','Życzę Państwu wesołych Świąt Bożego Narodzenia.','Życzę państwu wesołych Świąt Bożego Narodzenia.'],'formal, to a group · państwo',169]];
+sent17('verbs','vs19',SENT19);
 /*L19:terms:end*/
 /*L20:terms*/
+/* ---------- lesson 20 · To jest moja wizytówka (podręcznik p. 172–177, zeszyt ćwiczeń p. 115–118) ----------
+   words: office machines, the company, its people and money · patterns: borrowed nouns decline like Polish words (nie mam
+   skanera, w smartfonie), borrowed -ować verbs (faksuję, kserujesz), Komputer się zepsuł / się zawiesił / nie działa / jest
+   zepsuty, problems in the office, a short formal speech (Panie Ministrze! Witam Państwa! Dziękuję Państwu za uwagę) · verbs
+   drukować, produkować, eksportować, inwestować, zatrudniać from the meaning · whole sentences. Words only in the workbook:
+   p. 172; the office dialogue (transcript p. 191) belongs to p. 176. Uses lesson 17's helpers (say17, sent17). */
+const BIU20=[['drukarka','a printer',172],['skaner','a scanner',172],['ksero','a photocopier',172,[],'does not change: Ksero nie działa.'],['urządzenie wielofunkcyjne','a multifunction device (printer, scanner, copier)',172],
+ ['monitor','a (computer) monitor',172],['klawiatura','a keyboard',172],['mysz','a (computer) mouse',172,['myszka'],'also myszka'],['router','a router',172],['ładowarka','a charger',172],['segregator','a ring binder',172],
+ ['spinacz','a paper clip',172],['smartfon','a smartphone',172],['faks','a fax',172],['modem','a modem',176],['kursor','a cursor',176],['plik','a (computer) file',176],['dokument','a document',172],['bateria','a battery',172],
+ ['papier','paper',176],['serwis','a repair service',176]];
+say17('biuro20','biu20',BIU20,'W biurze · say it in Polish');
+const FIR20=[['przedsiębiorstwo','an enterprise (the formal word, not firma)',174],['budynek','a building',174],['siedziba','a head office, headquarters',174],['filia','a branch (of a company)',174],['dystrybucja','distribution',174],
+ ['konkurencja','the competition (rival companies)',173],['fabryka','a factory',173],['dyrektor','a director (a man)',174],['wicedyrektor','a deputy director (a man)',174],['menedżer','a manager (a man)',174],['prezes','a company president, a CEO (a man)',173],
+ ['pracownik','an employee (a man)',173],['robotnik','a (manual) worker (a man)',174],['specjalista','a specialist (a man)',173,[],'ends in -a but is masculine'],['asystentka','an assistant (a woman)',174],['sekretarka','a secretary (a woman)',174],
+ ['właściciel','an owner (a man)',172],['założyciel','a founder (a man)',173],['wizytówka','a business card',172],['biznesplan','a business plan',174],['budżet','a budget',174],['koszty','costs',174,[],'plural of koszt'],
+ ['strata','a loss',174],['zysk','a profit',174],['kapitał','capital',172],['współpraca','cooperation',175]];
+say17('firma20','fir20',FIR20,'Firma · say it in Polish');
+const FRF20=[['rodzinna firma','a family firm',173,['firma rodzinna']],['zagraniczny kapitał','foreign capital',172,['kapitał zagraniczny']],['owocna współpraca','fruitful cooperation',175],
+ ['mocne strony','strengths',172,[],'mocny (strong) + strona (side)'],['słabe strony','weaknesses',172],['wysoko wykwalifikowani specjaliści','highly qualified specialists',175]];
+say17('firma20','frf20',FRF20,'Firma · say it in Polish');
+
+/* borrowed nouns decline like Polish words (p. 172 situations, p. 176 ex. 7): nie mam + genitive, w + locative */
+const NIE20=[['ładowarka','a charger'],['drukarka','a printer'],['skaner','a scanner'],['smartfon','a smartphone'],['router','a router'],['segregator','a ring binder'],['wizytówka','a business card'],['monitor','a monitor'],['klawiatura','a keyboard'],['modem','a modem']];
+add('biuro20','obce20:nie',()=>{const [n,e]=pick(NIE20),G=form(n,'gen'),[s,se,who]=pick([['(Ja) nie mam','I don’t have',''],['(My) nie mamy','We don’t have',''],['On nie ma','He doesn’t have','']]),pl=`${s} ${G}.`,acc=accOf(pl);
+ return{eyebrow:'Słowa obce · translate',prompt:`${se} ${e}.`,en:`${se} ${e}.`,sub:`noun: ${n}`,answer:acc[0],accept:acc,sayAns:acc[0],note:`nie mam + genitive: ${n} → ${G}, like any Polish ${LEMMA.get(n).g==='f'?'feminine':'masculine'} noun`}});PG17(176);
+const W20=[['Plik jest w komputerze.','The file is on the computer.','komputer'],['Plik jest w smartfonie.','The file is on the smartphone.','smartfon'],['Dokument jest w segregatorze.','The document is in the ring binder.','segregator'],
+ ['Papier jest w drukarce.','The paper is in the printer.','drukarka'],['Nie mogę znaleźć pliku w komputerze.','I can’t find the file on the computer.','plik, komputer']];
+add('biuro20','obce20:w',()=>{const [pl0,en,n]=pick(W20),acc=accOf(pl0);
+ return{eyebrow:'Słowa obce · translate',prompt:en,en,sub:`w + locative · ${n}`,answer:acc[0],accept:acc,sayAns:acc[0],note:'w + locative: w komputerze, w smartfonie, w segregatorze, w drukarce'}});PG17(176);
+/* borrowed -ować verbs (zeszyt p. 116 ex. 9 and key p. 138, p. 176 ex. 7e–7g): English cue, the verb named in the sub-line */
+const OW20=[['faksować','fax','faxes'],['kserować','photocopy','photocopies'],['kopiować','copy','copies'],['czatować','chat online','chats online'],['telefonować','phone','phones'],['negocjować','negotiate','negotiates'],
+ ['resetować','reset','resets'],['mailować','email','emails'],['surfować','surf (the internet)','surfs (the internet)'],['dyskutować','discuss','discusses'],['drukować','print','prints']];
+const OWP20=[[0,'I',''],[1,'you','one person, informal · ty'],[2,'he',''],[2,'she',''],[3,'we',''],[4,'you','several people, informal · wy'],[5,'they','men, or a mixed group · oni']];
+['sg','pl'].forEach(h=>add('biuro20',`ow20:${h}`,()=>{const [v,b,b3]=pick(OW20),[k,s,who]=pick(OWP20.filter(x=>h==='sg'?x[0]<3:x[0]>=3)),f=LEMMA.get(v).f[k],p=PERS[k][0],en=`${s} ${k===2?b3:b}`;
+ return{eyebrow:'Czasowniki obce · -ować',prompt:en,en,sub:[who,v].filter(Boolean).join(' · '),answer:f,accept:[f,`${s==='she'?'ona':p} ${f}`],sayAns:f,note:`${v} → ${f}: -ować verbs go like pracować (-uję, -ujesz, -uje, -ujemy, -ujecie, -ują)`}}));
+ITEMS.filter(it=>/^ow20:/.test(it.id)).forEach(it=>{it.pg=176});
+
+/* machines that break (p. 176 ex. 7a–7c, zeszyt p. 116 ex. 6 and key, p. 118 list) */
+const ZEP20=[['telefon','The phone'],['drukarka','The printer'],['ksero','The photocopier'],['komputer','The computer'],['skaner','The scanner'],['klawiatura','The keyboard'],['ładowarka','The charger'],['router','The router'],['smartfon','The smartphone'],['monitor','The monitor']];
+const pastOf20=(v,n)=>{const [on,ona]=LEMMA.get(v).past.split(' '),g=LEMMA.get(n).g;return g==='f'?ona:g==='n'?ona.slice(0,-1)+'o':on};
+add('biuro20','zep20:zepsul',()=>{const [n,e]=pick(ZEP20),N=n[0].toUpperCase()+n.slice(1),f=pastOf20('zepsuć się',n),pl=`${N} się ${f}.`;
+ return{eyebrow:'Co się stało? · translate',prompt:`${e} has broken down.`,en:`${e} has broken down.`,sub:`${n} · zepsuć się`,answer:pl,accept:[...new Set([pl,`${cap17(f)} się ${n}.`,`${N} ${f} się.`])],sayAns:pl,note:`the past agrees with ${n} (${GEN_EN[LEMMA.get(n).g]||''}): się ${f}`}});PG17(176);
+add('biuro20','zep20:nie',()=>{const [n,e]=pick([...ZEP20,['mysz','The mouse'],['kursor','The cursor'],['modem','The modem']]),N=n[0].toUpperCase()+n.slice(1),pl=`${N} nie działa.`,acc=[pl,...(n==='mysz'?['Myszka nie działa.']:[])];
+ return{eyebrow:'Co się stało? · translate',prompt:`${e} is not working.`,en:`${e} is not working.`,sub:n,answer:pl,accept:acc,sayAns:pl,note:'nie działa: działać (to work, to function) for a machine'}});PG17(176);
+add('biuro20','zep20:jest',()=>{const [n,e]=pick(ZEP20.filter(x=>x[0]!=='ksero').concat([['ksero','The photocopier']])),N=n[0].toUpperCase()+n.slice(1),A=agree('zepsuty',LEMMA.get(n).g==='f'?'f':LEMMA.get(n).g==='n'?'n':'m'),pl=`${N} jest ${A}.`;
+ return{eyebrow:'Co się stało? · translate',prompt:`${e} is broken.`,en:`${e} is broken.`,sub:`${n} · zepsuty`,answer:pl,accept:[pl],sayAns:pl,note:`zepsuty agrees with ${n}: ${A}`}});PG17(176);
+/* problems in the office (p. 176 ex. 7a–7c, transcript p. 191, zeszyt p. 116 ex. 6 key, p. 118): [Polish, English, more, sub, page] */
+const PROB20=[['Komputer się zawiesił.','The computer has frozen.',['Zawiesił się komputer.','Komputer zawiesił się.']],['Nie mogę się zalogować.','I can’t log in.',['Nie mogę zalogować się.']],['Drukarka nie chce drukować.','The printer won’t print.',[]],
+ ['Drukarka nie ma papieru.','The printer has no paper.',['W drukarce nie ma papieru.']],['Telefon jest zajęty.','The line is busy.',[],'the phone'],['Tu nic nie działa.','Nothing works here.',['Nic tu nie działa.']],
+ ['Proszę go wyłączyć i włączyć.','Please switch it off and on again.',['Proszę wyłączyć go i włączyć.','Proszę go wyłączyć i jeszcze raz włączyć.'],'it = the computer'],['Proszę go zresetować.','Please reset it.',['Proszę zresetować go.'],'it = the computer'],
+ ['Proszę zadzwonić do serwisu.','Please call the repair service.',[]],['Zepsuła się centrala telefoniczna.','The telephone exchange has broken down.',['Centrala telefoniczna się zepsuła.','Centrala telefoniczna zepsuła się.']],['Serwer się zawirusował.','The server has got a virus.',['Zawirusował się serwer.','Serwer zawirusował się.']]];
+PROB20.forEach(([pl,en,more,sub],i)=>{add('biuro20',`prob20:${i}`,()=>({eyebrow:'Problemy w biurze · translate',prompt:en,en,...(sub?{sub}:{}),answer:pl,accept:[pl,...more],sayAns:pl}));PG17(176)});
+
+/* a short formal speech (p. 175 ex. 6a–6c, zeszyt p. 115 ex. 3–4 and key p. 137, p. 117 list): [Polish, English, more, page] */
+const PRZ20=[['Koleżanki i Koledzy!','Dear colleagues! (the opening)',['Koleżanki i koledzy!','Drogie Koleżanki i Drodzy Koledzy!'],175],['Panie Ministrze!','Minister! (addressing him)',[],175],['Panie Premierze!','Prime Minister! (addressing him)',[],175],['Panie Dyrektorze!','Director! (addressing him)',[],175],
+ ['Witam Państwa!','Welcome, everyone! (formal)',['Witam państwa!','Witam wszystkich!'],175],['Witam Państwa na konferencji.','Welcome to the conference. (formal)',['Witam państwa na konferencji.'],175],['To ważny moment dla naszej firmy.','This is an important moment for our company.',['To jest ważny moment dla naszej firmy.'],175],
+ ['Mam nadzieję, że nasza współpraca będzie owocna.','I hope that our cooperation will be fruitful.',[],175],['Dziękuję Państwu za uwagę.','Thank you for your attention. (formal)',['Dziękuję państwu za uwagę.','Dziękuję za uwagę.'],175],
+ ['Jeszcze raz dziękuję za uwagę.','Thank you once again for your attention.',['Jeszcze raz dziękuję Państwu za uwagę.','Dziękuję jeszcze raz za uwagę.','Dziękuję jeszcze raz Państwu za uwagę.'],175],['Wznoszę toast!','I propose a toast!',['Proponuję toast!'],172],['To jest moja wizytówka.','This is my business card.',['To moja wizytówka.'],172]];
+say17('firma20','prz20',PRZ20.map(([pl,en,more,pg])=>[pl,en,pg,more]),'Przemówienie · say it in Polish');
+
+/* the lesson 20 verbs, asked from the meaning */
+const VERBS20=['drukować','produkować','eksportować','inwestować','zatrudniać'];
+VERBS20.forEach(l=>{const e=LEMMA.get(l),fam=/ować$/.test(l)?'esz':'am';VERBS[l]={en:e.en,f:e.f.slice(),fam,les:20,stem:fam==='am'?e.f[0].slice(0,-2):l.replace(/ować$/,''),note:e.vnote||e.note}});
+VERBS20.forEach(inf=>{const v=VERBS[inf];v.f.forEach((f,i)=>{add('verbs',`v:${inf}:${i}`,()=>{const p=pick(PERS[i]),[s,d]=PRON_EN[p],en=enVerb(inf,s);
+ const others=Object.keys(VERBS).filter(x=>x!==inf&&VERBS[x].les<=v.les).map(x=>VERBS[x].f[i]);
+ const q={eyebrow:`${inf} · ${v.en} · ${FAM_LBL[v.fam]}`,prompt:en,en,sub:d,answer:f,accept:[f,`${p} ${f}`],options:shuffle([f,...shuffle(v.f.filter(x=>x!==f)).slice(0,2),pick(others)]),sayAns:`${p} ${f}`,note:v.note};
+ q.hints=verbHints(inf,v,firstLetters(f));return q});PG17(LEMMA.get(inf).pg||172);
+ ITEMS[ITEMS.length-1].group=`verb:${inf}:${i<3?'sg':'pl'}`})});
+
+/* whole sentences (p. 173 ex. 3a, p. 174 ex. 5b, p. 175 ex. 6a, zeszyt p. 117): [Polish, English, verb, form, more, sub, page] */
+const SENT20=[['Przedsiębiorstwo nasze powstało dwadzieścia lat temu.','Our company was founded twenty years ago.','powstać','powstało',['Nasze przedsiębiorstwo powstało dwadzieścia lat temu.','Przedsiębiorstwo nasze powstało 20 lat temu.','Nasze przedsiębiorstwo powstało 20 lat temu.','Nasza firma powstała dwadzieścia lat temu.','Nasza firma powstała 20 lat temu.'],'',175],
+ ['Obecnie (my) mamy filie w 30 miastach Polski.','We currently have branches in 30 Polish cities.','mieć','mamy',['(My) mamy obecnie filie w 30 miastach Polski.','Obecnie (my) mamy filie w 30 polskich miastach.','(My) mamy obecnie filie w 30 polskich miastach.','Teraz (my) mamy filie w 30 miastach Polski.'],'the number in digits',175],
+ ['Nasi pracownicy to wysoko wykwalifikowani specjaliści.','Our employees are highly qualified specialists.','',null,['Nasi pracownicy są wysoko wykwalifikowanymi specjalistami.'],'',175],
+ ['(My) eksportujemy nowoczesne maszyny do wielu krajów.','We export modern machines to many countries.','eksportować','eksportujemy',[],'',173],
+ ['(My) zatrudniamy około pięciu tysięcy osób.','We employ about five thousand people.','zatrudniać','zatrudniamy',['(My) zatrudniamy około 5 tysięcy osób.','(My) zatrudniamy około 5000 osób.'],'',173],
+ ['Tradycja to nasz atut przeciw konkurencji.','Tradition is our advantage against the competition.','',null,['Tradycja jest naszym atutem przeciw konkurencji.'],'atut = asset, trump card',173],
+ ['(Ja) drukuję dokument.','I am printing a document.','drukować','drukuję',[],'',172],
+ ['Założycielem był mój dziadek.','My grandfather was the founder.','być','był',['Mój dziadek był założycielem.'],'',173],
+ ['Spotykamy się dziś na ceremonii.','We are meeting today at a ceremony.','spotykać się','spotykamy',['Dziś spotykamy się na ceremonii.','Spotykamy się na ceremonii dziś.','Spotykamy się dzisiaj na ceremonii.','Dzisiaj spotykamy się na ceremonii.'],'',175]];
+sent17('verbs','vs20',SENT20);
 /*L20:terms:end*/
 /* blocks: things taught together */
 /* only grammar sets are taught as groups: verb forms, pronouns, numbers */
@@ -5985,12 +6495,32 @@ ITEMS.forEach(it=>{let m;
  if(/^s16:/.test(it.id)){it.pattern=1;it.block='cf:sentence'}
  /*L16:patterns:end*/
  /*L17:patterns*/
+ /* lesson 17 patterns: one concept card, then straight to writing */
+ if((m=it.id.match(/^(gw17|kto17|os17f|zaj17|pyt17):/))){it.pattern=1;it.block='cf:'+m[1]}
+ if(/^vn17:/.test(it.id)){it.pattern=1;it.block='cf:vn17'}
+ if(/^vn17x:/.test(it.id)){it.pattern=1;it.block='cf:vn17x'}
+ if(/^vs17:/.test(it.id)){it.pattern=1;it.block='cf:sentence'}
  /*L17:patterns:end*/
  /*L18:patterns*/
+ /* lesson 18 patterns: one concept card, then straight to writing */
+ if(/^(ucz18|rek18):/.test(it.id)){it.pattern=1;it.block='cf:rek18'}
+ if(/^pyt18:/.test(it.id)){it.pattern=1;it.block='cf:pyt18'}
+ if(/^trz18:/.test(it.id)){it.pattern=1;it.block='cf:trz18'}
+ if(/^kg18:/.test(it.id)){it.pattern=1;it.block='cf:kg18'}
+ if(/^vs18:/.test(it.id)){it.pattern=1;it.block='cf:sentence'}
  /*L18:patterns:end*/
  /*L19:patterns*/
+ /* lesson 19 patterns: one concept card, then straight to writing */
+ if(/^zyc19:/.test(it.id)){it.pattern=1;it.block='cf:zyc19'}
+ if(/^okaz19:/.test(it.id)){it.pattern=1;it.block='cf:okaz19'}
+ if(/^(wol19|pocz19):/.test(it.id)){it.pattern=1;it.block='cf:wol19'}
+ if(/^vs19:/.test(it.id)){it.pattern=1;it.block='cf:sentence'}
  /*L19:patterns:end*/
  /*L20:patterns*/
+ /* lesson 20 patterns: one concept card, then straight to writing */
+ if(/^(obce20|ow20):/.test(it.id)){it.pattern=1;it.block='cf:obce20'}
+ if(/^(zep20|prob20):/.test(it.id)){it.pattern=1;it.block='cf:zep20'}
+ if(/^vs20:/.test(it.id)){it.pattern=1;it.block='cf:sentence'}
  /*L20:patterns:end*/
  /* words that are (almost) English: one card for the set, then straight to writing (no own card, no warm-up) */
  if((m=it.id.match(LIKE_EN))){it.pattern=1;it.member=1;it.block='like:'+m[1]}
@@ -6041,12 +6571,16 @@ LES_IDS.pre.push('pog15','pr15','jak15w','jak15','cial15','lek15','bol15','rada1
 LES_IDS.pre.push('czas16','bio16','pf16','asp16','asc16','kil16','fr16','s16');
 /*L16:ids:end*/
 /*L17:ids*/
+LES_IDS.pre.push('sp17','msc17','os17','wyn17','cech17','gra17','os17f','kto17','gw17','vn17','vn17x','zaj17','pyt17','vs17');LES_IDS.verbs.push('trenować','wygrywać','przegrywać');
 /*L17:ids:end*/
 /*L18:ids*/
+LES_IDS.pre.push('nau18','jak18','gdz18','kurs18','pod18','kg18','ucz18','rek18','pyt18','trz18','fr18','vs18');LES_IDS.verbs.push('zapominać','powtarzać','notować','analizować','zajmować się','zwracać się');
 /*L18:ids:end*/
 /*L19:ids*/
+LES_IDS.pre.push('sw19','bn19','wn19','nz19','fr19','zyc19','okaz19','wsz19','wol19','pocz19','vs19');LES_IDS.verbs.push('życzyć','dzielić się','obchodzić');
 /*L19:ids:end*/
 /*L20:ids*/
+LES_IDS.pre.push('biu20','fir20','frf20','obce20','ow20','zep20','prob20','prz20','vs20');LES_IDS.verbs.push('drukować','produkować','eksportować','inwestować','zatrudniać');
 /*L20:ids:end*/
 /* ---------- the learning path: small steps, in this order ---------- */
 const STAGES=[
@@ -6214,12 +6748,45 @@ const STAGES=[
  {n:'Urodziłem się w Polsce · zdania',en:'whole sentences',les:16,m:/^s16:/},
  /*L16:stages:end*/
  /*L17:stages*/
+ /* lesson 17 */
+ {n:'Dyscypliny sportowe',en:'sports · grać w, jeździć na',les:17,m:/^(sp17:|gra17:|gw17:)/},
+ {n:'Zawodnicy',en:'players · piłkarz → piłkarka',les:17,m:/^(os17:|os17f:|kto17:)/},
+ {n:'Mecz, wynik, stadion',en:'places, results, what sport teaches',les:17,m:/^(msc17:|wyn17:|cech17:)/},
+ {n:'trenować · wygrywać · przegrywać',en:'three verbs',les:17,m:/^v:(trenować|wygrywać|przegrywać):/},
+ {n:'Pływanie, czytanie …',en:'nouns from verbs: -nie, -enie, -cie',les:17,m:/^vn17x?:/},
+ {n:'Zajmuje mi godzinę',en:'Coś zajmuje mi … · Chciałbym się dowiedzieć, …',les:17,m:/^(zaj17:|pyt17:)/},
+ {n:'Sport to zdrowie · zdania',en:'whole sentences',les:17,m:/^vs17:/},
  /*L17:stages:end*/
  /*L18:stages*/
+ /* lesson 18 */
+ {n:'Jak się uczę?',en:'learning and memory · na pamięć, w grupie',les:18,m:/^(nau18:|jak18:|gdz18:)/},
+ {n:'Kursy i szkolenia',en:'kurs tańca, kurs językowy · prawo jazdy',les:18,m:/^(kurs18:|kg18:)/},
+ {n:'zapominać · powtarzać · notować',en:'the verbs of learning',les:18,m:/^v:(zapominać|powtarzać|notować|analizować|zajmować się|zwracać się):/},
+ {n:'Uczę się historii · studiuję historię',en:'uczyć się + genitive, studiować + accusative',les:18,m:/^ucz18:/},
+ {n:'Rekcja czasownika',en:'which case each verb takes',les:18,m:/^rek18:/},
+ {n:'Czego? Czym? O czym?',en:'question words in the right case',les:18,m:/^pyt18:/},
+ {n:'Trzeba, można, warto',en:'+ the infinitive',les:18,m:/^trz18:/},
+ {n:'Podanie o stypendium',en:'a formal application',les:18,m:/^(pod18:|fr18:)/},
+ {n:'Nauka · zdania',en:'whole sentences',les:18,m:/^vs18:/},
  /*L18:stages:end*/
  /*L19:stages*/
+ /* lesson 19 */
+ {n:'Święta',en:'holidays and special days',les:19,m:/^sw19:/},
+ {n:'Boże Narodzenie · Wielkanoc',en:'Christmas, Easter, Independence Day',les:19,m:/^(bn19:|wn19:|nz19:)/},
+ {n:'Co robimy w święta?',en:'ubierać choinkę, dzielić się opłatkiem …',les:19,m:/^(fr19:|v:(życzyć|dzielić się|obchodzić):)/},
+ {n:'Życzę ci zdrowia',en:'życzyć + dative + genitive · z okazji',les:19,m:/^(zyc19:|okaz19:|wsz19:)/},
+ {n:'Drogi Pawle! Szanowny Panie Profesorze!',en:'the vocative in cards',les:19,m:/^(wol19:|pocz19:)/},
+ {n:'Wszystkiego najlepszego · zdania',en:'whole sentences',les:19,m:/^vs19:/},
  /*L19:stages:end*/
  /*L20:stages*/
+ /* lesson 20 */
+ {n:'W biurze',en:'office machines',les:20,m:/^biu20:/},
+ {n:'Komputer się zepsuł',en:'się zepsuł, nie działa, jest zepsuty · problems',les:20,m:/^(zep20:|prob20:)/},
+ {n:'Słowa obce',en:'nie mam skanera · faksuję, kseruję',les:20,m:/^(obce20:|ow20:)/},
+ {n:'Firma',en:'the company, people and money',les:20,m:/^(fir20:|frf20:)/},
+ {n:'drukować · produkować · eksportować',en:'-ować verbs and zatrudniać',les:20,m:/^v:(drukować|produkować|eksportować|inwestować|zatrudniać):/},
+ {n:'Przemówienie',en:'a short formal speech',les:20,m:/^prz20:/},
+ {n:'To jest moja wizytówka · zdania',en:'whole sentences',les:20,m:/^vs20:/},
  /*L20:stages:end*/
 ];
 /* duplicates of other terms (same exercise, same answer) are left out */
@@ -6377,12 +6944,20 @@ const ENGINE=(()=>{
   ['sentence16',/^s16:/,'sentences (lesson 16)'],
   /*L16:families:end*/
   /*L17:families*/
+  ['sport17',/^(sp17|msc17|os17|wyn17|cech17|gra17):/,'sport words (lesson 17)'],
+  ['vn17',/^vn17x?:/,'nouns from verbs (lesson 17)'],
   /*L17:families:end*/
   /*L18:families*/
+  ['nauka18',/^(nau18|jak18|gdz18|kurs18|pod18|fr18):/,'learning words (lesson 18)'],
+  ['rekcja',/^(ucz18|rek18|pyt18|kg18):/,'which case after the verb (lesson 18)'],
   /*L18:families:end*/
   /*L19:families*/
+  ['swieta19',/^(sw19|bn19|wn19|nz19|fr19):/,'holiday words (lesson 19)'],
+  ['zycz19',/^(zyc19|okaz19|wsz19|wol19|pocz19):/,'wishes and greetings (lesson 19)'],
   /*L19:families:end*/
   /*L20:families*/
+  ['biuro20',/^(biu20|zep20|prob20|obce20|ow20):/,'office words and problems (lesson 20)'],
+  ['firma20',/^(fir20|frf20|prz20):/,'the company and the speech (lesson 20)'],
   /*L20:families:end*/
   ];
  const familyOf=id=>{for(const f of FAMILIES)if(f[1].test(id))return f[0];return 'other'};
@@ -6677,7 +7252,7 @@ const LES_IN_APP=[...new Set(STAGES.map(s=>+s.les||1))].sort((a,b)=>a-b);
    LESSON_PAGES: each lesson's pages in both books, lessons 0–20, from the tables of contents (podręcznik p. 3–4, zeszyt
    ćwiczeń p. 3). Lesson 20 of the textbook ends on p. 177 (the transcripts start on p. 178). */
 const LESSON_PAGES={
- podr:[[6,9],[10,15],[16,23],[24,31],[32,41],[42,49],[50,61],[62,69],[70,81],[82,91],[92,99],[100,107],[108,115],[116,125],[126,131],[132,141],[142,151],[152,155],[156,165],[166,171],[172,177]],
+ podr:[[6,9],[10,15],[16,23],[24,31],[32,41],[42,49],[50,61],[62,69],[70,81],[82,91],[92,99],[100,107],[108,115],[116,125],[126,131],[132,141],[142,151],[152,159],[160,165],[166,171],[172,177]],
  zesz:[[4,7],[8,11],[12,17],[18,23],[24,29],[30,34],[35,39],[40,47],[48,53],[54,58],[59,65],[66,70],[71,75],[76,83],[84,89],[90,94],[95,101],[102,105],[106,110],[111,114],[115,118]]};
 /* the textbook page each term is first taught on, keyed by term id or by family (the id up to a ':'; the longest prefix
    wins, an exact id beats its family). Lessons 3–4: from the sources of the lesson data (“podr. p.NN”; words only in the
@@ -7765,12 +8340,33 @@ const BLOCKS={
  'cf:kil16':{eyebrow:'Pattern · a few …',title:'kilka książek · kilkanaście razy',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['kilka książek','a few books'],['kilkanaście razy','a dozen or so times'],['kilkadziesiąt książek','several dozen books'],['kilkaset osób','several hundred people'],['wiele razy','many times'],['dwa, trzy, cztery razy','2, 3, 4 times']].map(([a,e])=>ROWSAY(a,gl(a),esc(e))).join('')}</tbody></table></div><div class="fam"><p>After kilka, kilkanaście, kilkadziesiąt, kilkaset and wiele, as after 5 and up: the <b>genitive plural</b>.</p></div>`},
  /*L16:blocks:end*/
  /*L17:blocks*/
+ /* lesson 17 */
+ 'cf:os17f':{eyebrow:'Pattern · zawodnik → zawodniczka',title:'piłkarz → piłkarka',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${OS17F.map(([m,f])=>ROWSAY(f,`${gl(m)} <span class="muted">· ${esc(OS17F_HOW[m])}</span>`,`<b class="end">${esc(f)}</b>`)).join('')}</tbody></table></div><div class="fam"><p>The word for a woman: <b>-arz → -arka</b>, <b>-ista → -istka</b>, <b>-acz, -ak → -aczka</b>, <b>-ik → -iczka</b>. The -ista words end in -a but are masculine, like artysta.</p></div>`},
+ 'cf:kto17':{eyebrow:'Pattern · Kim on jest?',title:'On jest siatkarzem · Ona jest siatkarką',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['On jest siatkarzem.','-em'],['Ona jest siatkarką.','-a → -ą'],['On jest pływakiem.','-iem after k'],['Ona jest pływaczką.','-a → -ą'],['On jest tenisistą.','a man in -a: -ą'],['Ona jest tenisistką.','-a → -ą']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>As in lesson 3 (Jestem Polakiem): after <b>jestem, jest …</b> the noun goes into the instrumental.</p></div>`},
+ 'cf:gw17':{eyebrow:'Pattern · grać w · jeździć na',title:'Gram w tenisa · Jeżdżę na nartach',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Gram w tenisa.','a game: w + accusative'],['Gram w piłkę nożną.','piłka nożna → piłkę nożną'],['Gram w szachy.','szachy: no change'],['Jeżdżę na nartach.','skis, a board, a bike: na + locative'],['Jeżdżę na rowerze.','rower → na rowerze'],['Jeżdżę konno.','a horse: konno, no na']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>${gl('Pływam.')} ${gl('Biegam.')} <span>Swimming and running have their own verbs. In general:</span> ${gl('Uprawiam sport.')}</p></div>`},
+ 'cf:vn17':{eyebrow:'Pattern · rzeczowniki odczasownikowe',title:'pływanie, robienie, mycie',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['pisać','pisanie','-ać → -anie'],['podróżować','podróżowanie','-ować → -owanie'],['rozumieć','rozumienie','-eć → -enie'],['robić','robienie','-ić → -enie'],['tańczyć','tańczenie','-yć → -enie'],['chodzić','chodzenie','dzi → dz'],['jeździć','jeżdżenie','dzi → dż'],['myć','mycie','a short verb: -cie'],['zamknąć','zamknięcie','-ąć → -ęcie']].map(([v,n,e])=>ROWSAY(n,`${gl(v)} <span class="muted">· ${esc(e)}</span>`,`<b class="end">${esc(n)}</b>`)).join('')}</tbody></table></div><div class="fam"><p><span>The noun is neuter:</span> ${gl('Pływanie jest zdrowe.')} ${gl('Palenie szkodzi zdrowiu.')}</p><p><span>With się, się stays:</span> ${gl('interesowanie się')}</p></div>`},
+ 'cf:vn17x':{eyebrow:'Pattern · the everyday noun',title:'praca, podróż, choroba, jazda',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${VN17X.map(([v,n,alt])=>ROWSAY(n,`${gl(v)} <span class="muted">· not only ${esc(alt)}</span>`,`<b class="end">${esc(n)}</b>`)).join('')}</tbody></table></div><div class="fam"><p>Some verbs have an everyday noun next to the -nie form. Learn these four.</p></div>`},
+ 'cf:zaj17':{eyebrow:'Pattern · Coś zajmuje mi …',title:'Praca zajmuje mi dużo czasu',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Praca zajmuje mi dużo czasu.','work takes me a lot of time'],['Sprzątanie zajmuje mi godzinę.','cleaning takes me an hour'],['Najwięcej czasu zajmuje mi bieganie.','running takes me the most time'],['Ile czasu zajmuje ci pływanie?','to a friend: ci'],['Co zajmuje panu najwięcej czasu?','formal: panu, pani']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>What takes the time is the subject of <b>zajmuje</b>; the person is in the dative (<b>mi, ci, panu, pani</b>); the time is in the accusative (godzinę, dwie godziny, dużo czasu).</p></div>`},
+ 'cf:pyt17':{eyebrow:'Pattern · pytanie o informację',title:'Chciałbym się dowiedzieć, …',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Chciałbym się dowiedzieć, kiedy zaczyna się kurs.','a man'],['Chciałabym zapytać, czy siłownia jest otwarta.','a woman'],['Proszę mi powiedzieć, ile kosztuje bilet.',''],['Czy może mi pani powiedzieć, ile kosztuje kurs?','formal']].map(([a,e])=>ROWSAY(a,`${gl(a)}${e?` <span class="muted">· ${esc(e)}</span>`:''}`,'')).join('')}</tbody></table></div><div class="fam"><p>A polite opening, a comma, then the question word: <b>kiedy, czy, ile, jak długo</b>. The question itself does not change.</p></div>`},
  /*L17:blocks:end*/
  /*L18:blocks*/
+ /* lesson 18 */
+ 'cf:rek18':{eyebrow:'Pattern · rekcja czasownika',title:'Uczę się historii · Studiuję historię',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>czasownik</th><th>przypadek</th></tr></thead><tbody>${[['Uczę się historii.','czego? genitive'],['Uczę się do egzaminu.','do + genitive'],['Studiuję historię.','co? accusative'],['Lubię poznawać nowych ludzi.','kogo? accusative'],['Chodzę na kurs tańca.','na + accusative'],['Zajmuję się polityką.','czym? instrumental'],['Rozmawiamy o gramatyce.','o czym? locative'],['Uczę się na kursie.','na + locative']].map(([a,e])=>ROWSAY(a,`${gl(a)}`,`<span class="muted">${esc(e)}</span>`)).join('')}</tbody></table></div><div class="fam"><p>Each verb decides the case of what follows. <b>uczyć się</b> (learn) takes the genitive, <b>studiować</b> (at university) the accusative, <b>zajmować się</b> and <b>interesować się</b> the instrumental.</p></div>`},
+ 'cf:pyt18':{eyebrow:'Pattern · Czego? Czym? O czym?',title:'Czego się uczysz? Co studiujesz?',concept:1,plain:1,html:()=>picRows([['person','Uczę się polskiego.','Czego się uczysz?'],['person','Studiuję historię.','Co studiujesz?'],['person','Jestem lekarzem.','Czym się pan zajmuje?'],['talk','Rozmawiam o sporcie.','O czym rozmawiasz?'],['thing','Chodzę na kurs tańca.','Na jaki kurs chodzisz?']].map(r=>r[0]==='talk'?['person',r[1],r[2]]:r))
+  +ruleTiles([['person','czego? · co? · czym?','the case of the verb'],['thing','o czym? · na jaki?','the case of the preposition'],['person','kogo?','a person: Kogo chciałbyś poznać?',1]])},
+ 'cf:trz18':{eyebrow:'Pattern · trzeba, można, warto',title:'Trzeba powtarzać nowe słowa',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Trzeba często powtarzać nowe słowa.','you have to'],['Można uczyć się przez internet.','you can'],['Warto chodzić na kursy.','it is worth it'],['Na lekcji nie wolno mówić po angielsku.','you must not']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p><b>trzeba, można, warto, nie wolno</b> never change. The verb after them stays in the infinitive (dictionary form).</p></div>`},
+ 'cf:kg18':{eyebrow:'Pattern · kurs czego?',title:'kurs tańca · kurs fotografii',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${KG18.map(([w,e])=>ROWSAY('kurs '+genOf18(w),`${gl(w)} <span class="muted">· ${esc(e)}</span>`,`kurs <b class="end">${esc(genOf18(w))}</b>`)).join('')}</tbody></table></div><div class="fam"><p>What the course is in goes into the genitive: <b>kurs tańca</b>. With an adjective: <b>kurs językowy</b>, <b>intensywny kurs</b>.</p></div>`},
  /*L18:blocks:end*/
  /*L19:blocks*/
+ /* lesson 19 */
+ 'cf:zyc19':{eyebrow:'Pattern · życzyć komu? czego?',title:'Życzę ci zdrowia',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>komu? (celownik)</th><th>czego? (dopełniacz)</th></tr></thead><tbody>${[['Życzę ci','wszystkiego najlepszego!'],['Życzę wam','dużo zdrowia!'],['Życzę panu','wesołych Świąt!'],['Życzę pani','szczęśliwego Nowego Roku!'],['Życzymy państwu','wielu sukcesów!']].map(([a,b])=>ROWSAY(a+' '+b,gl(a),gl(b))).join('')}</tbody></table></div><div class="fam"><p>The person is in the dative (<b>ci, wam, panu, pani, państwu</b>), what you wish in the genitive. In cards <b>Ci, Wam, Panu, Pani, Państwu</b> are often written with a capital letter.</p><p><span>Short wishes leave out życzę and keep the genitive:</span> ${gl('Wesołych Świąt!')} ${gl('Szczęśliwego Nowego Roku!')}</p></div>`},
+ 'cf:okaz19':{eyebrow:'Pattern · z okazji + dopełniacz',title:'z okazji urodzin',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${OKAZ19.map(([n,g])=>ROWSAY('z okazji '+g,`${gl(n)}`,`z okazji <b class="end">${esc(g)}</b>`)).join('')}</tbody></table></div><div class="fam"><p><b>z okazji</b> (on the occasion of) is followed by the genitive. urodziny and imieniny are plural only: z okazji urodzin, imienin.</p><p>${gl('Wszystkiego najlepszego z okazji urodzin!')}</p></div>`},
+ 'cf:wol19':{eyebrow:'Pattern · wołacz (addressing someone)',title:'Drogi Pawle! Szanowny Panie Profesorze!',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Szanowny Panie Profesorze,','a man, formal: pan → Panie, profesor → Profesorze'],['Szanowna Pani Profesor,','a woman, formal: the title does not change'],['Drogi Pawle,','a man’s name: Paweł → Pawle'],['Droga Kasiu,','a woman’s name: Kasia → Kasiu'],['Kochana Aneto,','Aneta → Aneto'],['Szanowni Państwo,','a group, formal'],['Moi Kochani,','family or friends']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>When you address someone, Polish uses the <b>vocative</b> (wołacz). Men’s names and titles change (Piotr → Piotrze, Michał → Michale, Karol → Karolu); -a names take -o, -ia names -iu.</p></div>`},
  /*L19:blocks:end*/
  /*L20:blocks*/
+ /* lesson 20 */
+ 'cf:obce20':{eyebrow:'Pattern · słowa obce',title:'nie mam skanera · faksuję',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Nie mam skanera.','skaner: masculine, -a'],['Nie mam smartfona.','smartfon → smartfona'],['Nie mam drukarki.','drukarka: feminine, -i'],['Plik jest w komputerze.','w + locative'],['Faksuję dokument.','faksować: -uję'],['Kserujemy dokumenty.','kserować: -ujemy']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>Borrowed nouns take the usual endings for their gender; ksero does not change. Borrowed verbs end in <b>-ować</b> and go like pracować: -uję, -ujesz, -uje, -ujemy, -ujecie, -ują.</p></div>`},
+ 'cf:zep20':{eyebrow:'Pattern · Co się stało?',title:'Komputer się zepsuł · nie działa',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Telefon się zepsuł.','masculine: -ł'],['Drukarka się zepsuła.','feminine: -ła'],['Ksero się zepsuło.','neuter: -ło'],['Komputer się zawiesił.','froze'],['Mysz nie działa.','is not working'],['Telefon jest zepsuty.','zepsuty, zepsuta, zepsute'],['Telefon jest zajęty.','the line is busy']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>The past of <b>zepsuć się</b> (break down) agrees with the machine. <b>nie działa</b> = is not working; <b>jest zepsuty</b> = is broken (a state).</p></div>`},
  /*L20:blocks:end*/
 'cf:formal':{eyebrow:'Pattern · formal questions',title:'pan / pani + the on / ona form',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>to a friend</th><th>formal</th></tr></thead><tbody>${[['Jak masz na imię?','Jak ma pan na imię?'],['Skąd jesteś?','Skąd pani jest?'],['Gdzie mieszkasz?','Gdzie pan mieszka?']].map(([a,b2])=>ROWSAY(b2,esc(a),`<b class="end">${esc(b2)}</b>`)).join('')}</tbody></table></div><div class="fam"><p>Replace <b>ty</b> by <b>pan</b> (a man) or <b>pani</b> (a woman), and put the verb in the <b>on / ona</b> form: masz → ma, jesteś → jest, mieszkasz → mieszka, nazywasz się → nazywa się.</p><p>From here every question is written straight away.</p></div>`},
  'cf:third':{eyebrow:'Pattern · about someone else',title:'on / ona + the on-form',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>to you</th><th>about him / her</th></tr></thead><tbody>${[['Jak masz na imię?','Jak ona ma na imię?'],['Skąd jesteś?','Skąd on jest?'],['Mieszkam w Gandawie.','Ona mieszka w Warszawie.']].map(([a,b2])=>ROWSAY(b2,esc(a),`<b class="end">${esc(b2)}</b>`)).join('')}</tbody></table></div><div class="fam"><p>Use <b>on</b> (he) or <b>ona</b> (she) and the same verb form as for pan / pani: ma, jest, mieszka, nazywa się. Answers about someone use that form too.</p><p>From here every question is written straight away.</p></div>`},
@@ -8268,12 +8864,27 @@ const RIC={adj:'<path d="M4 7h10M4 12h7M4 17h10"/><circle cx="18" cy="12" r="3"/
  talk:'<path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'};
 const RULE_DRILLS=[
  /*L20:drills*/
+ {k:'zep20',les:20,pl:'Komputer się zepsuł',en:'się zepsuł, nie działa, jest zepsuty',ic:'lamp',b:['cf:zep20'],m:/^(zep20|prob20):/},
+ {k:'obce20',les:20,pl:'nie mam skanera · faksuję',en:'borrowed nouns and -ować verbs',ic:'lamp',b:['cf:obce20'],m:/^(obce20|ow20):/},
  /*L20:drills:end*/
  /*L19:drills*/
+ {k:'zyc19',les:19,pl:'Życzę ci zdrowia',en:'życzyć + dative + genitive · short wishes',ic:'talk',b:['cf:zyc19'],m:/^(zyc19|wsz19):/},
+ {k:'okaz19',les:19,pl:'z okazji urodzin',en:'z okazji + genitive',ic:'lamp',b:['cf:okaz19'],m:/^okaz19:/},
+ {k:'wol19',les:19,pl:'Drogi Pawle! Szanowny Panie Profesorze!',en:'the vocative in cards and letters',ic:'person',b:['cf:wol19'],m:/^(wol19|pocz19):/},
  /*L19:drills:end*/
  /*L18:drills*/
+ {k:'ucz18',les:18,pl:'Uczę się historii · Studiuję historię',en:'uczyć się + genitive, studiować + accusative',ic:'talk',b:['cf:rek18'],m:/^ucz18:/},
+ {k:'rek18',les:18,pl:'Rekcja czasownika',en:'which case each verb takes',ic:'talk',b:['cf:rek18'],m:/^rek18:/},
+ {k:'pyt18',les:18,pl:'Czego? Czym? O czym?',en:'question words in the right case',ic:'talk',b:['cf:pyt18'],m:/^pyt18:/},
+ {k:'trz18',les:18,pl:'trzeba · można · warto',en:'+ the infinitive',ic:'lamp',b:['cf:trz18'],m:/^trz18:/},
+ {k:'kg18',les:18,pl:'kurs tańca',en:'kurs + genitive',ic:'lamp',b:['cf:kg18'],m:/^kg18:/},
  /*L18:drills:end*/
  /*L17:drills*/
+ {k:'gw17',les:17,pl:'Gram w tenisa · Jeżdżę na nartach',en:'grać w + accusative, jeździć na + locative',ic:'talk',b:['cf:gw17'],m:/^gw17:/},
+ {k:'os17f',les:17,pl:'piłkarz → piłkarka',en:'sportsmen and sportswomen · On jest siatkarzem',ic:'fem',b:['cf:os17f','cf:kto17'],m:/^(os17f|kto17):/},
+ {k:'vn17',les:17,pl:'pływanie · robienie · mycie',en:'nouns from verbs',ic:'lamp',b:['cf:vn17','cf:vn17x'],m:/^vn17x?:/},
+ {k:'zaj17',les:17,pl:'Zajmuje mi godzinę',en:'Coś zajmuje mi … · Ile czasu zajmuje ci …?',ic:'num',b:['cf:zaj17'],m:/^zaj17:/},
+ {k:'pyt17',les:17,pl:'Chciałbym się dowiedzieć, …',en:'polite questions',ic:'talk',b:['cf:pyt17'],m:/^pyt17:/},
  /*L17:drills:end*/
  /*L16:drills*/
  {k:'pf16',les:16,pl:'Urodziłem się · Wstałem',en:'the past of perfective verbs',ic:'verb',b:['cf:pf16'],m:/^pf16:/},
@@ -8435,12 +9046,16 @@ function sheet(){
  <header class="row"><p class="eyebrow">Ściąga · cheat sheet</p><h1>${L(`Lekcje ${lesRange(TL)}`,`lessons ${lesRange(TL)}`,'lekcje = plural of lekcja')}</h1>
   <p class="lede">Built from the teacher's Test 1 overview (lessons 0–1) and ${TL>2?`lessons 2–${TL}`:'lesson 2'} of the book. ${canSpeak?'Tap any blue Polish text to hear it.':''}</p></header>
  ${''+/*L20:sheet*/
+ (TL>=20?sheet20(t):'')+
  /*L20:sheet:end*/''}
  ${''+/*L19:sheet*/
+ (TL>=19?sheet19(t):'')+
  /*L19:sheet:end*/''}
  ${''+/*L18:sheet*/
+ (TL>=18?sheet18(t):'')+
  /*L18:sheet:end*/''}
  ${''+/*L17:sheet*/
+ (TL>=17?sheet17(t):'')+
  /*L17:sheet:end*/''}
  ${''+/*L16:sheet*/
  (TL>=16?sheet16(t):'')+
@@ -8754,12 +9369,73 @@ function sheet16(t){return `<details open><summary>Lekcja 16 · Urodziłem się 
  </details>`}
 /*L16:sheetfn:end*/
 /*L17:sheetfn*/
+/* the cheat sheet for lesson 17 */
+function sheet17(t){const S17=[['piłka nożna','piłkarz','piłkarka','gra w piłkę nożną'],['koszykówka','koszykarz','koszykarka','gra w koszykówkę'],['siatkówka','siatkarz','siatkarka','gra w siatkówkę'],['tenis','tenisista','tenisistka','gra w tenisa'],
+  ['szachy','szachista','szachistka','gra w szachy'],['narciarstwo','narciarz','narciarka','jeździ na nartach'],['snowboard','snowboardzista','snowboardzistka','jeździ na snowboardzie'],['pływanie','pływak','pływaczka','pływa'],['bieganie','biegacz','biegaczka','biega']];
+ return `<details open><summary>Lekcja 17 · Sport to zdrowie?</summary>
+  ${t(['dyscyplina','zawodnik','zawodniczka','co robi?'],S17,[0,1,2,3])}
+  <p class="tip"><b>grać w + biernik:</b> w tenisa, w piłkę nożną, w szachy · <b>jeździć na + miejscownik:</b> na nartach, na rowerze · jeździć konno. On jest siatkarzem, ona jest siatkarką.</p>
+  ${t(['słowo','meaning'],[...MSC17,...WYN17,...CECH17].map(([pl,en])=>[pl,en.replace(/^an? /,'')]),[0])}
+ </details>
+ <details><summary>Rzeczowniki odczasownikowe · -nie, -enie, -cie</summary>
+  ${t(['-nie','-enie','-cie'],[['pływanie','robienie','mycie'],['czytanie','mówienie','picie'],['podróżowanie','chodzenie','bycie'],['rozumienie','jeżdżenie','zamknięcie']],[0,1,2])}
+  ${t(['czasownik','rzeczownik'],VN17X.map(([v,n])=>[v,n]),[0,1])}
+  <p class="tip"><b>-ać, -ować, -eć → -nie · -ić, -yć → -enie · myć, pić, -ąć → -cie.</b> The noun is neuter: Pływanie jest zdrowe.</p>
+ </details>
+ <details><summary>Zajmuje mi … · Chciałbym się dowiedzieć, …</summary>
+  ${t(['po polsku','meaning'],[['Praca zajmuje mi dużo czasu.','Work takes me a lot of time.'],['Sprzątanie zajmuje mi godzinę.','Cleaning takes me an hour.'],['Ile czasu zajmuje ci bieganie?','How much time does running take you?'],['Co zajmuje panu najwięcej czasu?','What takes you the most time? (formal)'],
+   ['Chciałbym się dowiedzieć, kiedy zaczyna się kurs pływania.','I would like to find out when the swimming course starts.'],['Proszę mi powiedzieć, ile kosztuje bilet ulgowy na mecz.','Please tell me how much a reduced ticket for the match costs.']],[0])}
+ </details>
+ <details><summary>Czasowniki · trenować, wygrywać, przegrywać</summary>
+  ${t(['','trenować','wygrywać','przegrywać'],PERS_LBL.map((p,i)=>[p,...VERBS17.map(v=>VERBS[v].f[i])]),[1,2,3])}
+  ${t(['po polsku','meaning'],GRA17.map(([pl,en])=>[pl,en]),[0])}
+ </details>`}
 /*L17:sheetfn:end*/
 /*L18:sheetfn*/
+/* the cheat sheet for lesson 18 */
+function sheet18(t){return `<details open><summary>Lekcja 18 · Czy lubisz uczyć się języka polskiego?</summary>
+  ${t(['przypadek','pytanie','przykład'],[['dopełniacz','Czego się uczysz?','Uczę się historii. Uczę się do egzaminu.'],['biernik','Co studiujesz?','Studiuję historię. Chodzę na kurs tańca.'],['narzędnik','Czym się zajmujesz?','Zajmuję się polityką. Interesuję się sportem.'],['miejscownik','O czym rozmawiasz?','Rozmawiamy o gramatyce. Uczę się na kursie.']],[1,2])}
+  <p class="tip"><b>uczyć się + dopełniacz</b> (uczę się polskiego) · <b>studiować + biernik</b> (studiuję politologię) · <b>trzeba, można, warto, nie wolno + bezokolicznik</b>: Warto chodzić na kursy.</p>
+ </details>
+ <details><summary>Nauka · pamięć · kursy</summary>
+  ${t(['po polsku','meaning'],[...JAK18,...GDZ18,...SZK18,...KG18.map(([w,e])=>['kurs '+genOf18(w),e])].map(([pl,en])=>[pl,en.replace(/^an? /,'')]),[0])}
+ </details>
+ <details><summary>Podanie o stypendium</summary>
+  ${t(['po polsku','meaning'],[...FR18.map(([pl,en])=>[pl,en]),...POD18.map(([pl,en])=>[pl,en.replace(/^an? /,'')])],[0])}
+ </details>
+ <details><summary>Czasowniki · zapominać, powtarzać, notować …</summary>
+  ${t(['','zapominać','powtarzać','notować'],PERS_LBL.map((p,i)=>[p,...['zapominać','powtarzać','notować'].map(v=>VERBS[v].f[i])]),[1,2,3])}
+  ${t(['','analizować','zajmować się','zwracać się'],PERS_LBL.map((p,i)=>[p,...['analizować','zajmować się','zwracać się'].map(v=>VERBS[v].f[i])]),[1,2,3])}
+ </details>`}
 /*L18:sheetfn:end*/
 /*L19:sheetfn*/
+/* the cheat sheet for lesson 19 */
+function sheet19(t){return `<details open><summary>Lekcja 19 · Wszystkiego najlepszego!</summary>
+  ${t(['komu? (celownik)','czego? (dopełniacz)'],[['Życzę ci','wszystkiego najlepszego!'],['Życzę wam','dużo zdrowia!'],['Życzę panu','wesołych Świąt!'],['Życzę pani','szczęśliwego Nowego Roku!'],['Życzymy państwu','wielu sukcesów!']],[0,1])}
+  ${t(['po polsku','meaning'],WSZ19.map(([pl,en])=>[pl,en]),[0])}
+  <p class="tip"><b>życzyć + celownik + dopełniacz.</b> Short wishes keep the genitive: Wesołych Świąt! <b>z okazji + dopełniacz:</b> z okazji urodzin, imienin, Nowego Roku.</p>
+ </details>
+ <details><summary>Wołacz · Drogi Pawle! Szanowny Panie Profesorze!</summary>
+  ${t(['','wołacz'],[['Szanowny Pan Profesor','Szanowny Panie Profesorze'],['Szanowna Pani Profesor','Szanowna Pani Profesor'],['Drogi Paweł','Drogi Pawle'],['Drogi Piotr','Drogi Piotrze'],['Droga Kasia','Droga Kasiu'],['Kochana Aneta','Kochana Aneto']],[0,1])}
+ </details>
+ <details><summary>Święta · Boże Narodzenie · Wielkanoc</summary>
+  ${t(['po polsku','meaning'],[...SW19,...BN19,...WN19,...NZ19,...FR19].map(([pl,en])=>[pl,en.replace(/^an? /,'')]),[0])}
+  ${t(['','życzyć','dzielić się','obchodzić'],PERS_LBL.map((p,i)=>[p,...VERBS19.map(v=>VERBS[v].f[i])]),[1,2,3])}
+ </details>`}
 /*L19:sheetfn:end*/
 /*L20:sheetfn*/
+/* the cheat sheet for lesson 20 */
+function sheet20(t){return `<details open><summary>Lekcja 20 · To jest moja wizytówka</summary>
+  ${t(['po polsku','meaning'],[['Telefon się zepsuł.','The phone has broken down.'],['Drukarka się zepsuła.','The printer has broken down.'],['Ksero się zepsuło.','The photocopier has broken down.'],['Komputer się zawiesił.','The computer has frozen.'],['Mysz nie działa.','The mouse is not working.'],['Telefon jest zepsuty.','The phone is broken.'],['Telefon jest zajęty.','The line is busy.'],...PROB20.slice(1).map(([pl,en])=>[pl,en])],[0])}
+  <p class="tip"><b>Słowa obce</b> decline like Polish words: nie mam skanera, smartfona, drukarki; w komputerze. <b>-ować:</b> faksuję, kserujesz, mailujemy.</p>
+ </details>
+ <details><summary>Przemówienie</summary>
+  ${t(['po polsku','meaning'],[...PRZ20.map(([pl,en])=>[pl,en]),['Przedsiębiorstwo nasze powstało dwadzieścia lat temu.','Our company was founded twenty years ago.'],['Nasi pracownicy to wysoko wykwalifikowani specjaliści.','Our employees are highly qualified specialists.']],[0])}
+ </details>
+ <details><summary>W biurze · firma</summary>
+  ${t(['po polsku','meaning'],[...BIU20,...FIR20,...FRF20].map(([pl,en])=>[pl,en.replace(/^an? /,'')]),[0])}
+  ${t(['','drukować','produkować','eksportować','inwestować','zatrudniać'],PERS_LBL.map((p,i)=>[p,...VERBS20.map(v=>VERBS[v].f[i])]),[1,2,3,4,5])}
+ </details>`}
 /*L20:sheetfn:end*/
 /* the cheat sheet for lesson 4, first while it is the lesson you are learning for */
 function sheet4(t){const P=[['ojciec','matka','father · mother'],['tata','mama','dad · mum'],['syn','córka','son · daughter'],['brat','siostra','brother · sister'],['dziadek','babcia','grandfather · grandmother'],['mąż','żona','husband · wife'],

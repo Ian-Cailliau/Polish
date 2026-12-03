@@ -186,12 +186,47 @@ const TERMS=[
  ['s16:12','W zeszłym roku czytałem piętnaście książek.','','^aspect$','przeczytać'],
  /*L16:dterms:end*/
  /*L17:dterms*/
+ /* lesson 17 */
+ ['gw17:w','Gram w tenis.','Gram w tenisa','^case$','tenis is the nominative.*grać w.*accusative.*tenis takes -a'],
+ ['gw17:na','Jeżdżę na narty.','Jeżdżę na nartach','^case$','jeździć na.*locative'],
+ ['kto17:f','Ona jest siatkarka.','Ona jest siatkarką','^case$','instrumental'],
+ ['kto17:f','Ona jest siatkarzem.','Ona jest siatkarką','man / woman','word for a man'],
+ ['zaj17:mi','Sprzątanie zajmuje mnie godzinę.','Sprzątanie zajmuje mi godzinę','^phrase$','dative'],
+ ['zaj17:mi','Sprzątanie zajmuje mi godzina.','Sprzątanie zajmuje mi godzinę','^case$','godzina is the nominative.*accusative'],
+ ['zaj17:ile','Co zajmuje pan najwięcej czasu?','Co zajmuje panu','^case$','zajmuje.*dative'],
+ ['v:trenować:0','trenujesz','','verb person','ty-form trenujesz'],
+ ['v:przegrywać:5','przegrywa','','verb (person|number)','on / ona-form przegrywa.*oni / one-form'],
+ ['vs17:10','Pływać jest zdrowe.','','^phrase$','pływanie'],
+ ['vs17:7','W drużynie jest jedenaście zawodników.','jedenastu','number word','jedenastu'],
  /*L17:dterms:end*/
  /*L18:dterms*/
+ /* lesson 18 */
+ ['ucz18:ucz','Uczę się historię.','Uczę się historii','^case$','uczyć się.*genitive'],
+ ['ucz18:stud','Studiuję historii.','Studiuję historię','^case$','studiować.*accusative'],
+ ['rek18:ins','Zajmujemy się projekty europejskie.','projektami','^case$','instrumental'],
+ ['rek18:loc','Często rozmawiamy o polska gramatyka.','gramatyce','^case$','locative'],
+ ['pyt18:1','Co się uczysz?','','^case$','genitive'],
+ ['trz18:','Trzeba często powtarzam nowe słowa.','powtarzać','verb form','infinitive'],
+ ['v:zajmować się:0','zajmujesz się','','verb person','ty-form'],
+ ['kg18:','kurs taniec','tańca','^case$|stem change','tańca'],
  /*L18:dterms:end*/
  /*L19:dterms*/
+ /* lesson 19 */
+ ['zyc19:czego','Życzę ci dużo zdrowie!','dużo zdrowia','^case$','genitive'],
+ ['zyc19:komu','Życzę ty wszystkiego najlepszego!','Życzę ci wszystkiego najlepszego','^case$','dative'],
+ ['okaz19:','Wszystkiego najlepszego z okazji urodziny!','urodzin','^case$','z okazji.*genitive'],
+ ['wol19:pan','Szanowny Panie Profesor','Profesorze','^case$','vocative'],
+ ['wsz19:Szczęśliwego Nowego Roku!','Szczęśliwy Nowy Rok!','','^phrase$','genitive'],
+ ['v:życzyć:1','życzę','','verb person','ja-form życzę'],
+ ['v:dzielić się:3','dzielimy','','missing się','dzielić się'],
  /*L19:dterms:end*/
  /*L20:dterms*/
+ /* lesson 20 */
+ ['zep20:zepsul','Drukarka się zepsuł.','Drukarka','^gender$','drukarka.*feminine.*zepsuła'],
+ ['zep20:jest','Drukarka jest zepsuty.','Drukarka','^gender$','zepsuta'],
+ ['zep20:nie','Komputer nie pracuje.','Komputer','^phrase$','nie działa'],
+ ['obce20:nie','Nie mam skaner.','skanera','^case$','genitive'],
+ ['v:eksportować:3','eksportujecie','','verb person','wy-form'],
  /*L20:dterms:end*/
 ];
 /* 2. one or more wrong answers for every grammatical feature, on made-up questions */
@@ -444,12 +479,37 @@ const SYN=[
  [S('Yesterday I studied for two hours.','Wczoraj uczyłem się dwie godziny.'),'Wczoraj nauczyłem się dwie godziny.','^aspect$','uczyć się.*imperfective'],
  /*L16:dsyn:end*/
  /*L17:dsyn*/
+ // lesson 17: grać w / jeździć na, the word for a woman, verbal nouns, zajmuje mi
+ [S('He plays chess.','On gra w szachy.'),'On gra szachy','missing w','w'],
+ [S('I play tennis.','Gram w tenisa.'),'Gram na tenisa','^phrase$','grać na.*instrument'],
+ [S('She is a volleyball player.','Ona jest siatkarką.'),'Ona jest siatkarzem','man / woman','word for a man'],
+ [S('Swimming is healthy.','Pływanie jest zdrowe.'),'Pływanie jest zdrowy','^gender$','neuter'],
+ [S('Smoking harms your health.','Palenie szkodzi zdrowiu.'),'Palić szkodzi zdrowiu','^phrase$','palenie'],
+ [S('Work takes me a lot of time.','Praca zajmuje mi dużo czasu.'),'Praca zajmuje ja dużo czasu','^phrase$','dative'],
  /*L17:dsyn:end*/
  /*L18:dsyn*/
+ // lesson 18: uczyć się / studiować, rekcja, question words, trzeba + infinitive
+ [S('I am learning maths.','Uczę się matematyki.'),'Uczę się matematykę','^case$','uczyć się.*genitive'],
+ [S('She studies philosophy (at university).','Ona studiuje filozofię.'),'Ona studiuje filozofia','^case$','studiować.*accusative'],
+ [S('He works in politics.','On zajmuje się polityką.'),'On zajmuje się polityka','^case$','zajmować się.*instrumental'],
+ [S('What are you learning?','Czego się uczysz?'),'Co się uczysz?','^case$','genitive'],
+ [S('It is worth going to courses.','Warto chodzić na kursy.'),'Warto chodzę na kursy','verb form','infinitive'],
  /*L18:dsyn:end*/
  /*L19:dsyn*/
+ // lesson 19: życzyć + dative + genitive, short wishes, z okazji, the vocative
+ [S('I wish you lots of health!','Życzę ci dużo zdrowia!'),'Życzę ci dużo zdrowie','^case$','genitive'],
+ [S('I wish you all the best!','Życzę ci wszystkiego najlepszego!','Życzę Ci wszystkiego najlepszego!'),'Życzę cię wszystkiego najlepszego','^case$','dative'],
+ [S('Merry Christmas!','Wesołych Świąt!'),'Wesołych Święta','^case$','genitive'],
+ [S('All the best on your name day!','Wszystkiego najlepszego z okazji imienin!'),'Wszystkiego najlepszego z okazji imieniny','^case$','z okazji.*genitive'],
+ [S('Dear Professor, (to a man)','Szanowny Panie Profesorze'),'Szanowny Pan Profesorze','^case$','vocative'],
  /*L19:dsyn:end*/
  /*L20:dsyn*/
+ // lesson 20: machines that broke, borrowed nouns and verbs, the speech
+ [S('The printer has broken down.','Drukarka się zepsuła.'),'Drukarka się zepsuło','^gender$','feminine'],
+ [S('The printer is broken.','Drukarka jest zepsuta.'),'Drukarka jest zepsuła','^phrase$','jest'],
+ [S('I don’t have a smartphone.','Nie mam smartfona.'),'Nie mam smartfon','^case$','genitive'],
+ [S('Thank you for your attention.','Dziękuję Państwu za uwagę.'),'Dziękuję Państwu za uwaga','^case$','accusative'],
+ [S('We fax the document.','Faksujemy dokument.'),'Faksuję dokument','verb (person|number)','my-form|we'],
  /*L20:dsyn:end*/
 ];
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||'/opt/pw-browsers/chromium'});const p=await b.newPage();

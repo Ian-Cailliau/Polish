@@ -97,12 +97,21 @@ const CASES=[
  [Q('I got up at six.',null,'Wstałem o szóstej.'),'Wstałam o szóstej','','form','Same meaning, only the form.'],
  /*L16:ysaid:end*/
  /*L17:ysaid*/
+ // lesson 17
+ [Q('She is a tennis player.',null,'Ona jest tenisistką.'),'Ona jest tenisistą','','meaning','She is a tennis player [a man].'],
+ [Q('I play tennis.',null,'Gram w tenisa.'),'Gram w tenis','','form','Same meaning, only the ending.'],
  /*L17:ysaid:end*/
  /*L18:ysaid*/
+ // lesson 18
+ [Q('I am learning history.',null,'Uczę się historii.'),'Uczę się historię','','form','Same meaning, only the ending.'],
  /*L18:ysaid:end*/
  /*L19:ysaid*/
+ // lesson 19
+ [Q('I wish you lots of health!',null,'Życzę ci dużo zdrowia!'),'Życzę ci dużo zdrowie','','form','Same meaning, only the ending.'],
  /*L19:ysaid:end*/
  /*L20:ysaid*/
+ // lesson 20
+ [Q('I don’t have a scanner.',null,'Nie mam skanera.'),'Nie mam skaner','','form','Same meaning, only the ending.'],
  /*L20:ysaid:end*/
 ];
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||'/opt/pw-browsers/chromium'});const p=await b.newPage();
