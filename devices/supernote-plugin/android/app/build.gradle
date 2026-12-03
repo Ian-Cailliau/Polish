@@ -224,6 +224,7 @@ android {
 dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
+    implementation("com.google.mlkit:digital-ink-recognition:19.0.0") // pad part B: ML Kit recogniser (pl)
 
     if (hermesEnabled.toBoolean()) {
         implementation("com.facebook.react:hermes-android")

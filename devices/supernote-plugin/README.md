@@ -88,6 +88,63 @@ reach the Nomad without reinstalling the plugin (`src/coreupdate.js`):
 - Więcej shows the core in use (came with the plugin / updated over Wi-Fi) and has **Sprawdź aktualizację treści**.
 - The plugin's own screens still come with a new `.snplg` (Add Plugin).
 
+## Writing pad: recognition (part B)
+
+The pad (`src/pad/InkPad.js`, part A) hands its strokes over after a pause; `src/pad/recognize.js` turns them into text
+with one of two engines, in an order that is a setting (default: the Nomad's own first):
+
+1. **Nomad (`sdk`)**: the firmware recogniser, the one `recognizeElements` uses for note ink, which follows the device's
+   handwriting language (Polish). The plugin builds its own stroke elements from the pad's strokes
+   (`createElement(0)`, then the points in one native call per stroke: `opElementPointData`, append), lays them out on a
+   virtual page of a real page size (the open note's, else the screen's: 1404 × 1872 on the Nomad) at the screen's
+   pixel ratio, so the writing keeps its real size, calls `recognizeElements` and recycles every element.
+2. **ML Kit (`mlkit`)**: Google ML Kit Digital Ink Recognition, model `pl`, in our native module `PolskiInkRecognizer`
+   (the Boox shell's approach). The model (~20 MB) is downloaded once over Wi-Fi from Diagnostyka › Test
+   rozpoznawania; after that it works offline. ML Kit gives ranked candidates (`candidates`).
+
+If the first engine reads nothing or fails, the second one is tried. The result says which engine read it and how long
+it took (`{text, candidates, engine, ms, tried}`).
+
+**Does the Nomad's recogniser take elements that are not on a page?** The code can't settle it: `recognizeElements`
+hands the element maps and the plugin to the host, whose recogniser is closed firmware (`HostCommonAPI`). What the
+code and the reference plugins do show:
+- `createElement(0)` makes a real `Element` with a `Stroke` in the plugin's native element cache, and
+  `opElementPointData` writes its point arrays (x/y as ints in page px, pressures as shorts, recognition points as
+  `{x, y, flag, timestamp}`). `recognizeElements` passes the plugin app along with the maps, which is how
+  `insertElements` finds `createElement` elements by uuid (hand-built objects are refused with 106).
+- sn-word-games (P7, on a Manta, SDK 0.2.3): writing points into `createElement(0)` scratch strokes works, and moving
+  the points of private element copies changed what `recognizeElements` read while the page stayed untouched. So the
+  recogniser reads the element data the plugin hands it, not the note file.
+- sn-canvas says the recogniser "only reads the note's own ink", but that is about ink drawn in its own canvas, which
+  never becomes SDK elements.
+
+So it is likely, not proven. The engine fails fast so a "no" costs little: if `createElement` or the point writes fail,
+or the parameters are refused, it switches itself off for the session at once, and so do three failed reads in a row
+before it has read anything. 116 (needs Wi-Fi once) never switches it off. The probe has **Punkty rozpoznania** to also
+fill the elements' recognition points, in case the firmware wants them.
+
+**ML Kit without Google Play services (the Nomad has none).** Digital Ink is one of ML Kit's "dynamically downloaded"
+APIs: the library and the recogniser ship inside the APK, and the model comes straight from `dl.google.com` through
+ML Kit's own downloader, not through Play services (Google's installation-paths table; a device log in
+google_ml_kit_flutter issue 598). ML Kit's Java side only uses the Play services client libraries (Tasks, basement),
+which run without the Play services app. Google never says in so many words that it works without Play services, and
+it has not been seen working on a device without them, so treat it as likely, not proven. The bigger risks are
+specific to plugins:
+- The plugin host loads `app.npk` into its own process with a `DexClassLoader`, so the APK's manifest is never
+  installed. ML Kit normally starts from it (a content provider and a list of component registrars), so the module
+  starts it by hand: it reads the registrar names from its own APK's manifest and hands them to ML Kit's internal
+  `MlKitContext` by reflection. The probe shows how that went (`init …`).
+- ML Kit's background parts that the manifest would declare (download and telemetry schedulers) don't exist in the
+  host. If a download or a read fails for that reason, the probe shows the error.
+- The host's class loader comes first: if the host ships older Play services or Firebase component classes, they win.
+- No Wi-Fi condition is set for the download: the Nomad has no other network, and that check needs a permission
+  (ACCESS_NETWORK_STATE) the host may not have.
+
+**APK size.** The ML Kit library (classes plus its native recogniser) goes into `app.npk`. The build keeps only
+arm64-v8a. Estimate: about 1–3 MB (a packaging of the same library for four ABIs is 3.2 MB). CI prints the real figure:
+`verify-package` logs the `app.npk` size and its native libraries. The Polish model (~20 MB) isn't in the package. It
+is downloaded once into the plugin host's app storage.
+
 ## Install
 
 1. Get `PolskiSupernote.snplg`:
@@ -165,7 +222,11 @@ The pad lets you write inside the Polski panel itself, with the Nomad's own fast
 | `src/strokes.js` | Which strokes are the answer, recognition (with the 117 split), safe erasing. |
 | `src/sync.js` | Gist sync. |
 | `src/storage.js` | `state.json`, export and import files. |
-| `src/device.js` | The only file that touches `sn-plugin-lib`, `react-native-fs` and `XMLHttpRequest`. |
+| `src/device.js` | With `src/pad/recognize-device.js`, the only file that touches `sn-plugin-lib`, `react-native-fs` and `XMLHttpRequest`. |
+| `src/pad/recognize.js` | Pad recognition (part B): engine order, fallback, fail-fast, timing; view points → page pixels. No SDK, no React (Node tests). |
+| `src/pad/recognize-device.js` | Its deps on the Nomad: stroke elements through the SDK, and the ML Kit native module. Exports the shared `recognizer`. |
+| `src/pad/RecogProbe.js` | Więcej › Diagnostyka › **Test rozpoznawania**. |
+| `android/…/ink/PolskiInkRecognizer*.kt` | The native module `PolskiInkRecognizer`: ML Kit Digital Ink, model `pl`. |
 | `core-stub.js` | The stand-in for `dist/core.js`. |
 | `src/pad/InkPad.js` | The pen pad component (`<InkPad>`, native view `PolskiInkPad`): firmware-speed ink inside the panel, the strokes to JS after a pause. |
 | `src/pad/ink.js` | The pad's data without React: the `onInk` body, the note's pen, the probe's timing (Node-tested). |
@@ -216,6 +277,33 @@ the device language both English and Polish.
 - [ ] Re-open Polski in the middle of an answer to read the cue again, close it, and finish writing. Is everything read?
 - [ ] Which stroke-diff method the diagnostics show: `uuid`, or `numInPage (uuids not stable)`.
 
+**Writing pad recognition (part B).** Więcej › Diagnostyka › **Test rozpoznawania**. Until part A's pad is merged
+the probe has a stand-in pad (touch dots, no fast ink): write, then tap **Czytaj teraz**. With part A's pad, a pause
+reads by itself. Photograph the status box first, then each result.
+- [ ] The status box. *Nomad (recognizeElements)*: `on · not tried yet`. *ML Kit (pl)*: the model state, `init …`, and
+      `no Play services` / `Play services present`. "native module missing in this build" means a build without the
+      native step (build:js).
+- [ ] ML Kit `init`: "already running" or "by hand: N registrars …" is good. "unavailable" with a reason: photograph it.
+      That is the plugin-host risk above.
+- [ ] Wi-Fi on, tap **Pobierz model pl**: "Model pl pobrany w N s", or the error with its code (photograph it). Close
+      and reopen the probe: `ready`. Then turn Wi-Fi off and reopen: still `ready`.
+- [ ] Write `mówię`. Both lines show what was read and the ms: *Nomad „…” N ms* and *ML Kit „…” N ms (też: …)*. A
+      Nomad line `✗ <code>` is the answer to "does the firmware take our elements?". Photograph it, with the code.
+- [ ] If the Nomad line fails: tap **Punkty rozpoznania: tak**, then **Włącz Nomad znowu** if it was switched off.
+      Write `mówię` again. Does it read now?
+- [ ] The ogonki and the mistakes, with both engines: `się`, `źle`, `żółć`, `Łódź`, `pięć`, `są`, `dziękuję`, then
+      `Krakowe`, `mieszkąm`, `Mam siostre`, `pracujemi`. Which engine keeps the ogonki? Which one "fixes" the mistakes
+      (ML Kit's language model may: is the written form among its candidates)?
+- [ ] A sentence: `Czy mówisz po polsku?` (capitals, spaces, the question mark), and two short lines.
+- [ ] Time: ms per word and per sentence for each engine, the first read and the later ones (ML Kit loads the model on
+      its first read).
+- [ ] Wi-Fi off: ML Kit still reads (offline). Does the Nomad engine still read?
+- [ ] **Zamień kolejność**: the "W kolejności" line follows the order.
+- [ ] Leave the probe (← Wróć) and write on the note page: the note's own ink works as before.
+- [ ] After a reboot: the model is still `ready`. After a plugin update (Add Plugin): is it still there, or downloaded
+      again?
+- [ ] CI log of the build that is tested: `verify-package: app.npk … MB · native libs: …` (the ML Kit size cost).
+
 **JS speed of the core in the plugin runtime (JIT off).** Run Diagnostyka › Test szybkości:
 - [ ] `check` ms per call, `plan` ms per round, `mergeS` ms, and `save` ms (JSON of the whole state) with a real log of
       several thousand events.
@@ -262,6 +350,8 @@ which includes the 1.2 s pause). Photograph the screen after each block.
   reference, not used by sn-canvas) limits the firmware ink to the pad; whether the note's pen and ink come back after
   the panel closes in every way (✕, back, switching notes); whether `clearAll` (second int 0, as sn-canvas sends it;
   another reference sends 1 on the A6 X2) wipes the ink on the Nomad.
+- Pad recognition (part B): whether `recognizeElements` reads stroke elements the plugin builds (not on any page), and
+  whether ML Kit starts and downloads its model inside the plugin host without Play services. The probe answers both.
 - Which language `recognizeElements` uses, and whether it keeps ogonki and mistakes. This decides the trial: if it is not
   Polish, use Route A or C from the research.
 - Whether the plugin's own folder survives a plugin update.

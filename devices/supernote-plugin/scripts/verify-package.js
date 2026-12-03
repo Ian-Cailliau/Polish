@@ -29,5 +29,13 @@ if (!jsOnly) {
   if (cfg.nativeCodePackage !== '/app.npk') fail('nativeCodePackage is not /app.npk');
   if (!(cfg.reactPackages || []).includes('com.rnfs.RNFSPackage')) fail('reactPackages lacks com.rnfs.RNFSPackage');
   if (!(cfg.reactPackages || []).includes('com.polskisupernote.pad.InkPadPackage')) fail('reactPackages lacks com.polskisupernote.pad.InkPadPackage (the pen pad)'); // PAD-INK
+  // pad part B: the ML Kit recogniser's package, and what ML Kit costs in app.npk (size and native libraries)
+  if (!(cfg.reactPackages || []).includes('com.polskisupernote.ink.PolskiInkRecognizerPackage')) fail('reactPackages lacks com.polskisupernote.ink.PolskiInkRecognizerPackage');
+  const npk = execFileSync('unzip', ['-p', pkg, 'app.npk'], {maxBuffer: 256 << 20});
+  const tmp = path.join(HERE, 'build', 'verify-app.npk');
+  fs.writeFileSync(tmp, npk);
+  const libs = execFileSync('unzip', ['-Z1', tmp]).toString().split('\n').filter(f => /^lib\/.*\.so$/.test(f));
+  console.log(`verify-package: app.npk ${(npk.length / 1048576).toFixed(2)} MB · native libs: ${libs.map(f => path.basename(f)).join(', ') || 'none'}`);
+  fs.unlinkSync(tmp);
 }
 console.log(`verify-package: OK ${path.relative(HERE, pkg)} · ${list.length} files · version ${cfg.versionName} (${cfg.versionCode}) · core ${info.stub ? 'STUB' : 'real'} ${info.version}${jsOnly ? ' · JS ONLY (no file storage)' : ' · native app.npk with react-native-fs'}`);
