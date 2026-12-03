@@ -81,4 +81,14 @@ function fakeGist({files = {}, id = 'g123', truncate = []} = {}) {
 /* a clock that moves 7 ms per call, so durations are not all zero */
 function clock(start = Date.UTC(2026, 11, 3, 9, 0)) { let t = start; return () => (t += 7); }
 
-module.exports = {fakePage, fakeGist, clock};
+/* an answer the core accepts for the question the panel shows (q from session.view: id + seed): the first accepted
+   answer of that very variant (the real core draws one of several per term), else the first valid one (open questions),
+   else the shown answer */
+function rightAnswer(core, q) {
+  const it = core.item(q.id, q.seed != null ? {seed: q.seed} : undefined) || {};
+  return (Array.isArray(it.accept) && it.accept[0]) || (Array.isArray(it.valid) && it.valid[0]) || q.answer;
+}
+/* the answer-log codec of whichever core is loaded (PolskiCore.engine.log, or the stub's .log) */
+const codecOf = core => core.log || core.engine.log;
+
+module.exports = {fakePage, fakeGist, clock, rightAnswer, codecOf};

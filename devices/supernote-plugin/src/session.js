@@ -2,12 +2,14 @@
  * Plain CommonJS so `node --test` runs it as it is.
  *
  * State (stored by src/storage.js as one JSON file in the plugin's own folder):
- *   S        progress in the web app's format (term id -> state, plus _ keys). Only ever changed through PolskiCore.record
- *            and PolskiCore.mergeS, so no term id is renamed, dropped or reordered here, and ids this plugin does not know
- *            (other lessons, newer app versions) pass through untouched.
- *   log      the answer log in the app's wire form (answers.json), when the core has the log codec; else null
+ *   S        progress in the web app's format (term id -> state, plus _ keys). Only ever changed through PolskiCore.record,
+ *            PolskiCore.endRound and PolskiCore.mergeS, so no term id is renamed, dropped or reordered here, and ids this
+ *            plugin does not know (other lessons, newer app versions) pass through untouched.
+ *   log      the answer log in the app's wire form (answers.json), through the core's log codec (PolskiCore.engine.log);
+ *            else null
  *   extra    this plugin's answer events when the core has no log codec (synced as supernote-answers.json, never mixed in)
- *   queue/qi the round (ids from PolskiCore.plan) and the position in it; marks: per position r / a / w
+ *   queue/qi the round (ids from PolskiCore.plan) and the position in it; seeds: the question variant per position;
+ *            marks: per position r / a / w; ended: PolskiCore.endRound has run for this round
  *   cur      the question shown · pending: read and checked, not recorded yet (recorded by Dalej or Źle odczytane)
  *   snap     what was on the page when writing started (src/strokes.js) · lastAnswer: where the last answer is, to erase it
  *   misreads every Źle odczytane: what was read and what was expected
@@ -22,27 +24,57 @@ const RESULTS = ['right', 'wrong', 'accent', 'hint'];
 function emptyState(dev) {
   return {
     v: STATE_VERSION, dev: dev || 'sn000', S: {}, log: null, extra: [],
-    queue: [], qi: 0, marks: [], sid: '', cur: null, pending: null, snap: null, lastAnswer: null,
+    queue: [], seeds: [], qi: 0, marks: [], ended: false, sid: '', cur: null, pending: null, snap: null, lastAnswer: null,
     misreads: [], settings: {erase: true}, sync: {token: '', gist: '', lastAt: 0, msg: ''}, diag: [],
   };
 }
 
+/* the mode line, as the app's question head (modeOf() in app.html, which is UI and not in the core) */
 const MODE_LABEL = {
-  'tłumaczenie': 'TŁUMACZENIE · NA POLSKI', 'koniugacja': 'KONIUGACJA', 'deklinacja': 'DEKLINACJA',
-  'rozmowa': 'ROZMOWA', 'przekształcenie': 'PRZEKSZTAŁCENIE', 'znaczenie': 'ZNACZENIE',
+  rozmowa: 'ROZMOWA', tlum: 'TŁUMACZENIE · NA POLSKI', przeksz: 'PRZEKSZTAŁCENIE', konj: 'KONIUGACJA',
+  dekl: 'DEKLINACJA', znacz: 'ZNACZENIE', sluch: 'SŁUCHAJ',
 };
+const STUB_MODE = {'tłumaczenie': 'tlum', 'koniugacja': 'konj', 'deklinacja': 'dekl', 'rozmowa': 'rozmowa', 'przekształcenie': 'przeksz', 'znaczenie': 'znacz'};
+function modeOf(q) {
+  const id = String(q.id), eb = String(q.eyebrow || '');
+  if (q.mode) { const m = STUB_MODE[String(q.mode).toLowerCase()]; return m ? {m} : {label: String(q.mode).toUpperCase()}; }
+  if (q.input === 'choose' || q.choose) return {m: 'sluch'};
+  if (q.input === 'reveal' || q.reveal || /^What does it mean|which number\?/.test(eb)) return {m: 'znacz'};
+  if (/^ab:/.test(id)) return {m: 'znacz', d: 'skrót'};
+  if (/^qa:[a-z]+:ans$|^qa:slychac$|^ile:/.test(id)) return {m: 'rozmowa', d: /:ans$/.test(id) ? 'pełnym zdaniem' : null};
+  if (/^qa:[a-z]+:a3$/.test(id)) return {m: 'rozmowa', d: 'o kimś'};
+  if (/^qa:[a-z]+:form$/.test(id)) return {m: 'przeksz', d: /\bpani\b/i.test(String(q.answer)) ? 'na pani' : 'na pan'};
+  if (/^(qa:[a-z]+:inf$|tmp:inf:)/.test(id)) return {m: 'przeksz', d: 'na ty'};
+  if (/^v:/.test(id)) return {m: 'konj'};
+  if (/^vs:/.test(id)) return {m: 'tlum', d: 'całe zdanie'};
+  if (/^kr:/.test(id)) return {m: 'dekl', d: 'z + dopełniacz'};
+  if (/^oni:/.test(id)) return {m: 'dekl', d: 'oni czy one?'};
+  if (/^zg:/.test(id)) return {m: 'dekl', d: 'zgoda'};
+  if (/^fem:/.test(id)) return {m: 'przeksz', d: 'dla kobiety'};
+  if (/^tj:nie$|^ile2:/.test(id)) return {m: 'rozmowa'};
+  return {m: 'tlum'};
+}
 
-/* the real core's item shape is not fixed yet: take the fields from the item or from its write question */
+/* Only questions answered by writing Polish are asked here: the core's `input` is 'write' (the stub has no `input`).
+   Choosing (Dźwięki, which also needs audio), tables, and reveal cards ("What does it mean?": Polish → English, not
+   wanted) are left to the app. */
+function askable(item) {
+  if (!item || !item.prompt) return false;
+  if (item.input != null && item.input !== 'write') return false;
+  return modeOf(item).m !== 'znacz' || /^ab:/.test(String(item.id));
+}
+
+/* what the panel shows of a question: the core's item() (or the stub's item) */
 function view(item) {
   if (!item) return null;
-  const q = item.q || (Array.isArray(item.qs) ? item.qs.find(x => x.st === 'write') || item.qs[0] : null) || {};
-  const pick = k => item[k] != null ? item[k] : q[k] != null ? q[k] : null;
-  const mode = String(pick('mode') || (String(item.id).startsWith('v:') ? 'Koniugacja' : 'Tłumaczenie'));
-  const accept = pick('accept');
+  const q = item.q || (Array.isArray(item.qs) ? {...item, ...(item.qs.find(x => x.st === 'write') || item.qs[0])} : item);
+  const M = modeOf({...q, id: item.id});
+  const accept = q.accept;
   return {
-    id: item.id, mode: MODE_LABEL[mode.toLowerCase()] || mode.toUpperCase(),
-    eyebrow: pick('eyebrow') || '', prompt: pick('prompt') || pick('en') || String(item.id), sub: pick('sub') || '',
-    answer: pick('answer') || (Array.isArray(accept) && accept[0]) || '',
+    id: item.id, seed: item.seed != null ? item.seed : null, input: q.input || 'write',
+    mode: M.label || (MODE_LABEL[M.m] + (M.d ? ' · ' + M.d.toUpperCase() : '')),
+    eyebrow: q.eyebrow || '', prompt: q.prompt || q.en || String(item.id), sub: q.sub || '',
+    answer: q.answer || (Array.isArray(accept) && accept[0]) || '',
   };
 }
 
@@ -52,12 +84,32 @@ function cleanRead(text) {
   return String(text == null ? '' : text).replace(/[\r\n\t]+/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
+/* the answer-log codec: PolskiCore.engine.log (the app's ENGINE.log), or the stub's PolskiCore.log */
+function logCodec(core) {
+  const c = core && (core.log || (core.engine && core.engine.log));
+  return c && ['encode', 'decode', 'merge', 'empty'].every(k => typeof c[k] === 'function') ? c : null;
+}
+
+/* what is kept of check(): plain data, small enough to store with the state */
+function keepCheck(c) {
+  c = c || {};
+  return {
+    ok: !!c.ok, near: !!c.near, verdict: String(c.verdict || (c.ok ? 'right' : 'wrong')), why: c.why || '',
+    said: c.said || null, notes: Array.isArray(c.notes) ? c.notes.slice(0, 8) : [], msg: c.msg || null,
+    answer: c.answer || null, answers: Array.isArray(c.answers) ? c.answers.slice(0, 10) : null,
+  };
+}
+
+const newSeed = () => (Math.random() * 4294967296) >>> 0;
+/* a seed from a text (states saved before seeds): FNV-1a */
+function seedOf(text) { let h = 0x811c9dc5; for (const ch of String(text)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
+
 function createSession({core, now = Date.now, state}) {
-  const codec = core.log && typeof core.log.encode === 'function' && typeof core.log.decode === 'function' && typeof core.log.merge === 'function' ? core.log : null;
+  const codec = logCodec(core);
   let st = state && state.v === STATE_VERSION ? state : emptyState(state && state.dev);
   if (!st.settings) st.settings = {erase: true};
   if (!st.sync) st.sync = {token: '', gist: '', lastAt: 0, msg: ''};
-  ['extra', 'misreads', 'diag', 'marks', 'queue'].forEach(k => { if (!Array.isArray(st[k])) st[k] = []; });
+  ['extra', 'misreads', 'diag', 'marks', 'queue', 'seeds'].forEach(k => { if (!Array.isArray(st[k])) st[k] = []; });
 
   /* the log stays decoded in memory; encoded only when saved. A log from a newer app version (decode -> null) is frozen:
      it is kept as it is and never written over; answers then go to `extra`. */
@@ -71,15 +123,31 @@ function createSession({core, now = Date.now, state}) {
 
   function diag(line) { st.diag.push({t: now(), ...line}); if (st.diag.length > MAX_DIAG) st.diag.splice(0, st.diag.length - MAX_DIAG); }
 
-  function usable(id) { const v = view(core.item(id)); return v && v.prompt ? v : null; }
+  /* The core draws one of several variants of a term (another noun, another person): the same id and seed always give the
+     same question, so each place in the round has its seed, and item() and check() get it. One item() per question. */
+  const seedAt = i => st.seeds[i] != null ? st.seeds[i] >>> 0 : seedOf(st.sid + ':' + i);
+  const qCache = new Map();
+  function question(id, seed) {
+    const key = id + '|' + seed;
+    if (qCache.has(key)) return qCache.get(key);
+    let it = null;
+    try { it = core.item(id, {seed, S: st.S}); } catch (e) { diag({kind: 'error', where: 'item', id, msg: String(e && e.message || e)}); }
+    const v = it && askable(it) ? view(it) : null;
+    if (qCache.size > 200) qCache.clear();
+    qCache.set(key, v);
+    return v;
+  }
+  const shown = c => c ? question(c.id, c.seed != null ? c.seed : seedAt(st.qi)) : null;
 
   function newRound() {
     const t0 = now();
     let ids = [];
     try { ids = core.plan(st.S, now()) || []; } catch (e) { diag({kind: 'error', where: 'plan', msg: String(e && e.message || e)}); }
-    ids = ids.filter((id, i) => ids.indexOf(id) === i && usable(id));
-    st.queue = ids; st.qi = 0; st.marks = []; st.sid = 'sn' + Math.max(0, now() - 1.7e12).toString(36);
-    st.cur = ids.length ? {id: ids[0], shownAt: now()} : null;
+    qCache.clear();
+    const seeds = [];
+    ids = ids.filter((id, i) => { if (ids.indexOf(id) !== i) return false; const sd = newSeed(); if (!question(id, sd)) return false; seeds.push(sd); return true; });
+    st.queue = ids; st.seeds = seeds; st.qi = 0; st.marks = []; st.ended = false; st.sid = 'sn' + Math.max(0, now() - 1.7e12).toString(36);
+    st.cur = ids.length ? {id: ids[0], seed: seeds[0], shownAt: now()} : null;
     st.pending = null;
     diag({kind: 'plan', ms: now() - t0, n: ids.length});
     return st.cur;
@@ -87,7 +155,13 @@ function createSession({core, now = Date.now, state}) {
 
   /* the question to show (starting a round when there is none) */
   function current() {
-    if (!st.cur && !st.pending) { if (st.qi >= st.queue.length) return null; st.cur = {id: st.queue[st.qi], shownAt: now()}; }
+    if (!st.cur && !st.pending) {
+      /* a round stored by an older version can hold questions that are not asked here (not written): skipped, not counted */
+      while (st.qi < st.queue.length && !question(st.queue[st.qi], seedAt(st.qi))) st.qi++;
+      if (st.qi >= st.queue.length) { endRound(); return null; }
+      st.cur = {id: st.queue[st.qi], seed: seedAt(st.qi), shownAt: now()};
+    }
+    if (st.cur && st.cur.seed == null) st.cur.seed = seedAt(st.qi);          // a state saved before seeds
     return st.cur;
   }
 
@@ -95,7 +169,7 @@ function createSession({core, now = Date.now, state}) {
     if (st.pending) return {name: 'result', ...resultView()};
     const c = current();
     if (!c) return st.queue.length ? {name: 'roundEnd', ...roundView()} : {name: 'empty'};
-    return {name: 'question', q: usable(c.id), ...roundView()};
+    return {name: 'question', q: shown(c), ...roundView()};
   }
 
   function roundView() {
@@ -105,7 +179,9 @@ function createSession({core, now = Date.now, state}) {
   }
 
   function resultView() {
-    const p = st.pending; const q = usable(p.id) || {id: p.id, prompt: p.id, answer: ''};
+    const p = st.pending; const q0 = question(p.id, p.seed) || {id: p.id, mode: '', prompt: p.id, sub: '', answer: ''};
+    /* the correct answer closest to what was written (check().answer), as the app's result sheet shows it */
+    const q = p.check.answer ? {...q0, answer: p.check.answer} : q0;
     return {q, read: p.read, given: p.given, check: p.check, canMisread: !p.check.ok && !!p.check.near && !p.dontKnow, dontKnow: !!p.dontKnow, source: p.source};
   }
 
@@ -114,10 +190,10 @@ function createSession({core, now = Date.now, state}) {
     const c = current(); if (!c) return null;
     const given = cleanRead(text);
     const t0 = now(); let check;
-    try { check = core.check(c.id, given) || {}; } catch (e) { check = {ok: false, near: false, verdict: 'wrong', why: 'The core failed on this answer: ' + String(e && e.message || e)}; }
+    try { check = core.check(c.id, given, {seed: c.seed, S: st.S}) || {}; } catch (e) { check = {ok: false, near: false, verdict: 'wrong', why: 'The core failed on this answer: ' + String(e && e.message || e)}; }
     const checkMs = now() - t0;
-    check = {ok: !!check.ok, near: !!check.near, verdict: String(check.verdict || (check.ok ? 'right' : 'wrong')), why: check.why || ''};
-    st.pending = {id: c.id, read: String(text == null ? '' : text), given, check, at: now(), source: meta && meta.source || 'page'};
+    check = keepCheck(check);
+    st.pending = {id: c.id, seed: c.seed, read: String(text == null ? '' : text), given, check, at: now(), source: meta && meta.source || 'page'};
     diag({kind: 'check', id: c.id, source: st.pending.source, read: given, verdict: check.verdict, checkMs, ...(meta && meta.timing || {})});
     return resultView();
   }
@@ -125,8 +201,9 @@ function createSession({core, now = Date.now, state}) {
   /* Nie wiem: shown as wrong with the answer, recorded on Dalej */
   function dontKnow() {
     const c = current(); if (!c) return null;
-    let check; try { check = core.check(c.id, '') || {}; } catch (e) { check = {}; }
-    st.pending = {id: c.id, read: '', given: '', check: {ok: false, near: false, verdict: 'wrong', why: check.why || ''}, at: now(), source: 'dontknow', dontKnow: true};
+    let check; try { check = core.check(c.id, '', {seed: c.seed, S: st.S}) || {}; } catch (e) { check = {}; }
+    const answer = (question(c.id, c.seed) || {}).answer || null;      // the question's own answer, not the one closest to ''
+    st.pending = {id: c.id, seed: c.seed, read: '', given: '', check: {...keepCheck(check), ok: false, near: false, verdict: 'wrong', said: null, notes: [], answer}, at: now(), source: 'dontknow', dontKnow: true};
     return resultView();
   }
 
@@ -135,25 +212,42 @@ function createSession({core, now = Date.now, state}) {
     else { st.extra.push(ev); if (st.extra.length > MAX_EXTRA) st.extra.splice(0, st.extra.length - MAX_EXTRA); }
   }
 
-  /* Dalej ('next') or Źle odczytane ('misread'): record, log, move on */
+  /* Dalej ('next') or Źle odczytane ('misread'): record, log, move on.
+     PolskiCore.record gets what check() returned (verdict right / accent / wrong); Źle odczytane records 'right' and
+     Nie wiem 'wrong', as the app's “Nie wiem”. The answer goes into the app's own answer log (ENGINE.log), so it syncs
+     through answers.json like the browser's answers; x.pen marks a pen answer, x.mr a misread, x.dk “Nie wiem”. */
   function resolve(choice) {
     const p = st.pending; if (!p) return null;
     const misread = choice === 'misread' && !p.check.ok && p.check.near && !p.dontKnow;
-    const res = misread ? 'right' : RESULTS.includes(p.check.verdict) ? p.check.verdict : p.check.ok ? 'right' : 'wrong';
+    const res = misread ? 'right' : p.dontKnow ? 'wrong' : RESULTS.includes(p.check.verdict) ? p.check.verdict : p.check.ok ? 'right' : 'wrong';
     const t0 = now();
-    const result = {...p.check, res, given: p.given, misread, kind: 'type', mode: 'pen'};
+    const result = misread || p.dontKnow ? res : {...p.check, res, given: p.given};
+    /* given credits other terms with the same answer: on a misread, what was meant (the answer), not what was read */
+    const given = misread ? (p.check.answer || undefined) : p.given;
     try {
-      const out = core.record(st.S, p.id, result);
+      const out = core.record(st.S, p.id, result, {now: now(), given});
       if (out && typeof out === 'object') st.S = out;          // a core that changes S in place and returns nothing is fine too
     } catch (e) { diag({kind: 'error', where: 'record', msg: String(e && e.message || e)}); }
     const att = st.queue.slice(0, st.qi).filter(id => id === p.id).length + 1;
     addEvent({id: newId(), t: now(), term: p.id, ev: 'answer', kind: 'type', res, sid: st.sid || undefined, att, mode: 'learn',
       x: {pen: 1, read: p.given.slice(0, 120), ...(misread ? {mr: 1} : {}), ...(p.dontKnow ? {dk: 1} : {})}});
-    if (misread) { st.misreads.push({t: now(), id: p.id, read: p.given, answer: (usable(p.id) || {}).answer || ''}); if (st.misreads.length > MAX_MISREADS) st.misreads.shift(); }
+    if (misread) { st.misreads.push({t: now(), id: p.id, read: p.given, answer: p.check.answer || (question(p.id, p.seed) || {}).answer || ''}); if (st.misreads.length > MAX_MISREADS) st.misreads.shift(); }
     st.marks[st.qi] = res === 'right' ? 'r' : res === 'accent' ? 'a' : 'w';
     diag({kind: 'record', id: p.id, res, misread, ms: now() - t0});
     st.pending = null; st.qi++; st.cur = null;
+    if (st.qi >= st.queue.length) endRound();
     return current();
+  }
+
+  /* the round is done: the core's round counter moves on (spacing counts rounds) and the first-answer score is kept,
+     as at the end of an app round. Once per round. */
+  function endRound() {
+    if (st.ended || !st.queue.length) return;
+    st.ended = true;
+    if (typeof core.endRound !== 'function') return;
+    const n = st.marks.filter(Boolean).length, ok = st.marks.filter(m => m === 'r').length;
+    try { const out = core.endRound(st.S, {ok, n}, {now: now()}); if (out && typeof out === 'object') st.S = out; }
+    catch (e) { diag({kind: 'error', where: 'endRound', msg: String(e && e.message || e)}); }
   }
 
   /* merge another copy (gist, import file). Never replaces: mergeS for S, union of events for the logs. */
@@ -184,13 +278,25 @@ function createSession({core, now = Date.now, state}) {
     return {progress: st.S, answers: codec && logMem && !logFrozen ? codec.encode(logMem) : null, extra: st.extra.slice()};
   }
 
+  /* The real core builds two caches on its first check of a wrong sentence (every answer in the course, ~0.3 s in Node
+     without JIT). Done once while the panel is closed and the answer is being written, so the first Sprawdź does not pay. */
+  let warmed = false;
+  function warm() {
+    const c = current(); if (warmed || !c || st.pending) return null;
+    warmed = true;
+    const t0 = now();
+    try { core.check(c.id, 'zz zz', {seed: c.seed, S: st.S}); } catch (e) { /* only a warm-up */ }
+    diag({kind: 'warm', ms: now() - t0});
+    return now() - t0;
+  }
+
   /* the whole state to store */
   function snapshotState() { if (codec && logMem && !logFrozen) st.log = codec.encode(logMem); return st; }
 
   return {
-    state: () => st, screen, current, newRound, submit, dontKnow, resolve, mergeRemote, exportData, snapshotState, diag,
+    state: () => st, screen, current, newRound, submit, dontKnow, resolve, mergeRemote, exportData, snapshotState, diag, warm,
     hasLogCodec: !!codec, logFrozen: () => logFrozen, logCount: () => (logMem ? logMem.events.length : 0),
   };
 }
 
-module.exports = {createSession, emptyState, cleanRead, view, STATE_VERSION};
+module.exports = {createSession, emptyState, cleanRead, view, askable, logCodec, STATE_VERSION};

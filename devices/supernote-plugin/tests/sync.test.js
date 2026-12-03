@@ -2,13 +2,13 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const core = require('../src/core/core.js');
-const {createSession, emptyState, view} = require('../src/session');
+const {createSession, emptyState} = require('../src/session');
 const {syncGist} = require('../src/sync');
-const {fakeGist, clock} = require('./fakes');
+const {fakeGist, clock, rightAnswer, codecOf} = require('./fakes');
 
 function played(dev, n = 1) {
   const s = createSession({core, now: clock(), state: emptyState(dev)}); s.newRound();
-  for (let i = 0; i < n; i++) { const id = s.screen().q.id; s.submit(view(core.item(id)).answer); s.resolve('next'); }
+  for (let i = 0; i < n; i++) { s.submit(rightAnswer(core, s.screen().q)); s.resolve('next'); }
   return s;
 }
 
@@ -23,7 +23,7 @@ test('pull merges the gist (unknown ids kept), push sends only what changed', as
   const P = JSON.parse(G.files['progress.json']);
   assert.deepEqual(P['qa:imie:ans'], webS['qa:imie:ans']);
   assert.deepEqual(P['zz:later'], webS['zz:later']);
-  const A = core.log.decode(JSON.parse(G.files['answers.json']));
+  const A = codecOf(core).decode(JSON.parse(G.files['answers.json']));
   assert.equal(A.events.length, 2, 'both devices\' answers');
   // nothing new: nothing written
   const again = await syncGist({http: G.http, token: 'tok', gistId: r.gistId, session: s, allowPush: true});

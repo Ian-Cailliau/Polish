@@ -29,7 +29,7 @@ const info = {
   stub: stub || !!core.stub,
   version: String(core.version || ''),
   sha256: crypto.createHash('sha256').update(text).digest('hex').slice(0, 12),
-  logCodec: !!(core.log && typeof core.log.encode === 'function' && typeof core.log.decode === 'function' && typeof core.log.merge === 'function'),
+  logCodec: !!require(path.join(HERE, 'src/session.js')).logCodec(core),
   items: (core.items() || []).length,
 };
 fs.writeFileSync(path.join(outDir, 'info.json'), JSON.stringify(info, null, 2) + '\n');

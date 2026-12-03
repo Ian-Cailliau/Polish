@@ -4,8 +4,7 @@ const assert = require('node:assert/strict');
 const core = require('../src/core/core.js');
 const {createController} = require('../src/controller');
 const {memoryFs} = require('../src/storage');
-const {view} = require('../src/session');
-const {fakePage, fakeGist, clock} = require('./fakes');
+const {fakePage, fakeGist, clock, rightAnswer, codecOf} = require('./fakes');
 
 function setup({fs = memoryFs({persistent: true}), page = fakePage(), info = {stub: true, version: 'stub'}, perm, gist} = {}) {
   const shown = [];
@@ -14,7 +13,7 @@ function setup({fs = memoryFs({persistent: true}), page = fakePage(), info = {st
     publicDirs: {exportDir: '/sd/EXPORT/Polski', importDirs: ['/sd/MyStyle/Polski', '/sd/EXPORT/Polski']}});
   return {c, page, shown, fs};
 }
-const ans = v => view(core.item(v.q.id)).answer;
+const ans = v => rightAnswer(core, v.q);
 
 test('the whole loop: Polski -> Piszę -> write -> Sprawdź (one panel change) -> Dalej -> erase on the next Piszę', async () => {
   const {c, page, shown} = setup();
@@ -33,7 +32,7 @@ test('the whole loop: Polski -> Piszę -> write -> Sprawdź (one panel change) -
   v = c.view();
   assert.equal(v.name, 'result');
   assert.equal(v.check.ok, true);
-  assert.equal(v.given, ans({q: v.q}));
+  assert.equal(v.given, v.read);
   assert.equal(page.live(), 0, 'all elements recycled');
   await c.next();
   v = c.view();
@@ -88,8 +87,8 @@ test('nothing written: a read error screen, not a wrong answer; retry keeps the 
 test('a near miss offers Źle odczytane; it counts as right', async () => {
   const {c, page} = setup();
   await c.init(); c.open(); await c.write();
-  const v = c.view(), id = v.q.id, a = ans(v);
-  page.read = a.slice(0, -1) + 'q';
+  const v = c.view(), id = v.q.id, a = ans(v).replace(/[.?!]+$/, '');
+  page.read = a.slice(0, -1) + (a.endsWith('q') ? 'x' : 'q');
   page.write('x');
   await c.check('page');
   assert.equal(c.view().canMisread, true);
@@ -147,7 +146,7 @@ test('sync with a real core sends; refused permission says so', async () => {
   await c.init(); c.open(); await c.write(); page.write(ans(c.view())); await c.check('page'); await c.next();
   await c.setToken('tok', ''); await c.syncNow();
   assert.deepEqual(G.patches[0].sort(), ['answers.json', 'progress.json']);
-  assert.equal(core.log.decode(JSON.parse(G.files['answers.json'])).events.length, 1);
+  assert.equal(codecOf(core).decode(JSON.parse(G.files['answers.json'])).events.length, 1);
   const d = setup({gist: G, info: {stub: false}, perm: async p => p !== 'INTERNET'});
   await d.c.init(); await d.c.setToken('tok', ''); await d.c.syncNow();
   assert.match(d.c.view().flash, /network permission/);
