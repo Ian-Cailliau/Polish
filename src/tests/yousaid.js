@@ -61,6 +61,8 @@ const CASES=[
  [Q('I will clean.',null,'Będę sprzątać.'),'Będziesz sprzątać','','meaning','You will clean.'],
  /*L11:ysaid:end*/
  /*L12:ysaid*/
+ // lesson 12
+ [Q('I work at school.',null,'Pracuję w szkole.'),'Pracuję w szkoła','','form','Same meaning, only the ending.'],
  /*L12:ysaid:end*/
  /*L13:ysaid*/
  /*L13:ysaid:end*/

@@ -99,6 +99,12 @@ const TERMS=[
  ['s11:4','Przepraszam, ale nie jestem dziś na imprezie.','','future','present.*future'],
  /*L11:dterms:end*/
  /*L12:dterms*/
+ /* lesson 12 */
+ ['loc12:ie','w sklep','w sklepie','^case$','locative.*-ie'],
+ ['loc12:e','na stół','na stole','^case$','locative.*ł → le'],
+ ['loc12:u','w dom','w domu','^case$','locative.*-u'],
+ ['loc12:adj','w stary domu','starym domu','^case$','agrees with domu.*locative.*-ym'],
+ ['zl12:ty','o ty','','^phrase$','o tobie'],
  /*L12:dterms:end*/
  /*L13:dterms*/
  /*L13:dterms:end*/
@@ -285,6 +291,16 @@ const SYN=[
  [S('Three years ago we lived in Gdańsk.','Trzy lata temu mieszkaliśmy w Gdańsku.'),'Trzy lat temu mieszkaliśmy w Gdańsku','^case$','lata'],
  /*L11:dsyn:end*/
  /*L12:dsyn*/
+ // lesson 12: the locative after w, na, przy, po, o; adjectives; the plural; pronouns; po prawej stronie
+ [S('I work at the university.','Pracuję na uniwersytecie.'),'Pracuję na uniwersytet','^case$','after na .*locative.*t → cie'],
+ [S('I live in the town.','Mieszkam w mieście.'),'Mieszkam w miasto','^case$','locative.*st → ście'],
+ [S('I am at work.','Jestem w pracy.'),'Jestem w praca','^case$','locative.*-y'],
+ [S('We talk about sport.','Rozmawiamy o sporcie.'),'Rozmawiamy o sport','^case$','after o \\(about\\).*locative'],
+ [S('After work I go home.','Po pracy idę do domu.'),'Po praca idę do domu','^case$','after po \\(after · around\\).*locative'],
+ [S('He lives in a Polish company.','On pracuje w polskiej firmie.'),'On pracuje w polska firmie','^case$','agrees with firmie.*locative.*-ej'],
+ [S('We were in the Polish mountains.','Byliśmy w polskich górach.'),'Byliśmy w polskich góry','^case$','-ach'],
+ [S('I am thinking about you.','Myślę o tobie.'),'Myślę o ciebie','^case$','o mnie, o tobie'],
+ [S('The hotel is on the right.','Hotel jest po prawej stronie.'),'Hotel jest po prawej strona','^case$','po prawej / lewej stronie.*locative'],
  /*L12:dsyn:end*/
  /*L13:dsyn*/
  /*L13:dsyn:end*/

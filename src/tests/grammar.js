@@ -79,6 +79,8 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    ...KD11.map(t=>t[0]),...Object.values(JD11).flat().map(t=>t[0]),...W11.map(t=>t[0]),...TEL11.map(t=>t[0]),...VN11.map(v=>LEMMA.get(v).f.join(' ')),...CZ11.map(t=>t[0]),...S11.map(t=>t[0]),...FR11.map(t=>t[0]),
    /*L11:gltexts:end*/
    /*L12:gltexts*/
+   /* lesson 12 */...[...KR12,...MP12,...MIA12,...ZAB12,...DR12].map(t=>t[0]),...NA12.map(t=>t[0]),...Object.values(LOC12).flat().map(t=>t[0]),...LA12.map(t=>t[0]),...Object.values(PP12).flat().map(t=>t[0]),
+   ...Object.values(LP12).flat().map(t=>t[0]),...ZL12.map(t=>t[0]),...S12.map(t=>t[0]),...FR12.map(t=>t[0]),'Gdzie znajduje się poczta?','Gdzie znajdują się zabytki?',
    /*L12:gltexts:end*/
    /*L13:gltexts*/
    /*L13:gltexts:end*/
@@ -119,6 +121,7 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    /* lesson 11 */'vfb11:sg','vfb11:pl',...VFM11.flatMap(v=>[`vfm11:${v}:sg`,`vfm11:${v}:pl`]),'cf:fut11','cf:postan11','cf:kiedy11','cf:vn11','cf:cz11',
    /*L11:glcards:end*/
    /*L12:glcards*/
+   /* lesson 12 */'cf:kier12','cf:loc12','cf:locadj12','cf:pp12','cf:locp12','zl12','cf:droga12',...VERBS12.flatMap(v=>[`verb:${v}:sg`,`verb:${v}:pl`]),
    /*L12:glcards:end*/
    /*L13:glcards*/
    /*L13:glcards:end*/
@@ -156,6 +159,7 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    +sheet11(T)
    /*L11:glsheets:end*/
    /*L12:glsheets*/
+   +sheet12(T)
    /*L12:glsheets:end*/
    /*L13:glsheets*/
    /*L13:glsheets:end*/

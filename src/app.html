@@ -1559,6 +1559,8 @@ ADJ('prawy','right (side)','prawi',{les:12,pg:110,note:'po prawej stronie = on t
 ADJ('lewy','left (side)','lewi',{les:12,pg:110,note:'po lewej stronie = on the left-hand side'});
 ADJ('tygodniowy','weekly','tygodniowi',{les:12,pg:112,note:'bilet tygodniowy = weekly ticket'});
 lxAdd('przy',{L:1,les:12,pg:113});
+/* lesson 12 · po + the locative also means “around, all over” (po parku, po górach) */
+lxAdd('po',{mean:{loc:'after · around'}},'prep');lxAdd('marzyć',{vb:'dream (of)',s3:'dreams (of)'},'verb');lxAdd('spędzać',{s3:'spends'},'verb');
 /*L12:lex:end*/
 /*L13:lex*/
 /* lesson 13 · Jadę na urlop! (podręcznik p. 116–125, zeszyt ćwiczeń p. 76–83) */
@@ -2411,6 +2413,15 @@ const RULES={
  postan11:{t:'Postanowiłem / postanowiłam, że …',m:3,L:1,x:'New Year’s resolutions: the past of postanowić (to decide), then the future: Postanowiłem (a man) / Postanowiłam (a woman), że w przyszłym roku będę uprawiać sport. Postanowiłem, że nie będę palić papierosów.'},
  /*L11:rules:end*/
  /*L12:rules*/
+ /* lesson 12: Gdzie jesteś? */
+ loc12:{t:'Gdzie? the locative singular: w mieście, na stole, w domu',m:10,L:1,x:'After w (in) and na (on, at) for where something is, and after przy, po, o, the noun is in the locative. Most hard nouns: -e with a change of the last consonant: t → cie (uniwersytet → na uniwersytecie), st → ście (miasto → w mieście), d → dzie, ł → le (stół → na stole), r → rze (teatr → w teatrze); after p, b, m, n, f, w, s, z: -ie (sklep → w sklepie, Kraków → w Krakowie, Warszawa → w Warszawie). Feminine k → ce, g → dze (Polska → w Polsce). -u after k, g, ch and soft consonants, and in domu (w kiosku, na rogu, w hotelu, w domu). Feminine soft and c, cz, sz, rz, ż: -i / -y (w kuchni, w pracy, w restauracji). -um does not change (w muzeum). Watch ó → o and a → e: stół → na stole, las → w lesie.'},
+ loc_adj12:{t:'w nowym domu, w polskiej firmie (adjectives)',m:10,L:1,x:'In the locative singular, masculine and neuter adjectives end in -ym (-im after k, g): w nowym domu, w polskim mieście, na trzecim piętrze. Feminine: -ej (-iej after k, g): w nowej szkole, w polskiej firmie, na ulicy Długiej. Plural, every gender: -ych / -ich: w polskich górach.'},
+ loc_pl12:{t:'the locative plural: w polskich górach, w sklepach',m:10,L:1,x:'Every noun takes -ach in the locative plural, every adjective -ych (-ich after k, g): w polskich górach, w lokalnych sklepach, o moich dzieciach. Three country names: w Niemczech, we Włoszech, na Węgrzech; also w Czechach, w Chinach.'},
+ loc_prep12:{t:'w, na, przy, po, o + the locative',m:10,L:1,x:'The locative comes only after prepositions. w (in) and na (on, at): where something is (w mieście, na stole, na poczcie, na uniwersytecie). przy = by, next to (przy oknie, przy szpitalu). po = after (po pracy) or around, all over (po parku, po górach). o = about (myśleć o, rozmawiać o, marzyć o): Myślę o mojej rodzinie. Ask O kim? O czym? Gdzie?'},
+ loc_pron12:{t:'o mnie, o tobie, o nim … (pronouns)',m:10,L:1,x:'After a preposition: ja → o mnie, ty → o tobie, on / ono → o nim, ona → o niej, my → o nas, wy → o was, oni / one → o nich. Myślę o tobie. – O mnie?'},
+ kierunki12:{t:'na północy, na południu, na wschodzie, na zachodzie',m:10,L:1,x:'The parts of a country or a continent: na + the locative: na północy, na południu, na wschodzie, na zachodzie, na północnym wschodzie, na południowym zachodzie. Gdzie leży Francja? – Francja leży na zachodzie Europy.'},
+ droga12:{t:'Jak dojść do …? · Proszę skręcić w lewo',m:3,L:1,x:'Ask: Przepraszam, jak dojść do (on foot) / jak dojechać do (by transport) + the genitive: do Rynku, do dworca. Answer with Proszę + the infinitive: Proszę iść prosto, skręcić w lewo / w prawo, skręcić w pierwszą ulicę w prawo, zawrócić, przejść przez ulicę. Where: po prawej / po lewej stronie, na rogu, niedaleko.'},
+ strona12:{t:'po prawej / po lewej stronie',m:10,L:1,x:'po prawej stronie = on the right, po lewej stronie = on the left: po + the locative.',why:'in <b>po prawej / lewej stronie</b> (on the right / left) the words are in the <b>locative</b>',gl:'locative: po prawej / lewej stronie = on the right / left'},
  /*L12:rules:end*/
  /*L13:rules*/
  /*L13:rules:end*/
@@ -2882,6 +2893,38 @@ function futNote11(g,t,ga,ta,a,A){const b=a.fut11!=null?A[a.fut11]:null;
 {const x0=explainMissing;explainMissing=function(t,i,A,C){const a=A[i];if(a&&a.an&&a.an.pos==='verb'&&a.an.vf==='fut'&&a.aux11)return ['future',`The future needs <b>${esc(t)}</b> (${subjEn11(a.an)} will) + the infinitive: ${ital(A.slice(i,i+2).map(b=>b.t.w).join(' '))}.`];return x0(t,i,A,C)}}
 /*L11:diagfn:end*/
 /*L12:diagfn*/
+/* lesson 12: the locative is taught now. na, przy, po, o + the locative (and na + the accusative, its partner) count as lesson
+   rules; po also means “around” (po parku). po prawej / lewej stronie gets its own note. The explainer adds how the locative you
+   needed is made. */
+['na_loc','na_acc','po_loc','o_loc','przy_loc'].forEach(k=>{RULES[k].L=1});
+Object.assign(RULES.po_loc,{t:'po + locative (after · around)',x:'po + the locative: after (po pracy, po obiedzie) or around, all over (po parku, po górach, po mieście).',why:'after <b>po</b> (after · around) you need the <b>locative</b>',gl:'locative because of po (after · around)'});
+{const base12=analyse;analyse=function(toks){const A=base12(toks);
+ A.forEach(a=>{if(a.rule==='po_loc'&&a.gov&&a.gov.k==='prep'){const s=A.slice(a.gov.j+1,a.gov.j+3).map(b=>b.t.w).join(' ');if(/^(prawej|lewej) stronie$/.test(s))a.rule='strona12'}});
+ A.forEach(a=>{if(a.an&&a.an.pos==='adj'&&a.head!=null&&A[a.head].rule==='strona12')a.rule='adj'});
+ return A}}
+const LOC_RULES12=/^(w_loc|na_loc|po_loc|o_loc|przy_loc|strona12|mies10|czas10)$/;
+/* how the locative you needed is made: sklep → w sklepie, uniwersytet → na uniwersytecie, kiosk → w kiosku, praca → w pracy … */
+function locHow12(ta,t){const e=ta.e,L=lo(e.lemma),T=lo(t);if(!e||e.indecl)return '';
+ if(ta.pos==='pron'&&e.para==='pers')return ' After a preposition: o mnie, o tobie, o nim, o niej, o nas, o was, o nich.';
+ if(ta.pos==='adj')return ta.num==='pl'?' In the locative plural every adjective ends in <b>-ych</b> (-ich after k, g).':ta.g==='f'?' Feminine adjectives end in <b>-ej</b> (-iej after k, g) in the locative.':' Masculine and neuter adjectives end in <b>-ym</b> (-im after k, g) in the locative.';
+ if(ta.pos!=='noun'&&ta.pos!=='name')return '';
+ if(ta.num==='pl'){if(/ach$/.test(T))return ` Every noun takes <b>-ach</b> in the locative plural: ${ital(t)}.`;return ` The locative plural of ${esc(e.lemma)} is ${ital(t)} (learn it).`}
+ const ch=[[/ście$/,'st','ście'],[/cie$/,'t','cie'],[/dzie$/,'d','dzie'],[/rze$/,'r','rze'],[/sze$/,'ch','sze'],[/dze$/,'g','dze']].find(([re,a])=>re.test(T)&&L.replace(/[aoe]$/,'').endsWith(a));
+ const vow=/ó/.test(L)&&!/ó/.test(T)?' (and ó → o)':/a/.test(L.slice(-4))&&/ie/.test(T)&&!/ie/.test(L)&&/^(las|miasto)$/.test(L)?' (and a → e)':'';
+ if(ch)return ` ${esc(e.lemma)}: ${ch[1]} → <b>${ch[2]}</b> in the locative: ${ital(t)}${vow}.`;
+ if(/le$/.test(T)&&/ł[aoe]?$/.test(L))return ` ${esc(e.lemma)}: ł → <b>le</b> in the locative: ${ital(t)}${vow}.`;
+ if(/ce$/.test(T)&&/k[a]$/.test(L))return ` ${esc(e.lemma)}: k → <b>ce</b> in the locative: ${ital(t)}.`;
+ if(/ie$/.test(T)&&/[pbmnfwsz][aoe]?$/.test(L))return ` After p, b, m, n, f, w, s, z the locative ending is <b>-ie</b>: ${esc(e.lemma)} → ${ital(t)}${vow}.`;
+ if(/u$/.test(T)&&!/u$/.test(L))return ` ${/(k|g|ch)[o]?$/.test(L)?'After k, g, ch':/^dom$/.test(L)?'dom is one of the short words with':'After a soft consonant'} the locative ending is <b>-u</b>: ${esc(e.lemma)} → ${ital(t)}${vow}.`;
+ if(/[iy]$/.test(T)&&e.g==='f')return ` A feminine noun ${/y$/.test(T)?'after c, cz, sz, rz, ż takes <b>-y</b>':'with a soft ending takes <b>-i</b>'} in the locative: ${esc(e.lemma)} → ${ital(t)}.`;
+ if(/ym$|em$/.test(T)&&e.adjn)return ` ${esc(e.lemma)} declines like an adjective: ${ital(t)}.`;
+ return ''}
+/* glosses and “you said” for the verbs of lessons 5–20 whose English has two meanings (to go for a walk · to stroll): the
+   present reads the first one (I go for a walk), not “I go for a walk · to stroll”; lessons 0–4 are left as they were */
+{const v0=verbEn;verbEn=function(e,i){if(e&&!e.en6&&(e.les||0)>4&&/ · /.test(e.vb||e.en)){const e2=Object.assign({},e,{en:(e.vb||e.en).split(' · ')[0]});delete e2.vb;return v0(e2,i)}return v0(e,i)}}
+/* the gloss of po before the locative: after or around (the po polsku note is for po + a language) */
+{const g0=glossAt;glossAt=function(A,i){const r=g0(A,i),a=A[i],nx=A[i+1];if(!r||!a||!a.an||a.an.pos!=='prep'||a.an.e.lemma!=='po'||!nx||!/^(po_loc|strona12)$/.test(nx.rule||'')&&!(A[i+2]&&A[i+2].rule==='strona12'))return r;
+ const p=r.split('|');p[2]=nx.rule==='po_loc'?'po + the locative: after (po pracy) or around, all over (po parku)':'po prawej / lewej stronie = on the right / left';return p.map(x=>String(x).replace(/\|/g,'/')).join('|')}}
 /*L12:diagfn:end*/
 /*L13:diagfn*/
 /*L13:diagfn:end*/
@@ -3041,6 +3084,9 @@ function explainSub2(g,t,i,A,C,gc,a,ta){
    if(ta.pos==='verb'&&(ta.vf==='fut'||a.fut11!=null)&&lo(g)!==lo(t)){const r=futNote11(g,t,ga,ta,a,A);if(r)return r}
    /*L11:diag:end*/
    /*L12:diag*/
+   /* lesson 12: how the locative is made (after w, na, przy, po, o) */
+   if(D.includes('case')&&ta.case==='loc'&&LOC_RULES12.test(a.rule||'')&&(ta.pos==='noun'||ta.pos==='name'||ta.pos==='pron')){const n=featNote(g,t,ga,a,A,D);if(n)return [n[0],n[1]+locHow12(ta,t)]}
+   if(D.includes('case')&&ta.case==='loc'&&ta.pos==='adj'&&a.head!=null&&LOC_RULES12.test(A[a.head].rule||'')){const n=featNote(g,t,ga,a,A,D);if(n)return [n[0],n[1]+locHow12(ta,t)]}
    /*L12:diag:end*/
    /*L13:diag*/
    /*L13:diag:end*/
@@ -3138,6 +3184,9 @@ const PHRASE_TRAPS=[
  [/\b(będę|będziesz|będzie|będziemy|będziecie|będą) móc\b/,()=>'The book makes the future of móc with its past form: <i>będę mógł</i> (a man), <i>będę mogła</i> (a woman), <i>będziemy mogli / mogły</i>.'],
  /*L11:traps:end*/
  /*L12:traps*/
+ /* lesson 12 */
+ [/\bjak (dojść|dojechać) (?!do )\S+/,()=>'Ask the way with <b>do</b> + the genitive: <i>Jak dojść do Rynku? Jak dojechać do dworca?</i>'],
+ [/(^|\s)o (ja|ty|on|ona|ono|my|wy|oni|one)(?![a-ząćęłńóśźż])/,()=>'After a preposition the pronoun takes its locative form: <i>o mnie, o tobie, o nim, o niej, o nas, o was, o nich</i>.'],
  /*L12:traps:end*/
  /*L13:traps*/
  /*L13:traps:end*/
@@ -3377,6 +3426,7 @@ const DECKS={
  przyszly:{pl:'Jakie masz plany?',en:'the future: będę, będę robić, będę mógł · za tydzień · lekcja 11'},
  /*L11:decks:end*/
  /*L12:decks*/
+ gdzie12:{pl:'Gdzie jesteś?',en:'the locative: w mieście, na stole, o tobie · asking the way · lekcja 12'},
  /*L12:decks:end*/
  /*L13:decks*/
  /*L13:decks:end*/
@@ -4446,6 +4496,100 @@ function futBlock11(id){const [k,v,h]=id.split(':');
  const ks=h==='sg'?[0,1,2,3]:[4,5,6,7];return `<div class="tw"><table class="btab"><tbody>${ks.map(n=>{const [i,sl,se,who]=VFM11S[n],f=`${BEDE11[i]} ${pastForms(LEMMA.get(v))[sl][0]}`;return ROWSAY(f,esc(`${se} ${VFM11E[v]}`+(who?` (${who})`:'')),gl(f))}).join('')}</tbody></table></div><div class="fam"><p>będę + the <b>past form</b> of ${esc(v)} (on / ona / oni / one), so it shows the gender: ${esc(pastForms(LEMMA.get(v))[2][0])} (a man), ${esc(pastForms(LEMMA.get(v))[5][0])} (a woman), ${esc(pastForms(LEMMA.get(v))[9][0])} (men or mixed), ${esc(pastForms(LEMMA.get(v))[12][0])} (women only).${v==='móc'?'':` (będę ${esc(v)} is correct too.)`}</p></div>`}
 /*L11:terms:end*/
 /*L12:terms*/
+/* ---------- lesson 12 · Gdzie jesteś? (podręcznik p. 108–115, zeszyt ćwiczeń p. 71–75) ----------
+   words: the compass and countries, nature, the town, sights, directions · patterns: na północy …, the locative singular of
+   nouns by ending (-ie, -e with a consonant change, -u, -i / -y, no change), adjectives in the locative (w nowym domu, w polskiej
+   firmie), przy / po / o + the locative, the locative plural (w polskich górach, w Niemczech), o mnie, o tobie … · verbs marzyć,
+   spędzać (and znajdować się) · asking the way · whole sentences · phrases. */
+const pg12=p=>{ITEMS[ITEMS.length-1].pg=p};
+const add12=(deck,id,p,make)=>{add(deck,id,make);pg12(p)};
+/* words: [Polish, English, page] */
+const KR12=[['wschód','the east',108],['zachód','the west',108],['północny','northern · north-',108],['południowy','southern · south-',108],['Europa','Europe',108],['Grecja','Greece',108],['Czechy','the Czech Republic',108],['Węgry','Hungary',108],['Chiny','China',108]];
+const MP12=[['jezioro','a lake',108],['morze','a sea',108],['ocean','an ocean',108],['las','a forest · a wood',113],['wyspa','an island',109],['region','a region',108],['stolica','a capital (city)',108]];
+const MIA12=[['przystanek','a (bus, tram) stop',111],['skrzyżowanie','a crossroads · a junction',110],['most','a bridge',111],['poczta','a post office',110],['pomnik','a monument · a statue',110],['kiosk','a kiosk · a newsagent’s',110],
+ ['lotnisko','an airport',110],['dzielnica','a district (of a town)',109],['parking','a car park',110],['postój taksówek','a taxi rank',110],['bank','a bank',110],['róg','a corner',110],['strona','a side',110],['piętro','a floor · a storey',113],
+ ['mieszkanie','a flat · an apartment',113],['turysta','a tourist (a man)',110],['turystka','a tourist (a woman)',110],['uniwersytet','a university',113],['wakacje','holidays · a vacation',113],['lokalny','local',113]];
+const ZAB12=[['zabytek','a historic monument · a sight',109],['klasztor','a monastery',109],['kopalnia','a mine',109],['kościół','a church',109],['pałac','a palace',109],['zamek','a castle',109],['król','a king',109]];
+const DR12=[['prosto','straight on',110],['w prawo','(to the) right (turn right)',110],['w lewo','(to the) left (turn left)',110],['po prawej stronie','on the right',110],['po lewej stronie','on the left',110],['na rogu','on the corner',110],['niedaleko','not far',111],['stąd','from here',111]];
+const NOTE12={Czechy:'plural only: w Czechach',Węgry:'plural only: na Węgrzech',Chiny:'plural only: w Chinach','postój taksówek':'taksówek: the genitive plural of taksówka',wakacje:'plural only: na wakacjach',
+ róg:'na rogu = on the corner (ó → o)',las:'w lesie (a → e)',kościół:'w kościele (ó → o, ł → l)','w prawo':'which way: skręcić w prawo','po prawej stronie':'where: po prawej stronie',strona:'po prawej / lewej stronie'};
+const nt12=pl=>NOTE12[pl]||noteOf(pl);
+const sayL12=(list,pref,eb)=>list.forEach(([pl,en,p])=>{sayItem('gdzie12',`${pref}:${pl}`,pl,en,list,eb,{note:nt12(pl)},/^(północny|południowy|lokalny)$/.test(pl)?'masculine form':'');pg12(p)});
+sayL12(KR12,'kr12','Mapa · say it in Polish');sayL12(MP12,'mp12','Przyroda · say it in Polish');sayL12(MIA12,'mia12','W mieście · say it in Polish');sayL12(ZAB12,'zab12','Zabytki · say it in Polish');sayL12(DR12,'dr12','Jak dojść? · say it in Polish');
+/* na północy … (p. 108 ex. 1a–1d) */
+const NA12=[['na północy','in the north'],['na południu','in the south'],['na wschodzie','in the east'],['na zachodzie','in the west'],['na północnym wschodzie','in the north-east'],
+ ['na północnym zachodzie','in the north-west'],['na południowym wschodzie','in the south-east'],['na południowym zachodzie','in the south-west']];
+add12('gdzie12','kr12:na',108,()=>{const [pl,en]=pick(NA12);return{eyebrow:'Gdzie leży? · translate',prompt:en,en,sub:'na + the locative',answer:pl,accept:[pl],sayAns:pl,note:'na + the locative: północ → na północy, południe → na południu, wschód → na wschodzie, zachód → na zachodzie'}});
+/* the locative singular of nouns by ending (p. 113 table): [Polish, English] */
+const LOC12={'loc12:ie':[['w sklepie','in the shop'],['w kinie','in the cinema'],['w Krakowie','in Kraków'],['w Warszawie','in Warsaw'],['w Londynie','in London'],['na wyspie','on the island'],['w klasie','in the classroom']],
+ 'loc12:e':[['w mieście','in the town'],['na uniwersytecie','at the university'],['na stole','on the table'],['na krześle','on the chair'],['w biurze','in the office'],['w teatrze','in the theatre'],['w kościele','in the church'],['w lesie','in the forest'],['na moście','on the bridge'],['w szkole','at school'],['na poczcie','at the post office']],
+ 'loc12:kg':[['w Polsce','in Poland'],['w Ameryce','in America'],['w aptece','at the pharmacy'],['na wycieczce','on a trip']],
+ 'loc12:u':[['w kiosku','in the kiosk'],['na rogu','on the corner'],['na dworcu','at the station'],['na przystanku','at the stop'],['w hotelu','in the hotel'],['w parku','in the park'],['w domu','at home'],['na rynku','on the market square']],
+ 'loc12:y':[['w pracy','at work'],['w kuchni','in the kitchen'],['w restauracji','in the restaurant'],['w Brukseli','in Brussels'],['w stolicy','in the capital'],['na ulicy','in the street']],
+ 'loc12:0':[['w muzeum','in the museum'],['w Zakopanem','in Zakopane'],['w centrum','in the centre']]};
+const LOC12_HOW={'loc12:ie':'after p, b, m, n, f, w, s, z: -ie','loc12:e':'-e and the last consonant changes: t → cie, st → ście, ł → le, r → rze','loc12:kg':'feminine k → ce (g → dze)','loc12:u':'-u after k, g, ch, after soft consonants, and w domu','loc12:y':'feminine: -y after c, cz, sz, rz, ż; -i after a soft consonant','loc12:0':'-um does not change; Zakopane is like an adjective'};
+const LOC12_PG={'loc12:ie':113,'loc12:e':113,'loc12:kg':113,'loc12:u':113,'loc12:y':113,'loc12:0':113};
+const nomOfLoc12=pl=>{const w=pl.split(' ').pop(),r=lookup(w).find(x=>(x.pos==='noun'||x.pos==='name')&&x.case==='loc');return r?r.e.lemma:''};
+Object.entries(LOC12).forEach(([id,list])=>add12('gdzie12',id,LOC12_PG[id],()=>{const [pl,en]=pick(list),n=nomOfLoc12(pl);
+ return{eyebrow:'Gdzie? · translate',prompt:en,en,sub:'w or na + the locative',answer:pl,accept:[pl],sayAns:pl,note:`${n?n+' → ':''}${pl} · ${LOC12_HOW[id]}`}}));
+/* adjective + noun in the locative (p. 113, zeszyt p. 72 ex. 5) */
+const LA12=[['w starym domu','in an old house'],['w dużym mieszkaniu','in a big flat'],['na trzecim piętrze','on the third floor'],['w polskiej firmie','in a Polish company'],['na niemieckim uniwersytecie','at a German university'],
+ ['w nowym biurze','in a new office'],['w małym kinie','in a small cinema'],['w sklepie odzieżowym','in a clothes shop'],['na ulicy Długiej','in Długa Street'],['w południowej Polsce','in southern Poland'],['w dobrej restauracji','in a good restaurant']];
+add12('gdzie12','loc12:adj',113,()=>{const [pl,en]=pick(LA12);return{eyebrow:'W jakim? W jakiej? · translate',prompt:en,en,sub:'adjective + noun in the locative',answer:pl,accept:[pl],sayAns:pl,note:'masculine, neuter -ym (-im after k, g) · feminine -ej (-iej)'}});
+/* przy, po, o + the locative in sentences (p. 113–114 ex. 6–7): [Polish, English, note] */
+const PP12={'pp12:przy':[['Stolik jest przy oknie.','The table is by the window.','okno → przy oknie'],['Parking jest przy szpitalu.','The car park is by the hospital.','szpital → przy szpitalu'],['Kawiarnia jest przy kościele.','The café is by the church.','kościół → przy kościele'],['Jemy obiad przy stole.','We eat lunch at the table.','stół → przy stole']],
+ 'pp12:po':[['Po pracy idę do domu.','After work I go home.','praca → po pracy'],['Spaceruję po parku.','I walk around the park.','park → po parku'],['Biegam po lesie.','I run in the woods.','las → po lesie'],['Po obiedzie piję kawę.','After lunch I drink coffee.','obiad → po obiedzie'],['Lubię chodzić po mieście.','I like walking around the town.','miasto → po mieście']],
+ 'pp12:o':[['Rozmawiamy o sporcie.','We are talking about sport.','sport → o sporcie'],['Często myślę o mojej rodzinie.','I often think about my family.','moja rodzina → o mojej rodzinie'],['Marzę o wakacjach.','I dream of a holiday.','wakacje → o wakacjach'],
+  ['Rzadko rozmawiam o polityce.','I rarely talk about politics.','polityka → o polityce'],['Marzę o urlopie.','I dream of a holiday (from work).','urlop → o urlopie'],['Myślę o pracy.','I am thinking about work.','praca → o pracy']]};
+const PP12_MORE={'Po pracy idę do domu.':['Po pracy wracam do domu.']};
+Object.entries(PP12).forEach(([id,list])=>add12('gdzie12',id,113,()=>{const [pl,en,n]=pick(list),acc=accOf(pl,...(PP12_MORE[pl]||[]));
+ return{eyebrow:id==='pp12:o'?'O kim? O czym? · translate':'przy, po + the locative · translate',prompt:en,en,answer:acc[0],accept:acc,sayAns:acc[0],note:n+(id==='pp12:po'?' · po = after or around':'')}}));
+/* the locative plural (p. 113, zeszyt p. 72 ex. 5) */
+const LP12={'locp12:pl':[['w polskich górach','in the Polish mountains'],['w lokalnych sklepach','in local shops'],['w dobrych restauracjach','in good restaurants'],['o moich dzieciach','about my children'],['w dużych miastach','in big cities'],['na wakacjach','on holiday']],
+ 'locp12:kraj':[['w Niemczech','in Germany'],['we Włoszech','in Italy'],['na Węgrzech','in Hungary'],['w Czechach','in the Czech Republic'],['w Chinach','in China']]};
+Object.entries(LP12).forEach(([id,list])=>add12('gdzie12',id,113,()=>{const [pl,en]=pick(list);
+ return{eyebrow:'Gdzie? · translate',prompt:en,en,sub:id==='locp12:kraj'?'a country in the plural':'the locative plural',answer:pl,accept:[pl],sayAns:pl,note:id==='locp12:kraj'?'Niemcy → w Niemczech, Włochy → we Włoszech, Węgry → na Węgrzech; Czechy → w Czechach, Chiny → w Chinach':'nouns -ach, adjectives -ych / -ich'}}));
+/* o mnie, o tobie … (p. 115 ex. 8a–8b): a set with its card */
+const ZL12=[['o mnie','about me','ja'],['o tobie','about you (one friend)','ty'],['o nim','about him','on'],['o niej','about her','ona'],['o nas','about us','my'],['o was','about you (several friends)','wy'],['o nich','about them','oni / one']];
+ZL12.forEach(([pl,en,p])=>{add12('gdzie12',`zl12:${p.split(' ')[0]}`,115,()=>({eyebrow:'O kim? · say it in Polish',prompt:en,en,sub:`${p} → after o`,answer:pl,accept:[pl],options:mc(pl,ZL12.map(z=>z[0])),sayAns:pl,note:'after a preposition: o mnie, o tobie, o nim, o niej, o nas, o was, o nich'}));ITEMS[ITEMS.length-1].group='zl12'});
+/* the lesson 12 verbs: marzyć (-ę / -ysz) and spędzać (-am / -asz) from the meaning; znajdować się as one term */
+const VERBS12=['marzyć','spędzać'];
+VERBS12.forEach(l=>{const e=LEMMA.get(l),fam=e.cls;VERBS[l]={en:e.en,f:e.f.slice(),fam,les:12,stem:fam==='am'?e.f[0].slice(0,-2):'marz',note:e.note}});
+VERBS12.forEach(inf=>{const v=VERBS[inf];v.f.forEach((f,i)=>{add12('verbs',`v:${inf}:${i}`,inf==='marzyć'?113:114,()=>{const p=pick(PERS[i]),[s,d]=PRON_EN[p],en=enVerb(inf,s);
+ const others=Object.keys(VERBS).filter(x=>x!==inf&&VERBS[x].les<=v.les).map(x=>VERBS[x].f[i]);
+ const q={eyebrow:`${inf} · ${v.en} · ${FAM_LBL[v.fam]}`,prompt:en,en,sub:d,answer:f,accept:[f,`${p} ${f}`],options:shuffle([f,...shuffle(v.f.filter(x=>x!==f)).slice(0,2),pick(others)]),sayAns:`${p} ${f}`,note:v.note};
+ q.hints=verbHints(inf,v,firstLetters(f));return q});
+ ITEMS[ITEMS.length-1].group=`verb:${inf}:${i<3?'sg':'pl'}`})});
+add12('verbs','vn12:znajdować się',109,()=>{const e=LEMMA.get('znajdować się'),i=pick([2,5]),f=e.f[i]+' się',W=i===2?[['Gdzie znajduje się poczta?','Where is the post office (located)?'],['Gdzie znajduje się dworzec?','Where is the station (located)?']]:[['Gdzie znajdują się zabytki?','Where are the sights (located)?'],['Gdzie znajdują się sklepy?','Where are the shops (located)?']],[pl,en]=pick(W);
+ return{eyebrow:'znajdować się · to be located · translate',prompt:en,en,answer:pl,accept:[pl,pl.replace(/znajduj(e|ą) się (\S+)\?/,'$2 się znajduj$1?').replace('Gdzie ','Gdzie ')],sayAns:pl,note:'znajdować się (-ować): znajduje się (one thing), znajdują się (several)',hints:['znajdować się · to be located','-ować: znajduje się, znajdują się',pl.replace(/znajduj\S+/,'___')]}});
+/* whole sentences (p. 108–115, zeszyt p. 71–75): [Polish, English, page, who, words to recall, note, more accepted] */
+const S12=[['Przepraszam, jak dojść do Rynku?','Excuse me, how do I get to the Main Square?',110,'','jak dojść do + the genitive','Rynek → do Rynku',['Przepraszam, jak dojść do rynku?']],
+ ['Proszę iść prosto, potem skręcić w lewo.','Go straight on, then turn left.',110,'formal','proszę + the infinitive · iść · skręcić','Proszę + the infinitive',['Proszę iść prosto, a potem skręcić w lewo.','Proszę iść prosto i potem skręcić w lewo.']],
+ ['Hotel jest po prawej stronie.','The hotel is on the right.',110,'','po prawej stronie','po + the locative',['Hotel jest na prawo.']],
+ ['Bank jest na rogu.','The bank is on the corner.',110,'','na rogu','róg → na rogu (ó → o, -u)'],
+ ['Nie wiem. Nie jestem stąd.','I don’t know. I’m not from here.',111,'','stąd = from here','nie jestem stąd'],
+ ['Gdzie leży Francja? Francja leży na zachodzie Europy.','Where is France? France is in the west of Europe.',108,'','leżeć (lie) · na zachodzie · Europa → Europy','na + the locative; Europy: the genitive (of Europe)',['Gdzie jest Francja? Francja jest na zachodzie Europy.','Gdzie leży Francja? Leży na zachodzie Europy.']],
+ ['Zakopane leży na południu Polski.','Zakopane is in the south of Poland.',108,'','leżeć · na południu · Polska → Polski','południe → na południu',['Zakopane jest na południu Polski.']],
+ ['Gdańsk leży na północy Polski.','Gdańsk is in the north of Poland.',108,'','leżeć · na północy','północ → na północy',['Gdańsk jest na północy Polski.']],
+ ['Pan Kowalski mieszka w nowym domu, w dużym mieszkaniu, na trzecim piętrze.','Mr Kowalski lives in a new house, in a big flat, on the third floor.',113,'','w nowym domu · w dużym mieszkaniu · na trzecim piętrze','adjectives in the locative: -ym'],
+ ['Po pracy spaceruję z psem po parku.','After work I walk the dog in the park.',113,'','po pracy · z psem · po parku','po = after (po pracy) and around (po parku)',['Po pracy spaceruję z psem w parku.']],
+ ['Parking jest na ulicy Długiej, przy szpitalu.','The car park is in Długa Street, by the hospital.',111,'','na ulicy Długiej · przy szpitalu','ulica Długa → na ulicy Długiej',['Parking jest przy szpitalu, na ulicy Długiej.']],
+ ['Na wakacjach byliśmy w polskich górach.','On holiday we were in the Polish mountains.',113,'men, or a mixed group','na wakacjach · w polskich górach','the locative plural: -ych, -ach',['Byliśmy na wakacjach w polskich górach.','W wakacje byliśmy w polskich górach.']],
+ ['Ubrania kupuję w lokalnych sklepach.','I buy clothes in local shops.',113,'','w lokalnych sklepach','the locative plural: -ych, -ach',['Kupuję ubrania w lokalnych sklepach.']],
+ ['Myślę o tobie. – O mnie?','I am thinking about you. – About me?',115,'to one friend','myśleć o · o tobie · o mnie','ty → o tobie, ja → o mnie'],
+ ['Ewa mieszka w Warszawie, a Anna pracuje w Brukseli.','Ewa lives in Warsaw, and Anna works in Brussels.',113,'','w Warszawie · w Brukseli','Warszawa → w Warszawie, Bruksela → w Brukseli',['Ewa mieszka w Warszawie i Anna pracuje w Brukseli.']],
+ ['Lubimy spędzać wakacje we Włoszech albo w Niemczech.','We like spending our holidays in Italy or in Germany.',113,'','spędzać wakacje · we Włoszech · w Niemczech','Włochy → we Włoszech, Niemcy → w Niemczech',['Lubimy spędzać wakacje w Niemczech albo we Włoszech.']],
+ ['Książka leży na stole.','The book is on the table.',113,'','leżeć · na stole','stół → na stole (ó → o, ł → le)',['Książka jest na stole.','Na stole leży książka.']],
+ ['Musi pan wysiąść na trzecim przystanku.','You have to get off at the third stop.',111,'formal, to a man','musieć · wysiąść · na trzecim przystanku','na + the locative: na trzecim przystanku',['Pan musi wysiąść na trzecim przystanku.']]];
+S12.forEach(([pl,en,p,who,h1,n,more],i)=>add12('gdzie12',`s12:${i}`,p,()=>{const acc=accOf(pl,...(more||[])),ans=acc[0];
+ return{eyebrow:'Gdzie jesteś? · translate the sentence',prompt:en,en,...(who?{sub:who}:{}),answer:ans,accept:acc,sayAns:ans,note:n,hints:[h1,n,ans.split(' ').map(w=>w.length>3?w.slice(0,2)+'…':w).join(' ')]}}));
+/* phrases (p. 110–112 ex. 4–5): [Polish, English, page, more accepted] */
+const FR12=[['Przepraszam, gdzie jest Rynek?','Excuse me, where is the Main Square?',110,['Przepraszam, gdzie jest rynek?']],['Proszę iść prosto.','Go straight on. (formal)',110],['Proszę skręcić w prawo.','Turn right. (formal)',110],['Proszę skręcić w lewo.','Turn left. (formal)',110],
+ ['Proszę skręcić w pierwszą ulicę w prawo.','Take the first street on the right. (formal)',110],['Proszę zawrócić.','Turn back. (formal)',110],['Proszę przejść przez ulicę.','Cross the street. (formal)',110],['Muzeum jest po lewej stronie.','The museum is on the left.',110,['Muzeum jest na lewo.']],
+ ['To niedaleko.','It’s not far.',111,['To jest niedaleko.']],['Nie ma za co.','You’re welcome. (Don’t mention it.)',111],['Jak dojechać do dworca?','How do I get to the station? (by transport)',111],['Jestem turystą.','I’m a tourist. (a man)',110],
+ ['Mogę iść z panem.','I can go with you. (to a man)',110,['Mogę pójść z panem.']],['Proszę jeden bilet. – Normalny czy ulgowy?','One ticket, please. – Full price or reduced?',112],['Proszę bilet tygodniowy. – Od kiedy? – Od dzisiaj.','A weekly ticket, please. – From when? – From today.',112,['Proszę bilet tygodniowy. – Od kiedy? – Od dziś.']],
+ ['Czy mogę prosić o mapę Krakowa?','Could I have a map of Kraków?',112,['Mogę prosić o mapę Krakowa?']]];
+FR12.forEach(([pl,en,p,more],i)=>add12('gdzie12',`fr12:${i}`,p,()=>({eyebrow:'Say it in Polish',prompt:en,en,answer:pl,accept:[...acceptOf(pl),...(more||[]).flatMap(acceptOf)],options:mc(pl,FR12.map(c=>c[0])),sayAns:sp(pl)})));
 /*L12:terms:end*/
 /*L13:terms*/
 /*L13:terms:end*/
@@ -4542,6 +4686,14 @@ ITEMS.forEach(it=>{let m;
  if(/^s11:/.test(it.id)){it.pattern=1;it.block='cf:sentence'}
  /*L11:patterns:end*/
  /*L12:patterns*/
+ /* lesson 12 patterns: one concept card, then straight to writing */
+ if(it.id==='kr12:na'){it.pattern=1;it.block='cf:kier12'}
+ if(/^loc12:/.test(it.id)){it.pattern=1;it.block=it.id==='loc12:adj'?'cf:locadj12':'cf:loc12'}
+ if(/^pp12:/.test(it.id)){it.pattern=1;it.block='cf:pp12'}
+ if(/^locp12:/.test(it.id)){it.pattern=1;it.block='cf:locp12'}
+ if(/^zl12:/.test(it.id)){it.group='zl12';it.block='zl12';it.member=1}
+ if(/^vn12:/.test(it.id)){it.pattern=1;it.block='cf:droga12'}
+ if(/^s12:/.test(it.id)){it.pattern=1;it.block='cf:sentence'}
  /*L12:patterns:end*/
  /*L13:patterns*/
  /*L13:patterns:end*/
@@ -4585,6 +4737,7 @@ LES_IDS.pre.push('vp10','vn10','mies10','mc10','kd10','jd10','w10','pt10','s10',
 LES_IDS.pre.push('vfb11','vf11','vfm11','kd11','jd11','w11','tel11','vn11','cz11','s11','fr11');
 /*L11:ids:end*/
 /*L12:ids*/
+LES_IDS.pre.push('kr12','mp12','mia12','zab12','dr12','loc12','pp12','locp12','zl12','vn12','s12','fr12');LES_IDS.verbs.push('marzyć','spędzać');
 /*L12:ids:end*/
 /*L13:ids*/
 /*L13:ids:end*/
@@ -4683,6 +4836,13 @@ const STAGES=[
  {n:'Było · jest · będzie',en:'past, present and future side by side',les:11,m:/^cz11:/},
  /*L11:stages:end*/
  /*L12:stages*/
+ /* lesson 12 (after the lesson 11 stages) */
+ {n:'Na północy, na południu',en:'the compass, countries, nature',les:12,m:/^(kr12:|mp12:|s12:[5-7]$)/},
+ {n:'W mieście',en:'places in town and sights',les:12,m:/^(mia12:|zab12:|vn12:)/},
+ {n:'Jak dojść do …?',en:'asking the way · directions',les:12,m:/^(dr12:|s12:[0-4]$|s12:17$|fr12:)/},
+ {n:'Gdzie? w sklepie, na stole',en:'the locative singular of nouns',les:12,m:/^(loc12:(ie|e|kg|u|y|0)$|s12:16$)/},
+ {n:'W nowym domu · przy, po, o',en:'adjectives in the locative · przy, po, o · marzyć, spędzać',les:12,m:/^(loc12:adj$|pp12:|v:(marzyć|spędzać):|s12:([89]|10|14)$)/},
+ {n:'W polskich górach · o mnie',en:'the locative plural · o mnie, o tobie',les:12,m:/^(locp12:|zl12:|s12:(1[1-35])$)/},
  /*L12:stages:end*/
  /*L13:stages*/
  /*L13:stages:end*/
@@ -4817,6 +4977,7 @@ const ENGINE=(()=>{
   ['future',/^(vfb11|vf11|vfm11):/,'the future: będę, będę robić, będę mógł'],
   /*L11:families:end*/
   /*L12:families*/
+  ['locative',/^(loc12|locp12|pp12|zl12):/,'the locative: w mieście, o tobie'],
   /*L12:families:end*/
   /*L13:families*/
   /*L13:families:end*/
@@ -6136,6 +6297,14 @@ const BLOCKS={
  'cf:cz11':{eyebrow:'Pattern · past, present, future',title:'mieszkały · mieszkają · będą mieszkać',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['W zeszłym roku mieszkały w Warszawie.','past'],['W tym roku mieszkają w Krakowie.','present'],['W przyszłym roku będą mieszkać w Gdańsku.','future']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>Past: wczoraj, w zeszłym roku, dawniej · present: teraz, dzisiaj, obecnie · future: jutro, w przyszłym roku, w przyszłości.</p></div>`},
  /*L11:blocks:end*/
  /*L12:blocks*/
+ /* lesson 12 */
+ 'cf:kier12':{eyebrow:'Pattern · Gdzie leży?',title:'na północy, na południu',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${NA12.map(([pl,en])=>ROWSAY(pl,`${gl(pl)} <span class="muted">· ${esc(en)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>na + the locative: północ → <b>na północy</b>, południe → <b>na południu</b>, wschód → <b>na wschodzie</b>, zachód → <b>na zachodzie</b>.</p><p>${gl('Francja leży na zachodzie Europy.')}</p></div>`},
+ 'cf:loc12':{eyebrow:'Pattern · Gdzie? (miejscownik)',title:'w sklepie, na stole, w domu, w pracy',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>Co?</th><th>Gdzie?</th></tr></thead><tbody>${[['sklep','w sklepie','-ie after p, b, m, n, f, w, s, z'],['Kraków','w Krakowie','-ie (ó → o)'],['uniwersytet','na uniwersytecie','t → cie'],['miasto','w mieście','st → ście'],['stół','na stole','ł → le (ó → o)'],['teatr','w teatrze','r → rze'],['Polska','w Polsce','k → ce'],['kiosk','w kiosku','-u after k, g, ch'],['dom','w domu','-u'],['praca','w pracy','-y after c, cz, sz, rz, ż'],['kuchnia','w kuchni','-i (soft)'],['muzeum','w muzeum','no change']].map(([a,b,w])=>ROWSAY(b,`${gl(a)} <span class="muted">· ${esc(w)}</span>`,gl(b))).join('')}</tbody></table></div><div class="fam"><p>After <b>w</b> (in) and <b>na</b> (on, at) for <b>where</b>, the noun is in the locative. Some places take na: na uniwersytecie, na poczcie, na dworcu, na przystanku, na rynku.</p></div>`},
+ 'cf:locadj12':{eyebrow:'Pattern · W jakim? W jakiej?',title:'w nowym domu · w polskiej firmie',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['w nowym domu','masculine: -ym'],['w małym kinie','neuter: -ym'],['na niemieckim uniwersytecie','-im after k, g'],['w polskiej firmie','feminine: -iej after k, g'],['w nowej szkole','feminine: -ej'],['na trzecim piętrze','trzeci: -im']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>Masculine and neuter <b>-ym</b> (-im after k, g); feminine <b>-ej</b> (-iej after k, g).</p></div>`},
+ 'cf:pp12':{eyebrow:'Pattern · przy, po, o',title:'przy oknie · po pracy · o sporcie',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Stolik jest przy oknie.','przy = by, next to'],['Po pracy idę do domu.','po = after'],['Spaceruję po parku.','po = around'],['Rozmawiamy o sporcie.','o = about'],['Marzę o wakacjach.','marzyć o = dream of']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p><b>przy, po, o</b> always take the locative. Ask <b>O kim? O czym?</b> (about whom? about what?).</p></div>`},
+ 'cf:locp12':{eyebrow:'Pattern · the locative plural',title:'w polskich górach · w Niemczech',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['w polskich górach','-ich + -ach'],['w lokalnych sklepach','-ych + -ach'],['o moich dzieciach','-ach'],['w Niemczech','Niemcy'],['we Włoszech','Włochy'],['na Węgrzech','Węgry'],['w Czechach','Czechy']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>Every noun <b>-ach</b>, every adjective <b>-ych</b> (-ich after k, g). Learn three countries: w Niemczech, we Włoszech, na Węgrzech.</p></div>`},
+ zl12:{eyebrow:'O kim?',title:'o mnie, o tobie, o nim …',html:()=>`<div class="tw"><table class="btab"><tbody>${ZL12.map(([pl,en,p])=>ROWSAY(pl,`${gl(p.split(' / ')[0])} <span class="muted">· ${esc(en)}</span>`,`<b class="end">${esc(pl)}</b>`)).join('')}</tbody></table></div><div class="fam"><p>${gl('Myślę o tobie. – O mnie?')} <span class="muted">After a preposition on, ona, oni take n-: o nim, o niej, o nich.</span></p></div>`},
+ 'cf:droga12':{eyebrow:'Pattern · Jak dojść do …?',title:'Proszę iść prosto, potem skręcić w lewo',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Przepraszam, jak dojść do Rynku?','on foot'],['Jak dojechać do dworca?','by transport'],['Proszę iść prosto.','go straight on'],['Proszę skręcić w prawo.','turn right'],['Hotel jest po prawej stronie.','on the right'],['Gdzie znajduje się poczta?','where is … (located)']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>Jak dojść / dojechać <b>do</b> + the genitive. The answer: <b>Proszę</b> + the infinitive (iść, skręcić, zawrócić, przejść). Where: po prawej / po lewej stronie, na rogu, niedaleko.</p></div>`},
  /*L12:blocks:end*/
  /*L13:blocks*/
  /*L13:blocks:end*/
@@ -6665,6 +6834,9 @@ const RULE_DRILLS=[
  /*L13:drills*/
  /*L13:drills:end*/
  /*L12:drills*/
+ {k:'loc12',les:12,pl:'w sklepie · na stole · w domu',en:'the locative singular',ic:'globe',b:['cf:loc12'],m:/^loc12:(ie|e|kg|u|y|0)$/},
+ {k:'locadj12',les:12,pl:'w nowym domu · przy oknie · o sporcie',en:'adjectives, przy, po, o + the locative',ic:'adj',b:['cf:locadj12','cf:pp12'],m:/^(loc12:adj|pp12:.*)$/},
+ {k:'locp12',les:12,pl:'w polskich górach · o mnie',en:'the locative plural · pronouns',ic:'globe',b:['cf:locp12','zl12'],m:/^(locp12|zl12):/},
  /*L12:drills:end*/
  /*L11:drills*/
  {k:'fut11',les:11,pl:'będę robić · będziesz pracować',en:'the future: będę + the infinitive',ic:'verb',b:['cf:fut11','cf:postan11'],m:/^vf11:/},
@@ -6797,6 +6969,7 @@ function sheet(){
  ${''+/*L13:sheet*/
  /*L13:sheet:end*/''}
  ${''+/*L12:sheet*/
+ (TL>=12?sheet12(t):'')+
  /*L12:sheet:end*/''}
  ${''+/*L11:sheet*/
  (TL>=11?sheet11(t):'')+
@@ -6935,6 +7108,19 @@ function sheet11(t){
  </details>`}
 /*L11:sheetfn:end*/
 /*L12:sheetfn*/
+/* the cheat sheet for lesson 12, first while it is the lesson you are learning for */
+Object.assign(DECK_IC,{gdzie12:'kraje'});
+function sheet12(t){
+ return `<details open><summary>Lekcja 12 · Gdzie jesteś? · miejscownik</summary>
+  ${t(['Co?','Gdzie?','how'],[['sklep','w sklepie','-ie'],['Kraków','w Krakowie','-ie (ó → o)'],['uniwersytet','na uniwersytecie','t → cie'],['miasto','w mieście','st → ście'],['stół','na stole','ł → le'],['teatr','w teatrze','r → rze'],['Polska','w Polsce','k → ce'],['kiosk','w kiosku','-u'],['dom','w domu','-u'],['praca','w pracy','-y'],['kuchnia','w kuchni','-i'],['muzeum','w muzeum','—']],[0,1])}
+  <p class="tip"><b>w, na, przy, po, o + the locative.</b> Adjectives: -ym / -im (m, n), -ej / -iej (f). Plural: -ych / -ich + -ach (w polskich górach); w Niemczech, we Włoszech, na Węgrzech. Pronouns: o mnie, o tobie, o nim, o niej, o nas, o was, o nich.</p>
+  ${t(['po polsku','meaning'],NA12,[0])}
+ </details>
+ <details><summary>Jak dojść do …? · w mieście</summary>
+  ${t(['po polsku','meaning'],[...DR12,...MIA12.slice(0,14)].map(([pl,en])=>[pl,en]),[0])}
+  ${t(['po polsku','meaning'],FR12.map(([pl,en])=>[pl,en]),[0])}
+  ${t(['','marzyć','spędzać'],PERS_LBL.map((p,i)=>[p,VERBS.marzyć.f[i],VERBS.spędzać.f[i]]),[1,2])}
+ </details>`}
 /*L12:sheetfn:end*/
 /*L13:sheetfn*/
 /*L13:sheetfn:end*/
