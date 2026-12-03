@@ -13,7 +13,7 @@ val defaultSource: String = providers.gradleProperty("polskiSource").getOrElse("
 android {
     namespace = "app.polski.boox"
     compileSdk {
-        version = release(36)
+        version = release(37)
     }
 
     defaultConfig {
