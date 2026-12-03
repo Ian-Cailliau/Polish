@@ -72,6 +72,8 @@ const CASES=[
  [Q('I am learning history.',null,'Uczę się historii.'),'Uczę się historię','','form','Same meaning, only the ending.'],
  /*L18:ysaid:end*/
  /*L19:ysaid*/
+ // lesson 19
+ [Q('I wish you lots of health!',null,'Życzę ci dużo zdrowia!'),'Życzę ci dużo zdrowie','','form','Same meaning, only the ending.'],
  /*L19:ysaid:end*/
  /*L20:ysaid*/
  /*L20:ysaid:end*/

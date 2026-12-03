@@ -90,6 +90,8 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    ...UCZ18.flatMap(([n])=>[`Uczę się ${form(n,'gen')}.`,`Studiuję ${form(n,'acc')}.`]),...Object.values(REK18).flat().map(t=>t[0]),...PYT18.map(t=>t[0]),...TRZ18.map(t=>t[0]),...FR18.flatMap(t=>[t[0],t[4]].filter(Boolean)),...SENT18.map(t=>t[0]),
    /*L18:gltexts:end*/
    /*L19:gltexts*/
+   /* lesson 19 */...SW19.map(t=>t[0]),...BN19.map(t=>t[0]),...WN19.map(t=>t[0]),...NZ19.map(t=>t[0]),...FR19.map(t=>t[0]),...WSZ19.map(t=>t[0]),...KOMU19.flatMap(([p])=>CZEGO19.map(([w])=>`Życzę ${p} ${w}!`)),
+   ...OKAZ19.map(([n,g])=>`z okazji ${g}`),...WOL19['wol19:pan'].filter(x=>!/^[A-Z]/.test(x[0])||x[0]!=='Karol').map(x=>`Szanowny Panie ${x[1]}`),...POCZ19.map(t=>t[0]),...SENT19.map(t=>t[0]),
    /*L19:gltexts:end*/
    /*L20:gltexts*/
    /*L20:gltexts:end*/
@@ -129,6 +131,7 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    /* lesson 18 */'cf:rek18','cf:pyt18','cf:trz18','cf:kg18',...VERBS18.flatMap(v=>[`verb:${v}:sg`,`verb:${v}:pl`]),
    /*L18:glcards:end*/
    /*L19:glcards*/
+   /* lesson 19 */'cf:zyc19','cf:okaz19','cf:wol19',...VERBS19.flatMap(v=>[`verb:${v}:sg`,`verb:${v}:pl`]),
    /*L19:glcards:end*/
    /*L20:glcards*/
    /*L20:glcards:end*/
@@ -165,6 +168,7 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    +sheet18(T)
    /*L18:glsheets:end*/
    /*L19:glsheets*/
+   +sheet19(T)
    /*L19:glsheets:end*/
    /*L20:glsheets*/
    /*L20:glsheets:end*/

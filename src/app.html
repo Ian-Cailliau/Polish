@@ -2201,6 +2201,7 @@ ADJ('nieznany','unknown','nieznani',{les:19});
 N('żołnierz','m1','soldier','żołnierz żołnierza żołnierzowi żołnierza żołnierzem żołnierzu żołnierzu','żołnierze żołnierzy żołnierzom żołnierzy żołnierzami żołnierzach',{les:19});
 V('wierzyć','isz','to believe','wierzę wierzysz wierzy wierzymy wierzycie wierzą',{les:19,pg:168,note:'wierzyć w + accusative: Wierzysz w Świętego Mikołaja?',past:'wierzył wierzyła wierzyli'});
 ADJ('wigilijny','Christmas Eve (adj.)','wigilijni',{les:19,note:'kolacja wigilijna = Christmas Eve supper'});
+['dzielić się'].forEach(FIX_EN6);
 /*L19:lex:end*/
 /*L20:lex*/
 /* lesson 20 · To jest moja wizytówka (podręcznik p. 172–177, zeszyt ćwiczeń p. 115–118) */
@@ -2412,6 +2413,11 @@ const RULES={
  kurs18:{t:'kurs + genitive (kurs tańca)',m:8,L:1,x:'What the course is in goes into the genitive: kurs tańca (taniec), kurs samoobrony, kurs fotografii, kurs prawa jazdy, kurs języka polskiego. With an adjective the adjective agrees: kurs językowy, intensywny kurs.'},
  /*L18:rules:end*/
  /*L19:rules*/
+ /* lesson 19: Wszystkiego najlepszego! */
+ zyczyc:{t:'życzyć + dative + genitive (Życzę ci zdrowia)',m:11,L:1,x:'The person you wish something is in the dative: ci (a friend), wam (friends), panu, pani, państwu. What you wish is in the genitive: Życzę ci wszystkiego najlepszego, dużo zdrowia, spokoju i radości, wielu sukcesów. In cards Ci, Wam, Panu, Pani are often written with a capital letter.',why:'what you wish (after <b>życzyć</b>) goes into the <b>genitive</b>',gl:'genitive: what you wish (życzyć + genitive)'},
+ wish_gen:{t:'Wesołych Świąt! (short wishes are in the genitive)',m:8,L:1,x:'A short wish leaves out życzę, but keeps the genitive: Wesołych Świąt! Szczęśliwego Nowego Roku! Wszystkiego najlepszego! Dużo zdrowia! Wielu sukcesów! Mokrego śmigusa-dyngusa! Only Sto lat! is a fixed phrase.'},
+ z_okazji:{t:'z okazji + genitive (on the occasion of)',m:8,L:1,x:'z okazji is followed by the genitive: urodziny → z okazji urodzin, imieniny → z okazji imienin, Nowy Rok → z okazji Nowego Roku, Święta → z okazji Świąt Bożego Narodzenia.',why:'after <b>z okazji</b> the occasion is in the <b>genitive</b>',gl:'genitive after z okazji (on the occasion of)'},
+ wolacz:{t:'the vocative in greetings (Drogi Pawle! Szanowny Panie Profesorze!)',m:5,L:1,x:'When you address someone, Polish uses the vocative. Formal: Szanowny Panie + a title or name in the vocative: Panie Profesorze, Panie Karolu. A woman’s title does not change: Szanowna Pani Profesor, Pani Doktor, Pani Inżynier. Informal: Drogi / Kochany + a man’s name (Drogi Pawle, Piotrze, Michale), Droga / Kochana + a woman’s name (Droga Kasiu, Aniu, Kochana Zosiu, Aneto). A group: Szanowni Państwo, Moi Kochani, Moi Drodzy.'},
  /*L19:rules:end*/
  /*L20:rules*/
  /*L20:rules:end*/
@@ -2578,6 +2584,8 @@ function analyse(toks){
  const RANK={noun:0,name:1,pron:2,wh:3,adj:4};
  /* on a tie, a word of lessons 0–4 comes first, then the later lessons in order (lata: rok before lato) */
  const LESR=x=>x.e.les>4?x.e.les:0;
+ /* a card's greeting (Szanowny Panie Profesorze, Drogi Pawle, Droga Kasiu): there a vocative reading comes first */
+ const greet=cl=>{const f=A.find(b=>(b.t.cl||0)===cl&&!b.t.hint);return !!f&&/^(szanown|drog|drodz|kochan)/.test(f.t.w)};
  const ruleOf=(g,an)=>{if(!g)return null;
   if(g.k==='prep')return czNa(g)&&an.case==='acc'?'czekac_na':g.e.lemma==='na'&&an.case==='acc'&&/^(imię|nazwisko)$/.test(an.e.lemma)?'na_imie':g.e.cases[an.case]||null;
   if(g.k==='num')return g.vir?'num_vir':g.coll?'num_coll':an.e.lemma==='rok'?(an.case==='gen'?'wiek5':'wiek24'):an.case==='gen'?'num5':'num24';
@@ -2590,12 +2598,13 @@ function analyse(toks){
   if(a.t.hint){a.an=nom.find(x=>x.case==='nom')||nom[0];return}
   if(nom[0].e.lemma==='się'){a.an=nom[0];return} /* part of the verb, not its object */
   const adjFit=a.c.filter(x=>x.pos==='adj');
+  if(adjFit.length&&greet(a.t.cl||0)&&A.find(b=>(b.t.cl||0)===(a.t.cl||0)&&!b.t.hint)===a)return; /* Drogi Pawle, Droga Kasiu: the adjective, not droga (road) */
   /* an adjective that agrees with the noun right after it is that noun's adjective (polską historią: not Polska, the country) */
   {const nx=A[a.i+1];if(adjFit.length&&nx&&same(nx,a)&&!nx.t.hint&&nx.c.some(y=>y.pos==='noun'&&y.e.para!=='pan'&&adjFit.some(x=>adjAgrees(x,y))))return}
   const g=govOf(a.i)||(nom.every(x=>x.pos==='pron')?govClitic(a.i):null)||(nom.some(x=>x.pos==='wh')||A[a.i-1]&&same(A[a.i-1],a)&&A[a.i-1].c.some(x=>x.pos==='adj'&&x.e.wh)?govWh(a.i):null),E=want(g),m=E?nom.filter(x=>fits(x,E)):[];
   if(!m.length&&adjFit.length&&(A[a.i+1]&&same(A[a.i+1],a)&&!A[a.i+1].t.hint&&P(a.i+1).has('noun')||A[a.i-1]&&same(A[a.i-1],a)&&P(a.i-1).has('noun')))return; // an adjective after all (decided below)
   const ord=x=>E?E.findIndex(w=>w.case===x.case):0;
-  const pool=(m.length?m:nom).slice().sort((x,y)=>(RANK[x.pos]-RANK[y.pos])||(m.length?ord(x)-ord(y):0)||(LESR(x)-LESR(y))||((x.case==='voc')-(y.case==='voc'))||((x.num==='sg'?0:1)-(y.num==='sg'?0:1))||(CASES.indexOf(x.case)-CASES.indexOf(y.case)));
+  const vs=greet(a.t.cl||0)?-1:1,pool=(m.length?m:nom).slice().sort((x,y)=>(RANK[x.pos]-RANK[y.pos])||(m.length?ord(x)-ord(y):0)||(LESR(x)-LESR(y))||((x.case==='voc')-(y.case==='voc'))*vs||((x.num==='sg'?0:1)-(y.num==='sg'?0:1))||(CASES.indexOf(x.case)-CASES.indexOf(y.case)));
   a.an=pool[0];a.gov=g;if(m.length)a.rule=ruleOf(g,a.an)});
  /* adjectives and jaki: the form that agrees with their noun */
  const isN=(j,i)=>A[j]&&same(A[j],A[i])&&!A[j].t.hint&&A[j].an&&(A[j].an.pos==='noun'&&A[j].an.e.para!=='pan'||A[j].an.pos==='name');
@@ -2777,6 +2786,16 @@ function diag18(g,t,a,A,ga,ta,D){
  return null}
 /*L18:diagfn:end*/
 /*L19:diagfn*/
+/* lesson 19: życzyć + dative + genitive, short wishes in the genitive, z okazji + genitive, the vocative */
+const WISH19=/^(wszystko|wesoły|szczęśliwy|mokry|dużo|wiele|zdrowie|sukces|spokój|radość|najlepszy|życzenie)$/;
+function diag19(g,t,a,A,ga,ta,D){if(!D.includes('case'))return null;const G=a.gov;
+ if(G&&G.k==='verb'&&G.e.lemma==='życzyć'){
+  if(ta.case==='gen'&&(ta.pos==='noun'||ta.pos==='adj'||ta.pos==='pron'))return ['case',`${ital(g)} is the ${caseLbl(ga)}; ${RULES.zyczyc.why}: życzę ci ${ital(t)}.`];
+  if(ta.case==='dat')return ['case',`${ital(g)} is the ${CASE_EN[ga.case]}; the person you wish something to is in the <b>dative</b>: życzę ${ital(t)} (ci, wam, panu, pani, państwu).`]}
+ if(G&&G.k==='noun'&&G.e.lemma==='okazja'&&ta.case==='gen')return ['case',`${ital(g)} is the ${caseLbl(ga)}; ${RULES.z_okazji.why}: ${ital('z okazji '+t)}.`];
+ if(ta.case==='voc')return ['case',`${ital(g)} is the ${caseLbl(ga)}; when you address someone, Polish uses the <b>vocative</b>: ${ital(t)} (Panie Profesorze, Drogi Pawle, Droga Kasiu).`];
+ if(ta.case==='gen'&&!G&&A.some(b=>b.an&&b.an.e&&WISH19.test(b.an.e.lemma))&&!A.some(b=>b.an&&b.an.pos==='verb'&&b.an.vf==='fin'&&(b.t.cl||0)===(a.t.cl||0)))return ['case',`${ital(g)} is the ${caseLbl(ga)}; a short wish leaves out życzę but keeps the <b>genitive</b>: ${ital(t)} (Wesołych Świąt! Szczęśliwego Nowego Roku!).`];
+ return null}
 /*L19:diagfn:end*/
 /*L20:diagfn*/
 /*L20:diagfn:end*/
@@ -2930,6 +2949,7 @@ function explainSub2(g,t,i,A,C,gc,a,ta){
    {const r18=diag18(g,t,a,A,ga,ta,D);if(r18)return r18}
    /*L18:diag:end*/
    /*L19:diag*/
+   {const r19=diag19(g,t,a,A,ga,ta,D);if(r19)return r19}
    /*L19:diag:end*/
    /*L20:diag*/
    /*L20:diag:end*/
@@ -3018,6 +3038,8 @@ const PHRASE_TRAPS=[
  /* lesson 18: uczyć się / studiować mistakes are explained word by word (diag18) */
  /*L18:traps:end*/
  /*L19:traps*/
+ /* lesson 19 */
+ [/^(wesołe święta|szczęśliwy nowy rok|wszystko najlepsze)(?=\s|$)/,()=>'A wish is in the genitive, as if after <b>życzę</b>: <i>Wesołych Świąt!</i> <i>Szczęśliwego Nowego Roku!</i> <i>Wszystkiego najlepszego!</i>'],
  /*L19:traps:end*/
  /*L20:traps*/
  /*L20:traps:end*/
@@ -3258,6 +3280,8 @@ const DECKS={
  rek18:{pl:'Rekcja',en:'which case after the verb · Czego? Czym? O czym? · trzeba, warto · lekcja 18'},
  /*L18:decks:end*/
  /*L19:decks*/
+ swieta19:{pl:'Święta',en:'Christmas, Easter, holidays · what we do · lekcja 19'},
+ zycz19:{pl:'Życzenia',en:'Życzę ci … · Wesołych Świąt! · z okazji · Drogi Pawle! · lekcja 19'},
  /*L19:decks:end*/
  /*L20:decks*/
  /*L20:decks:end*/
@@ -3910,7 +3934,7 @@ const say17=(deck,pre,list,eyebrow,sub)=>list.forEach(([pl,en,pg,more,note])=>{a
 /* hints for a verb in a sentence: the verb, its family (or its past), then the sentence with the verb left out */
 const FAMT17={am:'-am / -asz family: -am, -asz, -a, -amy, -acie, -ają',em:'-em / -esz family: -em, -esz, -e, -emy, -ecie, -eją',isz:'-ę / -isz family: -ę, -isz, -i, -imy, -icie, -ą (after cz, sz, rz, ż: -ysz, -y, -ymy, -ycie)'};
 const PAST17=/(ł|ła|ło|li|ły|łem|łam|łeś|łaś|liśmy|liście)$/;
-const famT17=(inf,w)=>{const e=LEMMA.get(inf);if(PAST17.test(w)&&e.past)return `past tense: ${e.past.split(' ').join(', ')} (on, ona, oni) · ja / ty + -em / -eś (a man), -am / -aś (a woman)`;
+const famT17=(inf,w)=>{const e=LEMMA.get(inf);if(/ł[ay]?by(m|ś|śmy|ście)?$/.test(w||'')&&e.past)return `would …: ${e.past.split(' ')[0]}bym, ${e.past.split(' ')[0]}byś (a man) · ${e.past.split(' ')[1]}bym, ${e.past.split(' ')[1]}byś (a woman)`;if(PAST17.test(w)&&e.past)return `past tense: ${e.past.split(' ').join(', ')} (on, ona, oni) · ja / ty + -em / -eś (a man), -am / -aś (a woman)`;
  if(/ować( się)?$/.test(inf))return '-ować verbs: -uję, -ujesz, -uje, -ujemy, -ujecie, -ują';return FAMT17[e.cls]||`learn its forms: ${e.f.slice(0,3).join(', ')} …`};
 const hint17=(inf,ans,w)=>[`${inf} · ${LEMMA.get(inf).en}`,famT17(inf,w),ans.replace(new RegExp(`(^|\\s)${w}(?=[\\s.?!,])`,'i'),'$1___')];
 /* whole sentences: [Polish, English, verb, the verb's form, more accepted, sub-line, page] */
@@ -4145,6 +4169,90 @@ const SENT18=[['(Ja) muszę nauczyć się tych słów na pamięć.','I have to l
 sent17('verbs','vs18',SENT18);
 /*L18:terms:end*/
 /*L19:terms*/
+/* ---------- lesson 19 · Wszystkiego najlepszego! (podręcznik p. 166–171, zeszyt ćwiczeń p. 111–114) ----------
+   words: holidays, Christmas, Easter, Independence Day, holiday phrases (verb + case) · patterns: życzyć + dative + genitive
+   (Życzę ci zdrowia, Życzę Państwu wesołych Świąt), short wishes in the genitive, z okazji + genitive, the vocative in
+   greetings (Szanowny Panie Profesorze, Drogi Pawle, Droga Kasiu) · verbs życzyć, dzielić się, obchodzić from the meaning ·
+   whole sentences. Ci / Wam / Panu / Pani / Państwu may be written with a capital (as in cards) or not: both are accepted.
+   Words only in the workbook: p. 166. Uses lesson 17's helpers (say17, sent17). */
+const SW19=[['święto','a holiday, a feast day',166,[],'Święta = Christmas or Easter'],['Wigilia','Christmas Eve',166],['Boże Narodzenie','Christmas',166],['Wielkanoc','Easter',166],['Nowy Rok','New Year',169],
+ ['Sylwester','New Year’s Eve',168,[],'na Sylwestra = for New Year’s Eve'],['imieniny','a name day',169,[],'plural only: z okazji imienin'],['urodziny','a birthday',169,[],'plural only: z okazji urodzin'],
+ ['Święto Niepodległości','Independence Day (11 November)',166],['walentynki','Valentine’s Day',168,[],'plural only'],['Dzień Babci','Grandmother’s Day',168],['Dzień Kobiet','Women’s Day',168],['Dzień Dziecka','Children’s Day',168]];
+say17('swieta19','sw19',SW19,'Święta · say it in Polish');
+const BN19=[['choinka','a Christmas tree',166],['bombka','a Christmas bauble',166],['gwiazda','a star',167],['kolęda','a Christmas carol',166],['kolędnicy','carol singers',166,[],'plural of kolędnik'],['opłatek','the Christmas wafer',166,[],'dzielić się opłatkiem'],
+ ['adwent','Advent',167],['prezent','a present, a gift',167],['Święty Mikołaj','Santa Claus, Saint Nicholas',168],['świeca','a candle',167],['karp','a carp',168,[],'karp is eaten on Christmas Eve'],['kartka świąteczna','a Christmas card',169]];
+say17('swieta19','bn19',BN19,'Boże Narodzenie · say it in Polish');
+const WN19=[['baranek','an (Easter) lamb',166],['koszyk','a basket',166],['palma','an (Easter) palm',167],['pisanka','a decorated Easter egg',167],['śmigus-dyngus','Easter Monday water fight',167,[],'Mokrego śmigusa-dyngusa!'],
+ ['lany poniedziałek','Easter Monday (“wet Monday”)',167],['Niedziela Palmowa','Palm Sunday',167],['Wielki Piątek','Good Friday',166],['Wielka Sobota','Holy Saturday',167],['Wielka Niedziela','Easter Sunday',167],['post','a fast, Lent',166]];
+say17('swieta19','wn19',WN19,'Wielkanoc · say it in Polish');
+const NZ19=[['defilada','a parade',166],['przemówienie','a speech',166],['wieniec','a wreath',167,[],'the e drops: wieńce'],['życzenia','wishes, greetings',168,[],'składać życzenia = to give one’s wishes'],['wzruszony','touched, moved (a man)',166,[],'a woman: wzruszona']];
+say17('swieta19','nz19',NZ19,'Święta · say it in Polish');
+/* what we do on holidays: verb + its case (zeszyt p. 114, p. 167–168 ex. 2–3) */
+const FR19=[['ubierać choinkę','to decorate the Christmas tree',168,[],'ubierać + accusative: choinka → choinkę'],['wieszać bombki na choince','to hang baubles on the tree',168,[],'na + locative: na choince'],
+ ['zapalać świece','to light candles',168],['śpiewać kolędy','to sing carols',168],['dzielić się opłatkiem','to share the Christmas wafer',168,[],'dzielić się + instrumental'],['składać życzenia','to give one’s wishes',168],
+ ['święcić koszyk','to have the Easter basket blessed',168],['oblewać wodą','to douse with water',168,[],'+ instrumental: woda → wodą'],['obchodzić Wigilię','to celebrate Christmas Eve',168,[],'obchodzić + accusative'],
+ ['oglądać defiladę wojskową','to watch the military parade',166],['słuchać przemówienia prezydenta','to listen to the president’s speech',166,[],'słuchać + genitive']];
+say17('swieta19','fr19',FR19,'Co robimy w święta? · say it in Polish');
+
+/* życzyć + dative + genitive (p. 169 grammar box, ex. 4a–4f): one term varies the person, one the wish */
+const KOMU19=[['ci','to one friend · ty'],['wam','to several friends · wy'],['panu','formal, to a man · pan'],['pani','formal, to a woman · pani'],['państwu','formal, to a group · państwo']];
+const CZEGO19=[['wszystkiego najlepszego','all the best'],['dużo zdrowia','lots of health'],['wesołych Świąt','a merry Christmas'],['szczęśliwego Nowego Roku','a happy New Year'],['wielu sukcesów','lots of success'],['spokoju i radości','peace and joy'],['wielu prezentów pod choinką','lots of presents under the tree']];
+const capW19=s=>s.replace(/^(\S+) (ci|wam|panu|pani|państwu) /,(m,v,p)=>`${v} ${p[0].toUpperCase()+p.slice(1)} `);
+add('zycz19','zyc19:komu',()=>{const [p,who]=pick(KOMU19),[w,we]=pick(CZEGO19.slice(0,4)),pl=`Życzę ${p} ${w}!`,acc=[...new Set([pl,capW19(pl)])];
+ return{eyebrow:'Życzę ci … · translate',prompt:`I wish you ${we}!`,en:`I wish you ${we}!`,sub:who,answer:pl,accept:acc,sayAns:pl,note:`the person in the dative: ${p} · what you wish in the genitive: ${w}`}});PG17(169);
+add('zycz19','zyc19:czego',()=>{const [w,we]=pick(CZEGO19),[s,se,f]=pick([['Życzę','I wish','ci'],['Życzymy','We wish','ci'],['Życzę','I wish','wam'],['Życzymy','We wish','wam']]),pl=`${s} ${f} ${w}!`,acc=[...new Set([pl,capW19(pl)])];
+ return{eyebrow:'Życzę ci … · translate',prompt:`${se} you ${we}!`,en:`${se} you ${we}!`,sub:f==='ci'?'to one friend · ty':'to several friends · wy',answer:pl,accept:acc,sayAns:pl,note:`życzyć + genitive: ${w}`}});PG17(169);
+/* z okazji + genitive (p. 169 ex. 4c–4e, p. 170 ex. 4g, zeszyt p. 112 ex. 6) */
+const OKAZ19=[['urodziny','urodzin','on your birthday'],['imieniny','imienin','on your name day'],['Nowy Rok','Nowego Roku','for the New Year'],['Boże Narodzenie','Świąt Bożego Narodzenia','for Christmas'],['Wielkanoc','Świąt Wielkanocnych','for Easter']];
+add('zycz19','okaz19:',()=>{const [n,g,e]=pick(OKAZ19),pl=`Wszystkiego najlepszego z okazji ${g}!`,acc=[pl,`Z okazji ${g} wszystkiego najlepszego!`];
+ return{eyebrow:'z okazji + dopełniacz · translate',prompt:`All the best ${e}!`,en:`All the best ${e}!`,sub:`z okazji + ${n}`,answer:pl,accept:acc,sayAns:pl,note:`z okazji + genitive: ${n} → ${g}`}});PG17(169);
+/* short wishes (zeszyt p. 114 list, p. 169–170 ex. 4a–4h, zeszyt p. 112 ex. 6 key) */
+const WSZ19=[['Wszystkiego najlepszego!','All the best!',169],['Wesołych Świąt!','Merry Christmas! / Happy Easter! (short)',169],['Wesołych Świąt Bożego Narodzenia!','Merry Christmas!',169],['Szczęśliwego Nowego Roku!','Happy New Year!',169],
+ ['Wesołych Świąt Wielkanocnych!','Happy Easter!',170],['Mokrego śmigusa-dyngusa!','A wet Easter Monday!',170],['Sto lat!','May you live a hundred years! (birthday)',169,['100 lat!']],['Dużo zdrowia!','Lots of health! (to someone ill)',170],
+ ['Wszystkiego dobrego na nowej drodze życia!','All the best on your new path in life! (a wedding)',170],['Wielu sukcesów w życiu prywatnym i zawodowym!','Lots of success in your private and professional life!',170,['Wielu sukcesów w życiu zawodowym i prywatnym!']],
+ ['Najlepsze życzenia z okazji Świąt Bożego Narodzenia i Nowego Roku!','Best wishes for Christmas and the New Year!',170]];
+say17('zycz19','wsz19',WSZ19,'Życzenia · say it in Polish','a short wish: no życzę');
+
+/* the vocative in greetings (zeszyt p. 112 ex. 3–5 and key p. 137, p. 169 ex. 4a, p. 170 ex. 4h) */
+const WOL19={'wol19:pan':[['Profesor','Profesorze','Professor'],['Karol','Karolu','Karol'],['Doktor','Doktorze','Doctor']],
+ 'wol19:pani':[['Profesor','Profesor','Professor'],['Doktor','Doktor','Doctor'],['Inżynier','Inżynier','Engineer']],
+ 'wol19:drogi':[['Paweł','Pawle'],['Piotr','Piotrze'],['Michał','Michale'],['Gustaw','Gustawie']],
+ 'wol19:droga':[['Kasia','Kasiu'],['Ania','Aniu'],['Zosia','Zosiu'],['Aneta','Aneto']]};
+add('zycz19','wol19:pan',()=>{const [n,v,e]=pick(WOL19['wol19:pan']),pl=`Szanowny Panie ${v}`;
+ return{eyebrow:'Wołacz · the start of a formal card',prompt:`Dear ${e}, (to a man, formal)`,en:`Dear ${e},`,sub:`Szanowny Pan + ${n}`,answer:pl,accept:[pl],sayAns:pl,note:`pan → Panie, ${n} → ${v}: the vocative`}});PG17(166);
+add('zycz19','wol19:pani',()=>{const [n,v,e]=pick(WOL19['wol19:pani']),pl=`Szanowna Pani ${v}`;
+ return{eyebrow:'Wołacz · the start of a formal card',prompt:`Dear ${e}, (to a woman, formal)`,en:`Dear ${e},`,sub:`Szanowna Pani + ${n}`,answer:pl,accept:[pl],sayAns:pl,note:'a woman’s title does not change: Pani Profesor, Pani Doktor'}});PG17(166);
+add('zycz19','wol19:drogi',()=>{const [n,v]=pick(WOL19['wol19:drogi']),pl=`Drogi ${v}`;
+ return{eyebrow:'Wołacz · the start of a card to a friend',prompt:`Dear ${n}, (a friend)`,en:`Dear ${n},`,sub:`Drogi + ${n}`,answer:pl,accept:[pl,`Kochany ${v}`],sayAns:pl,note:`${n} → ${v}: the vocative`}});PG17(166);
+add('zycz19','wol19:droga',()=>{const [n,v]=pick(WOL19['wol19:droga']),pl=`Droga ${v}`;
+ return{eyebrow:'Wołacz · the start of a card to a friend',prompt:`Dear ${n}, (a friend)`,en:`Dear ${n},`,sub:`Droga + ${n}`,answer:pl,accept:[pl,`Kochana ${v}`],sayAns:pl,note:`${n} → ${v}: -a → -o, -ia → -iu (Kasia → Kasiu)`}});PG17(166);
+const POCZ19=[['Szanowni Państwo,','Dear Sir or Madam, / Ladies and Gentlemen, (a formal card)',[]],['Moi Kochani,','My dears, (a card to family or friends)',['Moi Drodzy,','Kochani,','Drodzy,']]];
+POCZ19.forEach(([pl,en,more],i)=>{add('zycz19',`pocz19:${i}`,()=>({eyebrow:'Wołacz · the start of a card',prompt:en,en,answer:pl,accept:[pl,...more],sayAns:pl}));PG17(169)});
+
+/* the lesson 19 verbs, asked from the meaning */
+const VERBS19=['życzyć','dzielić się','obchodzić'];
+VERBS19.forEach(l=>{const e=LEMMA.get(l);VERBS[l]={en:e.en,f:e.f.map(x=>e.refl?x+' się':x),fam:'isz',les:19,stem:l.replace(/[iy]ć( się)?$/,''),note:e.vnote||e.note}});
+VERBS19.forEach(inf=>{const v=VERBS[inf];v.f.forEach((f,i)=>{add('verbs',`v:${inf}:${i}`,()=>{const p=pick(PERS[i]),[s,d]=PRON_EN[p],en=enVerb(inf,s);
+ const acc=[f,`${p} ${f}`];if(f.endsWith(' się'))acc.push(`${p} się ${f.replace(' się','')}`);
+ const others=Object.keys(VERBS).filter(x=>x!==inf&&VERBS[x].les<=v.les).map(x=>VERBS[x].f[i]);
+ const q={eyebrow:`${inf} · ${v.en} · ${FAM_LBL[v.fam]}`,prompt:en,en,sub:d,answer:f,accept:acc,options:shuffle([f,...shuffle(v.f.filter(x=>x!==f)).slice(0,2),pick(others)]),sayAns:`${p} ${f}`,note:v.note};
+ q.hints=verbHints(inf,v,firstLetters(f.replace(' się',''))+(f.endsWith(' się')?' się':''));return q});PG17(inf==='życzyć'?169:168);
+ ITEMS[ITEMS.length-1].group=`verb:${inf}:${i<3?'sg':'pl'}`})});
+
+/* whole sentences (p. 167–170, zeszyt p. 112–114): [Polish, English, verb, form, more, sub, page] */
+const SENT19=[['Przed kolacją wigilijną dzielimy się opłatkiem i składamy życzenia.','Before Christmas Eve supper we share the wafer and give our wishes.','dzielić się','dzielimy',[],'',168],
+ ['(My) ubieramy choinkę i śpiewamy kolędy.','We decorate the Christmas tree and sing carols.','ubierać','ubieramy',[],'',168],
+ ['(My) wieszamy bombki na choince.','We hang baubles on the Christmas tree.','wieszać','wieszamy',['Na choince (my) wieszamy bombki.'],'',168],
+ ['W Wielką Niedzielę przed śniadaniem (my) dzielimy się jajkiem.','On Easter Sunday we share an egg before breakfast.','dzielić się','dzielimy',['W Wielką Niedzielę (my) dzielimy się jajkiem przed śniadaniem.'],'',167],
+ ['W Wielką Sobotę (ja) idę do kościoła z koszykiem.','On Holy Saturday I go to church with a basket.','iść','idę',['W Wielką Sobotę (ja) idę z koszykiem do kościoła.'],'',167],
+ ['Czy (wy) obchodzicie Wielkanoc?','Do you celebrate Easter?','obchodzić','obchodzicie',[],'to several friends · wy',167],
+ ['Co (ty) chciałbyś dostać pod choinkę?','What would you like to get for Christmas?','chcieć','chciałbyś',['Co (ty) chciałbyś dostać w tym roku pod choinkę?'],'to one friend, a man · “under the tree”',168],
+ ['Czy (ty) wierzysz w Świętego Mikołaja?','Do you believe in Santa Claus?','wierzyć','wierzysz',[],'to one friend · ty',168],
+ ['(Ja) jestem naprawdę wzruszony.','I am really touched.','być','jestem',[],'a man speaking',166],
+ ['Och, dziękuję wam wszystkim. To bardzo miłe!','Oh, thank you all. That is very kind!','dziękować','dziękuję',['Dziękuję wam wszystkim. To bardzo miłe!','Och, dziękuję Wam wszystkim. To bardzo miłe!'],'to several friends',169],
+ ['Droga Aniu! Życzę Ci dużo zdrowia!','Dear Ania! I wish you lots of health!','życzyć','życzę',['Droga Aniu! Życzę ci dużo zdrowia!','Kochana Aniu! Życzę Ci dużo zdrowia!','Kochana Aniu! Życzę ci dużo zdrowia!'],'a card to a friend who is ill',170],
+ ['Życzę Państwu wesołych Świąt.','I wish you a merry Christmas.','życzyć','życzę',['Życzę państwu wesołych Świąt.','Życzę Państwu wesołych Świąt Bożego Narodzenia.','Życzę państwu wesołych Świąt Bożego Narodzenia.'],'formal, to a group · państwo',169]];
+sent17('verbs','vs19',SENT19);
 /*L19:terms:end*/
 /*L20:terms*/
 /*L20:terms:end*/
@@ -4231,6 +4339,11 @@ ITEMS.forEach(it=>{let m;
  if(/^vs18:/.test(it.id)){it.pattern=1;it.block='cf:sentence'}
  /*L18:patterns:end*/
  /*L19:patterns*/
+ /* lesson 19 patterns: one concept card, then straight to writing */
+ if(/^zyc19:/.test(it.id)){it.pattern=1;it.block='cf:zyc19'}
+ if(/^okaz19:/.test(it.id)){it.pattern=1;it.block='cf:okaz19'}
+ if(/^(wol19|pocz19):/.test(it.id)){it.pattern=1;it.block='cf:wol19'}
+ if(/^vs19:/.test(it.id)){it.pattern=1;it.block='cf:sentence'}
  /*L19:patterns:end*/
  /*L20:patterns*/
  /*L20:patterns:end*/
@@ -4273,6 +4386,7 @@ LES_IDS.pre.push('sp17','msc17','os17','wyn17','cech17','gra17','os17f','kto17',
 LES_IDS.pre.push('nau18','jak18','gdz18','kurs18','pod18','kg18','ucz18','rek18','pyt18','trz18','fr18','vs18');LES_IDS.verbs.push('zapominać','powtarzać','notować','analizować','zajmować się','zwracać się');
 /*L18:ids:end*/
 /*L19:ids*/
+LES_IDS.pre.push('sw19','bn19','wn19','nz19','fr19','zyc19','okaz19','wsz19','wol19','pocz19','vs19');LES_IDS.verbs.push('życzyć','dzielić się','obchodzić');
 /*L19:ids:end*/
 /*L20:ids*/
 /*L20:ids:end*/
@@ -4361,6 +4475,13 @@ const STAGES=[
  {n:'Nauka · zdania',en:'whole sentences',les:18,m:/^vs18:/},
  /*L18:stages:end*/
  /*L19:stages*/
+ /* lesson 19 */
+ {n:'Święta',en:'holidays and special days',les:19,m:/^sw19:/},
+ {n:'Boże Narodzenie · Wielkanoc',en:'Christmas, Easter, Independence Day',les:19,m:/^(bn19:|wn19:|nz19:)/},
+ {n:'Co robimy w święta?',en:'ubierać choinkę, dzielić się opłatkiem …',les:19,m:/^(fr19:|v:(życzyć|dzielić się|obchodzić):)/},
+ {n:'Życzę ci zdrowia',en:'życzyć + dative + genitive · z okazji',les:19,m:/^(zyc19:|okaz19:|wsz19:)/},
+ {n:'Drogi Pawle! Szanowny Panie Profesorze!',en:'the vocative in cards',les:19,m:/^(wol19:|pocz19:)/},
+ {n:'Wszystkiego najlepszego · zdania',en:'whole sentences',les:19,m:/^vs19:/},
  /*L19:stages:end*/
  /*L20:stages*/
  /*L20:stages:end*/
@@ -4494,6 +4615,8 @@ const ENGINE=(()=>{
   ['rekcja',/^(ucz18|rek18|pyt18|kg18):/,'which case after the verb (lesson 18)'],
   /*L18:families:end*/
   /*L19:families*/
+  ['swieta19',/^(sw19|bn19|wn19|nz19|fr19):/,'holiday words (lesson 19)'],
+  ['zycz19',/^(zyc19|okaz19|wsz19|wol19|pocz19):/,'wishes and greetings (lesson 19)'],
   /*L19:families:end*/
   /*L20:families*/
   /*L20:families:end*/
@@ -5797,6 +5920,10 @@ const BLOCKS={
  'cf:kg18':{eyebrow:'Pattern · kurs czego?',title:'kurs tańca · kurs fotografii',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${KG18.map(([w,e])=>ROWSAY('kurs '+genOf18(w),`${gl(w)} <span class="muted">· ${esc(e)}</span>`,`kurs <b class="end">${esc(genOf18(w))}</b>`)).join('')}</tbody></table></div><div class="fam"><p>What the course is in goes into the genitive: <b>kurs tańca</b>. With an adjective: <b>kurs językowy</b>, <b>intensywny kurs</b>.</p></div>`},
  /*L18:blocks:end*/
  /*L19:blocks*/
+ /* lesson 19 */
+ 'cf:zyc19':{eyebrow:'Pattern · życzyć komu? czego?',title:'Życzę ci zdrowia',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>komu? (celownik)</th><th>czego? (dopełniacz)</th></tr></thead><tbody>${[['Życzę ci','wszystkiego najlepszego!'],['Życzę wam','dużo zdrowia!'],['Życzę panu','wesołych Świąt!'],['Życzę pani','szczęśliwego Nowego Roku!'],['Życzymy państwu','wielu sukcesów!']].map(([a,b])=>ROWSAY(a+' '+b,gl(a),gl(b))).join('')}</tbody></table></div><div class="fam"><p>The person is in the dative (<b>ci, wam, panu, pani, państwu</b>), what you wish in the genitive. In cards <b>Ci, Wam, Panu, Pani, Państwu</b> are often written with a capital letter.</p><p><span>Short wishes leave out życzę and keep the genitive:</span> ${gl('Wesołych Świąt!')} ${gl('Szczęśliwego Nowego Roku!')}</p></div>`},
+ 'cf:okaz19':{eyebrow:'Pattern · z okazji + dopełniacz',title:'z okazji urodzin',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${OKAZ19.map(([n,g])=>ROWSAY('z okazji '+g,`${gl(n)}`,`z okazji <b class="end">${esc(g)}</b>`)).join('')}</tbody></table></div><div class="fam"><p><b>z okazji</b> (on the occasion of) is followed by the genitive. urodziny and imieniny are plural only: z okazji urodzin, imienin.</p><p>${gl('Wszystkiego najlepszego z okazji urodzin!')}</p></div>`},
+ 'cf:wol19':{eyebrow:'Pattern · wołacz (addressing someone)',title:'Drogi Pawle! Szanowny Panie Profesorze!',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Szanowny Panie Profesorze,','a man, formal: pan → Panie, profesor → Profesorze'],['Szanowna Pani Profesor,','a woman, formal: the title does not change'],['Drogi Pawle,','a man’s name: Paweł → Pawle'],['Droga Kasiu,','a woman’s name: Kasia → Kasiu'],['Kochana Aneto,','Aneta → Aneto'],['Szanowni Państwo,','a group, formal'],['Moi Kochani,','family or friends']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>When you address someone, Polish uses the <b>vocative</b> (wołacz). Men’s names and titles change (Piotr → Piotrze, Michał → Michale, Karol → Karolu); -a names take -o, -ia names -iu.</p></div>`},
  /*L19:blocks:end*/
  /*L20:blocks*/
  /*L20:blocks:end*/
@@ -6298,6 +6425,9 @@ const RULE_DRILLS=[
  /*L20:drills*/
  /*L20:drills:end*/
  /*L19:drills*/
+ {k:'zyc19',les:19,pl:'Życzę ci zdrowia',en:'życzyć + dative + genitive · short wishes',ic:'talk',b:['cf:zyc19'],m:/^(zyc19|wsz19):/},
+ {k:'okaz19',les:19,pl:'z okazji urodzin',en:'z okazji + genitive',ic:'lamp',b:['cf:okaz19'],m:/^okaz19:/},
+ {k:'wol19',les:19,pl:'Drogi Pawle! Szanowny Panie Profesorze!',en:'the vocative in cards and letters',ic:'person',b:['cf:wol19'],m:/^(wol19|pocz19):/},
  /*L19:drills:end*/
  /*L18:drills*/
  {k:'ucz18',les:18,pl:'Uczę się historii · Studiuję historię',en:'uczyć się + genitive, studiować + accusative',ic:'talk',b:['cf:rek18'],m:/^ucz18:/},
@@ -6429,6 +6559,7 @@ function sheet(){
  ${''+/*L20:sheet*/
  /*L20:sheet:end*/''}
  ${''+/*L19:sheet*/
+ (TL>=19?sheet19(t):'')+
  /*L19:sheet:end*/''}
  ${''+/*L18:sheet*/
  (TL>=18?sheet18(t):'')+
@@ -6588,6 +6719,19 @@ function sheet18(t){return `<details open><summary>Lekcja 18 · Czy lubisz uczy�
  </details>`}
 /*L18:sheetfn:end*/
 /*L19:sheetfn*/
+/* the cheat sheet for lesson 19 */
+function sheet19(t){return `<details open><summary>Lekcja 19 · Wszystkiego najlepszego!</summary>
+  ${t(['komu? (celownik)','czego? (dopełniacz)'],[['Życzę ci','wszystkiego najlepszego!'],['Życzę wam','dużo zdrowia!'],['Życzę panu','wesołych Świąt!'],['Życzę pani','szczęśliwego Nowego Roku!'],['Życzymy państwu','wielu sukcesów!']],[0,1])}
+  ${t(['po polsku','meaning'],WSZ19.map(([pl,en])=>[pl,en]),[0])}
+  <p class="tip"><b>życzyć + celownik + dopełniacz.</b> Short wishes keep the genitive: Wesołych Świąt! <b>z okazji + dopełniacz:</b> z okazji urodzin, imienin, Nowego Roku.</p>
+ </details>
+ <details><summary>Wołacz · Drogi Pawle! Szanowny Panie Profesorze!</summary>
+  ${t(['','wołacz'],[['Szanowny Pan Profesor','Szanowny Panie Profesorze'],['Szanowna Pani Profesor','Szanowna Pani Profesor'],['Drogi Paweł','Drogi Pawle'],['Drogi Piotr','Drogi Piotrze'],['Droga Kasia','Droga Kasiu'],['Kochana Aneta','Kochana Aneto']],[0,1])}
+ </details>
+ <details><summary>Święta · Boże Narodzenie · Wielkanoc</summary>
+  ${t(['po polsku','meaning'],[...SW19,...BN19,...WN19,...NZ19,...FR19].map(([pl,en])=>[pl,en.replace(/^an? /,'')]),[0])}
+  ${t(['','życzyć','dzielić się','obchodzić'],PERS_LBL.map((p,i)=>[p,...VERBS19.map(v=>VERBS[v].f[i])]),[1,2,3])}
+ </details>`}
 /*L19:sheetfn:end*/
 /*L20:sheetfn*/
 /*L20:sheetfn:end*/

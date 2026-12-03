@@ -110,6 +110,14 @@ const TERMS=[
  ['kg18:','kurs taniec','tańca','^case$|stem change','tańca'],
  /*L18:dterms:end*/
  /*L19:dterms*/
+ /* lesson 19 */
+ ['zyc19:czego','Życzę ci dużo zdrowie!','dużo zdrowia','^case$','genitive'],
+ ['zyc19:komu','Życzę ty wszystkiego najlepszego!','Życzę ci','^case$','dative'],
+ ['okaz19:','Wszystkiego najlepszego z okazji urodziny!','urodzin','^case$','z okazji.*genitive'],
+ ['wol19:pan','Szanowny Panie Profesor','Profesorze','^case$','vocative'],
+ ['wsz19:Szczęśliwego Nowego Roku!','Szczęśliwy Nowy Rok!','','^phrase$','genitive'],
+ ['v:życzyć:1','życzę','','verb person','ja-form życzę'],
+ ['v:dzielić się:3','dzielimy','','missing się','dzielić się'],
  /*L19:dterms:end*/
  /*L20:dterms*/
  /*L20:dterms:end*/
@@ -277,6 +285,12 @@ const SYN=[
  [S('It is worth going to courses.','Warto chodzić na kursy.'),'Warto chodzę na kursy','verb form','infinitive'],
  /*L18:dsyn:end*/
  /*L19:dsyn*/
+ // lesson 19: życzyć + dative + genitive, short wishes, z okazji, the vocative
+ [S('I wish you lots of health!','Życzę ci dużo zdrowia!'),'Życzę ci dużo zdrowie','^case$','genitive'],
+ [S('I wish you all the best!','Życzę ci wszystkiego najlepszego!','Życzę Ci wszystkiego najlepszego!'),'Życzę cię wszystkiego najlepszego','^case$','dative'],
+ [S('Merry Christmas!','Wesołych Świąt!'),'Wesołych Święta','^case$','genitive'],
+ [S('All the best on your name day!','Wszystkiego najlepszego z okazji imienin!'),'Wszystkiego najlepszego z okazji imieniny','^case$','z okazji.*genitive'],
+ [S('Dear Professor, (to a man)','Szanowny Panie Profesorze'),'Szanowny Pan Profesorze','^case$','vocative'],
  /*L19:dsyn:end*/
  /*L20:dsyn*/
  /*L20:dsyn:end*/
