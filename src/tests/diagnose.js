@@ -61,12 +61,38 @@ const TERMS=[
  ['v:kochać:0','kochasz','','verb person','ty-form kochasz'],
  ['s4:12','Nasz syn ma osiem lata.','osiem lat','^case$','after osiem the years are lat'],
  /*L05:dterms*/
+ /* lesson 5 */
+ ['hob5:grać w tenisa','grać w tenis','','^case$','grać w \\+ the accusative.*tenisa'],
+ ['hob5:grać na gitarze','grać na gitara','','^case$','instrument goes with grać na \\+ the locative'],
+ ['hob5:grać na gitarze','grać w gitarze','','^phrase$','instrument goes with na'],
+ ['hob5:chodzić po górach','chodzić po góry','','^case$','po means around'],
+ ['hob5:słuchać muzyki','słuchać muzykę','','^case$','słuchać is always in the genitive'],
+ ['jc5:nigdy','Nigdy chodzimy do kina','kina','^phrase$','nigdy.*keeps nie'],
+ ['v:móc:1','może','','verb person','ty-form'],
+ ['v:jeździć:0','jeździę','','stem change','Here you need the ja-form'],
+ ['s5:4','Oni gra w tenisa','','verb number','oni / one-form'],
  /*L05:dterms:end*/
  /*L06:dterms*/
+ /* lesson 6 */
+ ['na6:pije','Do obiad piję kawę','obiadu','^case$','with a meal: do \\+ the genitive'],
+ ['z6:f','Proszę herbatę z cytryna','cytryną','^case$','after z meaning “with” you need the instrumental'],
+ ['v:płacić:0','płacie','','.','płacę'],
+ ['s6:9','Ja nie jem mięso','','^case$','after nie, the object goes into the genitive'],
  /*L06:dterms:end*/
  /*L07:dterms*/
+ /* lesson 7 */
+ ['ruch7:isc','Dzisiaj chodzę do kina','kina','^phrase$','chodzić</b> = going on foot, regularly; here it is <b>iść|chodzić = going on foot, regularly; here it is iść'],
+ ['ruch7:jezdz','Codziennie jadę do pracy tramwajem','tramwajem','^phrase$','here it is jeździć'],
+ ['czym7:f','Jeżdżę do pracy taksówka','Jeżdżę','^case$','instrumental, without a preposition'],
+ ['zegar7:wpol','Jest wpół do trzecia','','^(case|gender)$|.','.'],
+ ['v:iść:0','idzie','','verb person','ja-form'],
  /*L07:dterms:end*/
  /*L08:dterms*/
+ /* lesson 8 */
+ ['ok8:wpol','o wpół do ósma','ósmej','^case$','-ej'],
+ ['dok8:f','Może pójdziemy do szkoła?','szkoły','^case$','after do you need the genitive.*-y'],
+ ['nie8:f','Nie lubię herbatę.','herbaty','^case$','after nie, the object goes into the genitive'],
+ ['gp8:sh','Nie lubię ją.','jej','^case$','genitive'],
  /*L08:dterms:end*/
  /*L09:dterms*/
  /*L09:dterms:end*/
@@ -215,12 +241,60 @@ const SYN=[
  [S('What is your e-mail address?','Jaki masz adres e-mailowy?'),'Jaki masz adres e-mailowa?','^gender$','e-mailowa is feminine; it agrees with adres'],
 
  /*L05:dsyn*/
+ // lesson 5: lubić + infinitive / accusative, interesować się + instrumental, nigdy nie, chcieć / móc + infinitive, hobby phrases
+ [S('I like reading books.','Lubię czytać książki.'),'Lubię czytam książki','verb form','after lubię the second verb stays in the infinitive'],
+ [S('I want to study economics.','Chcę studiować ekonomię.'),'Chcę studiuję ekonomię','verb form','after chcę the second verb stays in the infinitive'],
+ [S('Can you speak more slowly?','Czy możesz mówić wolniej?'),'Czy możesz mówisz wolniej','verb form','after możesz.*infinitive'],
+ [S('I like music.','Lubię muzykę.'),'Lubię muzyką','^phrase$','instrumental.*interesować się'],
+ [S('I am interested in music.','Interesuję się muzyką.'),'Interesuję się muzykę','^case$','muzykę is the accusative.*instrumental'],
+ [S('She never watches television.','Ona nigdy nie ogląda telewizji.'),'Ona nigdy nie ogląda telewizję','^case$','after nie, the object goes into the genitive'],
+ [S('We never go to the cinema.','Nigdy nie chodzimy do kina.'),'Nigdy chodzimy do kina','^phrase$','keeps nie'],
+ [S('I like skiing.','Lubię jeździć na nartach.'),'Lubię jeździć na narty','^case$','jeździć na takes the locative'],
+ [S('I like going to the disco.','Lubię chodzić na dyskotekę.'),'Lubię chodzić na dyskoteka','^case$','event goes with chodzić na \\+ the accusative'],
+ [S('Do you play tennis?','Czy grasz w tenisa?'),'Czy grasz na tenisa','^phrase$','A game goes with w'],
+ [S('Could you speak more slowly?','Czy może pan mówić wolniej?'),'Czy możesz pan mówić wolniej','verb person','subject is pan'],
+ [S('I meet up with friends.','Spotykam się z kolegami.'),'Spotykam się z koledzy','^case$','after z meaning “with” you need the instrumental'],
  /*L05:dsyn:end*/
  /*L06:dsyn*/
+ // lesson 6: Proszę + accusative, na śniadanie / do obiadu, z + instrumental, the plural, prices, płacić kartą
+ [S('A tomato soup, please.','Proszę zupę pomidorową.'),'Proszę zupa pomidorowa','^case$','object of proszę goes into the accusative'],
+ [S('Chicken with potatoes, please.','Proszę kurczaka z ziemniakami.'),'Proszę kurczak z ziemniakami','^case$','kurczak is masculine and an animal'],
+ [S('Coffee with milk, please.','Proszę kawę z mlekiem.'),'Proszę kawę z mleko','^case$','after z meaning “with” you need the instrumental'],
+ [S('Tea with lemon, please.','Proszę herbatę z cytryną.'),'Proszę herbatę z cytrynę','^case$','after z meaning “with” you need the instrumental'],
+ [S('For breakfast I eat bread.','Na śniadanie jem chleb.'),'Na śniadania jem chleb','^case$','for a meal: na \\+ the accusative'],
+ [S('With supper I drink tea.','Do kolacji piję herbatę.'),'Do kolacja piję herbatę','^case$','with a meal: do \\+ the genitive'],
+ [S('I drink tea without sugar.','Piję herbatę bez cukru.'),'Piję herbatę bez cukier','^case$','bez.*genitive'],
+ [S('The potatoes cost 2 zł.','Ziemniaki kosztują dwa złote.'),'Ziemniaki kosztują dwa złotych','^case$','numbers that end in 2, 3, 4'],
+ [S('The ham costs 25 zł.','Szynka kosztuje dwadzieścia pięć złotych.'),'Szynka kosztuje dwadzieścia pięć złote','^case$','every number that ends in 0, 1 or 5–9'],
+ [S('We pay by card.','Płacimy kartą.'),'Płacimy kartę','^case$','płacić'],
+ [S('I am thirsty.','Chce mi się pić.'),'Chcę mi się pić','^phrase$','on-form chce'],
+ [S('fresh tomatoes','świeże pomidory'),'świeży pomidory','^(case|number|gender)','agrees with pomidory'],
  /*L06:dsyn:end*/
  /*L07:dsyn*/
+ // lesson 7: iść / chodzić, jechać / jeździć, czym, umieć, ze mną, w poniedziałek, the hours
+ [S('Today I am going to the cinema.','Dzisiaj idę do kina.'),'Dzisiaj chodzę do kina','^phrase$','going on foot, regularly; here it is iść'],
+ [S('I go to work by tram every day.','Codziennie jeżdżę do pracy tramwajem.'),'Codziennie jadę do pracy tramwajem','^phrase$','here it is jeździć'],
+ [S('I go to work by tram.','Jeżdżę do pracy tramwajem.'),'Jeżdżę do pracy tramwaj','^case$','instrumental, without a preposition'],
+ [S('Can you swim?','Czy umiesz pływać?'),'Czy umiesz pływasz','verb form','after umiesz|infinitive'],
+ [S('Are you coming with us?','Idziesz z nami?'),'Idziesz z my','^case$','instrumental'],
+ [S('On Monday I am going to Warsaw.','W poniedziałek jadę do Warszawy.'),'W poniedziałku jadę do Warszawy','^case$','w takes the accusative'],
+ [S('It is twenty past four.','Jest dwadzieścia po czwartej.'),'Jest dwadzieścia po czwarta','^(case|gender)$','after po.*-ej'],
+ [S('He gets up.','On wstaje.'),'On wstawa','.','wstaje'],
  /*L07:dsyn:end*/
  /*L08:dsyn*/
+ // lesson 8: o + hour, od … do …, do + genitive (endings), na + accusative, nie + genitive, genitive pronouns
+ [S('I get up at seven.','Wstaję o siódmej.'),'Wstaję o siódma','^case$','after o \\(at\\) the hour is in the -ej form'],
+ [S('from nine to one','od dziewiątej do trzynastej'),'od dziewiąta do trzynastej','^case$','after od \\(from\\)'],
+ [S('Shall we go to the club?','Może pójdziemy do klubu?'),'Może pójdziemy do klub?','^case$','Most masculine things take -u'],
+ [S('I am going to my cousin’s.','Idę do kuzyna.'),'Idę do kuzyn','^case$','A man or an animal takes -a'],
+ [S('Shall we go to the disco?','Może pójdziemy do dyskoteki?'),'Może pójdziemy do dyskoteka?','^case$','-i after k, g'],
+ [S('Shall we go to the cinema?','Może pójdziemy do kina?'),'Może pójdziemy na kino?','^phrase$','A place takes do'],
+ [S('Shall we go for a coffee?','Może pójdziemy na kawę?'),'Może pójdziemy do kawy?','^phrase$','na \\+ the accusative'],
+ [S('Shall we go for a coffee?','Może pójdziemy na kawę?'),'Może pójdziemy na kawa?','^case$','accusative'],
+ [S('I do not like French cuisine.','Nie lubię francuskiej kuchni.'),'Nie lubię francuską kuchnię','^case$','after nie, the object goes into the genitive'],
+ [S('I am not interested in sport.','Nie interesuję się sportem.'),'Nie interesuję się sportu','^case$','instrumental'],
+ [S('I do not like her.','Nie lubię jej.'),'Nie lubię ona','^case$','genitive'],
+ [S('This is for him.','To jest dla niego.'),'To jest dla go','^phrase$','n- form'],
  /*L08:dsyn:end*/
  /*L09:dsyn*/
  /*L09:dsyn:end*/
