@@ -69,6 +69,14 @@ const TERMS=[
  /*L08:dterms*/
  /*L08:dterms:end*/
  /*L09:dterms*/
+ /* lesson 9 */
+ ['ile9:pl','Proszę kilo pomidory.','pomidorów','^case$','quantity \\(kilo\\).*genitive.*-ów.*pomidor → pomidorów'],
+ ['ile9:pl','Proszę kilo jabłka.','jabłek','^case$','an e slips in.*jabłko → jabłek'],
+ ['nm9:pl','Nie ma banany.','bananów','^case$','nie ma \\(there is no …\\).*genitive'],
+ ['nl9:adj','Nie noszę niebieskie spódnice.','niebieskich','^case$','-ych \\(-ich after k and g\\)'],
+ ['pod9:pl','Podoba mi się te buty.','Podobają mi się te buty','verb person','thing you like is the subject.*more than one thing'],
+ ['v:nosić:5','nosią','','^phrase$','s → sz'],
+ ['s9:14','Ile kosztuje te buty?','','verb number','oni / one-form'],
  /*L09:dterms:end*/
  /*L10:dterms*/
  /*L10:dterms:end*/
@@ -223,6 +231,19 @@ const SYN=[
  /*L08:dsyn*/
  /*L08:dsyn:end*/
  /*L09:dsyn*/
+ // lesson 9: a quantity + the genitive, nie ma, nie + the genitive plural, Proszę + the accusative, mam na sobie, podobać się
+ [S('A bottle of mineral water, please.','Proszę butelkę wody mineralnej.'),'Proszę butelkę woda mineralna','^case$','quantity \\(butelkę\\).*genitive'],
+ [S('A bottle of mineral water, please.','Proszę butelkę wody mineralnej.'),'Proszę butelka wody mineralnej','^case$','after proszę.*accusative.*-ę'],
+ [S('A kilo of lemons, please.','Proszę kilo cytryn.'),'Proszę kilo cytryny','^case$','Feminine nouns drop their ending.*cytryna → cytryn'],
+ [S('There is no bread.','Nie ma chleba.'),'Nie ma chleb','^case$','nie ma.*genitive'],
+ [S('There is no bread.','Nie ma chleba.'),'Nie jest chleba','^phrase$','nie ma'],
+ [S('There are no cheap tomatoes.','Nie ma tanich pomidorów.'),'Nie ma tanie pomidorów','^case$','agrees with pomidorów.*genitive.*-ych'],
+ [S('I don’t eat fish.','Nie jem ryb.'),'Nie jem ryby','^case$','after nie.*genitive.*ryba → ryb'],
+ [S('I am wearing a white blouse.','Mam na sobie białą bluzkę.'),'Mam na sobie białą bluzka','^case$','mam na sobie.*accusative.*bluzka → bluzkę'],
+ [S('I like this sweater.','Podoba mi się ten sweter.'),'Podoba ja się ten sweter','^case$','podobać się.*dative'],
+ [S('I like these shoes.','Podobają mi się te buty.'),'Podoba mi się te buty','verb person','buty is more than one thing.*podobają'],
+ [S('I like this sweater.','Podoba mi się ten sweter.'),'Podobają mi się ten sweter','verb person','sweter is one thing.*podoba się'],
+ [S('Six eggs, please.','Proszę sześć jajek.'),'Proszę sześć jajka','^case$','after sześć.*genitive plural.*an e slips in'],
  /*L09:dsyn:end*/
  /*L10:dsyn*/
  /*L10:dsyn:end*/

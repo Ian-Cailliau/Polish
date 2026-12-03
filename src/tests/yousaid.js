@@ -47,6 +47,9 @@ const CASES=[
  /*L08:ysaid*/
  /*L08:ysaid:end*/
  /*L09:ysaid*/
+ // lesson 9
+ [Q('A kilo of tomatoes, please.',null,'Proszę kilo pomidorów.'),'Proszę kilo pomidory','','form','Same meaning, only the ending.'],
+ [Q('There are no bananas.',null,'Nie ma bananów.'),'Nie ma banany','','form','Same meaning, only the ending.'],
  /*L09:ysaid:end*/
  /*L10:ysaid*/
  /*L10:ysaid:end*/

@@ -65,6 +65,9 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    /*L08:gltexts*/
    /*L08:gltexts:end*/
    /*L09:gltexts*/
+   /* lesson 9 */...[...SK9,...MS9,...JD9,...UB9,...KL9,...OP9,...ZK9,...ST9].map(t=>t[0]),...Object.values(ILE9).flat().map(t=>`Proszę ${t[0]}.`),...Object.values(NM9).flat().map(t=>t[0]),
+   ...Object.values(NL9).flat().map(t=>t[0]),...NOS9M.map(t=>`Mam na sobie ${t[0]}.`),...NOS9N.map(t=>t[0]),...PD9S.map(t=>`Podoba mi się ${t[0]}.`),...PD9P.map(t=>`Podobają im się ${t[0]}.`),...PD9Q.map(t=>t[0]),
+   ...S9.map(t=>t[0]),...FR9.map(t=>t[0].replace('pan / pani','pani').replace('pana / pani','pani')),
    /*L09:gltexts:end*/
    /*L10:gltexts*/
    /*L10:gltexts:end*/
@@ -102,6 +105,7 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    /*L08:glcards*/
    /*L08:glcards:end*/
    /*L09:glcards*/
+   /* lesson 9 */'cf:ile9','cf:gp9','cf:nm9','cf:nl9','cf:nos9','cf:pod9','st9',...VERBS9.flatMap(v=>[`verb:${v}:sg`,`verb:${v}:pl`]),
    /*L09:glcards:end*/
    /*L10:glcards*/
    /*L10:glcards:end*/
@@ -136,6 +140,7 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    /*L08:glsheets*/
    /*L08:glsheets:end*/
    /*L09:glsheets*/
+   +sheet9(T)
    /*L09:glsheets:end*/
    /*L10:glsheets*/
    /*L10:glsheets:end*/

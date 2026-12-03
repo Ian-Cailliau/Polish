@@ -1356,6 +1356,11 @@ W('ręcznie','adv','by hand',{les:9,pg:91,note:'prać ręcznie = to hand-wash'})
 W('chemicznie','adv','chemically',{les:9,pg:91,note:'prać chemicznie = to dry-clean'});
 V('chlorować','esz','to bleach (with chlorine)','chloruję chlorujesz chloruje chlorujemy chlorujecie chlorują',{les:9,pg:91,note:'nie chlorować = do not bleach (a care label)',past:'chlorował chlorowała chlorowali'});
 lxAdd('sklep',{L:1,les:9,pg:82});
+/* lessons 5–20 · repair: a few en6 lists of the lesson 5–20 word list were split on “/” (['I can','you can','he ',' she can', …]);
+   join the middle back into one he / she form, so verbEn() reads the right person (we can, not “ she can”). Harmless when fine. */
+LEX.forEach(e=>{if(e.en6&&e.en6.length>6){const n=e.en6.length;e.en6=[e.en6[0],e.en6[1],e.en6.slice(2,n-3).map(s=>s.trim()).join(' / '),...e.en6.slice(n-3)]}});
+/* lesson 9 · the English the verb drills ask (“I wear”, not “I wear · to carry”) */
+lxAdd('nosić',{vb:'wear',s3:'wears'},'verb');lxAdd('wyglądać',{vb:'look (appear)',s3:'looks (appears)'},'verb');
 /*L09:lex:end*/
 /*L10:lex*/
 /* lesson 10 · To już było! (podręcznik p. 92–99, zeszyt ćwiczeń p. 59–65) */
@@ -2371,6 +2376,14 @@ const RULES={
  /*L08:rules*/
  /*L08:rules:end*/
  /*L09:rules*/
+ /* lesson 9: Robimy zakupy */
+ ile_gen:{t:'Ile? kilo, butelka, paczka … + genitive',m:8,L:1,x:'After a word for a quantity (kilo, pół kilo, deka, litr, butelka, paczka, puszka, pudełko, słoik, kawałek, plasterek, kostka, opakowanie) the noun goes into the genitive: one thing or a mass in the singular (butelka wody, kawałek pizzy, 20 deka sera), things you count in the plural (kilo pomidorów, puszka sardynek, opakowanie jajek). After Proszę / Poproszę the quantity word itself is in the accusative: Proszę butelkę wody mineralnej i paczkę kawy.',why:'after a word for a quantity (<b>{w}</b>) the noun goes into the <b>genitive</b>',gl:'genitive after a quantity word ({w})'},
+ gen_pl9:{t:'the genitive plural: pomidorów, cytryn, jabłek',m:8,L:1,x:'Masculine nouns take -ów (pomidor → pomidorów, ogórek → ogórków, owoc → owoców; after a soft consonant or sz, ż, cz: -y / -i). Feminine and neuter nouns drop their ending (cytryna → cytryn, ryba → ryb, warzywo → warzyw); when two consonants are left at the end an e slips in (jabłko → jabłek, jajko → jajek, sardynka → sardynek). Soft feminine nouns take -i or -y (pomarańcza → pomarańczy, księgarnia → księgarni). Adjectives: -ych, -ich after k and g, for every gender (dobrych pomidorów, polskich jabłek). Ask with Jakich?'},
+ nie_ma:{t:'jest / są → nie ma + genitive',m:6,L:1,x:'Jest (one thing) and są (several) take the nominative: Czy jest chleb? Czy są jajka? The negative of both is nie ma, and what is missing goes into the genitive, singular or plural: Nie ma chleba. Nie ma jajek. Nie ma włoskiego wina. Any verb with nie does the same to its object: Nie lubię owoców. Nie noszę niebieskich spódnic.',why:'<b>nie ma</b> (there is no …) puts what is missing in the <b>genitive</b>',gl:'genitive after nie ma (there is no …)'},
+ prosze_acc:{t:'Proszę / Poproszę + accusative',m:4,L:1,x:'In a shop, what you ask for is in the accusative: Proszę butelkę wody. Poproszę paczkę kawy. Proszę jeden chleb. The noun after the quantity word stays in the genitive (wody, kawy).',why:'after <b>{w}</b> (I would like) what you ask for is in the <b>accusative</b>',gl:'accusative: what you ask for after {w}'},
+ na_sobie:{t:'nosić · mieć na sobie + accusative',m:4,L:1,x:'What you usually wear: nosić (noszę, nosisz, nosi, nosimy, nosicie, noszą; s → sz in the ja and oni forms). What you have on today: mam na sobie. Both take the accusative: białą bluzkę, szarą spódnicę, zielony sweter, niebieskie buty. With nie the genitive: Nie noszę krawatów.',why:'what you wear (<b>mam na sobie</b> …) is the object of mieć, in the <b>accusative</b>',gl:'accusative: what you are wearing (mieć na sobie)'},
+ podobac:{t:'Podoba mi się … · Podobają mi się …',m:11,L:1,x:'To say you like how something looks, Polish says it “pleases you”: the thing is the subject (nominative), so podoba się for one thing and podobają się for several; the person who likes it is in the dative: mi, ci, mu, jej, nam, wam, im (panu, pani). Podoba mi się twój krawat. Podobają mi się twoje okulary. Podoba ci się moja sukienka?',why:'with <b>podobać się</b> the person who likes it is in the <b>dative</b> (mi, ci, mu, jej, nam, wam, im)',gl:'dative: the person who likes it (podobać się)'},
+ stopien9:{t:'większy, mniejszy, droższy, tańszy · za duży',m:5,L:1,x:'duży – większy – największy, mały – mniejszy – najmniejszy, drogi – droższy – najdroższy, tani – tańszy – najtańszy. They take the usual endings: większa, tańsze. za + adjective = too …: za duży, za drogi. Czy jest mniejszy? Czy są tańsze swetry?'},
  /*L09:rules:end*/
  /*L10:rules*/
  /*L10:rules:end*/
@@ -2715,6 +2728,30 @@ function caseWhy(a,A){const R=a.rule&&RULES[a.rule];
 /*L08:diagfn*/
 /*L08:diagfn:end*/
 /*L09:diagfn*/
+/* lesson 9: name the shop rules the analyser reads in general terms. After a quantity word the genitive is ile_gen (not the
+   general “of …”); nie ma without a subject is “there is no …”; Proszę / Poproszę + the accusative; in mam na sobie the clothes
+   are the object of mieć (not of na); with podobać się the person is in the dative. The analyser itself is unchanged. */
+const MEAS9=/^(kilo|kilogram|deka|litr|butelka|kawałek|paczka|pudełko|puszka|słoik|plasterek|kostka|opakowanie)$/;
+{const base9=analyse;analyse=function(toks){const A=base9(toks),cl=b=>b.t.cl||0;
+ A.forEach(a=>{const an=a.an,g=a.gov;if(!an||!an.e)return;
+  if(g&&g.k==='noun'&&a.rule==='gen_of'&&MEAS9.test(g.e.lemma))a.rule='ile_gen';
+  if(g&&g.k==='verb'&&g.neg&&g.e.lemma==='mieć'&&A[g.j].t.w==='ma'&&a.rule==='neg_gen'&&(!A[g.j].subj||A[g.j].subj.kind==='none'))a.rule='nie_ma';
+  if(g&&g.k==='verb'&&g.j===a.i-1&&/^(prosić|poprosić)$/.test(g.e.lemma)&&A[g.j].an&&A[g.j].an.vf==='fin'&&pi(A[g.j].an)===0&&an.pos==='noun'){
+   const acc=a.c.find(x=>x.e===an.e&&x.case==='acc'&&x.num===an.num);if(acc){a.an=acc;a.rule='prosze_acc'}}
+  if(g&&g.k==='prep'&&g.e.lemma==='na'&&A[g.j+1]&&A[g.j+1].t.w==='sobie'&&a.i>g.j+1){const v=A[g.j-1];
+   if(v&&v.an&&v.an.pos==='verb'&&v.an.e.lemma==='mieć'&&!(A[g.j-2]&&A[g.j-2].t.w==='nie')){const acc=an.case==='acc'?an:a.c.find(x=>x.e===an.e&&x.case==='acc'&&x.num===an.num);
+    if(acc){a.an=acc;a.gov={k:'verb',j:g.j-1,e:v.an.e,neg:false,w:v.t.w};a.rule='na_sobie'}}}
+  if(an.pos==='pron'&&an.case==='dat'&&an.e.para==='pers'&&A.some(b=>cl(b)===cl(a)&&b.an&&b.an.pos==='verb'&&b.an.e.lemma==='podobać się'))a.rule='podobac'});
+ return A}}
+/* how the genitive plural you needed is made: pomidor → pomidorów, cytryna → cytryn, jabłko → jabłek, pomarańcza → pomarańczy */
+function gpHow9(e,t){const L=e.lemma,T=lo(t);
+ if(e.g==='pl')return ` ${esc(L)} has only plural forms: the genitive is ${ital(t)}.`;
+ if(/^m/.test(e.g))return /ów$/.test(T)?` Masculine nouns take <b>-ów</b> in the genitive plural: ${esc(L)} → ${ital(t)}.`:` After a soft consonant (or sz, ż, cz) a masculine noun takes <b>-y / -i</b>: ${esc(L)} → ${ital(t)}.`;
+ const st=lo(L.replace(/(um|[aoeę])$/,'')),W=e.g==='f'?'Feminine':'Neuter';
+ if(T===st)return ` ${W} nouns drop their ending in the genitive plural: ${esc(L)} → ${ital(t)}.`;
+ if(T.length===st.length+1&&T.slice(0,-2)===st.slice(0,-1)&&T[T.length-2]==='e')return ` ${W} nouns drop their ending, and an <b>e</b> slips in between the last two consonants: ${esc(L)} → ${ital(t)}.`;
+ if(/[iy]$/.test(T))return ` A soft feminine noun takes <b>-i / -y</b>: ${esc(L)} → ${ital(t)}.`;
+ return ` The genitive plural of ${esc(L)} is ${ital(t)}.`}
 /*L09:diagfn:end*/
 /*L10:diagfn*/
 /*L10:diagfn:end*/
@@ -2864,6 +2901,12 @@ function explainSub2(g,t,i,A,C,gc,a,ta){
    /*L08:diag*/
    /*L08:diag:end*/
    /*L09:diag*/
+   /* lesson 9: podoba / podobają agree with the thing you like; how the genitive plural is made (after kilo, nie ma, nie …) */
+   if(ta.pos==='verb'&&ta.e.lemma==='podobać się'&&ta.vf==='fin'&&D.some(f=>f==='pers'||f==='num')){const th=A.find(b=>(b.t.cl||0)===(a.t.cl||0)&&b.i!==i&&b.an&&(b.an.pos==='noun'||b.an.pos==='name')&&b.an.case==='nom');
+    const many=th?(th.an.num==='pl'||th.an.e.g==='pl'):pi(ta)===5;
+    return ['verb person',`With <b>podobać się</b> the thing you like is the subject${th?`: ${ital(th.t.w)} is ${many?'more than one thing':'one thing'}`:''}, so <b>${many?'podobają się':'podoba się'}</b> → ${ital(t)}. The person who likes it is not the subject: it stands in the dative (mi, ci, mu, jej, nam, wam, im).`]}
+   if(D.includes('case')&&ta.case==='gen'&&ta.num==='pl'&&ta.pos==='noun'&&/^(ile_gen|nie_ma|neg_gen|num5)$/.test(a.rule||'')){const n=featNote(g,t,ga,a,A,D);if(n)return [n[0],n[1]+gpHow9(ta.e,t)]}
+   if(D.includes('case')&&ta.pos==='adj'&&ta.case==='gen'&&ta.num==='pl'&&a.head!=null&&/^(ile_gen|nie_ma|neg_gen|num5)$/.test(A[a.head].rule||'')){const n=featNote(g,t,ga,a,A,D);if(n)return [n[0],n[1]+' In the genitive plural every adjective ends in <b>-ych</b> (-ich after k and g), whatever the gender.']}
    /*L09:diag:end*/
    /*L10:diag*/
    /*L10:diag:end*/
@@ -2947,6 +2990,10 @@ const PHRASE_TRAPS=[
  /*L08:traps*/
  /*L08:traps:end*/
  /*L09:traps*/
+ /* lesson 9 */
+ [/(^|– )nie (jest|są)( [a-ząćęłńóśźż]+){0,2}$/,()=>'The negative of <b>jest</b> and <b>są</b> is <b>nie ma</b>, with what is missing in the genitive: <i>Nie ma chleba. Nie ma jajek.</i>'],
+ [/\b(mam|masz|ma|mamy|macie|mają) na (siebie|sobą|mnie)(?![a-ząćęłńóśźż])/,()=>'What you are wearing: <b>mam na sobie</b> + the accusative (“I have on myself”): <i>Mam na sobie białą bluzkę.</i>'],
+ [/\bnosi(ę|ą)(?![a-ząćęłńóśźż])/,()=>'nosić: <b>s → sz</b> before -ę and -ą: <i>noszę, noszą</i> (but nosisz, nosi, nosimy, nosicie).'],
  /*L09:traps:end*/
  /*L10:traps*/
  /*L10:traps:end*/
@@ -3182,6 +3229,8 @@ const DECKS={
  /*L08:decks*/
  /*L08:decks:end*/
  /*L09:decks*/
+ zakupy:{pl:'Robimy zakupy',en:'shops · kilo pomidorów, butelkę wody · nie ma bananów · lekcja 9'},
+ ubrania:{pl:'Ubrania',en:'clothes and colours · mam na sobie, noszę · podoba mi się · większy · lekcja 9'},
  /*L09:decks:end*/
  /*L10:decks*/
  /*L10:decks:end*/
@@ -3824,6 +3873,159 @@ SENT4.forEach(([pl,en,v,a,more],i)=>add('verbs',`s4:${i}`,()=>{const vv=VERBS[v]
 /*L08:terms*/
 /*L08:terms:end*/
 /*L09:terms*/
+/* ---------- lesson 9 · Robimy zakupy (podręcznik p. 82–91, zeszyt ćwiczeń p. 54–58) ----------
+   words: shops, measures, the new food words, clothes, colours and patterns, describing clothes, in the clothes shop,
+   większy … najtańszy · patterns: a quantity + the genitive (kilo pomidorów, butelkę wody mineralnej, opakowanie jajek),
+   nie ma + the genitive, nie + the genitive plural (Nie noszę niebieskich spódnic), mam na sobie / nosić + the accusative,
+   Podoba mi się / Podobają mi się (dative pronouns) · verbs nosić, wyglądać · whole sentences · phrases and idioms.
+   Food and colour words of lesson 6 (pomidor, chleb, czarny, biały …) are used, not asked again. Every term carries its page (pg). */
+const pg9=p=>{ITEMS[ITEMS.length-1].pg=p};
+const add9=(deck,id,p,make)=>{add(deck,id,make);pg9(p)};
+const say9=(deck,id,pl,en,pool,eb,p,x,sub)=>{sayItem(deck,id,pl,en,pool,eb,x,sub);pg9(p)};
+/* [Polish, English, page] */
+const SK9=[['sklep','a shop',82],['sklep spożywczy','a grocery shop',82],['sklep odzieżowy','a clothes shop',82],['sklep obuwniczy','a shoe shop',82],['sklep komputerowy','a computer shop',82],
+ ['księgarnia','a bookshop',82],['apteka','a pharmacy · a chemist’s',82],['kwiaciarnia','a florist’s',82],['salon optyczny','an optician’s (the shop)',82],['optyk','an optician (the person)',82],
+ ['obuwie','footwear',82],['kwiaty','flowers',82],['syrop','(cough) syrup',82],['tabletki','tablets · pills',82],['mapa','a map',82]];
+const MS9=[['kilogram','a kilogram',83],['kilo','a kilo',83],['deka','10 grams (deka)',83],['litr','a litre',83],['butelka','a bottle',83],['kawałek','a piece',83],['paczka','a packet',83],
+ ['pudełko','a box',83],['puszka','a tin · a can',83],['pół','half',83],['słoik','a jar',83],['plasterek','a slice',83],['kostka','a bar (of butter)',82],['opakowanie','a pack · a carton',84]];
+const JD9=[['sardynka','a sardine',84],['pizza','pizza',83],['jogurt','yoghurt',86],['majonez','mayonnaise',86],['papryka','a pepper (the vegetable)',86],['czekoladka','a chocolate (one sweet)',82],['ekologiczny','organic',84]];
+const UB9=[['ubrania','clothes',87],['marynarka','a jacket (of a suit)',87],['garnitur','a (man’s) suit',87],['koszula','a shirt',87],['spódnica','a skirt',87],['krawat','a tie',87],['sandały','sandals',87],
+ ['sukienka','a dress',87],['sweter','a sweater · a jumper',87],['czapka','a cap · a hat',87],['szalik','a scarf',87],['rękawiczki','gloves',87],['tenisówki','trainers · sneakers',87],
+ ['żakiet','a (woman’s formal) jacket',87],['kostium','a (woman’s) suit',87],['bluzka','a blouse',87],['bluza','a sweatshirt',87],['podkoszulek','a T-shirt',87],['kurtka','a jacket (for outdoors)',87],
+ ['buty','shoes',87],['skarpetki','socks',87],['torba','a bag',87],['szorty','shorts',89],['okulary przeciwsłoneczne','sunglasses',89]];
+const KL9=[['kolor','a colour',88],['szary','grey',87],['brązowy','brown',87],['niebieski','blue',87],['fioletowy','purple',87],['różowy','pink',87],['kolorowy','colourful',82],
+ ['w paski','striped',87],['w kratkę','checked',87],['w kropki','spotted · polka-dot',87]];
+const OP9=[['sportowy','sporty · casual',87],['szeroki','wide · loose',87],['wąski','narrow · tight',87],['krótki','short (not long)',87],['długi','long',87],['tani','cheap',87],
+ ['modny','fashionable',87],['niemodny','unfashionable',87],['ciepły','warm',89],['dżinsowy','denim',87]];
+const ZK9=[['rozmiar','a size',90],['przymierzalnia','a fitting room',90],['cena','a price',87],['promocja','a special offer · a sale',87],['moda','fashion',91]];
+const NOTE9={kwiaty:'plural of kwiat (a flower)',tabletki:'plural of tabletka',ubrania:'plural of ubranie (a piece of clothing)',sandały:'plural of sandał',rękawiczki:'plural of rękawiczka',tenisówki:'plural of tenisówka',
+ buty:'plural of but (a shoe)',skarpetki:'plural of skarpetka',kilo:'does not change: kilo, pół kilo, dwa kilo + genitive',deka:'does not change: dwadzieścia deka sera',pół:'pół kilo, pół litra + genitive',
+ 'okulary przeciwsłoneczne':'okulary (glasses) + przeciwsłoneczne','w paski':'pasek = a stripe','w kratkę':'kratka = a check (square)','w kropki':'kropka = a dot',kostka:'kostka masła = a bar of butter',
+ bluzka:'not bluza (a sweatshirt)',bluza:'not bluzka (a blouse)',kurtka:'not żakiet (a woman’s formal jacket)',żakiet:'not kurtka (an outdoor jacket)',krótki:'krótki = short (length) · niski = short (height)'};
+const nt9=pl=>NOTE9[pl]||noteOf(pl);
+SK9.forEach(([pl,en,p])=>say9('zakupy',`sk9:${pl}`,pl,en,SK9,'Sklepy · say it in Polish',p,{note:nt9(pl)}));
+MS9.forEach(([pl,en,p])=>say9('zakupy',`ms9:${pl}`,pl,en,MS9,'Ile? · say it in Polish',p,{note:nt9(pl)}));
+JD9.forEach(([pl,en,p])=>say9('zakupy',`jd9:${pl}`,pl,en,JD9,'Jedzenie · say it in Polish',p,{note:nt9(pl)},pl==='ekologiczny'?'masculine form':''));
+UB9.forEach(([pl,en,p])=>say9('ubrania',`ub9:${pl}`,pl,en,UB9,'Ubrania · say it in Polish',p,{note:nt9(pl)}));
+KL9.forEach(([pl,en,p])=>say9('ubrania',`kl9:${pl}`,pl,en,KL9,'Kolory · say it in Polish',p,{note:nt9(pl)},/ /.test(pl)||pl==='kolor'?'':'masculine form'));
+OP9.forEach(([pl,en,p])=>say9('ubrania',`op9:${pl}`,pl,en,OP9,'Jakie ubranie? · say it in Polish',p,{note:nt9(pl)},'masculine form'));
+ZK9.forEach(([pl,en,p])=>say9('ubrania',`zk9:${pl}`,pl,en,ZK9,'W sklepie odzieżowym · say it in Polish',p,{note:nt9(pl)}));
+/* większy … najtańszy (p. 91): a set with its card, asked from English with the plain adjective */
+const ST9=[['większy','bigger','duży'],['największy','the biggest','duży'],['mniejszy','smaller','mały'],['najmniejszy','the smallest','mały'],
+ ['droższy','more expensive','drogi'],['najdroższy','the most expensive','drogi'],['tańszy','cheaper','tani'],['najtańszy','the cheapest','tani']];
+ST9.forEach(([pl,en,b])=>add9('ubrania',`st9:${pl}`,91,()=>({eyebrow:'Większy, tańszy · say it in Polish',prompt:en,en,sub:`from ${b} · masculine form`,answer:pl,accept:[pl],options:mc(pl,ST9.map(s=>s[0])),sayAns:pl,
+ note:`${ST9.filter(s=>s[2]===b).map(s=>s[0]).reduce((s,x)=>s+' – '+x,b)}`})));
+/* a quantity + the genitive (p. 83–84 ex. 2a–3b, zeszyt p. 55 ex. 9a): [the Polish after Proszę, English, note, digits variant] */
+const ILE9={'ile9:pl':[['kilo pomidorów','a kilo of tomatoes','pomidor → pomidorów'],['pół kilo bananów','half a kilo of bananas','banan → bananów'],['dwa kilo ziemniaków','two kilos of potatoes','ziemniak → ziemniaków','2 kilo ziemniaków'],
+  ['kilo jabłek','a kilo of apples','jabłko → jabłek: an e slips in'],['kilo cytryn','a kilo of lemons','cytryna → cytryn: the ending drops'],['dwa kilo ogórków','two kilos of cucumbers','ogórek → ogórków','2 kilo ogórków'],
+  ['kilo ryb','a kilo of fish','ryba → ryb'],['pół kilo gruszek','half a kilo of pears','gruszka → gruszek'],['kilo pomarańczy','a kilo of oranges','pomarańcza → pomarańczy']],
+ 'ile9:sg':[['butelkę wody mineralnej','a bottle of mineral water','butelka → butelkę (after Proszę) · woda mineralna → wody mineralnej'],['paczkę kawy','a packet of coffee','paczka → paczkę · kawa → kawy'],['paczkę herbaty','a packet of tea','herbata → herbaty'],
+  ['pół litra soku','half a litre of juice','litr → litra · sok → soku'],['litr mleka','a litre of milk','mleko → mleka'],['kawałek pizzy','a piece of pizza','pizza → pizzy'],['puszkę piwa','a can of beer','puszka → puszkę · piwo → piwa'],
+  ['słoik dżemu','a jar of jam','dżem → dżemu'],['dwadzieścia deka sera','200 grams of cheese','ser → sera','20 deka sera'],['kostkę masła','a bar of butter','kostka → kostkę · masło → masła'],['butelkę wina','a bottle of wine','wino → wina']],
+ 'ile9:op':[['puszkę sardynek','a tin of sardines','sardynka → sardynek'],['pudełko ciastek','a box of biscuits','ciastko → ciastek'],['opakowanie jajek','a carton of eggs','jajko → jajek'],
+  ['pudełko czekoladek','a box of chocolates','czekoladka → czekoladek'],['sześć jajek','six eggs','after 6: the genitive plural · jajko → jajek','6 jajek'],['dziesięć jajek','ten eggs','jajko → jajek','10 jajek'],
+  ['piętnaście plasterków szynki','15 slices of ham','plasterek → plasterków · szynka → szynki','15 plasterków szynki']]};
+const capF9=s=>s[0].toUpperCase()+s.slice(1);
+const shopAcc9=(...xs)=>xs.flatMap(x=>[`Proszę ${x}.`,`Poproszę ${x}.`,`${capF9(x)}, proszę.`,`${capF9(x)}, poproszę.`]);
+Object.entries(ILE9).forEach(([id,list])=>add9('zakupy',id,id==='ile9:sg'?83:84,()=>{const [x,e,n,dg]=pick(list),acc=shopAcc9(x,...(dg?[dg]:[]));
+ return{eyebrow:'W sklepie · translate',prompt:`${capF9(e)}, please.`,en:`${capF9(e)}, please.`,sub:id==='ile9:sg'?'one thing or a mass: the genitive singular':'things you count: the genitive plural',answer:acc[0],accept:acc,sayAns:acc[0],note:n}}));
+/* jest / są → nie ma + the genitive (p. 83 ex. 2c, p. 85 ex. 5a–5b) */
+const NM9={'nm9:pl':[['Nie ma bananów.','There are no bananas.','banany → bananów'],['Nie ma ziemniaków.','There are no potatoes.','ziemniaki → ziemniaków'],['Nie ma jajek.','There are no eggs.','jajka → jajek'],
+  ['Nie ma cytryn.','There are no lemons.','cytryny → cytryn'],['Nie ma pomidorów.','There are no tomatoes.','pomidory → pomidorów'],['Nie ma jabłek.','There are no apples.','jabłka → jabłek'],['Nie ma ogórków.','There are no cucumbers.','ogórki → ogórków']],
+ 'nm9:sg':[['Nie ma chleba.','There is no bread.','chleb → chleba'],['Nie ma mleka.','There is no milk.','mleko → mleka'],['Nie ma wody mineralnej.','There is no mineral water.','woda mineralna → wody mineralnej'],
+  ['Nie ma włoskiego wina.','There is no Italian wine.','włoskie wino → włoskiego wina'],['Nie ma masła.','There is no butter.','masło → masła'],['Nie ma papryki.','There are no peppers.','papryka → papryki'],['Nie ma kawy.','There is no coffee.','kawa → kawy']],
+ 'nm9:adj':[['Nie ma tanich pomidorów.','There are no cheap tomatoes.','tanie pomidory → tanich pomidorów'],['Nie ma świeżych jajek.','There are no fresh eggs.','świeże jajka → świeżych jajek'],
+  ['Nie ma polskich jabłek.','There are no Polish apples.','polskie jabłka → polskich jabłek: -ich after k'],['Nie ma tańszych swetrów.','There are no cheaper sweaters.','tańsze swetry → tańszych swetrów'],['Nie ma zielonych ogórków.','There are no green cucumbers.','zielone ogórki → zielonych ogórków']],
+ 'nm9:q':[['Czy jest chleb? – Nie ma chleba.','Is there any bread? – No, there is no bread.','jest chleb · nie ma chleba'],['Czy są jajka? – Nie ma jajek.','Are there any eggs? – No, there are no eggs.','są jajka · nie ma jajek'],
+  ['Czy jest ser? – Nie ma sera.','Is there any cheese? – No, there is no cheese.','jest ser · nie ma sera'],['Czy są banany? – Nie ma bananów.','Are there any bananas? – No, there are no bananas.','są banany · nie ma bananów'],
+  ['Czy jest woda mineralna? – Nie ma wody mineralnej.','Is there any mineral water? – No, there is no mineral water.','jest woda · nie ma wody']]};
+Object.entries(NM9).forEach(([id,list])=>add9('zakupy',id,id==='nm9:q'?83:85,()=>{const [pl,en,n]=pick(list),acc=id==='nm9:q'?[pl,pl.replace(/^Czy /,'')]:[pl];
+ return{eyebrow:'Nie ma … · translate',prompt:en,en,sub:id==='nm9:q'?'jest / są, then nie ma':id==='nm9:pl'?'things you count: the genitive plural':id==='nm9:adj'?'adjective + noun: the genitive plural':'',answer:pl,accept:acc,sayAns:pl,note:n}}));
+/* nie + verb: the object in the genitive plural (zeszyt p. 55 ex. 8, p. 85 ex. 5a) */
+const NL9={'nl9:n':[['(Ja) nie lubię ogórków.','I don’t like cucumbers.','ogórki → ogórków'],['(Ja) nie jem ryb.','I don’t eat fish.','ryby → ryb'],['(Ja) nie jem jajek.','I don’t eat eggs.','jajka → jajek'],
+  ['(Ja) nie lubię pomidorów.','I don’t like tomatoes.','pomidory → pomidorów'],['(Ja) nie noszę sukienek.','I don’t wear dresses.','sukienki → sukienek'],['(Ja) nie noszę krawatów.','I don’t wear ties.','krawaty → krawatów'],['(Ja) nie lubię gruszek.','I don’t like pears.','gruszki → gruszek']],
+ 'nl9:adj':[['(Ja) nie noszę niebieskich spódnic.','I don’t wear blue skirts.','niebieskie spódnice → niebieskich spódnic'],['(Ja) nie noszę sportowych butów.','I don’t wear sports shoes.','sportowe buty → sportowych butów'],
+  ['(Ja) nie noszę szerokich spodni.','I don’t wear wide trousers.','szerokie spodnie → szerokich spodni'],['(Ja) nie noszę białych bluzek.','I don’t wear white blouses.','białe bluzki → białych bluzek'],
+  ['(Ja) nie noszę kolorowych podkoszulków.','I don’t wear colourful T-shirts.','kolorowe podkoszulki → kolorowych podkoszulków'],['(Ja) nie noszę grubych swetrów.','I don’t wear thick sweaters.','grube swetry → grubych swetrów'],
+  ['(Ja) nie lubię zielonych jabłek.','I don’t like green apples.','zielone jabłka → zielonych jabłek']]};
+Object.entries(NL9).forEach(([id,list])=>add9(id==='nl9:n'?'zakupy':'ubrania',id,85,()=>{const [pl,en,n]=pick(list),acc=accOf(pl);
+ return{eyebrow:'Nie lubię … · translate',prompt:en,en,sub:'nie + the genitive plural',answer:acc[0],accept:acc,sayAns:acc[0],note:n}}));
+/* mam na sobie (today) and nosić (usually) + the accusative (p. 88 ex. 8a, p. 89 ex. 10a–10b) */
+const NOS9M=[['białą bluzkę','a white blouse','f'],['szarą spódnicę','a grey skirt','f'],['niebieskie buty','blue shoes',''],['zielony sweter','a green sweater',''],['czarną kurtkę','a black jacket','f'],
+ ['czerwony kostium','a red (woman’s) suit','f'],['dżinsową kurtkę','a denim jacket',''],['różową sukienkę','a pink dress','f'],['brązowe buty','brown shoes',''],['koszulę w kratkę','a checked shirt',''],['sukienkę w kropki','a spotted dress','f'],['szary garnitur','a grey suit','m']];
+const NOS9W=[['(Ja) mam','I am wearing'],['Ona ma','She is wearing','f'],['On ma','He is wearing','m']];
+add9('ubrania','nos9:mam',88,()=>{const [x,e,g]=pick(NOS9M),W=NOS9W.filter(w=>!w[2]||!g||w[2]===g),[s,se]=pick(W),pl=`${s} na sobie ${x}.`,b=pl.replace(/^\(Ja\) /,'');
+ const acc=accOf(pl,...['Dzisiaj','Dziś','Teraz'].map(d=>/^\(Ja\)/.test(pl)?`${d} mam na sobie ${x}.`:`${d} ${lo(s)} na sobie ${x}.`));
+ return{eyebrow:'Co masz na sobie? · translate',prompt:`${se} ${e}.`,en:`${se} ${e}.`,sub:'today: mieć na sobie',answer:acc[0],accept:acc,sayAns:acc[0],note:`mam na sobie + the accusative: ${x}`}});
+const NOS9N=[['(Ja) często noszę dżinsy.','I often wear jeans.'],['(Ja) zwykle noszę sportową kurtkę.','I usually wear a sports jacket.'],['On nosi garnitur do pracy.','He wears a suit to work.'],['Ona często nosi sukienki.','She often wears dresses.'],
+ ['(Ja) rzadko noszę krawat.','I rarely wear a tie.'],['Czy (ty) nosisz okulary?','Do you wear glasses?'],['Oni zawsze noszą dżinsy.','They always wear jeans.'],['(My) zwykle nosimy tenisówki.','We usually wear trainers.']];
+add9('ubrania','nos9:nosi',89,()=>{const [pl,en]=pick(NOS9N),acc=accOf(pl);
+ return{eyebrow:'Co lubisz nosić? · translate',prompt:en,en,sub:[SENT_WHO(pl),'usually: nosić'].filter(Boolean).join(' · '),answer:acc[0],accept:acc,sayAns:acc[0],note:'nosić (noszę, nosisz … noszą) + the accusative'}});
+/* Podoba mi się … / Podobają mi się … (p. 90 table, ex. 11a): [dative, English subject, who] */
+const PD9=[['mi','I like',''],['ci','You like','to one friend'],['mu','He likes',''],['jej','She likes',''],['nam','We like',''],['wam','You like','to several friends'],['im','They like','']];
+const PD9S=[['ten sweter','this sweater'],['ta sukienka','this dress'],['ta koszula','this shirt'],['ten kolor','this colour'],['ta czapka','this cap'],['ten garnitur','this suit'],['ta kurtka','this jacket'],['twój krawat','your tie','mi'],['twoja bluzka','your blouse','mi']];
+const PD9P=[['te buty','these shoes'],['te spodnie','these trousers'],['te kolory','these colours'],['te rękawiczki','these gloves'],['te sandały','these sandals'],['twoje okulary','your glasses','mi'],['twoje dżinsy','your jeans','mi']];
+['sg','pl'].forEach(k=>add9('ubrania',`pod9:${k}`,90,()=>{const L=k==='sg'?PD9S:PD9P,[x,e,only]=pick(L),[d,de,who]=only?PD9[0]:pick(PD9),v=k==='sg'?'Podoba':'Podobają';
+ const pl=`${v} ${d} się ${x}.`,acc=[pl,`${capF9(x)} ${d} się ${lo(v)}.`];
+ return{eyebrow:'Podoba mi się · translate',prompt:`${de} ${e}.`,en:`${de} ${e}.`,sub:[who,k==='sg'?'one thing':'several things'].filter(Boolean).join(' · '),answer:pl,accept:acc,sayAns:pl,note:`${k==='sg'?'one thing: podoba się':'several things: podobają się'} · the person in the dative: ${d}`}}));
+const PD9Q=[['Czy podoba ci się moja sukienka?','Do you like my dress?','to one friend',['Czy moja sukienka ci się podoba?']],['Czy podoba ci się mój sweter?','Do you like my sweater?','to one friend',['Czy mój sweter ci się podoba?']],
+ ['Czy podobają ci się moje buty?','Do you like my shoes?','to one friend',['Czy moje buty ci się podobają?']],['Czy podoba wam się ten kolor?','Do you like this colour?','to several friends',['Czy ten kolor wam się podoba?']],
+ ['Czy podobają wam się te kolory?','Do you like these colours?','to several friends',['Czy te kolory wam się podobają?']],['Czy podoba się panu ta koszula?','Do you like this shirt?','formal, to a man',['Czy ta koszula się panu podoba?','Czy ta koszula panu się podoba?','Czy podoba panu się ta koszula?']],
+ ['Czy podoba się pani ta sukienka?','Do you like this dress?','formal, to a woman',['Czy ta sukienka się pani podoba?','Czy ta sukienka pani się podoba?','Czy podoba pani się ta sukienka?']]];
+add9('ubrania','pod9:q',90,()=>{const [pl,en,who,more]=pick(PD9Q),acc=[...new Set([pl,...more].flatMap(x=>[x,capF9(x.replace(/^Czy /,''))]))];
+ return{eyebrow:'Podoba ci się? · translate',prompt:en,en,sub:who,answer:pl,accept:acc,sayAns:pl,note:'ty → ci, wy → wam, pan → panu, pani → pani (the dative)'}});
+/* the lesson 9 verbs: nosić (-ę / -isz, s → sz) and wyglądać (-am / -asz), asked from the meaning */
+const VERBS9=['nosić','wyglądać'];
+VERBS9.forEach(l=>{const e=LEMMA.get(l),fam=e.cls;VERBS[l]={en:e.en,f:e.f.slice(),fam,les:9,stem:fam==='am'?e.f[0].slice(0,-2):'nos',note:e.note,...(l==='nosić'?{famx:'s becomes sz in the ja and oni forms: noszę, noszą (nosisz, nosi, nosimy, nosicie keep the s)'}:{})}});
+VERBS9.forEach(inf=>{const v=VERBS[inf];v.f.forEach((f,i)=>{add9('verbs',`v:${inf}:${i}`,inf==='nosić'?89:90,()=>{const p=pick(PERS[i]),[s,d]=PRON_EN[p],en=enVerb(inf,s);
+ const others=Object.keys(VERBS).filter(x=>x!==inf&&VERBS[x].les<=v.les).map(x=>VERBS[x].f[i]);
+ const q={eyebrow:`${inf} · ${v.en} · ${FAM_LBL[v.fam]}`,prompt:en,en,sub:d,answer:f,accept:[f,`${p} ${f}`],options:shuffle([f,...shuffle(v.f.filter(x=>x!==f)).slice(0,2),pick(others)]),sayAns:`${p} ${f}`,note:v.note};
+ q.hints=verbHints(inf,v,firstLetters(f));return q});
+ ITEMS[ITEMS.length-1].group=`verb:${inf}:${i<3?'sg':'pl'}`})});
+/* whole sentences (the dialogues p. 83–90, ex. 1a, 13a, 11a): [Polish, English, page, the words to recall, note, more accepted] */
+const S9=[['Proszę pół kilo bananów i dwa kilo ziemniaków.','Half a kilo of bananas and two kilos of potatoes, please.',83,'pół kilo, dwa kilo + the genitive plural','banan → bananów · ziemniak → ziemniaków',
+  ['Poproszę pół kilo bananów i dwa kilo ziemniaków.','Proszę pół kilo bananów i 2 kilo ziemniaków.','Poproszę pół kilo bananów i 2 kilo ziemniaków.','Pół kilo bananów i dwa kilo ziemniaków, proszę.']],
+ ['Proszę butelkę wody mineralnej i paczkę kawy.','A bottle of mineral water and a packet of coffee, please.',83,'butelka, paczka: the accusative after Proszę','woda mineralna → wody mineralnej · kawa → kawy',['Poproszę butelkę wody mineralnej i paczkę kawy.']],
+ ['Nie ma bananów. Ziemniaków też nie ma.','There are no bananas. There are no potatoes either.',83,'nie ma + the genitive · też = also, either','banany → bananów · ziemniaki → ziemniaków',['Nie ma bananów. Nie ma też ziemniaków.','Nie ma bananów. Też nie ma ziemniaków.']],
+ ['Sklep jest zamknięty.','The shop is closed.',83,'sklep · zamknięty (closed)','zamknięty agrees with sklep (masculine)'],
+ ['W tym sklepie nie ma tanich pomidorów.','There are no cheap tomatoes in this shop.',85,'w tym sklepie (in this shop) · nie ma + the genitive plural','tanie pomidory → tanich pomidorów',['Nie ma tanich pomidorów w tym sklepie.']],
+ ['Nie lubię owoców i warzyw. Ryb i jajek też nie jem.','I don’t like fruit and vegetables. I don’t eat fish or eggs either.',85,'nie lubię, nie jem + the genitive plural','owoce → owoców · warzywa → warzyw · ryby → ryb · jajka → jajek',
+  ['Ja nie lubię owoców i warzyw. Ryb i jajek też nie jem.','Nie lubię owoców i warzyw. Nie jem też ryb i jajek.']],
+ ['W aptece kupujemy tabletki i syrop.','At the pharmacy we buy tablets and syrup.',82,'apteka → w aptece · kupować (kupujemy)','w + the locative: w aptece',['My w aptece kupujemy tabletki i syrop.','Kupujemy tabletki i syrop w aptece.']],
+ ['W kwiaciarni kupujemy kwiaty.','At the florist’s we buy flowers.',82,'kwiaciarnia → w kwiaciarni · kupować (kupujemy)','w + the locative: w kwiaciarni',['Kupujemy kwiaty w kwiaciarni.']],
+ ['Dzisiaj mam na sobie białą bluzkę i szarą spódnicę.','Today I am wearing a white blouse and a grey skirt.',88,'mam na sobie + the accusative','biała bluzka → białą bluzkę · szara spódnica → szarą spódnicę',
+  ['Dziś mam na sobie białą bluzkę i szarą spódnicę.','Mam dzisiaj na sobie białą bluzkę i szarą spódnicę.','Mam dziś na sobie białą bluzkę i szarą spódnicę.']],
+ ['Często noszę dżinsy i sportową kurtkę.','I often wear jeans and a sports jacket.',88,'nosić (noszę) + the accusative','sportowa kurtka → sportową kurtkę',['Ja często noszę dżinsy i sportową kurtkę.']],
+ ['Czy mogę zobaczyć ten zielony sweter?','Can I see this green sweater?',90,'móc (mogę) + zobaczyć','ten zielony sweter: the accusative looks like the dictionary form',['Mogę zobaczyć ten zielony sweter?']],
+ ['Czy mogę przymierzyć?','Can I try it on?',90,'móc (mogę) + przymierzyć','mogę + the infinitive',['Mogę przymierzyć?']],
+ ['Jest za duży. Czy jest mniejszy?','It is too big. Is there a smaller one?',90,'za + adjective = too · duży → mniejszy','about a sweater (sweter: masculine)',['Niestety, jest za duży. Czy jest mniejszy?','Jest za duży. Jest mniejszy?']],
+ ['Jest za drogi. Czy są tańsze swetry?','It is too expensive. Are there any cheaper sweaters?',90,'za drogi · tani → tańszy','tańsze swetry: the plural for things',['Jest za drogi. Są tańsze swetry?']],
+ ['Ile kosztują te buty?','How much are these shoes?',90,'kosztować: kosztuje (one thing), kosztują (several)','buty: plural, so kosztują'],
+ ['Przepraszam, ile kosztuje ta biała sukienka?','Excuse me, how much is this white dress?',90,'kosztuje · ta biała sukienka','sukienka: one thing, so kosztuje'],
+ ['Masz ładną sukienkę. – Naprawdę? Nie jest nowa.','You have a nice dress. – Really? It isn’t new.',90,'mieć + the accusative · nowy → nowa','ładna sukienka → ładną sukienkę'],
+ ['Świetnie wyglądasz!','You look great!',90,'wyglądać (wyglądasz) · świetnie','an adverb with wyglądać: świetnie, ładnie',['Wyglądasz świetnie!']],
+ ['Co lubisz nosić? – Lubię nosić sukienki.','What do you like to wear? – I like wearing dresses.',89,'lubić + the infinitive nosić','lubię + the infinitive, then the accusative: sukienki']];
+const S9_WHO={16:'to one friend',17:'to one friend',18:'to one friend'};
+S9.forEach(([pl,en,p,h1,n,more],i)=>add9('verbs',`s9:${i}`,p,()=>{const acc=[...new Set([...accOf(pl,...(more||[]))])],ans=acc[0];
+ return{eyebrow:'Robimy zakupy · translate the sentence',prompt:en,en,...(S9_WHO[i]?{sub:S9_WHO[i]}:{}),answer:ans,accept:acc,sayAns:ans,note:n,hints:[h1,n,ans.split(' ').map(w=>w.length>3?w.slice(0,2)+'…':w).join(' ')]}}));
+/* phrases (dialogues p. 86 ex. 5b–6, p. 90 ex. 11a–13a, p. 91 ex. 14a–15b, zeszyt p. 54–57): [Polish, English, stage tag, more accepted] */
+const FR9=[['Co dla pana / pani?','What can I get you? (a shop assistant)','sh',['Co dla pana?','Co dla pani?']],['Proszę jeden chleb.','One loaf of bread, please.','sh',['Poproszę jeden chleb.']],['Czy coś jeszcze?','Anything else?','sh',['Coś jeszcze?']],
+ ['Nie, to wszystko. Dziękuję.','No, that’s all. Thank you.','sh',['Nie, to wszystko, dziękuję.']],['Razem dwanaście czterdzieści.','Twelve forty altogether.','sh'],
+ ['Czy jest papryka? – Nie ma.','Are there any peppers? – No, there aren’t.','nm',['Jest papryka? – Nie ma.']],['A co jest? – Nic nie ma.','So what is there? – There’s nothing.','nm',['Co jest? – Nic nie ma.']],
+ ['Czy są jajka? – Tak. – Proszę sześć.','Are there any eggs? – Yes. – Six, please.','nm',['Są jajka? – Tak. – Proszę sześć.','Czy są jajka? – Tak. – Poproszę sześć.']],
+ ['Jaki rozmiar?','What size?','cl'],['Tam jest przymierzalnia.','The fitting room is over there.','cl',['Przymierzalnia jest tam.']],['Gdzie jest przymierzalnia?','Where is the fitting room?','cl'],
+ ['Ile kosztuje?','How much is it?','cl'],['Zapakować?','Shall I wrap it?','cl'],['Płaci pan / pani kartą czy gotówką?','Are you paying by card or in cash? (formal)','cl',['Pan / pani płaci kartą czy gotówką?']],
+ ['Masz świetne dżinsy! – Mówisz serio? Dziękuję!','You have great jeans! – Are you serious? Thanks!','kp'],['Ładnie panu w tym garniturze.','You look nice in that suit. (to a man)','kp',['W tym garniturze ładnie panu.']],
+ ['Dziękuję pani. Jest pani bardzo miła.','Thank you. You are very kind. (to a woman)','kp',['Dziękuję pani. Pani jest bardzo miła.']],['Dziękuję, miło mi to słyszeć!','Thanks, nice to hear that!','kp'],
+ ['Dziękuję, to bardzo miłe.','Thank you, that’s very kind.','kp'],['Fajne dżinsy!','Cool jeans!','kp'],
+ ['Co masz dzisiaj na sobie?','What are you wearing today? (to a friend)','kp',['Co masz na sobie dzisiaj?','Co dzisiaj masz na sobie?','Co masz dziś na sobie?','Co masz na sobie dziś?','Co dziś masz na sobie?']],
+ ['Co lubisz nosić?','What do you like to wear? (to a friend)','kp',['Co ty lubisz nosić?']],
+ ['czarna owca','the black sheep (of the family)','id'],['jasne jak słońce','crystal clear (“clear as the sun”)','id'],['czerwony jak burak','as red as a beetroot','id'],
+ ['Jestem zielony z gramatyki.','I’m clueless about grammar. (“green in grammar”, said by a man)','id',['Z gramatyki jestem zielony.']],
+ ['prać ręcznie','hand wash (on a label)','id'],['prać chemicznie','dry-clean (on a label)','id'],['nie chlorować','do not bleach (on a label)','id']];
+const FR9_PG={sh:86,nm:83,cl:90,kp:90,id:91};
+FR9.forEach(([pl,en,tag,more],i)=>add9(tag==='sh'||tag==='nm'?'zakupy':'ubrania',`fr9:${i}`,FR9_PG[tag],()=>({eyebrow:'Say it in Polish',prompt:en,en,answer:pl,accept:[...acceptOf(pl),...(more||[]).flatMap(acceptOf)],options:mc(pl,FR9.map(c=>c[0])),sayAns:sp(pl)})));
+const fr9Of=tag=>FR9.map((f,i)=>f[2]===tag?i:-1).filter(i=>i>=0).join('|');
 /*L09:terms:end*/
 /*L10:terms*/
 /*L10:terms:end*/
@@ -3899,6 +4101,11 @@ ITEMS.forEach(it=>{let m;
  /*L08:patterns*/
  /*L08:patterns:end*/
  /*L09:patterns*/
+ /* lesson 9 patterns: one concept card, then straight to writing */
+ if((m=it.id.match(/^(ile9|nm9|nl9|pod9):/))){it.pattern=1;it.block=it.id==='ile9:sg'?'cf:ile9':m[1]==='ile9'?'cf:gp9':'cf:'+m[1]}
+ if(/^nos9:/.test(it.id)){it.pattern=1;it.block='cf:nos9'}
+ if(/^s9:/.test(it.id)){it.pattern=1;it.block='cf:sentence'}
+ if(/^st9:/.test(it.id)){it.group='st9';it.block='st9';it.member=1}
  /*L09:patterns:end*/
  /*L10:patterns*/
  /*L10:patterns:end*/
@@ -3939,6 +4146,7 @@ const LES_IDS={pre:['nar','zaw','jez','jez3','cz3','ins','insp','tj3','cech','in
 /*L08:ids*/
 /*L08:ids:end*/
 /*L09:ids*/
+LES_IDS.pre.push('sk9','ms9','jd9','ub9','kl9','op9','zk9','st9','ile9','nm9','nl9','nos9','pod9','s9','fr9');LES_IDS.verbs.push('nosić','wyglądać');
 /*L09:ids:end*/
 /*L10:ids*/
 /*L10:ids:end*/
@@ -4009,6 +4217,16 @@ const STAGES=[
  /*L08:stages*/
  /*L08:stages:end*/
  /*L09:stages*/
+ /* lesson 9 (after the earlier lessons' stages, so no stage number moves) */
+ {n:'Sklepy',en:'shops and what they sell',les:9,m:/^(sk9:|s9:[367]$)/},
+ {n:'Ile? · kilo, butelka',en:'measures + the genitive · W sklepie',les:9,m:new RegExp(`^(ms9:|jd9:|ile9:sg$|fr9:(${fr9Of('sh')})$)`)},
+ {n:'Kilo pomidorów',en:'the genitive plural after a quantity',les:9,m:/^(ile9:(pl|op)|s9:[01])$/},
+ {n:'Nie ma …',en:'nie ma + the genitive · nie lubię ogórków',les:9,m:new RegExp(`^(nm9:|nl9:n$|s9:[245]$|fr9:(${fr9Of('nm')})$)`)},
+ {n:'Ubrania',en:'clothes',les:9,m:/^ub9:/},
+ {n:'Kolory · jakie ubranie?',en:'colours, patterns, describing clothes',les:9,m:/^(kl9:|op9:)/},
+ {n:'nosić · mam na sobie',en:'what you wear + the accusative',les:9,m:/^(v:nosić:|nos9:|nl9:adj$|s9:([89]|18)$)/},
+ {n:'W sklepie odzieżowym',en:'size, price · większy, tańszy · za duży',les:9,m:new RegExp(`^(zk9:|st9:|s9:(1[0-5])$|fr9:(${fr9Of('cl')})$)`)},
+ {n:'Podoba mi się',en:'compliments · podobać się + mi, ci, mu … · wyglądać',les:9,m:new RegExp(`^(pod9:|v:wyglądać:|s9:(1[67])$|fr9:(${fr9Of('kp')}|${fr9Of('id')})$)`)},
  /*L09:stages:end*/
  /*L10:stages*/
  /*L10:stages:end*/
@@ -4138,6 +4356,8 @@ const ENGINE=(()=>{
   /*L08:families*/
   /*L08:families:end*/
   /*L09:families*/
+  ['quantity',/^(ile9|nm9|nl9):/,'kilo pomidorów · nie ma + the genitive'],
+  ['wear',/^(nos9|pod9):/,'mam na sobie · podoba mi się'],
   /*L09:families:end*/
   /*L10:families*/
   /*L10:families:end*/
@@ -5335,7 +5555,7 @@ function verbBlock(name){const [inf,half]=name.split(':'),v=VERBS[inf],idx=half=
  const form=f=>{if(!v.stem)return `<b class="end">${esc(f)}</b>`;const sie=f.endsWith(' się'),core=sie?f.slice(0,-4):f;return esc(v.stem)+`<b class="end">${esc(core.slice(v.stem.length))}</b>`+(sie?' się':'')};
  return{eyebrow:`Czasownik · ${v.fam==='am'?(v.model?'model verb of the -am / -asz family':'-am / -asz family'):v.fam==='em'?'model verb of the -em / -esz family':FAM_NAME[v.fam]?(v.model?'model verb of the ':'')+FAM_NAME[v.fam]:'irregular verb'}`,title:`${inf} · ${v.en} · ${half==='sg'?'singular':'plural'}`,
   html:`<div class="tw"><table class="btab"><tbody>${idx.map(i=>ROWSAY(PERS[i][0]+' '+v.f[i],esc(PERS_LBL[i]),form(v.f[i]))).join('')}</tbody></table></div>
-  <div class="fam">${v.fam==='isz'?`<p><b>Family: -ę / -isz.</b> Endings -ę, -isz, -i, -imy, -icie, -ą on the stem <b>${esc(v.stem)}-</b>${/(cz|sz|rz|ż)$/.test(v.stem)?'. After cz the i is written y: -ysz, -y, -ymy, -ycie':`. After ${esc(v.stem.slice(-1))} an i comes before -ę and -ą too: ${esc(v.f[0])}, ${esc(v.f[5])}`}.</p><p>Same pattern: ${Object.keys(VERBS).filter(x=>VERBS[x].fam==='isz'&&x!==inf&&VERBS[x].les<=v.les).map(x=>`<b>${esc(x)}</b>`).join(', ')}. The oni-form ends in -ą.</p>`
+  <div class="fam">${v.fam==='isz'?`<p><b>Family: -ę / -isz.</b> Endings -ę, -isz, -i, -imy, -icie, -ą on the stem <b>${esc(v.stem)}-</b>${v.famx?'. '+esc(v.famx):/(cz|sz|rz|ż)$/.test(v.stem)?'. After cz the i is written y: -ysz, -y, -ymy, -ycie':`. After ${esc(v.stem.slice(-1))} an i comes before -ę and -ą too: ${esc(v.f[0])}, ${esc(v.f[5])}`}.</p><p>Same pattern: ${Object.keys(VERBS).filter(x=>VERBS[x].fam==='isz'&&x!==inf&&VERBS[x].les<=v.les).map(x=>`<b>${esc(x)}</b>`).join(', ')}. The oni-form ends in -ą.</p>`
    :v.fam==='esz'?`<p><b>-ować verbs:</b> drop -ować and add -uję, -ujesz, -uje, -ujemy, -ujecie, -ują${/ się$/.test(inf)?', plus się':''}.</p><p>Same pattern: ${Object.keys(VERBS).filter(x=>VERBS[x].fam==='esz'&&x!==inf&&VERBS[x].les<=v.les).map(x=>`<b>${esc(x)}</b>`).join(', ')}, and dziękować → dziękuję.</p>`
    :v.fam==='em'?`<p><b>Family: -em / -esz.</b> Endings -em, -esz, -e, -emy, -ecie, -eją on the stem <b>${esc(v.stem)}-</b>. Like -am / -asz, with e instead of a.</p>`:inf==='wiedzieć'?`<p><b>Irregular,</b> but close to the -m / -sz verbs: only the oni-form (${esc(v.f[5])}) is really different.</p><p>wiedzieć = to know a fact (Nie wiem, gdzie to jest). Knowing a person or a language is znać.</p>`:v.fam==='am'?`<p><b>Family: -am / -asz.</b> Endings ${AM_END}${v.stem?` on the stem <b>${esc(v.stem)}-</b>`:''}.</p><p>Same pattern: ${AM_FAM.filter(x=>x!==inf&&VERBS[x].les<=v.les).map(x=>`<b>${esc(x)}</b>`).join(', ')}${inf==='mieć'?'':', and mieć (mam, masz…)'}.</p>${inf==='znać'?'<p>znać = to know a person or a language (Znam język angielski); a fact is wiedzieć (Nie wiem).</p>':''}`:`<p><b>Irregular.</b> No family to copy from, so learn the six forms together.</p>`}
   <p>${half==='sg'?'pan / pani take the on / ona form. The plural (my, wy, oni) comes in a later round.':'państwo takes the oni form. Singular: '+v.f.slice(0,3).join(', ')+'.'}</p></div>`}}
@@ -5427,6 +5647,15 @@ const BLOCKS={
  /*L08:blocks*/
  /*L08:blocks:end*/
  /*L09:blocks*/
+ /* lesson 9 */
+ 'cf:ile9':{eyebrow:'Pattern · Ile? kilo, butelka …',title:'Proszę butelkę wody',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Proszę butelkę wody mineralnej.','butelka → butelkę · woda → wody'],['Poproszę paczkę kawy.','paczka → paczkę · kawa → kawy'],['Proszę kawałek pizzy.','pizza → pizzy'],['Proszę pół litra soku.','sok → soku'],['Proszę dwadzieścia deka sera.','ser → sera'],['Poproszę kostkę masła.','masło → masła']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>After a word for a quantity (kilo, deka, litr, butelka, paczka, puszka, pudełko, słoik, kawałek, kostka) the noun goes into the <b>genitive</b>. One thing or a mass: the genitive singular.</p><p>After <b>Proszę</b> / <b>Poproszę</b> the quantity word itself is in the accusative: butelkę, paczkę, kostkę, puszkę (kilo, deka, pół do not change).</p></div>`},
+ 'cf:gp9':{eyebrow:'Pattern · the genitive plural',title:'kilo pomidorów · kilo jabłek',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>to są…</th><th>kilo…</th></tr></thead><tbody>${[['pomidory','pomidorów','-ów'],['ziemniaki','ziemniaków','-ów'],['ogórki','ogórków','-ów'],['cytryny','cytryn','the ending drops'],['ryby','ryb','the ending drops'],['warzywa','warzyw','the ending drops'],['jabłka','jabłek','+ e: jabłk → jabłek'],['jajka','jajek','+ e'],['sardynki','sardynek','+ e'],['pomarańcze','pomarańczy','soft: -y']].map(([a,b,w])=>ROWSAY(b,`${gl(a)} <span class="muted">· ${esc(w)}</span>`,`<b class="end">${esc(b)}</b>`)).join('')}</tbody></table></div><div class="fam"><p>Things you count take the genitive <b>plural</b>: masculine nouns <b>-ów</b>; feminine and neuter nouns <b>drop their ending</b>, and when two consonants are left an <b>e</b> slips in (jabłko → jabłek). Also after 5 and up: sześć jajek.</p><p>${gl('Proszę kilo pomidorów.')} ${gl('Poproszę opakowanie jajek.')}</p></div>`},
+ 'cf:nm9':{eyebrow:'Pattern · jest / są → nie ma',title:'Czy są jajka? – Nie ma jajek.',concept:1,plain:1,html:()=>picRows([['thing','Czy jest chleb?','Nie ma chleba.'],['thing','Czy są jajka?','Nie ma jajek.'],['no','Czy jest włoskie wino?','Nie ma włoskiego wina.'],['no','Czy są tanie pomidory?','Nie ma tanich pomidorów.']])
+  +ruleTiles([['thing','jest / są','one thing / several: the nominative'],['no','nie ma','what is missing: the genitive'],['no','tanich pomidorów','-ych / -ich: adjectives in the genitive plural, every gender',1]])},
+ 'cf:nl9':{eyebrow:'Pattern · nie + the genitive plural',title:'Nie noszę niebieskich spódnic',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Noszę niebieskie spódnice.','Nie noszę niebieskich spódnic.'],['Lubię ogórki.','Nie lubię ogórków.'],['Jem ryby.','Nie jem ryb.'],['Noszę sportowe buty.','Nie noszę sportowych butów.']].map(([a,b])=>ROWSAY(b,gl(a),gl(b))).join('')}</tbody></table></div><div class="fam"><p>With <b>nie</b> the object goes into the <b>genitive</b>, also in the plural. Adjectives end in <b>-ych</b> (-ich after k, g) for every gender: niebieskich, sportowych, białych.</p></div>`},
+ 'cf:nos9':{eyebrow:'Pattern · what you wear',title:'Mam na sobie białą bluzkę',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Dzisiaj mam na sobie białą bluzkę.','today · -ą, -ę'],['Mam na sobie zielony sweter.','a thing: no change'],['Mam na sobie niebieskie buty.','plural: no change'],['Często noszę dżinsy.','usually: nosić'],['Zwykle noszę sportową kurtkę.','-ą, -ę'],['On nosi garnitur do pracy.','no change']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>Today: <b>mam na sobie</b> (“I have on myself”). Usually: <b>nosić</b>: noszę, nosisz, nosi, nosimy, nosicie, noszą. Both take the <b>accusative</b>: feminine -ą / -ę, things and plurals look like the dictionary form.</p></div>`},
+ 'cf:pod9':{eyebrow:'Pattern · Podoba mi się',title:'Podoba mi się twój krawat',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>Kto?</th><th>Komu?</th></tr></thead><tbody>${[['ja','mi'],['ty','ci'],['on','mu'],['ona','jej'],['my','nam'],['wy','wam'],['oni / one','im']].map(([a,b])=>ROWSAY('Podoba '+b+' się.',gl(a),`<b class="end">${esc(b)}</b>`)).join('')}</tbody></table></div><div class="fam"><p>The thing you like is the subject: one thing <b>podoba się</b>, several things <b>podobają się</b>. The person who likes it is in the dative (mi, ci, mu, jej, nam, wam, im).</p><p>${gl('Podoba mi się twój krawat.')} ${gl('Podobają mi się twoje okulary.')} ${gl('Czy podoba ci się moja sukienka?')}</p></div>`},
+ st9:{eyebrow:'Duży – większy – największy',title:'większy, tańszy, najdroższy',html:()=>`<div class="tw"><table class="btab"><thead><tr><th></th><th>-szy</th><th>naj-</th></tr></thead><tbody>${[['duży','większy','największy'],['mały','mniejszy','najmniejszy'],['drogi','droższy','najdroższy'],['tani','tańszy','najtańszy']].map(r=>`<tr>${r.map(c=>`<td>${gl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="fam"><p>bigger, smaller, more expensive, cheaper: learn these four. The superlative is <b>naj-</b> + the comparative. They take the usual endings: większa, tańsze.</p><p>${gl('Jest za duży. Czy jest mniejszy?')} <span class="muted">za + adjective = too</span></p></div>`},
  /*L09:blocks:end*/
  /*L10:blocks*/
  /*L10:blocks:end*/
@@ -5968,6 +6197,10 @@ const RULE_DRILLS=[
  /*L10:drills*/
  /*L10:drills:end*/
  /*L09:drills*/
+ {k:'ile9',les:9,pl:'kilo pomidorów · butelkę wody',en:'a quantity + the genitive',ic:'num',b:['cf:ile9','cf:gp9'],m:/^ile9:/},
+ {k:'nm9',les:9,pl:'Nie ma chleba · Nie lubię ogórków',en:'nie ma, nie + the genitive',ic:'talk',b:['cf:nm9','cf:nl9'],m:/^(nm9|nl9):/},
+ {k:'nos9',les:9,pl:'Mam na sobie białą bluzkę',en:'nosić · mieć na sobie + the accusative',ic:'person',b:['cf:nos9'],m:/^nos9:/},
+ {k:'pod9',les:9,pl:'Podoba mi się · Podobają mi się',en:'podobać się + mi, ci, mu …',ic:'talk',b:['cf:pod9'],m:/^pod9:/},
  /*L09:drills:end*/
  /*L08:drills*/
  /*L08:drills:end*/
@@ -6089,6 +6322,7 @@ function sheet(){
  ${''+/*L10:sheet*/
  /*L10:sheet:end*/''}
  ${''+/*L09:sheet*/
+ (TL>=9?sheet9(t):'')+
  /*L09:sheet:end*/''}
  ${''+/*L08:sheet*/
  /*L08:sheet:end*/''}
@@ -6170,6 +6404,23 @@ function sheet(){
 /*L08:sheetfn*/
 /*L08:sheetfn:end*/
 /*L09:sheetfn*/
+/* the cheat sheet for lesson 9, first while it is the lesson you are learning for */
+Object.assign(DECK_IC,{zakupy:'num',ubrania:'tag'});
+function sheet9(t){
+ return `<details open><summary>Lekcja 9 · Robimy zakupy</summary>
+  ${t(['po polsku','meaning'],[['sklep spożywczy','grocery shop'],['sklep odzieżowy','clothes shop'],['sklep obuwniczy','shoe shop'],['księgarnia','bookshop'],['apteka','pharmacy'],['kwiaciarnia','florist’s'],['salon optyczny','optician’s']],[0])}
+  ${t(['Proszę…','meaning'],[['kilo pomidorów','a kilo of tomatoes'],['pół kilo bananów','half a kilo of bananas'],['dwadzieścia deka sera','200 g of cheese'],['butelkę wody mineralnej','a bottle of mineral water'],['paczkę kawy','a packet of coffee'],['puszkę sardynek','a tin of sardines'],['pudełko ciastek','a box of biscuits'],['opakowanie jajek','a carton of eggs'],['słoik dżemu','a jar of jam'],['kawałek pizzy','a piece of pizza']],[0])}
+  <p class="tip"><b>Quantity + genitive.</b> Genitive plural: masculine -ów (pomidorów); feminine and neuter drop the ending (cytryn, warzyw), with an e between two consonants (jabłek, jajek); soft -i / -y (pomarańczy). Adjectives -ych / -ich.</p>
+  ${t(['jest / są','nie ma'],[['Czy jest chleb?','Nie ma chleba.'],['Czy są jajka?','Nie ma jajek.'],['Jest włoskie wino.','Nie ma włoskiego wina.']],[0,1])}
+ </details>
+ <details><summary>Ubrania · kolory · Podoba mi się</summary>
+  ${t(['po polsku','meaning'],[['koszula','shirt'],['spódnica','skirt'],['sukienka','dress'],['sweter','sweater'],['marynarka','suit jacket'],['garnitur','man’s suit'],['kostium','woman’s suit'],['bluzka','blouse'],['bluza','sweatshirt'],['kurtka','jacket'],['buty','shoes'],['skarpetki','socks'],['szary','grey'],['brązowy','brown'],['niebieski','blue'],['różowy','pink'],['w paski','striped'],['w kratkę','checked'],['w kropki','spotted']],[0])}
+  ${t(['','-szy','naj-'],[['duży','większy','największy'],['mały','mniejszy','najmniejszy'],['drogi','droższy','najdroższy'],['tani','tańszy','najtańszy']],[0,1,2])}
+  ${t(['Kto?','Podoba … się'],[['ja','mi'],['ty','ci'],['on','mu'],['ona','jej'],['my','nam'],['wy','wam'],['oni / one','im']],[0,1])}
+  <p class="tip"><b>Podoba mi się</b> twój krawat (one thing) · <b>Podobają mi się</b> twoje okulary (several). <b>Mam na sobie</b> białą bluzkę (today) · <b>noszę</b> dżinsy (usually): + accusative. Jest <b>za</b> duży = too big.</p>
+  ${t(['','nosić','wyglądać'],PERS_LBL.map((p,i)=>[p,VERBS.nosić.f[i],VERBS.wyglądać.f[i]]),[1,2])}
+  ${t(['po polsku','meaning'],FR9.map(([pl,en])=>[pl,en]),[0])}
+ </details>`}
 /*L09:sheetfn:end*/
 /*L10:sheetfn*/
 /*L10:sheetfn:end*/
