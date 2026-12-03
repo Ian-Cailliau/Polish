@@ -12,6 +12,7 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.util.DisplayMetrics
+import android.os.SystemClock
 import android.util.Log
 import android.view.MotionEvent
 import android.view.View
@@ -221,7 +222,50 @@ class InkPadView(
     private fun syncPen() {
         if (!isAttachedToWindow) return
         val shown = isShown && windowVisibility == VISIBLE
-        if (active && shown) claim() else release(panelStillShown = shown)
+        if (active && shown) {
+            claim()
+            // The note turns ink off over the whole screen as the plugin's panel opens, which can land after this claim
+            // (the pad is the first screen of the panel): claim again once the panel has settled.
+            removeCallbacks(reassertLater)
+            for (ms in REASSERT_AFTER_MS) postDelayed(reassertLater, ms)
+        } else {
+            removeCallbacks(reassertLater)
+            release(panelStillShown = shown)
+        }
+    }
+
+    private val reassertLater = Runnable { reassert(force = true) }
+    private var lastAssertAt = 0L
+
+    /**
+     * Turns the firmware ink back on in the pad without wiping it: the pen claimed again, ink on, the pad's area sent
+     * again. Cheap binder calls; done as the pen comes near (hover) or lands, at most every [REASSERT_MIN_MS], so ink
+     * the note switched off after our claim comes back before the stroke.
+     */
+    private fun reassert(force: Boolean = false) {
+        if (!active || !isAttachedToWindow || !(isShown && windowVisibility == VISIBLE)) return
+        val now = SystemClock.uptimeMillis()
+        if (!force && now - lastAssertAt < REASSERT_MIN_MS) return
+        lastAssertAt = now
+        if (!inking) {
+            claim()
+            return
+        }
+        if (!firmware.setup(FirmwarePen.pad(penWidthPx))) return
+        firmware.setWritable(true)
+        lastAreaKey = null
+        applyArea()
+    }
+
+    // The pen comes near the pad (EMR hover): make sure the firmware will ink before it lands.
+    override fun onHoverEvent(event: MotionEvent): Boolean {
+        if (active && event.getToolType(0) == MotionEvent.TOOL_TYPE_STYLUS &&
+            (event.actionMasked == MotionEvent.ACTION_HOVER_ENTER || event.actionMasked == MotionEvent.ACTION_HOVER_MOVE)
+        ) {
+            reassert()
+            return true
+        }
+        return super.onHoverEvent(event)
     }
 
     private fun claim() {
@@ -241,6 +285,7 @@ class InkPadView(
 
     private fun release(panelStillShown: Boolean) {
         removeCallbacks(pause)
+        removeCallbacks(reassertLater)
         if (firmware.claimed) {
             firmware.teardown(notePen, if (panelStillShown) wholeScreenArea() else null)
             Log.i(TAG, "pad ink released: pen back to the note (note pen: ${notePen ?: "unknown"}, panel still shown: $panelStillShown)")
@@ -309,7 +354,10 @@ class InkPadView(
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN, MotionEvent.ACTION_POINTER_DOWN -> {
                 val index = event.actionIndex
-                if (penId == NO_POINTER && event.getToolType(index) == MotionEvent.TOOL_TYPE_STYLUS) startStroke(event, index)
+                if (penId == NO_POINTER && event.getToolType(index) == MotionEvent.TOOL_TYPE_STYLUS) {
+                    reassert()
+                    startStroke(event, index)
+                }
             }
             MotionEvent.ACTION_MOVE -> if (penId != NO_POINTER) addSamples(event)
             MotionEvent.ACTION_POINTER_UP, MotionEvent.ACTION_UP ->
@@ -467,6 +515,8 @@ class InkPadView(
     }
 
     companion object {
+        private val REASSERT_AFTER_MS = longArrayOf(250L, 800L, 2000L)
+        private const val REASSERT_MIN_MS = 400L
         const val TAG = "PolskiInkPad"
         const val APP_NAME = "PolskiPad"
         const val AREA_VIEW = "view"
