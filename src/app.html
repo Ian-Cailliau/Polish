@@ -2603,7 +2603,11 @@ async function pushCloud(){
 /*CORE:BEGIN merge*/
 /* a reset is a time stamp (_z): when one copy was reset after the other, the newer copy wins whole, so a reset reaches every
    device instead of being undone by the next sync */
-function mergeS(a,b){const za=a._z||0,zb=b._z||0;if(za!==zb)return JSON.parse(JSON.stringify(za>zb?a:b));const out={};if(za)out._z=za;
+/* the scope and the calendar are not progress: a reset keeps them, and they merge across a reset like at any other time */
+const keepOnReset=s=>{const o={};if(s&&s._scope)o._scope=JSON.parse(JSON.stringify(s._scope));if(s&&s._cal)o._cal=JSON.parse(JSON.stringify(s._cal));return o};
+function mergeKeep(out,a,b){const sc=mergeScope(a._scope,b._scope);if(sc)out._scope=sc;else delete out._scope;
+ const c=mergeCal(a._cal,b._cal);if(c)out._cal=c;else delete out._cal;return out}
+function mergeS(a,b){const za=a._z||0,zb=b._z||0;if(za!==zb)return mergeKeep(JSON.parse(JSON.stringify(za>zb?a:b)),a,b);const out={};if(za)out._z=za;
  new Set([...Object.keys(a),...Object.keys(b)]).forEach(k=>{if(k[0]==='_')return;const x=a[k],y=b[k];
   out[k]=!x?{...y}:!y?{...x}:(y.n>x.n||(y.n===x.n&&y.b>x.b))?{...y}:{...x}});
  const t=dayKey(),da=a._d&&a._d.d===t?a._d.n:0,db_=b._d&&b._d.d===t?b._d.n:0;
@@ -2613,7 +2617,9 @@ function mergeS(a,b){const za=a._z||0,zb=b._z||0;if(za!==zb)return JSON.parse(JS
  if(tb||ta)out._t={...(tb||ta),r:Math.max(ta?ta.r:0,tb?tb.r:0)};const pc=a._p||b._p;if(pc)out._p=pc;const mx=a._mix||b._mix;if(mx)out._mix=mx;{const pa=(a._pauseAt||0)>=(b._pauseAt||0)?a:b,pb=pa===a?b:a,src=pa._pause?pa:pb;if(src._pause){out._pause={...src._pause};out._pauseAt=src._pauseAt||0}}if(a._rm||b._rm){const r={...(b._rm||{})};Object.entries(a._rm||{}).forEach(([k,v])=>r[k]=Math.max(r[k]||0,v));out._rm=r}['_hide','_show'].forEach(k=>{if(a[k]||b[k])out[k]={...(b[k]||{}),...(a[k]||{})}});const ac=a._acc||b._acc;if(ac)out._acc=ac;
  if(a._bk||b._bk)out._bk={...(a._bk||{}),...(b._bk||{})};const sd=a._seed||b._seed;if(sd)out._seed=sd;
  /* the target lesson chosen by hand: the one set last wins, so it follows you to every device */
- {const ga=a._goal,gb=b._goal,g=!ga?gb:!gb?ga:(gb.set||0)>(ga.set||0)?gb:ga;if(g)out._goal={...g}}return out}
+ {const ga=a._goal,gb=b._goal,g=!ga?gb:!gb?ga:(gb.set||0)>(ga.set||0)?gb:ga;if(g)out._goal={...g}}
+ /* the study scope (newest set wins) and the calendar (per event, newest set wins, deletions as tombstones) */
+ return mergeKeep(out,a,b)}
 /*CORE:END merge*/
 function updSync(){const el=document.getElementById('sync');if(el)el.textContent=syncState==='cloud'?'Progress saved to your Claude account, so it follows you to any device.':'Progress saved on this device only.'}
 (async()=>{try{
@@ -2695,18 +2701,123 @@ function targetOf({now,lessons,DUE,LESSONS,goal}){
 /* the item's lesson: its stage's lesson; lessons 0–1 (no les) count as 1 */
 const lesOf=it=>{const st=STAGES[it.stage];return st&&+st.les||1};
 const LES_IN_APP=[...new Set(STAGES.map(s=>+s.les||1))].sort((a,b)=>a-b);
+
+/* ---------- textbook pages, study scope, calendar ----------
+   All pure (no DOM; they take S and the time as arguments), so tests/scope.js checks them on their own; the app's own
+   SCOPE(), TGT() and refreshExam() below feed them the current progress.
+   LESSON_PAGES: each lesson's pages in both books, lessons 0–20, from the tables of contents (podręcznik p. 3–4, zeszyt
+   ćwiczeń p. 3). Lesson 20 of the textbook ends on p. 177 (the transcripts start on p. 178). */
+const LESSON_PAGES={
+ podr:[[6,9],[10,15],[16,23],[24,31],[32,41],[42,49],[50,61],[62,69],[70,81],[82,91],[92,99],[100,107],[108,115],[116,125],[126,131],[132,141],[142,151],[152,155],[156,165],[166,171],[172,177]],
+ zesz:[[4,7],[8,11],[12,17],[18,23],[24,29],[30,34],[35,39],[40,47],[48,53],[54,58],[59,65],[66,70],[71,75],[76,83],[84,89],[90,94],[95,101],[102,105],[106,110],[111,114],[115,118]]};
+/* the textbook page each term is first taught on, keyed by term id or by family (the id up to a ':'; the longest prefix
+   wins, an exact id beats its family). Lessons 3–4: from the sources of the lesson data (“podr. p.NN”; words only in the
+   workbook: the lesson's first page). Lessons 0–2: the first page of the lesson where the term's Polish appears
+   (the pronunciation drill on p. 6 does not count; a verb counts from the first page any of its forms appears, a set
+   such as the numbers 0–10 from the page that lists it), else the lesson's first page. Terms added later carry their
+   own pg (on the term or its LEX entry) and need no line here. */
+const PG={"qa:":10,"qa:nazwisko:":12,"qa:nazwisko:ans":10,"qa:skad:":13,"qa:skad:ans":15,"qa:skad:en":15,"qa:gdzie:":15,"qa:gdzie:form":13,"qa:gdzie:3":13,"qa:gdzie:a3":14,"qa:adres:":12,"qa:tel:":12,"qa:tel:en":15,"v:":10,"v:mieszkać:":13,"v:czytać:":14,"v:pytać:":14,"v:rozumieć:":16,"v:wiedzieć:":16,"vs:":14,"vs:0":15,"vs:1":15,"vs:4":13,"vs:6":10,"vs:9":10,"vs:10":10,"vs:12":13,"vs:18":10,"vs:19":11,"vs:20":21,"vs:21":16,"vs:22":16,"vs:23":21,"vs:24":17,"vs:25":16,"vs:26":16,"vs:27":16,"kr:":13,"city:":14,"city:Gandawa":13,"city:Bruksela":13,"city:Antwerpia":13,"city:Poznań":13,"n:":22,"n:0":12,"n:1":12,"n:2":12,"n:3":12,"n:4":12,"n:5":12,"n:6":12,"n:7":12,"n:8":12,"n:9":12,"n:10":12,"ile:":12,"cl:":8,"cl:2":10,"cl:8":7,"cl:9":12,"cl:12":7,"cl:13":7,"cl:14":7,"cl:15":7,"cl:16":7,"cl:17":7,"cl:18":7,"cl:19":7,"cl:21":10,"cl:22":10,"w:":12,"w:4":10,"w:6":10,"w:7":10,"w:9":8,"w:10":10,"w:11":10,"w:12":10,"ab:":12,"oni:":14,"pn:":14,"pn:ja":10,"pn:ty":10,"pn:on":10,"pn:ona":10,"pf:":8,"pf:państwo":14,"pf:panowie":10,"pf:panie":10,"rz:":16,"rz:kino":23,"rz:fotografia":18,"rz:radio":23,"rz:kawa":17,"rz:muzeum":17,"rz:centrum":17,"rz:mleko":17,"rz:dialog":23,"rz:restauracja":18,"os:":16,"os:aktor":20,"os:profesor":17,"os:policjant":17,"os:bibliotekarka":17,"tj:":18,"tj:os":17,"tj:pl":16,"tj:nie":23,"fem:":16,"na:":18,"na:polski":16,"na:francuski":17,"na:japoński":17,"na:hiszpański":16,"na:włoski":16,"cz:":19,"cz:wysoki":18,"cz:niski":18,"cz:stary":18,"cz:ładny":16,"cz:miły":20,"cz:elegancki":17,"zg:":18,"zg:m":17,"zg:n":16,"jk:":18,"op:":19,"op:ona":18,"op:jaki":16,"ile2:":22,"dz:":6,"ns:":22,"fr:":16,"fr:3":17,"fr:4":17,"fr:5":22,"fr:6":22,"fr:7":22,"nar:":24,"zaw:":27,"zaw:informatyk":28,"zaw:polityk":25,"zaw:sportowiec":25,"zaw:reżyser":25,"jez:":24,"cz3:":25,"cz3:ambitny":26,"cz3:inteligentny":30,"ins:":24,"cech:":25,"tj3:":25,"insp:":26,"int:":26,"jez3:":24,"nj:":27,"fr3:":24,"fr3:1":27,"fr3:2":27,"fr3:3":30,"fr3:4":26,"v:mówić:":29,"v:lubić:":29,"v:robić:":29,"v:uczyć się:":29,"v:znać:":24,"v:interesować się:":26,"v:pracować:":27,"v:studiować:":28,"vs3:":24,"vs3:2":30,"vs3:5":29,"vs3:7":30,"vs3:9":26,"vs3:10":29,"vs3:11":29,"vs3:12":28,"vs3:14":30,"rod:":34,"rod:mama":36,"rod:tata":36,"rod:rodzina":35,"rod:wujek":32,"rod:ciocia":32,"rod:kuzyn":37,"rod:kuzynka":32,"rod:wnuk":32,"rod:wnuczka":32,"rod:pradziadek":32,"rod:prababcia":32,"rod:pies":36,"rod:kot":38,"rod:sąsiedzi":37,"mail:":33,"n4:":32,"wiek:":34,"pos:":36,"acc:":38,"kog:":38,"accp:":39,"fr4:":32,"fr4:0":34,"fr4:1":34,"fr4:5":40,"fr4:6":34,"fr4:7":36,"fr4:8":35,"fr4:9":40,"rodz:":40,"v:kochać:":38,"v:czekać:":39,"s4:":32,"s4:3":35,"s4:6":38,"s4:8":38,"s4:10":39,"s4:11":39};
+/* lessons 0–1 are one block in the app (lesOf = 1): their pages are 6–15 */
+const lesPages=l=>l<=1?[LESSON_PAGES.podr[0][0],LESSON_PAGES.podr[1][1]]:LESSON_PAGES.podr[l]||null;
+const idPrefixes=id=>{const p=String(id).split(':'),o=[];for(let k=p.length-1;k>0;k--){const x=p.slice(0,k).join(':')+':';if(x!==id)o.push(x)}return o};
+/* pageOf(item | id | LEX entry): the item's own pg first, then PG (a family page outside the item's lesson is ignored, so
+   a new verb of lesson 7 never gets the lesson 1 page of 'v:'), then the first page of the item's lesson */
+function pageOf(it){if(it==null)return null;if(typeof it==='string')it=ITEMS.find(x=>x.id===it)||{id:it};
+ if(it.pg!=null)return +it.pg;if(it.lex&&it.lex.pg!=null)return +it.lex.pg;
+ const id=it.id||'',l=it.stage!=null&&STAGES[it.stage]?lesOf(it):null,r=l!=null?lesPages(l):null,ok=p=>p!=null&&(!r||(p>=r[0]&&p<=r[1]));
+ if(ok(PG[id]))return PG[id];for(const k of idPrefixes(id))if(ok(PG[k]))return PG[k];
+ return r?(l<=1?LESSON_PAGES.podr[1][0]:r[0]):null}
+const lesLabel=(a,b)=>a===b?`Lekcja ${b}`:`Lekcje ${a}–${b}`;
+/* a scope Ian picked (S._scope): {kind:'lessons', from, to, set} or {kind:'page', book:'podr', upTo, set};
+   {kind:'auto', set} means “back to automatic” (it has to sync like any other choice, so it is not a deletion) */
+const hasScope=S=>{const s=S&&S._scope;return !!s&&((s.kind==='lessons'&&s.to!=null&&!isNaN(+s.to))||(s.kind==='page'&&+s.upTo>0))};
+/* scopeOf(S, now, ctx) → {kind, lessons:[book lessons], upToPage, from, to, label, auto}. ctx = {lessons (lessons in the
+   app), DUE, LESSONS, focus ('cur' = only the target lesson; used only without a scope)}.
+   Without a scope it is the target from targetOf() (S._goal, due dates, the next class): lessons 0 … target, or only the
+   target lesson with the focus — exactly what vis() kept before scopes existed. */
+function scopeOf(S,now,ctx){ctx=ctx||{};const P=LESSON_PAGES.podr,sc=hasScope(S)?S._scope:null;
+ if(sc&&sc.kind==='page'){const up=Math.floor(+sc.upTo),ls=[];P.forEach((r,l)=>{if(r[0]<=up)ls.push(l)});
+  return {kind:'page',book:'podr',lessons:ls,upToPage:up,from:ls.length?ls[0]:0,to:ls.length?ls[ls.length-1]:0,label:`Do strony ${up}`,auto:false}}
+ if(sc){let a=Math.floor(+(sc.from!=null?sc.from:sc.to)),b=Math.floor(+sc.to);if(a>b)[a,b]=[b,a];a=Math.max(0,a);b=Math.max(a,b);
+  const ls=[];for(let l=a;l<=b;l++)ls.push(l);
+  return {kind:'lessons',lessons:ls,upToPage:(P[b]||P[P.length-1])[1],from:a,to:b,label:lesLabel(a,b),auto:false}}
+ const T=targetOf({now,lessons:ctx.lessons&&ctx.lessons.length?ctx.lessons:[1],DUE:ctx.DUE||{},LESSONS:ctx.LESSONS||[[2026,10,9]],goal:(S&&S._goal)||null}).les;
+ const cur=ctx.focus==='cur',ls=[];for(let l=cur?(T<=1?0:T):0;l<=T;l++)ls.push(l);
+ return {kind:'lessons',lessons:ls,upToPage:(P[T]||P[P.length-1])[1],from:ls[0],to:T,label:cur?lesLabel(T,T):lesLabel(0,T),auto:true}}
+/* inScope(item, scope): a lessons scope takes the item's lesson (lessons 0–1 are one block), a page scope its page */
+function inScope(it,sc){if(!sc)return true;
+ if(sc.kind==='page'){const p=pageOf(it);return p!=null&&p<=sc.upToPage}
+ const l=lesOf(it);return sc.lessons.includes(l)||(l===1&&sc.lessons.includes(0))}
+/* the calendar: S._cal = {events:{<id>:{kind:'lesson'|'homework'|'test', date:'YYYY-MM-DD', time?:'HH:MM', les?, from?, to?,
+   ex?:[exercise ids], repeat?:'weekly' (lessons only), until?:'YYYY-MM-DD', skip?:['YYYY-MM-DD'], set, del?}}}.
+   An event without a time is at 9:00 (class time). Deleting leaves a tombstone {del:1, set} so the deletion syncs. */
+const CAL_KINDS=['lesson','homework','test'],DAY_MS=864e5;
+const ymdOf=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?[+m[1],+m[2]-1,+m[3]]:null};
+const ymdStr=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function evAt(date,time,plusDays){const d=ymdOf(date);if(!d)return NaN;const t=/^(\d{1,2}):(\d{2})$/.exec(time||'');
+ return new Date(d[0],d[1],d[2]+(plusDays||0),t?+t[1]:9,t?+t[2]:0).getTime()}
+/* the live events (no tombstones, valid kind and date), by date */
+function calEvents(S){const ev=(S&&S._cal&&S._cal.events)||{};
+ return Object.keys(ev).filter(id=>{const e=ev[id];return e&&!e.del&&CAL_KINDS.includes(e.kind)&&!!ymdOf(e.date)}).map(id=>({...ev[id],id}))
+  .sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.time||'')<(b.time||'')?-1:(a.time||'')>(b.time||'')?1:a.id<b.id?-1:a.id>b.id?1:0)}
+/* the lessons an event is about: from–to, or les */
+function evLessons(e){if(!e)return [];if(e.from!=null||e.to!=null){let a=+(e.from!=null?e.from:e.to),b=+(e.to!=null?e.to:e.from);if(isNaN(a)||isNaN(b))return [];if(a>b)[a,b]=[b,a];
+  const o=[];for(let l=a;l<=b;l++)o.push(l);return o}
+ return e.les!=null&&!isNaN(+e.les)?[+e.les]:[]}
+/* a test is named from its content: “Test · lekcja 3”, “Test · lekcje 2–4” */
+function testName(e){const ls=evLessons(e);if(!ls.length)return 'Test';const a=ls[0],b=ls[ls.length-1];return a===b?`Test · lekcja ${a}`:`Test · lekcje ${a}–${b}`}
+/* the next n events after now, a weekly lesson expanded into its dates (until its until, skipping skip, at most a year ahead);
+   each comes with at (ms) and the date of that occurrence */
+function nextEvents(S,now,n){n=n==null?5:n;const out=[];if(n<=0)return out;
+ calEvents(S).forEach(e=>{
+  if(e.repeat==='weekly'&&e.kind==='lesson'){const end=Math.min(e.until?evAt(e.until,'23:59'):Infinity,now+366*DAY_MS),skip=new Set(e.skip||[]);
+   let k=Math.max(0,Math.floor((now-evAt(e.date,e.time))/(7*DAY_MS))-1),got=0;
+   for(let g=0;g<1000&&got<n;g++,k++){const at=evAt(e.date,e.time,7*k);if(at>end)break;if(at<=now)continue;
+    const date=ymdStr(new Date(at));if(skip.has(date))continue;out.push({...e,date,at,first:e.date});got++}}
+  else{const at=evAt(e.date,e.time);if(at>now)out.push({...e,at})}});
+ return out.sort((a,b)=>a.at-b.at||(a.id<b.id?-1:a.id>b.id?1:0)).slice(0,n)}
+/* the event the countdown and the readiness date follow: the nearest test ahead (whatever comes before it); with no test
+   ahead, the nearest homework or class. null without events ahead (then the target's date is used, as before). */
+function examEventOf(S,now){const t=calEvents(S).filter(e=>e.kind==='test').map(e=>({...e,at:evAt(e.date,e.time)})).filter(e=>e.at>now)
+  .sort((a,b)=>a.at-b.at||(a.id<b.id?-1:1))[0];
+ return t||nextEvents(S,now,1)[0]||null}
+/* merging the calendar between devices: per event id the newest set wins (a tombstone too); on the same set a tombstone
+   wins, then the larger JSON, so every device ends up with the same calendar whatever the order of merging */
+function mergeCal(a,b){if(!a&&!b)return null;const ea=(a&&a.events)||{},eb=(b&&b.events)||{},ev={};
+ [...new Set([...Object.keys(ea),...Object.keys(eb)])].sort().forEach(id=>{const x=ea[id],y=eb[id];let w;
+  if(!x||!y)w=x||y;else{const sx=x.set||0,sy=y.set||0;w=sy>sx?y:sx>sy?x:(!!y.del!==!!x.del)?(y.del?y:x):JSON.stringify(y)>JSON.stringify(x)?y:x}
+  if(w&&typeof w==='object')ev[id]=JSON.parse(JSON.stringify(w))});
+ return {events:ev}}
+/* the scope: the newest set wins (on the same set the larger JSON, so the merge does not depend on its order) */
+function mergeScope(a,b){if(!a||!b)return a||b?{...(a||b)}:null;const sa=a.set||0,sb=b.set||0;
+ return {...(sb>sa?b:sa>sb?a:JSON.stringify(b)>JSON.stringify(a)?b:a)}}
 let TGT_C=null;
-/* the target now (cached for a minute, and until the chosen goal changes) */
-function TGT(){const now=Date.now(),g=S._goal||null,k=(g?`${g.les}:${g.at||''}:${g.set||''}`:'-')+'@'+Math.floor(now/6e4);
- if(!TGT_C||TGT_C.k!==k)TGT_C={k,t:targetOf({now,lessons:LES_IN_APP,DUE,LESSONS,goal:g})};return TGT_C.t}
-const inTarget=it=>lesOf(it)<=TGT().les;
+/* the target now (cached for a minute, and until the chosen goal or scope changes). With a scope, the target lesson is the
+   highest lesson of the app inside it (it names Ściąga, Reguły and Dźwięki), dated by its due date or the next class. */
+function TGT(){const now=Date.now(),g=S._goal||null,sc=hasScope(S)?S._scope:null,k=(g?`${g.les}:${g.at||''}:${g.set||''}`:'-')+(sc?'|'+JSON.stringify(sc):'')+'@'+Math.floor(now/6e4);
+ if(!TGT_C||TGT_C.k!==k){let t;
+  if(sc){const s=scopeOf(S,now,{lessons:LES_IN_APP,DUE,LESSONS}),top=Math.max(1,s.to),inApp=LES_IN_APP.filter(l=>l<=top);
+   t={...targetOf({now,lessons:LES_IN_APP,DUE,LESSONS,goal:{les:inApp.length?inApp[inApp.length-1]:LES_IN_APP[0]}}),auto:false,scope:true}}
+  else t=targetOf({now,lessons:LES_IN_APP,DUE,LESSONS,goal:g});
+  TGT_C={k,t}}
+ return TGT_C.t}
+/* in the lessons up to the target (without a scope it ignores the focus, as before); with a scope: in the scope */
+const inTarget=it=>hasScope(S)?inScope(it,SCOPE()):lesOf(it)<=TGT().les;
 /*CORE:END target*/
 /* lessons 0–1 are one block: “Lekcje 0–3”, and lesson 1 alone is still “lekcje 0–1” */
 const lesRange=n=>`0–${n}`;
+const WD_PL=['niedz.','pon.','wt.','śr.','czw.','pt.','sob.'],WD_EN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const WD_GL=['niedz. = niedziela (Sunday)','pon. = poniedziałek (Monday)','wt. = wtorek (Tuesday)','śr. = środa (Wednesday)','czw. = czwartek (Thursday)','pt. = piątek (Friday)','sob. = sobota (Saturday)'];
 const EXAM={};
-function refreshExam(){const T=TGT(),x=new Date(T.at);
- Object.assign(EXAM,{les:T.les,at:T.at,pl:`pon. ${x.getDate()}.${x.getMonth()+1}`,en:`Mon ${x.getDate()} ${MONTH_EN[x.getMonth()].slice(0,3)}`,
-  what:T.due?['termin','due date','termin = deadline']:['następna lekcja','the next lesson','następny (next) + lekcja (lesson)']});
+/* the date the countdown, the daily goal and readiness work towards: the calendar's next test (else its next homework or
+   class) when there is one, otherwise the target's date (its due date or the next class). EXAM.test (a test ahead) holds
+   the lessons readiness is measured over. */
+function refreshExam(){const T=TGT(),ev=examEventOf(S,Date.now()),at=ev?ev.at:T.at,x=new Date(at),wd=x.getDay();
+ const tl=ev&&ev.kind==='test'?evLessons(ev):[];
+ Object.assign(EXAM,{les:T.les,at,pl:`${WD_PL[wd]} ${x.getDate()}.${x.getMonth()+1}`,en:`${WD_EN[wd]} ${x.getDate()} ${MONTH_EN[x.getMonth()].slice(0,3)}`,gl:WD_GL[wd],
+  what:ev?(ev.kind==='test'?['test','test','test = test']:ev.kind==='homework'?['zadanie domowe','homework','zadanie (task) + domowy (home)']:['lekcja','class','lekcja = lesson, class'])
+   :T.due?['termin','due date','termin = deadline']:['następna lekcja','the next lesson','następny (next) + lekcja (lesson)'],
+  ev:ev||null,name:ev?(ev.kind==='test'?testName(ev):null):null,test:tl.length?{id:ev.id,lessons:tl,name:testName(ev)}:null});
  try{document.title=`Polski · lekcje ${lesRange(T.les)}`}catch(e){}return EXAM}
 refreshExam();
 const daysLeft=()=>{const n=new Date(),x=new Date(EXAM.at);return Math.round((new Date(x.getFullYear(),x.getMonth(),x.getDate())-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)};
@@ -2956,11 +3067,20 @@ const hidden=it=>{const id=it.id||it;return DRILL_ONLY.test(id)||!!((S._hide&&S.
 /* lesson focus (this device only): 'cur' = only the target lesson, for every round, Twardy orzech, the test and the counts on the
    home screen; '' = every lesson up to the target. An older stored '2' (from “Tylko lekcja 2”) means 'cur' */
 const focusL=()=>{let f='';try{f=localStorage.getItem('pl-focus')||''}catch(e){}return f?'cur':''};
-const inFocus=it=>inTarget(it)&&(focusL()!=='cur'||lesOf(it)===TGT().les);
+/* the scope now (cached for a minute, and until the scope, the goal or the focus changes); the focus only counts without a scope */
+let SC_C=null;
+function SCOPE(){const now=Date.now(),own=hasScope(S),f=own?'':focusL(),k=JSON.stringify([own?S._scope:null,S._goal||null,f])+'@'+Math.floor(now/6e4);
+ if(!SC_C||SC_C.k!==k)SC_C={k,s:scopeOf(S,now,{lessons:LES_IN_APP,DUE,LESSONS,focus:f})};return SC_C.s}
+const inFocus=it=>inScope(it,SCOPE());
 /* topics you paused (Tematy, the pause button) stay out of rounds, Twardy orzech, the test and the daily goal until you switch them back on */
 const paused=it=>!!(S._pause&&S._pause[it.deck]);
-/* what rounds, Twardy orzech, the test and the counts use: not hidden, not paused, in the focus, and only lessons up to the target */
-const vis=()=>{const T=TGT().les,cur=focusL()==='cur';return ITEMS.filter(it=>{const l=lesOf(it);return l<=T&&(!cur||l===T)&&!hidden(it)&&!paused(it)})};
+/* what rounds, Twardy orzech, the test and the counts use: not hidden, not paused, and in the scope (without one: in the focus,
+   and only lessons up to the target, as before). With a scope, terms already met outside it stay too: they keep coming
+   back as fixes and reviews, while new terms (piles(): not met yet) come only from inside the scope. */
+const vis=()=>{const sc=SCOPE(),own=hasScope(S);return ITEMS.filter(it=>!hidden(it)&&!paused(it)&&(inScope(it,sc)||(own&&!!S[it.id])))};
+/* what readiness is measured over: a test's lessons when the countdown is a test, else the scope; neither: vis(), as before */
+function readyPool(){const t=EXAM.test,own=hasScope(S);if(!t&&!own)return vis();
+ const sc=t?{kind:'lessons',lessons:t.lessons}:SCOPE();return ITEMS.filter(it=>!hidden(it)&&!paused(it)&&inScope(it,sc))}
 function hideTerm(id){S._hide={...(S._hide||{}),[id]:1};if(S._show)delete S._show[id];save()}
 function showTerm(id){if(S._hide)delete S._hide[id];S._show={...(S._show||{}),[id]:1};save()}
 function today(){if(!S._t||S._t.d!==dayKey()){S._t={d:dayKey(),u0:ORDER.filter(it=>!S[it.id]&&!hidden(it)&&!paused(it)&&inTarget(it)).length,r:0};save()}return S._t}
@@ -3129,7 +3249,7 @@ const hintLbl=(k,n)=>n>1?L(`Podpowiedź ${k+1}/${n}`,k?'next hint':'hint: the sm
 const GRADE_EN={'niedostateczny':'insufficient (fail)','dopuszczający':'passing','dostateczny':'satisfactory','dobry':'good','bardzo dobry':'very good','celujący':'excellent'};
 const DECK_IC={qa:'qa',verbs:'verbs',kraje:'kraje',num:'num',klasa:'klasa',words:'words',co:'what',jaki:'tag',kim:'learn',jezyki:'qa',rodzina:'words',lata:'num',biernik:'tag'};
 function startNut(){const r=planNut();if(!r.queue.length){const g=app.querySelector('#go-nut .gx');return g?showTip(g):home()}
- start(r.queue,'Twardy orzech',false,{nut:1,mode:'nut',ready0:MEM.readiness(vis()).score})}
+ start(r.queue,'Twardy orzech',false,{nut:1,mode:'nut',ready0:MEM.readiness(readyPool()).score})}
 /* when a new fit arrives, the numbers on the home screen follow */
 /* (readiness is not shown on the home buttons, to keep them clean: see Ustawienia and the end of a Twardy orzech round) */
 MEM.onUpdate(()=>{if(sess)return;if(view==='set')drawModel()});
@@ -3148,7 +3268,7 @@ function home(){sheetOff();delete app.dataset.mode;refreshExam();const TL=TGT().
  app.innerHTML=`
  <header class="hd2"><div class="t">
    <p class="eyebrow">${focusL()?L(`Lekcja ${TL} · `+EXAM.what[0],`lesson ${TL} · `+EXAM.what[1]):L(`Lekcje ${lesRange(TL)} · `+EXAM.what[0],`lessons ${lesRange(TL)} · `+EXAM.what[1],'lekcje = plural of lekcja (lesson)')}</p>
-   <h1>${L(EXAM.pl,EXAM.en,'pon. = poniedziałek (Monday)')}</h1>
+   <h1>${L(EXAM.pl,EXAM.en,EXAM.gl||'pon. = poniedziałek (Monday)')}</h1>
    <p class="when2">${when}</p></div>
   <button class="grade-wrap" id="gradeb"><span class="grade">${g.n}</span><span class="grade-lbl">${L(g.name,GRADE_EN[g.name].replace(/ \(fail\)$/,''),`grade ${g.n} of 6 · Polish school grades run 1 (fail) to 6 (excellent)`,'Forecast from how many terms you know: known = right twice in a row, the last time written without a hint; a recent mistake counts half.')}</span></button></header>
  ${(()=>{let ok=false;try{ok=localStorage.getItem('pl-hint1')==='1'}catch(e){}return ok?'':'<p class="hint1" id="hint1">Tap a Polish word, or hold a button, to see what it means. <button class="sy-link" id="hint1x">OK</button></p>'})()}
@@ -3185,7 +3305,7 @@ function home(){sheetOff();delete app.dataset.mode;refreshExam();const TL=TGT().
 
 /* the memory model, laid open: what it estimates, from how much, and how well it predicted your newest answers */
 function drawModel(){const el=document.getElementById('model');if(!el)return;
- const f=MEM.model(),rep=f&&f.report,P=f?f.params:ENGINE.model.DEFAULTS,R=MEM.readiness(vis()),pct=x=>Math.round(x*100),n=AL.count();
+ const f=MEM.model(),rep=f&&f.report,P=f?f.params:ENGINE.model.DEFAULTS,R=MEM.readiness(readyPool()),pct=x=>Math.round(x*100),n=AL.count();
  const dur=d=>d<1?`${Math.max(1,Math.round(d*24))} h`:d<10?`${d.toFixed(1)} days`:`${Math.round(d)} days`;
  const status=AL.frozen()?'This device holds an answer log from a newer version of the app; it is left as it is.'
   :!f?(MEM.running()?'Fitting…':`Not fitted yet (${n} events logged).`)
@@ -3235,7 +3355,7 @@ function settingsView(){
  app.querySelectorAll('.stp button').forEach(b=>b.onclick=()=>{const M=mix(),k=b.dataset.k;M[k]=Math.max(0,Math.min(20,M[k]+ +b.dataset.d));if(M.n+M.m+M.c>0){S._mix=M;save()}settingsView()});
  app.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>{showTerm(b.dataset.show);settingsView()});
  drawModel();
- const r=$('#reset');r.onclick=()=>{if(r.classList.contains('armed')){S={_z:Date.now()};save();AL.reset();MEM.clear();home()}else{r.classList.add('armed');r.innerHTML=L('Dotknij jeszcze raz, aby wszystko usunąć','tap again to erase all progress','dotknąć, imperative · usunąć = to delete')}};
+ const r=$('#reset');r.onclick=()=>{if(r.classList.contains('armed')){S={_z:Date.now(),...keepOnReset(S)};save();AL.reset();MEM.clear();home()}else{r.classList.add('armed');r.innerHTML=L('Dotknij jeszcze raz, aby wszystko usunąć','tap again to erase all progress','dotknąć, imperative · usunąć = to delete')}};
 }
 
 /* an unfinished round is kept on this device, so stopping (✕, closing the app) resumes at the same exercise */
@@ -3836,7 +3956,7 @@ function nutResults(first,ok){
  const st=sess.nutStatus||{},ids=Object.keys(st).filter(k=>!hidden(k)),cracked=ids.filter(k=>st[k]==='cracked');
  const lastOf=id=>{for(let k=sess.log.length-1;k>=0;k--)if(sess.log[k].it.id===id)return sess.log[k];return null};
  const open=ids.filter(k=>st[k]!=='cracked').map(lastOf).filter(Boolean);
- const R=MEM.readiness(vis()),r0=sess.ready0,pct=x=>Math.round(x*100);
+ const R=MEM.readiness(readyPool()),r0=sess.ready0,pct=x=>Math.round(x*100);
  app.innerHTML=`
  <header class="row"><p class="eyebrow">${esc(sess.title)} · round ${round()} done</p>
   <p class="score">${cracked.length}<small> / ${ids.length} ${L(plN(ids.length,'rozgryziony','rozgryzione','rozgryzionych'),'cracked','rozgryźć = to crack (a nut)','Cracked: right the first time, or right again a few questions after a miss.')}</small></p>

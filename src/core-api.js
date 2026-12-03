@@ -42,12 +42,12 @@ const text=h=>h==null?null:String(h).replace(/<[^>]+>/g,'').replace(/&lt;/g,'<')
 /* the terms in a study scope, in learning order: undefined = all; a number n = lessons up to n;
    {kind:'lessons', from, to} (lessons 0–1 count as 1); {kind:'page', book:'podr', upTo} = terms whose textbook page (pg) is
    at most upTo (terms get pg with the study scope; without it none match) */
-function inScope(it,sc){if(sc==null)return true;const l=lesOf(it);if(typeof sc==='number')return l<=sc;
+function coreInScope(it,sc){if(sc==null)return true;const l=lesOf(it);if(typeof sc==='number')return l<=sc;
  if(sc.kind==='lessons')return l>=(sc.from==null?0:+sc.from)&&l<=(sc.to==null?Infinity:+sc.to);
- if(sc.kind==='page')return it.pg!=null&&+it.pg<=+sc.upTo;return true}
+ if(sc.kind==='page'){const p=typeof pageOf==='function'?pageOf(it):it.pg;return p!=null&&+p<=+sc.upTo}return true}
 const summary=it=>({id:it.id,deck:it.deck,lesson:lesOf(it),stage:it.stage,stageName:STAGES[it.stage]?STAGES[it.stage].n:null,kind:it.kind,
- group:it.group||null,block:it.block||null,pg:it.pg==null?null:it.pg,drillOnly:DRILL_ONLY.test(it.id),hiddenByDefault:DEFAULT_HIDE.test(it.id)});
-function items(scope){return ORDER.filter(it=>inScope(it,scope)).map(summary)}
+ group:it.group||null,block:it.block||null,pg:(typeof pageOf==='function'?pageOf(it):it.pg)??null,drillOnly:DRILL_ONLY.test(it.id),hiddenByDefault:DEFAULT_HIDE.test(it.id)});
+function items(scope){return ORDER.filter(it=>coreInScope(it,scope)).map(summary)}
 
 /* a question as plain data (no functions): what to show, and how it is answered (input: write / choose / table / reveal) */
 const LAST=new Map();
