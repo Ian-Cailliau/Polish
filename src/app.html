@@ -1004,6 +1004,10 @@ lxAdd('tenis',{note:'grać w tenisa: tenis takes -a in the accusative, like a pe
 lxAdd('biegać',{vb:'run',s3:'runs'});lxAdd('jeździć',{vb:'go (by vehicle, regularly)'});lxAdd('słuchać',{s3:'listens (to)'});lxAdd('spotykać się',{s3:'meets (up)'});
 lxAdd('surfować',{s3:'surfs (the internet)'});lxAdd('dyskutować',{vb:'discuss',s3:'discusses'});lxAdd('dzwonić',{vb:'call',s3:'calls'});lxAdd('móc',{vb:'can',s3:'can'});
 lxAdd('tenis',{note:'grać w tenisa: tenis takes -a in the accusative, like a person or an animal (tenisa)'});
+/* lesson 5 build: English cues for the verbs asked from their meaning (enVerb: “he runs”, “I can”) */
+lxAdd('biegać',{vb:'run',s3:'runs'});lxAdd('jeździć',{vb:'go (by vehicle, regularly)'});lxAdd('słuchać',{s3:'listens (to)'});lxAdd('spotykać się',{s3:'meets (up)'});
+lxAdd('surfować',{s3:'surfs (the internet)'});lxAdd('dyskutować',{vb:'discuss',s3:'discusses'});lxAdd('dzwonić',{vb:'call (on the phone)',s3:'calls (on the phone)'});lxAdd('móc',{vb:'can (be able to)',s3:'can (be able to)'});
+lxAdd('tenis',{note:'grać w tenisa: tenis takes -a in the accusative, like a person or an animal (tenisa)'});
 /*L05:lex:end*/
 /*L06:lex*/
 /* lesson 6 · Proszę rachunek (podręcznik p. 50–61, zeszyt ćwiczeń p. 35–39) */
@@ -1141,6 +1145,14 @@ lxAdd('banan',{note:'the accusative is banana (Jem banana), like a person or an 
 lxAdd('prosić',{gov:'acc'});
 lxAdd('płacić',{s3:'pays'});lxAdd('pić',{s3:'drinks'});
 lxAdd('banan',{note:'the accusative is banana (Jem banana), like a person or an animal; jem banan is also heard'});
+/* lesson 6 build: Proszę kawę (proszę + the accusative when ordering), cues for the verbs, banan */
+lxAdd('prosić',{gov:'acc'});
+lxAdd('płacić',{s3:'pays'});lxAdd('pić',{s3:'drinks'});
+lxAdd('banan',{note:'the accusative is banana (Jem banana), like a person or an animal; jem banan is also heard'});
+/* lesson 6 build: Proszę kawę (proszę + the accusative when ordering), cues for the verbs, banan */
+lxAdd('prosić',{gov:'acc'});
+lxAdd('płacić',{s3:'pays'});lxAdd('pić',{s3:'drinks'});
+lxAdd('banan',{note:'the accusative is banana (Jem banana), like a person or an animal; jem banan is also heard'});
 /*L06:lex:end*/
 /*L07:lex*/
 /* lesson 7 · Co dzisiaj robisz? (podręcznik p. 62–69, zeszyt ćwiczeń p. 40–47) */
@@ -1240,6 +1252,11 @@ lxAdd('brać',{s3:'takes'});lxAdd('kupować',{s3:'buys'});lxAdd('rozmawiać',{s3
 lxAdd('przed',{cases:{ins:'przed_ins'}});lxAdd('przez',{cases:{acc:'przez_acc'}});
 lxAdd('wracać',{vb:'come back',s3:'comes back'});lxAdd('wychodzić',{vb:'go out · leave',s3:'goes out'});lxAdd('umieć',{vb:'can (know how to)',s3:'can (knows how to)'});
 lxAdd('brać',{s3:'takes'});lxAdd('kupować',{s3:'buys'});lxAdd('rozmawiać',{s3:'talks'});lxAdd('spać',{s3:'sleeps'});
+/* lesson 7 build: przed południem (przed + instrumental), przez telefon (przez + accusative); cues for the verbs */
+lxAdd('przed',{cases:{ins:'przed_ins'}});lxAdd('przez',{cases:{acc:'przez_acc'}});
+lxAdd('wracać',{vb:'come back',s3:'comes back'});lxAdd('wychodzić',{vb:'go out',s3:'goes out'});lxAdd('umieć',{vb:'can (know how to)',s3:'can (knows how to)'});
+lxAdd('brać',{s3:'takes'});lxAdd('kupować',{s3:'buys'});lxAdd('rozmawiać',{s3:'talks'});lxAdd('spać',{s3:'sleeps'});
+lxAdd('budzić się',{s3:'wakes up'});lxAdd('wstawać',{s3:'gets up'});lxAdd('ubierać się',{s3:'gets dressed'});lxAdd('rozbierać się',{s3:'gets undressed'});
 /*L07:lex:end*/
 /*L08:lex*/
 /* lesson 8 · Może pójdziemy do kina? (podręcznik p. 70–81, zeszyt ćwiczeń p. 48–53) */
@@ -1294,6 +1311,8 @@ lxAdd('dla',{L:1,les:6,pg:56}); /* Co dla pana? Reszta dla pana (lesson 6); dla 
 lxAdd('o',{L:1,les:7,pg:64}); /* o północy (lesson 7); o + the hour: lesson 8 */
 lxAdd('kiedy',{L:1,les:7,pg:64}); /* Kiedy? (lesson 7: times of day, days) */
 lxAdd('który',{L:1,les:7,pg:67}); /* Która (jest) godzina? (lesson 7) */
+/* lesson 8 build: cues for the verbs */
+lxAdd('woleć',{s3:'prefers'});lxAdd('proponować',{vb:'suggest',s3:'suggests'});lxAdd('zamawiać',{vb:'order',s3:'orders'});
 /* lesson 8 build: cues for the verbs */
 lxAdd('woleć',{s3:'prefers'});lxAdd('proponować',{vb:'suggest',s3:'suggests'});lxAdd('zamawiać',{vb:'order',s3:'orders'});
 /* lesson 8 build: cues for the verbs */
@@ -4005,6 +4024,8 @@ SENT4.forEach(([pl,en,v,a,more],i)=>add('verbs',`s4:${i}`,()=>{const vv=VERBS[v]
    verbs of the four families (KONIUGACJE p. 47): -m, -sz · -ę, -isz · -ę, -esz · -ować, asked from the meaning · whole sentences.
    Every term carries its textbook page (pg). Everything is asked from English. tańczyć (in the book's table) is in the word list from
    lesson 10, so it is left out here. */
+/* a się that sieForms moves before lubić reads as lubić się (like each other): such variants are dropped */
+const noLubSie5=list=>list.filter(x=>!/(^| )się lubi/i.test(x));
 const add5=(deck,id,pg,make)=>{add(deck,id,make);ITEMS[ITEMS.length-1].pg=pg};
 const say5=(deck,id,pg,pl,en,pool,eyebrow,x,sub)=>{sayItem(deck,id,pl,en,pool,eyebrow,x,sub);ITEMS[ITEMS.length-1].pg=pg};
 /* hobby phrases (HOBBY p. 42, zeszyt p. 34): [Polish, English, English -ing form (for Lubię …), more accepted] */
@@ -4016,7 +4037,7 @@ const HOB5=[['czytać książki','to read books','reading books'],['czytać gaze
  ['grać w tenisa','to play tennis','playing tennis'],['grać w karty','to play cards','playing cards'],['grać w piłkę nożną','to play football','playing football',['grać w piłkę']],
  ['jeździć na nartach','to ski','skiing'],['jeździć na snowboardzie','to snowboard','snowboarding'],['jeździć na rowerze','to cycle (ride a bike)','cycling'],
  ['oglądać telewizję','to watch television','watching television'],['robić zdjęcia','to take photos','taking photos'],['robić zakupy','to do the shopping','doing the shopping'],
- ['słuchać muzyki','to listen to music','listening to music'],['spotykać się z kolegami','to meet up with friends','meeting up with friends',['spotykać się z przyjaciółmi','spotykać się ze znajomymi']],
+ ['słuchać muzyki','to listen to music','listening to music'],['spotykać się z kolegami','to meet up with friends','meeting up with friends',['spotykać się z przyjaciółmi','spotykać się ze znajomymi','spotykać się z koleżankami','spotykać się z przyjaciółkami']],
  ['surfować po internecie','to surf the internet','surfing the internet',['surfować w internecie']],['uprawiać sport','to do sport','doing sport']];
 const HOB5_NOTE={'grać na gitarze':'grać na + an instrument (locative)','grać na saksofonie':'grać na + an instrument (locative)','grać w tenisa':'grać w + a game (accusative): tenis → tenisa',
  'grać w karty':'grać w + a game (accusative)','grać w piłkę nożną':'grać w + a game (accusative): piłka nożna → piłkę nożną','chodzić na dyskotekę':'chodzić na + an event (accusative)',
@@ -4053,15 +4074,15 @@ add5('hobby','lub5:inf',44,()=>{const [s,se]=pick(LUB5S),[h,,ing,more]=pick(HOB5
  return{eyebrow:'Lubię … · translate',prompt:en,en,sub:[SENT_WHO(s),'lubić + the infinitive'].filter(Boolean).join(' · '),answer:acc[0],accept:acc,sayAns:acc[0],note:'lubić + the infinitive (dictionary form): Lubię czytać książki.'}});
 add5('hobby','lub5:acc',44,()=>{const [s,se]=pick(LUB5S),[n,ne]=pick(LUB5N),A=form(n,'acc'),pl=endQ4(s,`${s} ${A}`),acc=accOf(pl),en=endQ4(s,`${se} ${ne}`);
  return{eyebrow:'Lubię … · translate',prompt:en,en,sub:[SENT_WHO(s),`noun: ${n}`].filter(Boolean).join(' · '),answer:acc[0],accept:acc,sayAns:acc[0],note:`lubić + the accusative: ${n} → ${A}`}});
-add5('hobby','lub5:ins',44,()=>{const [s,se]=pick(LUBI5S),[n,ne]=pick(LUB5N),I=form(n,'ins'),pl=endQ4(s,`${s} ${I}`),acc=accOf(pl),en=endQ4(s,`${se} ${ne}`);
+add5('hobby','lub5:ins',44,()=>{const [s,se]=pick(LUBI5S),[n,ne]=pick(LUB5N),I=form(n,'ins'),pl=endQ4(s,`${s} ${I}`),acc=accOf(pl,...(/^Mój brat /.test(s)?[`Mój brat się interesuje ${I}.`]:[])),en=endQ4(s,`${se} ${ne}`);
  return{eyebrow:'Interesuję się … · translate',prompt:en,en,sub:[SENT_WHO(s),`noun: ${n}`].filter(Boolean).join(' · '),answer:acc[0],accept:acc,sayAns:acc[0],note:`interesować się + the instrumental: ${n} → ${I}`}});
 /* how often, in sentences (p. 46 ex. 8–9, zeszyt p. 30 ex. 3): the adverb before the verb; the verb first is accepted too */
 const ADV5=/(^|\s)(?<!\bjak\s)(zawsze|często|rzadko|codziennie|zwykle) (\p{L}+)( się)?/iu;
 const advAlt5=s=>{const m=s.replace(/\(\p{L}+\) /u,'').match(ADV5);if(!m||!lookup(m[3]).some(x=>x.pos==='verb'))return [];return [s.replace(/\(\p{L}+\) /u,'').replace(ADV5,(x,a,b,c,d)=>`${a}${c}${d||''} ${b.toLowerCase()}`)]};
-const JC5={'jc5:zaw':[['(Ja) zawsze chodzę do kina.','I always go to the cinema.'],['(Ja) często uprawiam sport.','I often do sport.'],['Zwykle w weekend (ja) słucham muzyki.','I usually listen to music at the weekend.',['W weekend (ja) zwykle słucham muzyki.']],
-  ['(On) codziennie gra na gitarze.','He plays the guitar every day.',['(On) gra na gitarze codziennie.']],['Od czasu do czasu (on) gra w tenisa.','From time to time he plays tennis.'],['(My) rzadko chodzimy do teatru.','We rarely go to the theatre.'],
-  ['Andrzej rzadko dzwoni do koleżanki.','Andrzej rarely calls his friend (a woman).'],['Ona często spotyka się z kolegami.','She often meets up with friends.',['Ona często spotyka się z przyjaciółmi.','Ona często spotyka się ze znajomymi.']]],
- 'jc5:nigdy':[['(My) nigdy nie chodzimy do kina.','We never go to the cinema.'],['(Ja) nigdy nie biegam w weekend.','I never run at the weekend.'],['Ona nigdy nie ogląda telewizji.','She never watches television.'],
+const JC5={'jc5:zaw':[['(Ja) zawsze chodzę do kina.','I always go to the cinema.'],['(Ja) często uprawiam sport.','I often do sport.'],['Zwykle w weekend (ja) słucham muzyki.','I usually listen to music at the weekend.',['W weekend (ja) zwykle słucham muzyki.','(Ja) zwykle słucham muzyki w weekend.']],
+  ['(On) codziennie gra na gitarze.','He plays the guitar every day.',['(On) gra na gitarze codziennie.']],['Od czasu do czasu (on) gra w tenisa.','From time to time he plays tennis.',['On od czasu do czasu gra w tenisa.','(On) gra w tenisa od czasu do czasu.']],['(My) rzadko chodzimy do teatru.','We rarely go to the theatre.'],
+  ['Andrzej rzadko dzwoni do koleżanki.','Andrzej rarely calls his friend (a woman).',['Andrzej rzadko dzwoni do przyjaciółki.','Andrzej dzwoni rzadko do przyjaciółki.']],['Ona często spotyka się z kolegami.','She often meets up with friends.',['Ona często spotyka się z przyjaciółmi.','Ona często spotyka się ze znajomymi.','Ona często spotyka się z koleżankami.']]],
+ 'jc5:nigdy':[['(My) nigdy nie chodzimy do kina.','We never go to the cinema.'],['(Ja) nigdy nie biegam w weekend.','I never run at the weekend.',['(Ja) nigdy w weekend nie biegam.','W weekend (ja) nigdy nie biegam.']],['Ona nigdy nie ogląda telewizji.','She never watches television.'],
   ['(Ja) nigdy nie gram w karty.','I never play cards.'],['Oni nigdy nie jeżdżą na nartach.','They never ski.'],['(Ja) nigdy nie piszę e-maili.','I never write e-mails.']],
  'jc5:jak':[['Jak często (ty) chodzisz do kina?','How often do you go to the cinema?'],['Jak często pan chodzi do teatru?','How often do you go to the theatre?',['Jak często chodzi pan do teatru?']],
   ['Jak często (ty) oglądasz telewizję?','How often do you watch television?'],['Jak często (wy) chodzicie do restauracji?','How often do you go to restaurants?'],
@@ -4084,8 +4105,8 @@ add5('verbs','mod5:moc',48,()=>{const [s,se,who]=pick(MOC5S),[v,ve]=pick(MOC5V),
  return{eyebrow:'móc + infinitive · translate',prompt:en,en,sub:who,answer:acc[0],accept:acc,sayAns:acc[0],note:'móc: mogę, możesz, może, możemy, możecie, mogą (g → ż) + the infinitive'}});
 /* phrases (zeszyt p. 34, podręcznik p. 42–49): [Polish, English, page, more accepted] */
 const FR5=[['Co lubisz robić?','What do you like doing? (to a friend)',42],['Co pan / pani lubi robić?','What do you like doing? (formal)',42,['Co lubi pan / pani robić?']],
- ['Co robisz w wolnym czasie?','What do you do in your free time? (to a friend)',46,['Co robisz w czasie wolnym?']],['Moje hobby to sport.','My hobby is sport.',49],
- ['To prawda.','That is true.',43],['To nieprawda.','That is not true.',43],['Czy może pan / pani mówić wolniej?','Could you speak more slowly? (formal)',48,['Czy pan / pani może mówić wolniej?','Może pan / pani mówić wolniej?']]];
+ ['Co robisz w wolnym czasie?','What do you do in your free time? (to a friend)',46,['Co robisz w czasie wolnym?']],['Moje hobby to sport.','My hobby is sport.',49,['Moim hobby jest sport.']],
+ ['To prawda.','That is true.',43,['To jest prawda.']],['To nieprawda.','That is not true.',43],['Czy może pan / pani mówić wolniej?','Could you speak more slowly? (formal)',48,['Czy pan / pani może mówić wolniej?','Może pan / pani mówić wolniej?']]];
 FR5.forEach(([pl,en,pg,more],i)=>add5('hobby',`fr5:${i}`,pg,()=>({eyebrow:'Say it in Polish',prompt:en,en,answer:pl,accept:[...acceptOf(pl),...(more||[]).flatMap(acceptOf)],options:mc(pl,FR5.map(c=>c[0])),sayAns:sp(pl)})));
 /* the verbs of lessons 5–8, asked from the meaning like those of lessons 1–4. Family: am (-am / -asz), isz (-ę / -isz), esz (-ować: -uję),
    ee (-ę / -esz: piszę, chcę, mogę; the word list calls it esz too), irr. The card of each verb is vbCard5() (group vb5:<verb>:sg / :pl). */
@@ -4102,8 +4123,8 @@ function addVerbs5(list,les,quirk,hint){list.forEach(l=>{const e=LEMMA.get(l),fa
   const it=ITEMS[ITEMS.length-1];it.group=`vb5:${inf}:${i<3?'sg':'pl'}`;if(pg)it.pg=pg})})}
 /* the hint ladder of a sentence: the verb, its family, the sentence with the verb left out */
 const sentHints5=(v,vv,ans,a)=>{const blank=ans.replace(new RegExp(`(^|\\s)${a}(?=[\\s.?!,])`,'i'),'$1___');return vv.les>=5?[`${v} · ${vv.en}`,vv.hint||VFAM5[vv.fam][1],blank]:verbHints(v,vv,blank)};
-/* whole sentences: [Polish, English, verb, the verb's form, more accepted, page] */
-function addSent5(prefix,list){list.forEach(([pl,en,v,a,more,pg],i)=>{add5('verbs',`${prefix}:${i}`,pg,()=>{const vv=VERBS[v],acc=accOf4(pl,...(more||[]),...advAlt5(pl)),ans=acc[0];
+/* whole sentences: [Polish, English, verb, the verb's form, more accepted, page, more accepted as they are (not expanded: e.g. Je sałatkę …)] */
+function addSent5(prefix,list){list.forEach(([pl,en,v,a,more,pg,raw],i)=>{add5('verbs',`${prefix}:${i}`,pg,()=>{const vv=VERBS[v],acc=noLubSie5([...accOf4(pl,...(more||[]),...advAlt5(pl)),...(raw||[])]),ans=acc[0];
  const q={eyebrow:`${v} · translate the sentence`,prompt:en,en,sub:SENT_WHO(pl),answer:ans,accept:acc,sayAns:ans,note:vv.note};q.hints=sentHints5(v,vv,ans,a);return q})})}
 const VERBS5=['grać','biegać','pływać','śpiewać','oglądać','słuchać','uprawiać','spotykać się','wybierać','chodzić','jeździć','dzwonić','podróżować','surfować','mailować','dyskutować','chcieć','móc','pisać','jeść'];
 addVerbs5(VERBS5,5,{grać:'grać w + a game (w tenisa, w karty); grać na + an instrument (na gitarze).',słuchać:'słuchać + genitive: słucham muzyki.',oglądać:'oglądać telewizję, filmy (accusative).',
@@ -4114,21 +4135,21 @@ addVerbs5(VERBS5,5,{grać:'grać w + a game (w tenisa, w karty); grać na + an i
  jeść:'jem, jesz, je, jemy, jecie, but jedzą (like wiedzieć → wiedzą).',wybierać:'wybierać = to choose: Wybieram nowe kino.'},
  {jeść:'irregular, close to -m / -sz: jem, jesz, je, jemy, jecie, jedzą',móc:'-ę / -esz family, with g → ż: -ę, -esz, -e, -emy, -ecie, -ą',jeździć:'-ę / -isz family, with ź → żdż in the ja and oni forms'});
 const SENT5=[['Co (wy) lubicie robić w weekend?','What do you like doing at the weekend?','lubić','lubicie',[],42],['(Ja) lubię czytać książki i słuchać muzyki.','I like reading books and listening to music.','lubić','lubię',[],42],
- ['Czy (wy) biegacie w weekend?','Do you run at the weekend?','biegać','biegacie',[],42],['(Ja) często chodzę do kina.','I often go to the cinema.','chodzić','chodzę',[],46],
+ ['Czy (wy) biegacie w weekend?','Do you run at the weekend?','biegać','biegacie',['Czy w weekend (wy) biegacie?'],42],['(Ja) często chodzę do kina.','I often go to the cinema.','chodzić','chodzę',[],46],
  ['Oni grają w tenisa.','They play tennis.','grać','grają',[],42],['Czy (ty) grasz na gitarze?','Do you play the guitar?','grać','grasz',[],42],['Czy (ty) jeździsz na nartach?','Do you ski?','jeździć','jeździsz',[],42],
  ['Jak często pani ogląda telewizję?','How often do you watch television?','oglądać','ogląda',['Jak często ogląda pani telewizję?'],46],
- ['Zwykle w weekend (my) pływamy.','We usually swim at the weekend.','pływać','pływamy',['W weekend (my) zwykle pływamy.','Zwykle pływamy w weekend.','(My) zwykle pływamy w weekend.'],46],
- ['Czy często pan podróżuje z rodziną?','Do you often travel with your family?','podróżować','podróżuje',['Czy pan często podróżuje z rodziną?'],48],
+ ['Zwykle w weekend (my) pływamy.','We usually swim at the weekend.','pływać','pływamy',['W weekend (my) zwykle pływamy.','Zwykle pływamy w weekend.','(My) zwykle pływamy w weekend.','Pływamy zwykle w weekend.','My zwykle w weekend pływamy.'],46],
+ ['Czy często pan podróżuje z rodziną?','Do you often travel with your family?','podróżować','podróżuje',['Czy pan często podróżuje z rodziną?','Czy często podróżuje pan z rodziną?','Czy podróżuje pan często z rodziną?'],48],
  ['Andrzej nigdy nie słucha muzyki.','Andrzej never listens to music.','słuchać','słucha',[],48],
- ['Od czasu do czasu (ja) spotykam się z kolegami.','From time to time I meet up with friends.','spotykać się','spotykam',['Od czasu do czasu (ja) spotykam się z przyjaciółmi.','Od czasu do czasu (ja) spotykam się ze znajomymi.','(Ja) spotykam się z kolegami od czasu do czasu.'],46],
- ['One świetnie śpiewają.','They sing very well.','śpiewać','śpiewają',[],42],['(Ja) rzadko uprawiam sport.','I rarely do sport.','uprawiać','uprawiam',[],46],
+ ['Od czasu do czasu (ja) spotykam się z kolegami.','From time to time I meet up with friends.','spotykać się','spotykam',['Od czasu do czasu (ja) spotykam się z przyjaciółmi.','Od czasu do czasu (ja) spotykam się ze znajomymi.','(Ja) spotykam się z kolegami od czasu do czasu.','Od czasu do czasu (ja) spotykam się z koleżankami.'],46],
+ ['One świetnie śpiewają.','They sing very well.','śpiewać','śpiewają',['One bardzo dobrze śpiewają.','One śpiewają bardzo dobrze.','One śpiewają świetnie.'],42],['(Ja) rzadko uprawiam sport.','I rarely do sport.','uprawiać','uprawiam',[],46],
  ['Codziennie (my) surfujemy po internecie.','We surf the internet every day.','surfować','surfujemy',['Codziennie (my) surfujemy w internecie.','(My) codziennie surfujemy po internecie.','(My) surfujemy po internecie codziennie.'],48],
- ['Agnieszka rzadko mailuje.','Agnieszka rarely e-mails.','mailować','mailuje',[],48],
- ['Dlaczego zawsze (ty) dyskutujesz z profesorem?','Why do you always argue with the professor?','dyskutować','dyskutujesz',['Dlaczego (ty) zawsze dyskutujesz z profesorem?'],48],
- ['Andrzej często dzwoni do koleżanki.','Andrzej often calls his friend (a woman).','dzwonić','dzwoni',[],48],['(Ja) chcę studiować ekonomię.','I want to study economics.','chcieć','chcę',[],48],
+ ['Agnieszka rzadko mailuje.','Agnieszka rarely e-mails.','mailować','mailuje',['Agnieszka rzadko pisze e-maile.','Agnieszka pisze rzadko e-maile.'],48],
+ ['Dlaczego zawsze (ty) dyskutujesz z profesorem?','Why do you always debate with the professor?','dyskutować','dyskutujesz',['Dlaczego (ty) zawsze dyskutujesz z profesorem?'],48],
+ ['Andrzej często dzwoni do koleżanki.','Andrzej often calls his friend (a woman).','dzwonić','dzwoni',['Andrzej często dzwoni do przyjaciółki.','Andrzej dzwoni często do przyjaciółki.'],48],['(Ja) chcę studiować ekonomię.','I want to study economics.','chcieć','chcę',[],48],
  ['One chcą mieszkać w Polsce.','They want to live in Poland.','chcieć','chcą',[],48],['Czy (ty) często piszesz e-maile?','Do you often write e-mails?','pisać','piszesz',['Czy często (ty) piszesz e-maile?'],48],
  ['(Ja) wybieram nowe kino, bo bardzo lubię oglądać filmy.','I choose the new cinema because I really like watching films.','wybierać','wybieram',[],45],
- ['Jak często (ty) jesz w restauracji?','How often do you eat in a restaurant?','jeść','jesz',[],47],['(On) rzadko chodzi do teatru, bo nie ma czasu.','He rarely goes to the theatre because he has no time.','chodzić','chodzi',[],46]];
+ ['Jak często (ty) jesz w restauracji?','How often do you eat in a restaurant?','jeść','jesz',['Jak często (ty) jesz w restauracjach?'],47],['(On) rzadko chodzi do teatru, bo nie ma czasu.','He rarely goes to the theatre because he has no time.','chodzić','chodzi',[],46]];
 addSent5('s5',SENT5);
 /*L05:terms:end*/
 /*L06:terms*/
@@ -4138,6 +4159,8 @@ addSent5('s5',SENT5);
    bez (herbata bez cukru), the hundreds 100–1000, prices (złoty, złote, złotych · grosz, grosze, groszy), Ile kosztuje / kosztują? ·
    verbs pić, płacić · phrases · whole sentences. Words from the menus only (keczup, tort, bigos …) are left out, as in the lesson file. */
 /* accusative of the m3 food words: the -a form (Jem kotleta, pomidora) is heard too and accepted; banan both ways */
+/* ordering with the object first: Proszę kawę. → Kawę, proszę. */
+const objFirst6=list=>list.flatMap(x=>{const m=x.match(/^Proszę (.+)\.$/);return m?[x,m[1][0].toUpperCase()+m[1].slice(1)+', proszę.']:[x]});
 const altAcc6=s=>{const out=[];[[/ kotlet schabowy\b/,' kotleta schabowego'],[/ kotlet(?! schabowy)\b/,' kotleta'],[/ pomidor\b/,' pomidora'],[/ ogórek\b/,' ogórka'],[/ banana\b/,' banan']].forEach(([re,w])=>{if(re.test(s))out.push(s.replace(re,w))});return out};
 /* food and drink (JEDZENIE i napoje p. 50, zeszyt p. 38): [Polish, English, note] */
 const JEDZ6=[['chleb','bread'],['bułka','a bread roll'],['masło','butter'],['ser','cheese'],['szynka','ham'],['kiełbasa','sausage'],['dżem','jam'],['jajko','an egg'],['miód','honey'],
@@ -4179,12 +4202,12 @@ Object.entries(PL6).forEach(([id,list])=>add5('jedzenie',id,51,()=>{const [n,ne]
 const ACC6={'acc6:f':[['zupa pomidorowa','a tomato soup'],['woda mineralna','a mineral water'],['kawa','a coffee'],['herbata','a tea'],['kanapka','a sandwich'],['sałatka','a salad'],['ryba','the fish'],['szarlotka','apple pie'],['kiełbasa','the sausage'],['mała kawa','a small coffee'],['duża herbata','a large tea']],
  'acc6:m':[['kurczak','the chicken'],['kotlet schabowy','a pork cutlet']],
  'acc6:0':[['sok pomarańczowy','an orange juice'],['piwo','a beer'],['małe piwo','a small beer'],['ciasto','the cake'],['barszcz','the beetroot soup'],['rosół','the chicken soup'],['sernik','the cheesecake'],['chleb','bread'],['wino czerwone','the red wine']]};
-const accPh6=ph=>{const W=ph.split(' '),R=W.map(w=>lookup(w).find(x=>x.case==='nom'&&(x.pos==='noun'||x.pos==='adj'))),h=R.find(x=>x&&x.pos==='noun');
+const accPh6=ph=>{const W=ph.split(' '),R=W.map(w=>lookup(w).find(x=>x.case==='nom'&&(x.pos==='noun'||x.pos==='adj')&&(w!==lo(w)||x.e.lemma===lo(x.e.lemma)))),h=R.find(x=>x&&x.pos==='noun');
  return W.map((w,k)=>{const r=R[k];if(!r)return w;if(r.pos==='noun')return form(r.e.lemma,'acc',r.num==='pl'?'pl':undefined)||w;if(!h)return w;
   const pl=h.num==='pl',g=pl?(h.e.g==='m1'?'vir':'nonvir'):h.e.g==='f'?'f':h.e.g==='n'?'n':'m',an=h.e.g==='m1'||h.e.g==='m2'?'anim':'inan';
   const t=adjTable(r.e).find(x=>x[1]==='acc'&&x[2]===g&&(g!=='m'||!x[3]||x[3]===an));return t?t[0]:w}).join(' ')};
 const ACC6_HOW={'acc6:f':'-a → -ę (the adjective -ą)','acc6:m':'kurczak is alive: -a (kotlet: no change, kotleta is heard too)','acc6:0':'masculine things and neuter nouns: no change'};
-Object.entries(ACC6).forEach(([id,list])=>add5('jedzenie',id,53,()=>{const [ph,en]=pick(list),A=accPh6(ph),pl=`Proszę ${A}.`,acc=[pl,...altAcc6(pl)];
+Object.entries(ACC6).forEach(([id,list])=>add5('jedzenie',id,53,()=>{const [ph,en]=pick(list),A=accPh6(ph),pl=`Proszę ${A}.`,acc=objFirst6([pl,...altAcc6(pl),...(ph==='wino czerwone'?[`Proszę czerwone wino.`]:[])]);
  return{eyebrow:'Proszę … · order in Polish',prompt:`${en[0].toUpperCase()+en.slice(1)}, please.`,en:`${en[0].toUpperCase()+en.slice(1)}, please.`,sub:`${ph}`,answer:pl,accept:acc,sayAns:pl,note:`Proszę + the accusative: ${ph} → ${A} (${ACC6_HOW[id]})`}}));
 /* na śniadanie / do śniadania (p. 52 ex. 2a, 2c; zeszyt p. 36 ex. 9) */
 const MEALS6=[['śniadanie','śniadania','breakfast'],['obiad','obiadu','lunch'],['kolacja','kolacji','supper']];
@@ -4192,7 +4215,7 @@ const JEM6=[['chleb','bread'],['bułka','a roll'],['kanapka','a sandwich'],['pł
 const PIJE6=[['kawa','coffee'],['herbata','tea'],['woda mineralna','mineral water'],['mleko','milk'],['sok pomarańczowy','orange juice'],['sok jabłkowy','apple juice'],['piwo','beer'],['wino','wine']];
 add5('jedzenie','na6:jem',52,()=>{const [m,,me]=pick(MEALS6),[f,fe]=pick(JEM6),A=accPh6(f),M=form(m,'acc'),pl=`Na ${M} (ja) jem ${A}.`,acc=accOf(pl,`(Ja) jem ${A} na ${M}.`,`(Ja) jem na ${M} ${A}.`).flatMap(x=>[x,...altAcc6(' '+x).map(y=>y.trim())]);
  return{eyebrow:'Co jesz na śniadanie? · translate',prompt:`For ${me} I eat ${fe}.`,en:`For ${me} I eat ${fe}.`,sub:`${f}`,answer:acc[0],accept:[...new Set(acc)],sayAns:acc[0],note:`na + the accusative: na ${M} · what you eat in the accusative: ${A}`}});
-add5('jedzenie','na6:pije',52,()=>{const [m,mg,me]=pick(MEALS6),[f,fe]=pick(PIJE6.filter(d=>m!=='śniadanie'||!/^(piwo|wino)$/.test(d[0]))),A=accPh6(f),pl=`Do ${mg} (ja) piję ${A}.`,acc=accOf(pl,`(Ja) piję ${A} do ${mg}.`);
+add5('jedzenie','na6:pije',52,()=>{const [m,mg,me]=pick(MEALS6),[f,fe]=pick(PIJE6.filter(d=>m!=='śniadanie'||!/^(piwo|wino)$/.test(d[0]))),A=accPh6(f),pl=`Do ${mg} (ja) piję ${A}.`,acc=accOf(pl,`(Ja) piję ${A} do ${mg}.`,`(Ja) piję do ${mg} ${A}.`);
  return{eyebrow:'Co pijesz do obiadu? · translate',prompt:`With ${me} I drink ${fe}.`,en:`With ${me} I drink ${fe}.`,sub:`${f}`,answer:acc[0],accept:acc,sayAns:acc[0],note:`do + the genitive: do ${mg} · what you drink in the accusative: ${A}`}});
 /* z + instrumental (Z czym? p. 53 ex. 2c, zeszyt p. 37 ex. 11) and bez (UWAGA p. 52): ordering with one extra */
 const Z6={'z6:m':[['kawa','mleko','coffee with milk'],['kawa','cukier','coffee with sugar'],['herbata','miód','tea with honey'],['chleb','masło','bread and butter'],['bułka','ser','a roll with cheese'],
@@ -4201,10 +4224,10 @@ const Z6={'z6:m':[['kawa','mleko','coffee with milk'],['kawa','cukier','coffee w
  'z6:pl':[['kurczak','ziemniaki','chicken with potatoes'],['kotlet','frytki','a cutlet with chips'],['kurczak','frytki','chicken with chips'],['pierogi','ziemniaki','dumplings with potatoes'],['ryba','warzywa','fish with vegetables']]};
 const insN6=n=>/^(ziemniaki|frytki|warzywa)$/.test(n)?form({ziemniaki:'ziemniak',frytki:'frytki',warzywa:'warzywo'}[n],'ins','pl'):form(n,'ins');
 const Z6_HOW={'z6:m':'masculine and neuter: -em (-iem after k, g)','z6:f':'feminine: -ą','z6:pl':'plural: -ami'};
-Object.entries(Z6).forEach(([id,list])=>add5('jedzenie',id,53,()=>{const [a,b,en]=pick(list),A=accPh6(a),I=insN6(b),pl=`Proszę ${A} z ${I}.`,acc=[pl,...altAcc6(pl)];
+Object.entries(Z6).forEach(([id,list])=>add5('jedzenie',id,53,()=>{const [a,b,en]=pick(list),A=accPh6(a),I=insN6(b),pl=`Proszę ${A} z ${I}.`,acc=objFirst6([pl,...altAcc6(pl)]);
  return{eyebrow:'Z czym? · order in Polish',prompt:`${en[0].toUpperCase()+en.slice(1)}, please.`,en:`${en[0].toUpperCase()+en.slice(1)}, please.`,sub:`${a} + z ${b}`,answer:pl,accept:acc,sayAns:pl,note:`z (with) + the instrumental: ${b} → z ${I} (${Z6_HOW[id]})`}}));
 const BEZ6=[['Proszę herbatę bez cukru.','Tea without sugar, please.'],['Proszę kawę bez mleka.','Coffee without milk, please.'],['Proszę kawę bez cukru.','Coffee without sugar, please.'],['(Ja) piję herbatę bez cukru.','I drink tea without sugar.']];
-add5('jedzenie','bez6:',52,()=>{const [pl,en]=pick(BEZ6),acc=accOf(pl);return{eyebrow:'Bez … · translate',prompt:en,en,answer:acc[0],accept:acc,sayAns:acc[0],note:'bez (without) + the genitive: bez cukru, bez mleka (a fixed phrase for now)'}});
+add5('jedzenie','bez6:',52,()=>{const [pl,en]=pick(BEZ6),acc=objFirst6(accOf(pl));return{eyebrow:'Bez … · translate',prompt:en,en,answer:acc[0],accept:acc,sayAns:acc[0],note:'bez (without) + the genitive: bez cukru, bez mleka (a fixed phrase for now)'}});
 /* the hundreds (LICZEBNIKI 100 – 1000 p. 54 ex. 4a–4e, zeszyt p. 35 ex. 1–2) */
 const HUND6=[[200,'dwieście'],[300,'trzysta'],[400,'czterysta'],[500,'pięćset'],[600,'sześćset'],[700,'siedemset'],[800,'osiemset'],[900,'dziewięćset'],[1000,'tysiąc']];
 const numWord6=n=>{if(n<200)return numWord(n);if(n>=1000)return n===1000?'tysiąc':'tysiąc '+numWord6(n-1000);const h=HUND6.find(x=>x[0]===n-n%100)[1];return n%100?h+' '+numWord(n%100):h};
@@ -4214,12 +4237,12 @@ add5('jedzenie','n6:t',54,()=>{const n=1001+Math.floor(Math.random()*998),w=numW
 /* prices (p. 54 ex. 3, the box 1 złoty · 2, 3, 4 złote · 5–21 złotych; zeszyt p. 36 ex. 7, p. 39) */
 const zl6=(n,w)=>n===1?w[0]:n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?w[1]:w[2];
 const ZL6=['złoty','złote','złotych'],GR6=['grosz','grosze','groszy'];
-const CENA6=[['szynka','ham'],['herbata','tea'],['woda mineralna','mineral water'],['kurczak','chicken'],['kawa','coffee'],['chleb','bread'],['masło','butter'],['ser żółty','hard cheese'],['sok pomarańczowy','orange juice'],
- ['ziemniaki','potatoes',1],['pomidory','tomatoes',1],['cytryny','lemons',1],['banany','bananas',1],['ogórki','cucumbers',1],['lody','ice cream',1],['jabłka','apples',1]];
+const CENA6=[['szynka','ham'],['herbata','tea'],['woda mineralna','mineral water'],['kurczak','chicken'],['kawa','coffee'],['chleb','bread'],['masło','butter'],['ser żółty','hard cheese',0,0,'żółty ser'],['sok pomarańczowy','orange juice'],
+ ['ziemniaki','potatoes',1],['pomidory','tomatoes',1],['cytryny','lemons',1],['banany','bananas',1],['ogórki','cucumbers',1],['lody','ice cream',1,1],['jabłka','apples',1]];
 const price6=(z,g)=>{const w=[`${numWord(z)} ${zl6(z,ZL6)}`],d=[`${z} ${zl6(z,ZL6)}`];if(g){w.push(`${numWord(g)} ${zl6(g,GR6)}`);d.push(`${g} ${zl6(g,GR6)}`)}return [w.join(' '),d.join(' ')]};
-const cena6=(gr)=>()=>{const [it,en,pl0]=pick(CENA6),z=1+Math.floor(Math.random()*(gr?39:59)),g=gr?1+Math.floor(Math.random()*99):0,[w,d]=price6(z,g),v=pl0?'kosztują':'kosztuje';
- const cap=s=>s[0].toUpperCase()+s.slice(1),pl=`${cap(it)} ${v} ${w}.`,acc=[pl,`${cap(it)} ${v} ${d}.`],num=g?`${z},${String(g).padStart(2,'0')} zł`:`${z} zł`;
- return{eyebrow:'Ile kosztuje? · translate',prompt:`${cap(en)} ${pl0?'cost':'costs'} ${num}.`,en:`${cap(en)} ${pl0?'cost':'costs'} ${num}.`,sub:'the price in words (or digits) with złoty / złote / złotych'+(g?' and grosz / grosze / groszy':''),answer:pl,accept:acc,sayAns:pl,
+const cena6=(gr)=>()=>{const [it,en,pl0,sgEn,it2]=pick(CENA6),z=1+Math.floor(Math.random()*(gr?39:59)),g=gr?1+Math.floor(Math.random()*99):0,[w,d]=price6(z,g),v=pl0?'kosztują':'kosztuje';
+ const cap=s=>s[0].toUpperCase()+s.slice(1),pl=`${cap(it)} ${v} ${w}.`,acc=[pl,`${cap(it)} ${v} ${d}.`,...(it2?[`${cap(it2)} ${v} ${w}.`,`${cap(it2)} ${v} ${d}.`]:[])],num=g?`${z},${String(g).padStart(2,'0')} zł`:`${z} zł`;
+ const ve=pl0&&!sgEn?'cost':'costs';return{eyebrow:'Ile kosztuje? · translate',prompt:`${cap(en)} ${ve} ${num}.`,en:`${cap(en)} ${ve} ${num}.`,sub:(sgEn?'lody: plural in Polish · ':'')+'the price in words (or digits) with złoty / złote / złotych'+(g?' and grosz / grosze / groszy':''),answer:pl,accept:acc,sayAns:pl,
   note:`${z} ${zl6(z,ZL6)}${g?` ${g} ${zl6(g,GR6)}`:''}: 1 złoty, 2–4 złote, 5–21 złotych, then the last digit counts (…2–4 złote)`}};
 add5('jedzenie','cena6:zl',54,cena6(0));add5('jedzenie','cena6:gr',54,cena6(1));
 const ILE6=[['szynka','the ham'],['herbata','the tea'],['woda mineralna','the mineral water'],['kurczak','the chicken'],['kawa','the coffee'],['chleb','the bread'],['sok pomarańczowy','the orange juice'],['piwo','a beer']];
@@ -4227,28 +4250,28 @@ const ILE6P=[['ziemniaki','the potatoes'],['pomidory','the tomatoes'],['cytryny'
 add5('jedzenie','ile6:sg',54,()=>{const [n,en]=pick(ILE6),pl=`Ile kosztuje ${n}?`;return{eyebrow:'Ile kosztuje? · ask in Polish',prompt:`How much does ${en} cost?`,en:`How much does ${en} cost?`,answer:pl,accept:[pl,`Ile ${n} kosztuje?`],sayAns:pl,note:'one thing: Ile kosztuje …?'}});
 add5('jedzenie','ile6:pl',54,()=>{const [n,en]=pick(ILE6P),pl=`Ile kosztują ${n}?`;return{eyebrow:'Ile kosztują? · ask in Polish',prompt:`How much ${n==='lody'?'does':'do'} ${en} cost?`,en:`How much ${n==='lody'?'does':'do'} ${en} cost?`,sub:n==='lody'?'lody is plural in Polish':'',answer:pl,accept:[pl,`Ile ${n} kosztują?`],sayAns:pl,note:'several things (a plural noun): Ile kosztują …?'}});
 /* phrases (zeszyt p. 39, podręcznik p. 56–61): [Polish, English, page, more accepted] */
-const FR6=[['Proszę kartę.','The menu, please.',56],['Co dla pana?','What would you like? (a waiter, to a man)',56],['Słucham pana.','What can I get you? (a waiter, to a man)',57],['Co do picia?','Anything to drink? (a waiter)',61],
- ['Co na deser?','What for dessert? (a waiter)',61],['Czy coś jeszcze?','Anything else?',56,['Coś jeszcze?']],['Niestety, nie ma.','Unfortunately there isn’t any.',57],['To wszystko, dziękuję.','That’s all, thank you.',56],
- ['Proszę rachunek.','The bill, please.',57],['Reszta dla pana.','Keep the change. (to a man)',57],['Smacznego!','Enjoy your meal!',60],['Dziękuję, nawzajem.','Thank you, you too.',60],
+const FR6=[['Proszę kartę.','The menu, please.',56,['Kartę, proszę.']],['Co dla pana?','What would you like? (a waiter, to a man)',56,['Słucham pana.']],['Słucham pana.','What can I get you? (a waiter, to a man)',57,['Co dla pana?']],['Co do picia?','Anything to drink? (a waiter)',61,['A co do picia?','Coś do picia?']],
+ ['Co na deser?','What for dessert? (a waiter)',61,['A co na deser?']],['Czy coś jeszcze?','Anything else?',56,['Coś jeszcze?']],['Niestety, nie ma.','Unfortunately there isn’t any.',57],['To wszystko, dziękuję.','That’s all, thank you.',56],
+ ['Proszę rachunek.','The bill, please.',57,['Rachunek, proszę.']],['Reszta dla pana.','Keep the change. (to a man)',57],['Smacznego!','Enjoy your meal!',60],['Dziękuję, nawzajem.','Thank you, you too.',60],
  ['Tam, na lewo.','There, on the left.',60],['Czy można tu palić?','Is smoking allowed here?',60,['Czy tu można palić?','Można tu palić?']],
  ['Nie, tu nie wolno palić.','No, smoking is not allowed here.',60,['Nie, nie wolno tu palić.','Tu nie wolno palić.','Nie wolno tu palić.']],['Jesteś głodny?','Are you hungry? (to a friend, a man)',60,['Czy jesteś głodny?']],
  ['Chce mi się pić.','I am thirsty. (it “wants itself to me” to drink)',60],['Chce mi się jeść.','I am hungry. (I feel like eating)',60],
- ['Czy jest wolny stolik na cztery osoby?','Is there a free table for four?',60,['Jest wolny stolik na cztery osoby?']],['Mogę prosić sól?','May I have the salt?',60,['Czy mogę prosić sól?']],
- ['Gazowaną czy niegazowaną?','Sparkling or still? (the water)',56],['Proszę kawę i małe piwo.','A coffee and a small beer, please.',56]];
+ ['Czy jest wolny stolik na cztery osoby?','Is there a free table for four?',60,['Jest wolny stolik na cztery osoby?','Czy jest wolny stolik dla czterech osób?','Jest wolny stolik dla czterech osób?']],['Mogę prosić sól?','May I have the salt?',60,['Czy mogę prosić sól?','Proszę sól.']],
+ ['Gazowaną czy niegazowaną?','Sparkling or still? (the water)',56],['Proszę kawę i małe piwo.','A coffee and a small beer, please.',56,['Kawę i małe piwo, proszę.']]];
 FR6.forEach(([pl,en,pg,more],i)=>add5('jedzenie',`fr6:${i}`,pg,()=>({eyebrow:'Say it in Polish',prompt:en,en,answer:pl,accept:[...acceptOf(pl),...(more||[]).flatMap(acceptOf)],options:mc(pl,FR6.map(c=>c[0])),sayAns:sp(pl)})));
 /* the lesson 6 verbs (pić revises jeść's partner; kosztować and palić are used only as kosztuje / kosztują and palić) */
 const VERBS6=['pić','płacić'];
 addVerbs5(VERBS6,6,{pić:'pić + accusative: piję kawę, wodę mineralną; pić do obiadu = with lunch.',płacić:'t → c in the ja and oni forms: płacę, płacą; płacić kartą, gotówką (instrumental).'},{płacić:'-ę / -isz family, with t → c in the ja and oni forms: płacę, płacą'});
 const SENT6=[['Co (ty) jesz na śniadanie?','What do you eat for breakfast?','jeść','jesz',[],52],['Na śniadanie (ja) jem chleb, szynkę i ser.','For breakfast I eat bread, ham and cheese.','jeść','jem',['(Ja) jem na śniadanie chleb, szynkę i ser.','(Ja) jem chleb, szynkę i ser na śniadanie.'],52],
- ['Co (ty) pijesz do obiadu?','What do you drink with lunch?','pić','pijesz',[],52],['Do śniadania (ja) piję kawę z mlekiem albo herbatę.','With breakfast I drink coffee with milk or tea.','pić','piję',['(Ja) piję kawę z mlekiem albo herbatę do śniadania.'],52],
+ ['Co (ty) pijesz do obiadu?','What do you drink with lunch?','pić','pijesz',[],52],['Do śniadania (ja) piję kawę z mlekiem albo herbatę.','With breakfast I drink coffee with milk or tea.','pić','piję',['(Ja) piję kawę z mlekiem albo herbatę do śniadania.','(Ja) piję do śniadania kawę z mlekiem albo herbatę.'],52],
  ['Na kolację (ja) jem bułkę z masłem i pomidorem.','For supper I eat a roll with butter and tomato.','jeść','jem',['(Ja) jem na kolację bułkę z masłem i pomidorem.','(Ja) jem bułkę z masłem i pomidorem na kolację.'],52],
  ['Ewa lubi pić zieloną herbatę z cytryną.','Ewa likes drinking green tea with lemon.','lubić','lubi',['Ewa lubi pić herbatę zieloną z cytryną.'],52],
- ['Pan Kowalski je na obiad kotlet z frytkami.','Mr Kowalski eats a cutlet with chips for lunch.','jeść','je',['Na obiad pan Kowalski je kotlet z frytkami.','Pan Kowalski je kotlet z frytkami na obiad.'],52],
+ ['Pan Kowalski je na obiad kotlet z frytkami.','Mr Kowalski eats a cutlet with chips for lunch.','jeść','je',['Na obiad pan Kowalski je kotlet z frytkami.','Pan Kowalski je kotlet z frytkami na obiad.','Pan Kowalski na obiad je kotlet z frytkami.','Pan Kowalski je na obiad kotleta z frytkami.'],52],
  ['Czy (ty) lubisz jeść płatki śniadaniowe z mlekiem?','Do you like eating breakfast cereal with milk?','lubić','lubisz',[],52],['Oni piją piwo i jedzą kiełbasę.','They drink beer and eat sausage.','pić','piją',[],52],
  ['(Ja) nie jem mięsa.','I do not eat meat.','jeść','jem',[],52],['Czy (wy) pijecie wino do kolacji?','Do you drink wine with supper?','pić','pijecie',['Czy (wy) pijecie do kolacji wino?'],52],
- ['Ona je sałatkę i pije wodę mineralną.','She eats a salad and drinks mineral water.','jeść','je',[],52],['Na deser (my) jemy lody owocowe.','For dessert we eat fruit ice cream.','jeść','jemy',['(My) jemy lody owocowe na deser.','(My) jemy na deser lody owocowe.'],61],
+ ['Ona je sałatkę i pije wodę mineralną.','She eats a salad and drinks mineral water.','jeść','je',[],52,['Je sałatkę i pije wodę mineralną.']],['Na deser (my) jemy lody owocowe.','For dessert we eat fruit ice cream.','jeść','jemy',['(My) jemy lody owocowe na deser.','(My) jemy na deser lody owocowe.'],61],
  ['Dzieci jedzą naleśniki z serem.','The children eat pancakes with cheese.','jeść','jedzą',[],57],['(My) płacimy kartą.','We pay by card.','płacić','płacimy',[],60],
- ['Płaci pan kartą czy gotówką?','Are you paying by card or in cash?','płacić','Płaci',['Czy płaci pan kartą czy gotówką?','Pan płaci kartą czy gotówką?'],60],['Czy (ty) płacisz gotówką?','Are you paying in cash?','płacić','płacisz',[],60]];
+ ['Płaci pan kartą czy gotówką?','Are you paying by card or in cash?','płacić','Płaci',['Czy płaci pan kartą czy gotówką?','Pan płaci kartą czy gotówką?','Czy pan płaci kartą czy gotówką?'],60],['Czy (ty) płacisz gotówką?','Are you paying in cash?','płacić','płacisz',[],60]];
 addSent5('s6',SENT6);
 /*L06:terms:end*/
 /*L07:terms*/
@@ -4275,14 +4298,15 @@ const NAJ7=[['Najpierw (ja) budzę się, a potem wstaję.','First I wake up, and
  ['Najpierw (ja) ubieram się, a potem idę do pracy.','First I get dressed, and then I go to work.',['Najpierw (ja) się ubieram, a potem idę do pracy.']],['Najpierw (my) jemy kolację, a potem myjemy zęby.','First we have supper, and then we brush our teeth.'],
  ['Najpierw (ona) idzie na spacer, a potem idzie spać.','First she goes for a walk, and then she goes to bed.'],['Najpierw (oni) wstają, a potem biorą prysznic.','First they get up, and then they take a shower.'],
  ['Najpierw (wy) oglądacie telewizję, a potem idziecie spać.','First you watch television, and then you go to bed.'],['Zwykle najpierw (ja) piję kawę, a potem jem śniadanie.','Usually I first drink coffee, and then I eat breakfast.']];
-add5('dzien','naj7:',63,()=>{const [pl,en,more]=pick(NAJ7),acc=accOf(pl,...(more||[]));return{eyebrow:'Najpierw …, a potem … · translate',prompt:en,en,...(SENT_WHO(pl)?{sub:SENT_WHO(pl)}:{}),answer:acc[0],accept:acc,sayAns:acc[0],note:'najpierw (first) …, a potem (and then) …'}});
+const pronFirst7=x=>x.replace(/^(Zwykle )?[Nn]ajpierw \((\p{L}+)\) /u,(m,z,p)=>p[0].toUpperCase()+p.slice(1)+' '+(z?'zwykle ':'')+'najpierw ');
+add5('dzien','naj7:',63,()=>{const [pl,en,more]=pick(NAJ7),acc=accOf(pl,...(more||[]),...[pl,...(more||[])].map(pronFirst7));return{eyebrow:'Najpierw …, a potem … · translate',prompt:en,en,...(SENT_WHO(pl)?{sub:SENT_WHO(pl)}:{}),answer:acc[0],accept:acc,sayAns:acc[0],note:'najpierw (first) …, a potem (and then) …'}});
 /* iść / chodzić, jechać / jeździć (p. 65 ex. 5c–5d, p. 66 ex. 6b–6c, zeszyt p. 46 CZASOWNIKI RUCHU) */
-const RUCH7={'ruch7:isc':[['Dzisiaj (ja) idę do kina.','Today I am going to the cinema.'],['Teraz (ja) idę do pracy.','I am going to work now.'],['Gdzie (ty) teraz idziesz?','Where are you going now?',['Gdzie (ty) idziesz teraz?']],
-  ['Dzisiaj (my) idziemy na spacer.','Today we are going for a walk.'],['Oni idą razem do kawiarni.','They are going to the café together.',['Oni razem idą do kawiarni.']],['Dzisiaj ona idzie do teatru.','Today she is going to the theatre.']],
- 'ruch7:chodz':[['(Ja) codziennie chodzę do pracy.','I go to work every day.'],['Ona regularnie chodzi do teatru.','She goes to the theatre regularly.'],['Oni zawsze chodzą do pracy pieszo.','They always walk to work.',['Oni zawsze chodzą pieszo do pracy.']],
+const RUCH7={'ruch7:isc':[['Dzisiaj (ja) idę do kina.','Today I am going to the cinema.',['(Ja) idę dzisiaj do kina.','Ja dzisiaj idę do kina.']],['Teraz (ja) idę do pracy.','I am going to work now.'],['Dokąd (ty) teraz idziesz?','Where are you going now?',['Dokąd (ty) idziesz teraz?','Gdzie (ty) teraz idziesz?','Gdzie (ty) idziesz teraz?']],
+  ['Dzisiaj (my) idziemy na spacer.','Today we are going for a walk.',['(My) idziemy dzisiaj na spacer.']],['Oni idą razem do kawiarni.','They are going to the café together.',['Oni razem idą do kawiarni.']],['Dzisiaj ona idzie do teatru.','Today she is going to the theatre.',['Dzisiaj idzie do teatru.','Ona dzisiaj idzie do teatru.']]],
+ 'ruch7:chodz':[['(Ja) codziennie chodzę do pracy.','I go to work every day.'],['Ona regularnie chodzi do teatru.','She goes to the theatre regularly.',['Ona chodzi regularnie do teatru.']],['Oni zawsze chodzą do pracy pieszo.','They always walk to work.',['Oni zawsze chodzą pieszo do pracy.']],
   ['Czy (ty) często chodzisz do kina?','Do you often go to the cinema?'],['(My) rzadko chodzimy na koncerty.','We rarely go to concerts.']],
- 'ruch7:jech':[['Dzisiaj (ja) jadę taksówką.','Today I am going by taxi.'],['W poniedziałek Anna jedzie do Warszawy.','On Monday Anna is going to Warsaw.'],['Jutro (my) jedziemy do Zakopanego.','Tomorrow we are going to Zakopane.'],
-  ['Dzisiaj one jadą autobusem.','Today they are going by bus.'],['Czy (ty) jedziesz dzisiaj do Krakowa?','Are you going to Kraków today?',['Czy (ty) dzisiaj jedziesz do Krakowa?']]],
+ 'ruch7:jech':[['Dzisiaj (ja) jadę taksówką.','Today I am going by taxi.',['(Ja) jadę dzisiaj taksówką.']],['W poniedziałek Anna jedzie do Warszawy.','On Monday Anna is going to Warsaw.',['Anna w poniedziałek jedzie do Warszawy.']],['Jutro (my) jedziemy do Zakopanego.','Tomorrow we are going to Zakopane.'],
+  ['Dzisiaj one jadą autobusem.','Today they are going by bus.',['Dzisiaj jadą autobusem.','Jadą dzisiaj autobusem.','Dzisiaj oni jadą autobusem.']],['Czy (ty) jedziesz dzisiaj do Krakowa?','Are you going to Kraków today?',['Czy (ty) dzisiaj jedziesz do Krakowa?']]],
  'ruch7:jezdz':[['(Ja) codziennie jeżdżę do pracy tramwajem.','I go to work by tram every day.',['(Ja) codziennie jeżdżę tramwajem do pracy.']],['One zawsze jeżdżą do pracy samochodem.','They always go to work by car.',['One zawsze jeżdżą samochodem do pracy.']],
   ['Czy (ty) często jeździsz taksówką?','Do you often go by taxi?'],['(My) rzadko jeździmy pociągiem.','We rarely go by train.']]};
 const RUCH7_SUB={'ruch7:isc':'on foot','ruch7:chodz':'on foot','ruch7:jech':'by vehicle','ruch7:jezdz':'by vehicle'};
@@ -4297,8 +4321,8 @@ Object.entries(CZYM7).forEach(([id,list])=>add5('dzien',id,66,()=>{const [s,se]=
 const CZYM7Q=[['Czym (ty) jeździsz do pracy?','How do you get to work? (by what)'],['Czym (ty) jeździsz na zakupy?','How do you go shopping? (by what)'],['Czy (ty) często chodzisz pieszo?','Do you often walk? (go on foot)'],['Czy (ty) umiesz jeździć konno?','Can you ride a horse?']];
 add5('dzien','czym7:q',66,()=>{const [pl,en]=pick(CZYM7Q),acc=accOf(pl);return{eyebrow:'Czym? · translate',prompt:en,en,sub:'to one friend · ty',answer:acc[0],accept:acc,sayAns:acc[0],note:'Czym? (by what?) = the instrumental of co; pieszo = on foot, konno = on horseback'}});
 /* wiedzieć, umieć, znać (CZY WIESZ, CZY UMIESZ, CZY ZNASZ? p. 67 ex. 7) */
-const WUZ7={'wuz7:wiem':[['Czy (ty) wiesz, gdzie jest Zakopane?','Do you know where Zakopane is?'],['Czy (ty) wiesz, która jest godzina?','Do you know what time it is?'],['(Ja) wiem, że on jest w pracy.','I know that he is at work.'],
-  ['Czy (ty) wiesz, jak on się nazywa?','Do you know what he is called?',['Czy (ty) wiesz, jak się on nazywa?']],['Ona nie wie, kiedy jest koncert.','She does not know when the concert is.']],
+const WUZ7={'wuz7:wiem':[['Czy (ty) wiesz, gdzie jest Zakopane?','Do you know where Zakopane is?'],['Czy (ty) wiesz, która jest godzina?','Do you know what time it is?',['Czy (ty) wiesz, która godzina?']],['(Ja) wiem, że on jest w pracy.','I know that he is at work.',['(Ja) wiem, że jest w pracy.']],
+  ['Czy (ty) wiesz, jak on się nazywa?','Do you know what he is called?',['Czy (ty) wiesz, jak się on nazywa?','Czy (ty) wiesz, jak się nazywa?','Czy (ty) wiesz, jak on nazywa się?']],['Ona nie wie, kiedy jest koncert.','She does not know when the concert is.']],
  'wuz7:umiem':[['Czy (ty) umiesz pływać?','Can you swim?'],['Czy (ty) umiesz jeździć na nartach?','Can you ski?'],['(Ja) umiem grać w tenisa.','I can play tennis.'],['Oni nie umieją jeździć konno.','They cannot ride a horse.'],['Czy (wy) umiecie grać na gitarze?','Can you play the guitar?']],
  'wuz7:znam':[['Czy (ty) znasz Kraków?','Do you know Kraków?'],['Czy (ty) znasz polskie kino?','Do you know Polish cinema?'],['(Ja) dobrze znam polską gramatykę.','I know Polish grammar well.',['(Ja) znam dobrze polską gramatykę.']],
   ['Ona zna trzy języki obce.','She knows three foreign languages.'],['Czy (ty) znasz Andrzeja?','Do you know Andrzej?']]};
@@ -4309,32 +4333,32 @@ Object.entries(WUZ7).forEach(([id,list])=>add5('dzien',id,67,()=>{const [pl,en,m
 const ZN7={'zn7:sg':[['Czy (ty) idziesz ze mną do kina?','Are you going to the cinema with me?',['Czy (ty) idziesz do kina ze mną?']],['(Ja) lubię z tobą rozmawiać.','I like talking with you.',['(Ja) lubię rozmawiać z tobą.']],
   ['Ona rozmawia z nim przez telefon.','She is talking with him on the phone.',['Ona rozmawia przez telefon z nim.']],['(Ja) często rozmawiam z nią.','I often talk with her.',['(Ja) często z nią rozmawiam.']],
   ['Czy (ty) lubisz się ze mną spotykać?','Do you like meeting up with me?',['Czy (ty) lubisz spotykać się ze mną?']]],
- 'zn7:pl':[['Czy (ty) idziesz z nami?','Are you coming with us?'],['Tak, lubię z nimi rozmawiać.','Yes, I like talking with them.',['Tak, lubię rozmawiać z nimi.']],['(My) idziemy z wami.','We are going with you.'],
+ 'zn7:pl':[['Czy (ty) idziesz z nami?','Are you coming with us?',['Czy (ty) jedziesz z nami?']],['Tak, lubię z nimi rozmawiać.','Yes, I like talking with them.',['Tak, lubię rozmawiać z nimi.']],['(My) idziemy z wami.','We are going with you.',['(My) jedziemy z wami.']],
   ['Ona często spotyka się z nimi.','She often meets up with them.',['Ona często się z nimi spotyka.']]]};
-Object.entries(ZN7).forEach(([id,list])=>add5('dzien',id,64,()=>{const [pl,en,more]=pick(list),acc=accOf(pl,...(more||[]));
+Object.entries(ZN7).forEach(([id,list])=>add5('dzien',id,64,()=>{const [pl,en,more]=pick(list),acc=noLubSie5(accOf(pl,...(more||[])));
  return{eyebrow:'Ze mną, z tobą … · translate',prompt:en,en,sub:[SENT_WHO(pl),/z wami/.test(pl)?'you: several friends':/z nimi/.test(pl)?'them: men, or a mixed group':''].filter(Boolean).join(' · '),answer:acc[0],accept:acc,sayAns:acc[0],note:'z + the instrumental: ze mną, z tobą, z nim, z nią, z nami, z wami, z nimi'}}));
-const SPOT7={'spot7:acc':[['(Ja) często spotykam Andrzeja w kawiarni.','I often run into Andrzej in the café.'],['Kiedy (ja) czekam na autobus, często spotykam Jana.','When I wait for the bus, I often run into Jan.'],['On zawsze spotyka tam kolegów.','He always runs into friends there.']],
+const SPOT7={'spot7:acc':[['(Ja) często spotykam Andrzeja w kawiarni.','I often run into Andrzej in the café.'],['Kiedy (ja) czekam na autobus, często spotykam Jana.','When I wait for the bus, I often run into Jan.'],['On zawsze spotyka tam kolegów.','He always runs into friends there.',['On zawsze spotyka tam przyjaciół.','On zawsze spotyka tam znajomych.']]],
  'spot7:sie':[['W piątki (my) zawsze spotykamy się ze znajomymi.','On Fridays we always meet up with friends.',['W piątki (my) zawsze spotykamy się z przyjaciółmi.','W piątki (my) zawsze spotykamy się z kolegami.']],['Czy Andrzej często spotyka się z Anną?','Does Andrzej often meet up with Anna?'],
   ['(Ja) lubię spotykać się z przyjaciółmi.','I like meeting up with friends.',['(Ja) lubię spotykać się z kolegami.','(Ja) lubię spotykać się ze znajomymi.','(Ja) lubię się spotykać z przyjaciółmi.']]]};
-Object.entries(SPOT7).forEach(([id,list])=>add5('dzien',id,64,()=>{const [pl,en,more]=pick(list),acc=accOf(pl,...(more||[]),...advAlt5(pl));
+Object.entries(SPOT7).forEach(([id,list])=>add5('dzien',id,64,()=>{const [pl,en,more]=pick(list),acc=noLubSie5(accOf(pl,...(more||[]),...advAlt5(pl)));
  return{eyebrow:'Spotykać? Spotykać się? · translate',prompt:en,en,sub:id==='spot7:acc'?'by chance, not planned':'planned',answer:acc[0],accept:acc,sayAns:acc[0],note:id==='spot7:acc'?'spotykać + accusative = to run into someone':'spotykać się z + instrumental = to meet up with someone'}}));
 /* the hours (p. 67 ex. 8a) and telling the time (STYL OFICJALNY / NIEOFICJALNY p. 68 ex. 9–10, zeszyt p. 44–45) */
 const ORD7=LEX.filter(e=>e.ord).sort((a,b)=>a.ord-b.ord).map(e=>e.lemma);
 const hour7=(h,c)=>{c=c||'nom';const f=n=>agree(ORD7[n-1],'f',c);return h<=20?f(h):`${f(20)} ${f(h-20)}`};
 for(let h=1;h<=12;h++)add5('dzien',`godz7:${h}`,67,()=>{const w=hour7(h);return{eyebrow:'Która godzina? · write the hour',prompt:`${h}:00`,big:1,answer:w,accept:[w,'Jest '+w],options:mc(w,[1,2,3,4,5,6,7,8,9,10,11,12].map(x=>hour7(x))),sayAns:'Jest '+w,note:'hours are feminine (godzina): pierwsza, druga, trzecia …'}});
-add5('dzien','godz7:pop',67,()=>{const h=13+Math.floor(Math.random()*12),w=hour7(h);return{eyebrow:'Która godzina? · write the hour',prompt:`${h}:00`,big:1,answer:w,accept:[w,'Jest '+w],sayAns:'Jest '+w,note:h>20?`20 + ${h-20}: dwudziesta ${hour7(h-20)}`:`${h}: ${w}`}});
+add5('dzien','godz7:pop',67,()=>{const h=13+Math.floor(Math.random()*12),w=hour7(h),w12=hour7(h-12);return{eyebrow:'Która godzina? · write the hour',prompt:`${h}:00`,big:1,sub:'official (24 h)',answer:w,accept:[w,'Jest '+w,w12,'Jest '+w12],sayAns:'Jest '+w,note:h>20?`20 + ${h-20}: dwudziesta ${hour7(h-20)}`:`${h}: ${w}`}});
 const mm7=n=>String(n).padStart(2,'0');
 const ZEG7={
  'zegar7:of':()=>{const h=6+Math.floor(Math.random()*18),m=pick([0,5,10,15,20,25,30,35,40,45,50,55,7,12]);const w=m?`${hour7(h)} ${numWord(m)}`:hour7(h);return [`${h}:${mm7(m)}`,'official (24 h): the hour + the minutes',[w],'official: the hour as an ordinal (feminine), then the minutes as a number']},
- 'zegar7:po':()=>{const h=1+Math.floor(Math.random()*12),m=pick([5,10,15,20,25,7,15]),show=Math.random()<.5?h:h+12,L=hour7(h,'loc');const ws=m===15?[`kwadrans po ${L}`,`piętnaście po ${L}`]:[`${numWord(m)} po ${L}`];return [`${show}:${mm7(m)}`,'informal: … po …',ws,'the minutes + po + the hour in -ej (locative)']},
- 'zegar7:wpol':()=>{const h=1+Math.floor(Math.random()*12),n=h%12+1,show=Math.random()<.5?h:h+12;return [`${show}:30`,'informal: wpół do …',[`wpół do ${hour7(n,'gen')}`],'wpół do + the NEXT hour in -ej (genitive): 2:30 = wpół do trzeciej']},
- 'zegar7:za':()=>{const h=1+Math.floor(Math.random()*12),n=h%12+1,m=pick([35,40,45,50,55,45]),show=Math.random()<.5?h:h+12,N=hour7(n);const ws=m===45?[`za kwadrans ${N}`,`za piętnaście ${N}`]:[`za ${numWord(60-m)} ${N}`];return [`${show}:${m}`,'informal: za … ',ws,'za + the minutes left + the NEXT hour (feminine, nominative): 5:55 = za pięć szósta']}};
+ 'zegar7:po':()=>{const h=1+Math.floor(Math.random()*12),m=pick([5,10,15,20,25,7,15]),show=Math.random()<.5?h:(h+12)%24,L=hour7(h,'loc');const ws=m===15?[`kwadrans po ${L}`,`piętnaście po ${L}`]:[`${numWord(m)} po ${L}`];if(m===25)ws.push(`za pięć wpół do ${hour7(h%12+1,'gen')}`);return [`${show}:${mm7(m)}`,'informal: … po …',ws,'the minutes + po + the hour in -ej (locative)']},
+ 'zegar7:wpol':()=>{const h=1+Math.floor(Math.random()*12),n=h%12+1,show=Math.random()<.5?h:(h+12)%24;return [`${show}:30`,'informal: wpół do …',[`wpół do ${hour7(n,'gen')}`],'wpół do + the NEXT hour in -ej (genitive): 2:30 = wpół do trzeciej']},
+ 'zegar7:za':()=>{const h=1+Math.floor(Math.random()*12),n=h%12+1,m=pick([35,40,45,50,55,45]),show=Math.random()<.5?h:(h+12)%24,N=hour7(n);const ws=m===45?[`za kwadrans ${N}`,`za piętnaście ${N}`]:[`za ${numWord(60-m)} ${N}`];if(m===35)ws.push(`pięć po wpół do ${hour7(n,'gen')}`);return [`${show}:${m}`,'informal: za … ',ws,'za + the minutes left + the NEXT hour (feminine, nominative): 5:55 = za pięć szósta']}};
 Object.entries(ZEG7).forEach(([id,f])=>add5('dzien',id,68,()=>{const [shown,sub,ws,note]=f();const acc=[...ws,...ws.map(w=>'Jest '+w)];
  return{eyebrow:'Która jest godzina? · write the time',prompt:shown,big:1,sub,answer:'Jest '+ws[0]+'.',accept:acc,sayAns:'Jest '+ws[0],note}}));
 /* phrases (zeszyt p. 47, podręcznik p. 62–68): [Polish, English, page, more accepted] */
 const FR7=[['Co dzisiaj robisz?','What are you doing today? (to a friend)',62,['Co robisz dzisiaj?']],['Która jest godzina?','What time is it?',68,['Która godzina?']],
  ['Przepraszam, która jest godzina?','Excuse me, what time is it?',68,['Przepraszam, która godzina?']],['Zaraz, chwileczkę.','Just a moment.',68,['Chwileczkę.']],['Jest dokładnie pierwsza.','It is exactly one o’clock.',68,['Dokładnie pierwsza.']],
- ['Tak? Już tak późno?','Really? Is it that late already?',68,['Już tak późno?']],['No, jesteś nareszcie!','Well, here you are at last!',68,['Jesteś nareszcie!','Nareszcie jesteś!']],['Przepraszam cię bardzo.','I am very sorry. (to a friend)',68],
+ ['Tak? Już tak późno?','Really? Is it that late already?',68,['Już tak późno?']],['No, jesteś nareszcie!','Well, here you are at last!',68,['Jesteś nareszcie!','Nareszcie jesteś!','No, nareszcie jesteś!']],['Przepraszam cię bardzo.','I am very sorry. (to a friend)',68,['Bardzo cię przepraszam.']],
  ['Przepraszam, mówi pan za szybko!','Sorry, you are speaking too fast! (to a man)',68],['Bardzo proszę mi to napisać.','Please write it down for me.',68,['Proszę mi to napisać.']],['Oj, nie wiem.','Oh, I do not know.',68,['Nie wiem.']],
  ['Niestety, nie mam zegarka.','Unfortunately I do not have a watch.',68],['Jestem bardzo zmęczony.','I am very tired. (a man)',63]];
 FR7.forEach(([pl,en,pg,more],i)=>add5('dzien',`fr7:${i}`,pg,()=>({eyebrow:'Say it in Polish',prompt:en,en,answer:pl,accept:[...acceptOf(pl),...(more||[]).flatMap(acceptOf)],options:mc(pl,FR7.map(c=>c[0])),sayAns:sp(pl)})));
@@ -4349,7 +4373,7 @@ addVerbs5(VERBS7,7,{wstawać:'-awać verbs drop -wa-: wstaję, wstajesz, wstają
 const SENT7=[['(Ja) budzę się, wstaję i biorę prysznic.','I wake up, get up and take a shower.','budzić się','budzę',[],62],['Anna myje zęby i robi makijaż.','Anna brushes her teeth and puts on make-up.','myć','myje',[],62],
  ['Potem (ona) ubiera się i je śniadanie.','Then she gets dressed and eats breakfast.','ubierać się','ubiera',['Potem (ona) się ubiera i je śniadanie.'],63],['(Ja) zawsze biorę prysznic rano.','I always take a shower in the morning.','brać','biorę',['Rano (ja) zawsze biorę prysznic.','(Ja) zawsze rano biorę prysznic.'],62],
  ['W niedzielę (ja) śpię do dziesiątej.','On Sunday I sleep until ten.','spać','śpię',[],62],['Wieczorem (my) wracamy do domu.','In the evening we come back home.','wracać','wracamy',['(My) wracamy do domu wieczorem.'],63],
- ['W domu (ona) rozmawia przez telefon z przyjaciółką.','At home she talks on the phone with her friend.','rozmawiać','rozmawia',['W domu (ona) rozmawia z przyjaciółką przez telefon.'],63],
+ ['W domu (ona) rozmawia przez telefon z przyjaciółką.','At home she talks on the phone with her friend (a woman).','rozmawiać','rozmawia',['W domu (ona) rozmawia z przyjaciółką przez telefon.'],63],
  ['Andrzej chodzi codziennie do pracy, ale dzisiaj nie idzie, bo jest chory.','Andrzej goes to work every day, but today he is not going because he is ill.','iść','idzie',['Andrzej codziennie chodzi do pracy, ale dzisiaj nie idzie, bo jest chory.'],66],
  ['Codziennie Andrzej jeździ do pracy tramwajem, ale dzisiaj jedzie taksówką.','Every day Andrzej goes to work by tram, but today he is going by taxi.','jechać','jedzie',['Andrzej codziennie jeździ do pracy tramwajem, ale dzisiaj jedzie taksówką.'],66],
  ['(Ja) nie lubię jeździć autobusem, ale dzisiaj jadę.','I do not like going by bus, but today I am going.','jechać','jadę',[],66],['Czy (ty) umiesz dobrze pływać?','Can you swim well?','umieć','umiesz',['Czy (ty) dobrze umiesz pływać?'],67],
@@ -4366,7 +4390,7 @@ addSent5('s7',SENT7);
    Left out: miejsce przy oknie (przy: lesson 12), bilet w jedną stronę (strona: lesson 12), Proszę mnie obudzić (obudzić: lesson 16),
    prezent (lesson 19), the genitive plural (filmów japońskich: lesson 9). Chciałbyś pójść …? is left to the conditional. */
 /* a noun phrase in another case (adjectives agree with the noun): casePh8('nowy klub','gen') → nowego klubu */
-const casePh8=(ph,c)=>{const W=ph.split(' '),R=W.map(w=>lookup(w).find(x=>x.case==='nom'&&(x.pos==='noun'||x.pos==='adj'||x.pos==='name'))),h=R.find(x=>x&&(x.pos==='noun'||x.pos==='name'));
+const casePh8=(ph,c)=>{const W=ph.split(' '),R=W.map(w=>lookup(w).find(x=>x.case==='nom'&&(x.pos==='noun'||x.pos==='adj'||x.pos==='name')&&(w!==lo(w)||x.e.lemma===lo(x.e.lemma)))),h=R.find(x=>x&&(x.pos==='noun'||x.pos==='name'));
  return W.map((w,k)=>{const r=R[k];if(!r)return w;if(r.pos==='noun'||r.pos==='name')return form(r.e.lemma,c,r.num==='pl'?'pl':undefined)||w;if(!h)return w;
   const g=h.num==='pl'?(h.e.g==='m1'?'vir':'nonvir'):h.e.g==='f'?'f':h.e.g==='n'?'n':'m',an=h.e.g==='m1'||h.e.g==='m2'?'anim':'inan';
   const t=adjTable(r.e).find(x=>x[1]===c&&x[2]===g&&(g!=='m'||c!=='acc'||!x[3]||x[3]===an))||(r.e.forms||[]).map(f=>Array.isArray(f)?f:[f]).find(x=>x[1]===c&&x[2]===g);return t?t[0]:w}).join(' ')};
@@ -4388,21 +4412,22 @@ const OK8={'ok8:o':()=>{const h=1+Math.floor(Math.random()*23),w=at8(h);return [
  'ok8:od':()=>{const a=7+Math.floor(Math.random()*6),b=a+2+Math.floor(Math.random()*7),w=[`od ${hour7(a,'gen')} do ${hour7(b,'gen')}`];if(b>12)w.push(`od ${hour7(a,'gen')} do ${hour7(b-12,'gen')}`);return [`from ${a}:00 to ${b}:00`,'Od której do której?',w,'od + the hour in -ej, do + the hour in -ej (genitive)']}};
 Object.entries(OK8).forEach(([id,f])=>add5('spotkanie',id,id==='ok8:od'?71:70,()=>{const [en,sub,ws,note]=f();return{eyebrow:'O której? · say it in Polish',prompt:en,en,sub,answer:ws[0],accept:ws,sayAns:ws[0],note}}));
 const OK8S=[['(Ja) wstaję o siódmej.','I get up at seven.'],['W piątek (ja) mam lekcję o trzynastej.','On Friday I have a lesson at 13:00.',['W piątek (ja) mam lekcję o pierwszej.']],
- ['Zwykle (ja) robię zakupy o piętnastej.','I usually do the shopping at 15:00.',['Zwykle (ja) robię zakupy o trzeciej.']],['W niedzielę (ja) chodzę na spacer o siedemnastej.','On Sundays I go for a walk at 17:00.',['W niedzielę (ja) chodzę na spacer o piątej.']],
+ ['Zwykle (ja) robię zakupy o piętnastej.','I usually do the shopping at 15:00.',['Zwykle (ja) robię zakupy o trzeciej.']],['W niedzielę (ja) chodzę na spacer o siedemnastej.','On Sunday I go for a walk at 17:00.',['W niedzielę (ja) chodzę na spacer o piątej.']],
  ['(Ja) oglądam telewizję o dwudziestej.','I watch television at 20:00.',['(Ja) oglądam telewizję o ósmej.']],['(Ja) chodzę spać o dwudziestej trzeciej.','I go to bed at 23:00.',['(Ja) chodzę spać o jedenastej.']],
  ['Lekcje są od dziewiątej do trzynastej.','The lessons are from 9:00 to 13:00.',['Lekcje są od dziewiątej do pierwszej.']],['Przerwa jest od dziesiątej do wpół do jedenastej.','The break is from 10:00 to 10:30.',['Przerwa jest od dziesiątej do dziesiątej trzydzieści.']],
  ['O której jest pociąg do Krakowa?','What time is the train to Kraków?',['O której godzinie jest pociąg do Krakowa?']],['Od której do której (ty) pracujesz?','From what time to what time do you work?']];
 add5('spotkanie','ok8:s',70,()=>{const [pl,en,more]=pick(OK8S),acc=accOf(pl,...(more||[]));return{eyebrow:'O której? · translate',prompt:en,en,...(SENT_WHO(pl)?{sub:SENT_WHO(pl)}:{}),answer:acc[0],accept:acc,sayAns:acc[0],note:'o + the hour in -ej · od … do … + the hour in -ej'}});
 /* Dokąd? do + genitive, one term per ending (DOPEŁNIACZ p. 75; p. 73 ex. 6c; zeszyt p. 50 ex. 7) */
 const DOK8F=[['Może pójdziemy do','Shall we go to','?'],['(Ja) idę do','I am going to','.'],['(My) idziemy do','We are going to','.']];
-const DOK8={'dok8:mu':[['klub','the club'],['teatr','the theatre'],['pub','the pub'],['park','the park'],['rynek','the market square']],
+/* (rynek is left out: going there is na rynek, not do rynku) */
+const DOK8={'dok8:mu':[['klub','the club'],['teatr','the theatre'],['pub','the pub'],['park','the park']],
  'dok8:ma':[['kuzyn','my cousin’s',['mój kuzyn']],['brat','my brother’s',['mój brat']],['dworzec','the station'],['Kraków','Kraków',null,1],['Gdańsk','Gdańsk',null,1],['Wrocław','Wrocław',null,1]],
  'dok8:f':[['szkoła','school'],['dyskoteka','the disco'],['babcia','my grandmother’s',['moja babcia']],['kawiarnia','the café'],['restauracja','the restaurant'],['filharmonia','the philharmonic'],['galeria','the gallery'],['koleżanka','my friend’s (a woman)',['moja koleżanka']],
   ['kolega','my friend’s (a man)',['mój kolega']],['dentysta','the dentist']],
  'dok8:n':[['kino','the cinema'],['muzeum','the museum'],['Zakopane','Zakopane',null,1]]};
 const DOK8_HOW={'dok8:mu':'most masculine things: -u','dok8:ma':'people and animals, and some places: -a','dok8:f':'feminine and men in -a: -y, -i after k, g, l, j and soft consonants','dok8:n':'neuter: -a; -um does not change'};
 Object.entries(DOK8).forEach(([id,list])=>add5('spotkanie',id,75,()=>{const [n,ne,more,city]=pick(list),[s,se,end]=city?['(My) jedziemy do','We are going to','.']:pick(DOK8F),G=form(n,'gen');
- const pl=`${s} ${G}${end}`,alt=(more||[]).map(m=>`${s} ${casePh8(m,'gen')}${end}`),acc=accOf(pl,...alt,...(/^Może /.test(s)?[pl.replace(/^Może p/,'P')]:[]));
+ const pl=`${s} ${G}${end}`,alt=[...(more||[]).map(m=>`${s} ${casePh8(m,'gen')}${end}`),...({dworzec:['na dworzec'],dyskoteka:['na dyskotekę']}[n]||[]).map(x=>`${s.replace(/ do$/,'')} ${x}${end}`)],acc=accOf(pl,...alt,...(/^Może /.test(s)?[pl.replace(/^Może p/,'P')]:[]));
  return{eyebrow:'Dokąd? · translate',prompt:`${se} ${ne}${end}`,en:`${se} ${ne}${end}`,sub:[city?'by vehicle':'',`noun: ${n}`].filter(Boolean).join(' · '),answer:acc[0],accept:acc,sayAns:acc[0],note:`do + the genitive: ${n} → do ${G} (${DOK8_HOW[id]})`}}));
 const DOKA8=[['nowy klub','a new club'],['polska szkoła','a Polish school'],['włoska kawiarnia','an Italian café'],['dobra restauracja','a good restaurant'],['duży park','a big park'],['nowe kino','the new cinema'],
  ['ta galeria','this gallery'],['ten klub','this club'],['mój kuzyn','my cousin’s'],['moja babcia','my grandmother’s'],['nowa dyskoteka','a new disco']];
@@ -4411,7 +4436,7 @@ add5('spotkanie','dok8:adj',75,()=>{const [ph,en]=pick(DOKA8),[s,se,end]=pick(DO
 /* Na co? na + accusative (p. 73 ex. 6c and box) and both: do kawiarni na kawę */
 const NAC8=[['kawa','for a coffee'],['piwo','for a beer'],['obiad','for lunch'],['kolacja','for supper'],['koncert','to a concert'],['film','to see a film'],['spektakl','to a show'],['spacer','for a walk'],['impreza','to a party'],
  ['wystawa','to an exhibition'],['dyskoteka','to the disco'],['lekcja','to a lesson']];
-add5('spotkanie','nac8:',73,()=>{const [n,en]=pick(NAC8),A=form(n,'acc'),pl=`Może pójdziemy na ${A}?`,acc=accOf(pl,`Pójdziemy na ${A}?`);
+add5('spotkanie','nac8:',73,()=>{const [n,en]=pick(NAC8),A=form(n,'acc'),pl=`Może pójdziemy na ${A}?`,acc=accOf(pl,`Pójdziemy na ${A}?`,...(n==='dyskoteka'?['Może pójdziemy do dyskoteki?','Pójdziemy do dyskoteki?']:[]));
  return{eyebrow:'Na co? · translate',prompt:`Shall we go ${en}?`,en:`Shall we go ${en}?`,sub:`noun: ${n}`,answer:pl,accept:acc,sayAns:pl,note:`na + the accusative: ${n} → na ${A}`}});
 const NACD8=[['kawiarnia','kawa','to the café for a coffee'],['pub','piwo','to the pub for a beer'],['restauracja','obiad','to a restaurant for lunch'],['restauracja','kolacja','to a restaurant for supper'],['filharmonia','koncert','to the philharmonic for a concert'],
  ['kino','film','to the cinema to see a film'],['teatr','spektakl','to the theatre for a show'],['galeria','wystawa','to the gallery for an exhibition'],['park','spacer','to the park for a walk'],['klub','impreza','to the club for a party']];
@@ -4424,24 +4449,24 @@ const NIE8={'nie8:f':[['herbata','tea'],['kawa','coffee'],['telewizja','televisi
  'nie8:n':[['mięso','meat'],['piwo','beer'],['wino','wine'],['mleko','milk'],['kino','the cinema']],
  'nie8:adj':[['japońska kuchnia','Japanese cuisine'],['francuskie wino','French wine'],['czerwone wino','red wine'],['zupa pomidorowa','tomato soup'],['woda mineralna','mineral water'],['czarna kawa','black coffee'],
   ['niemieckie piwo','German beer'],['polskie kino','Polish cinema'],['włoski makaron','Italian pasta'],['francuska kuchnia','French cuisine']]};
-const NIE8M=[['(Ja) nie mam','I do not have',[['brat','a brother'],['siostra','a sister'],['pies','a dog'],['samochód','a car'],['czas','time'],['komputer','a computer']]]];
+const NIE8M=[['(Ja) nie mam','I do not have',[['brat','a brother'],['pies','a dog'],['samochód','a car'],['czas','time'],['komputer','a computer']]]];
 Object.entries(NIE8).forEach(([id,list])=>add5('spotkanie',id,76,()=>{let s,se,n,ne;if(id==='nie8:m'&&Math.random()<.5){[s,se]=NIE8M[0];[n,ne]=pick(NIE8M[0][2])}else{[s,se]=pick(NIE8F);[n,ne]=pick(list)}
- const G=casePh8(n,'gen'),pl=`${s} ${G}.`,acc=accOf(pl);return{eyebrow:'Nie lubię … · translate',prompt:`${se} ${ne}.`,en:`${se} ${ne}.`,sub:`${n}`,answer:acc[0],accept:acc,sayAns:acc[0],note:`after nie the object is in the genitive: ${n} → ${G}`}}));
+ const G=casePh8(n,'gen'),pl=`${s} ${G}.`,acc=accOf(pl,...(n==='ryba'?[`${s} ryb.`]:[]));return{eyebrow:'Nie lubię … · translate',prompt:`${se} ${ne}.`,en:`${se} ${ne}.`,sub:`${n}`,answer:acc[0],accept:acc,sayAns:acc[0],note:`after nie the object is in the genitive: ${n} → ${G}`}}));
 const NIEB8=[['(Ja) nie interesuję się sportem.','I am not interested in sport.'],['(Ja) nie jestem Polakiem.','I am not a Pole. (a man)'],['To nie jest francuska kuchnia.','This is not French cuisine.'],['On nie interesuje się polityką.','He is not interested in politics.'],['(Ja) nie jestem studentką.','I am not a student. (a woman)']];
 add5('spotkanie','nie8:ale',76,()=>{const [pl,en]=pick(NIEB8),acc=accOf(pl);return{eyebrow:'Nie … · translate',prompt:en,en,answer:acc[0],accept:acc,sayAns:acc[0],note:'only the accusative object changes after nie; the instrumental (sportem, Polakiem) and the nominative after to stay'}});
 /* pronouns in the genitive (ZAIMKI OSOBOWE – DOPEŁNIACZ p. 77 ex. 9a–9b; zeszyt p. 50 ex. 9) */
 const GP8={'gp8:sh':[['(Ja) nie lubię jej.','I do not like her.',['(Ja) jej nie lubię.']],['(Ja) nie znam go.','I do not know him.',['(Ja) go nie znam.']],['(Ja) nie rozumiem cię.','I do not understand you.',['(Ja) cię nie rozumiem.']],
   ['On nie lubi ich.','He does not like them.',['On ich nie lubi.']],['Oni nas nie znają.','They do not know us.',['Oni nie znają nas.']],['Ona go nie lubi.','She does not like him.',['Ona nie lubi go.']],['(My) ciebie też nie lubimy.','We do not like you either.',['(My) też cię nie lubimy.','(My) też ciebie nie lubimy.']]],
- 'gp8:n':[['(Ja) idę do niej.','I am going to her place.'],['To jest dla niego.','This is for him.',['To dla niego.']],['(My) idziemy do nich.','We are going to their place.'],['Czy to jest dla mnie?','Is this for me?'],['(Ja) jadę do niego.','I am going to his place.'],['To jest dla ciebie.','This is for you.',['To dla ciebie.']]]};
+ 'gp8:n':[['(Ja) idę do niej.','I am going to her place.'],['To jest dla niego.','This is for him.',['To dla niego.']],['(My) idziemy do nich.','We are going to their place.'],['Czy to jest dla mnie?','Is this for me?'],['(Ja) jadę do niego.','I am going to his place.',['(Ja) idę do niego.']],['To jest dla ciebie.','This is for you.',['To dla ciebie.']]]};
 Object.entries(GP8).forEach(([id,list])=>add5('spotkanie',id,77,()=>{const [pl,en,more]=pick(list),acc=accOf4(pl,...(more||[]));
  return{eyebrow:'Nie lubię jej · translate',prompt:en,en,sub:[SENT_WHO(pl),/ ich| nich/.test(pl)?'them: men, or a mixed group':'',/ cię| ciebie/.test(pl)?'you: one friend':''].filter(Boolean).join(' · '),answer:acc[0],accept:acc,sayAns:acc[0],note:id==='gp8:sh'?'after a verb the short form: mnie, cię, go, jej, nas, was, ich':'after a preposition the n- form: do niego, do niej, dla nich (but dla mnie, dla ciebie)'}}));
 /* arranging to meet (Umawiamy się na spotkanie p. 73, zeszyt p. 52): [Polish, English, page, more accepted] */
 const FR8=[['Kiedy masz czas?','When do you have time? (to a friend)',73,['Kiedy ty masz czas?']],['O której masz czas?','What time are you free? (to a friend)',73],['Gdzie się spotkamy?','Where shall we meet?',73],['O której się spotkamy?','What time shall we meet?',73],
  ['To dobry pomysł!','That is a good idea!',73,['Dobry pomysł!']],['Dobrze, dlaczego nie?','OK, why not?',73],['To interesujące.','That is interesting.',73],['Jeszcze nie wiem.','I do not know yet.',73],
  ['Niestety, nie mogę. Jestem zajęty.','Unfortunately I cannot. I am busy. (a man)',73],['Przepraszam, ale nie mam czasu.','Sorry, but I do not have time.',73],['To nudne.','That is boring.',73],['Mam inne plany.','I have other plans.',73],
- ['Nic specjalnego.','Nothing special.',72],['Na razie!','See you! (bye)',72],['Dzwonię w sprawie spotkania.','I am calling about the meeting.',81],['Lubię kawę. Nie lubię herbaty.','I like coffee. I do not like tea.',76],
- ['O której są pociągi do Krakowa?','What time are the trains to Kraków?',78],['Proszę bilet ulgowy do Krakowa.','A reduced ticket to Kraków, please.',79],['Nie, pomyłka.','No, wrong number. (on the phone)',79],
- ['Proszę taksówkę na ulicę Mickiewicza.','A taxi to Mickiewicza Street, please.',79]];
+ ['Nic specjalnego.','Nothing special.',72],['Na razie!','See you! (informal: “for now”)',72],['Dzwonię w sprawie spotkania.','I am calling about the meeting.',81],['Lubię kawę. Nie lubię herbaty.','I like coffee. I do not like tea.',76],
+ ['O której są pociągi do Krakowa?','What time are the trains to Kraków?',78],['Proszę bilet ulgowy do Krakowa.','A reduced ticket to Kraków, please.',79,['Bilet ulgowy do Krakowa, proszę.']],['Nie, pomyłka.','No, wrong number. (on the phone)',79],
+ ['Proszę taksówkę na ulicę Mickiewicza.','A taxi to Mickiewicza Street, please.',79,['Taksówkę na ulicę Mickiewicza, proszę.']]];
 FR8.forEach(([pl,en,pg,more],i)=>add5('spotkanie',`fr8:${i}`,pg,()=>({eyebrow:'Say it in Polish',prompt:en,en,answer:pl,accept:[...acceptOf(pl),...(more||[]).flatMap(acceptOf)],options:mc(pl,FR8.map(c=>c[0])),sayAns:sp(pl)})));
 /* the verbs of lesson 8 (pójść and spotkać się are used only in Może pójdziemy …? and Gdzie się spotkamy?) */
 const VERBS8=['proponować','woleć','zamawiać'];
