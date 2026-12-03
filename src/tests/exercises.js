@@ -58,7 +58,7 @@ const FIX={v:1,made:'test',lessons:[{lesson:1,title:'Test one'},{lesson:2,title:
  const b=await chromium.launch({executablePath:process.env.CHROME||'/opt/pw-browsers/chromium'});const errs=[];
  /* the fake gist (as in sync.js) */
  const G={id:'g1',exists:false,files:{},patches:0};
- async function device(name){const ctx=await b.newContext({viewport:{width:390,height:844}});const p=await ctx.newPage();p.on('pageerror',e=>errs.push(name+': '+e.message));
+ async function device(name){const ctx=await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});const p=await ctx.newPage();p.on('pageerror',e=>errs.push(name+': '+e.message));
   await p.route('**/sw.js',r=>r.abort());
   await ctx.route('**/data/exercises.enc',r=>{fetches++;return offline?r.abort():r.fulfill({status:200,contentType:'application/octet-stream',body:serve})});
   await p.route('https://api.github.com/**',async r=>{const u=new URL(r.request().url()),m=r.request().method(),body=r.request().postData();
