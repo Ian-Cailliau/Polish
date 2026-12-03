@@ -1,0 +1,31 @@
+{
+  "name": "PolskiSupernote",
+  "version": "0.1.0",
+  "description": "Polski: answer by writing in NOTE, the plugin reads and checks it (Hurra po polsku 1).",
+  "private": true,
+  "scripts": {
+    "core": "node scripts/prepare-core.js",
+    "test": "npm run core && node --test tests/*.test.js",
+    "bundle": "npm run core && CI=1 react-native bundle --entry-file index.js --platform android --dev false --bundle-output build/check/PolskiSupernote.bundle --assets-dest build/check",
+    "build": "npm run core && node scripts/stamp-version.js && rm -rf build && bash buildPlugin.sh && node scripts/verify-package.js",
+    "build:js": "npm run core && node scripts/stamp-version.js && rm -rf build && node scripts/build-js-only.js && node scripts/verify-package.js --js-only"
+  },
+  "dependencies": {
+    "react": "19.0.0",
+    "react-native": "0.79.2",
+    "react-native-fs": "2.20.0",
+    "sn-plugin-lib": "0.2.3"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@babel/preset-env": "^7.25.3",
+    "@babel/runtime": "^7.25.0",
+    "@react-native-community/cli": "18.0.0",
+    "@react-native-community/cli-platform-android": "18.0.0",
+    "@react-native/babel-preset": "0.79.2",
+    "@react-native/metro-config": "0.79.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
