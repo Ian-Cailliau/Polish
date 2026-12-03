@@ -2059,6 +2059,9 @@ ADJ('codzienny','daily · everyday','codzienni',{les:17});
 ADJ('agresywny','aggressive','agresywni',{les:17});
 lxAdd('jedenaście',{}).forms.push(['jedenastu',17]);
 lxAdd('przegrywać',{s3:'loses (a game)'});lxAdd('przegrać',{s3:'loses (a game)'});
+/* en6 of the się-verbs was split at “he / she” into two entries (7 instead of 6): put it back */
+const FIX_EN6=l=>{const e=lxAdd(l,{});if(e.en6&&e.en6.length===7&&/^he\s*$/.test(e.en6[2]))e.en6=[e.en6[0],e.en6[1],'he /'+e.en6[3],...e.en6.slice(4)]};
+['dowiedzieć się'].forEach(FIX_EN6);
 /*L17:lex:end*/
 /*L18:lex*/
 /* lesson 18 · Czy lubisz uczyć się języka polskiego? (podręcznik p. 160–165, zeszyt ćwiczeń p. 106–110) */
@@ -2123,6 +2126,11 @@ W('żeby','conj','(so) that · to',{les:18,note:'ważne jest, żeby … = it is 
 N('materiał','m3','material','materiał materiału materiałowi materiał materiałem materiale materiale','materiały materiałów materiałom materiały materiałami materiałach',{les:18});
 N('stres','m3','stress','stres stresu stresowi stres stresem stresie stresie',null,{les:18});
 N('proces','m3','process','proces procesu procesowi proces procesem procesie procesie','procesy procesów procesom procesy procesami procesach',{les:18});
+/* lesson 18: the verbs as the app asks them from English; studiować and zapominać take the accusative (studiuję historię, zapominam nowe słowa) */
+['zajmować się','zapisywać się','zapisać się','zwracać się','zwrócić się'].forEach(FIX_EN6);
+lxAdd('zajmować się',{vb:'deal with',s3:'deals with'});lxAdd('zwracać się',{vb:'turn (to someone)',s3:'turns (to someone)'});
+lxAdd('powtarzać',{vb:'repeat',s3:'repeats'});lxAdd('notować',{vb:'take notes',s3:'takes notes'});
+lxAdd('studiować',{gov:'acc'});lxAdd('zapominać',{gov:'acc'});
 /*L18:lex:end*/
 /*L19:lex*/
 /* lesson 19 · Wszystkiego najlepszego! (podręcznik p. 166–171, zeszyt ćwiczeń p. 111–114) */
@@ -2396,6 +2404,12 @@ const RULES={
  polite17:{t:'Chciałbym się dowiedzieć, … (polite questions)',m:6,L:1,x:'Put a polite opening before the question, then a comma and the question word: Chciałbym (a man) / Chciałabym (a woman) się dowiedzieć, kiedy zaczyna się kurs. Chciałbym zapytać, czy siłownia jest otwarta. Proszę mi powiedzieć, ile kosztuje bilet. Czy może mi pan / pani powiedzieć, ile kosztuje kurs? The question itself does not change.'},
  /*L17:rules:end*/
  /*L18:rules*/
+ /* lesson 18: Czy lubisz uczyć się języka polskiego? */
+ rekcja18:{t:'which case after the verb (rekcja)',m:8,L:1,x:'Learn each verb with its case. Genitive (czego?): uczyć się (Uczę się historii), uczyć się do (do egzaminu), mieć pamięć do (do dat). Accusative (co?): studiować (Studiuję historię), znać, poznawać, pamiętać, zapamiętywać, zapominać, chodzić na / zapisać się na (na kurs). Instrumental (czym?): interesować się, zajmować się (Zajmuję się polityką), zwracać się z (z prośbą). Locative (o czym? gdzie?): rozmawiać o (o gramatyce), na kursie, na uniwersytecie, w grupie.'},
+ ucz_stud:{t:'uczyć się + genitive · studiować + accusative',m:8,L:1,x:'uczyć się (learn: at school, on a course, on your own) takes the genitive: Uczę się historii, matematyki, polskiego. studiować (study at university) takes the accusative: Studiuję historię, matematykę, politologię. Ask: Czego się uczysz? · Co studiujesz?'},
+ pyt18:{t:'Czego? Czym? O czym? (question words in the case of the verb)',m:6,L:1,x:'The question word takes the case the verb needs: Czego się uczysz? (genitive) · Co studiujesz? (accusative) · Czym się zajmujesz? (instrumental) · O czym rozmawiasz? (o + locative) · Na jaki kurs chodzisz? (na + accusative) · Kogo chciałbyś poznać? (accusative) · Do czego się uczysz? (do + genitive).'},
+ trzeba18:{t:'trzeba · można · warto · nie wolno + infinitive',m:3,L:1,x:'These four never change and take the infinitive: Trzeba powtarzać nowe słowa (you have to). Można uczyć się przez internet (you can). Warto chodzić na kursy (it is worth it). Nie wolno mówić po angielsku (you must not).',why:'after <b>{w}</b> the verb stays in the <b>infinitive</b>',gl:'infinitive after {w}'},
+ kurs18:{t:'kurs + genitive (kurs tańca)',m:8,L:1,x:'What the course is in goes into the genitive: kurs tańca (taniec), kurs samoobrony, kurs fotografii, kurs prawa jazdy, kurs języka polskiego. With an adjective the adjective agrees: kurs językowy, intensywny kurs.'},
  /*L18:rules:end*/
  /*L19:rules*/
  /*L19:rules:end*/
@@ -2753,6 +2767,14 @@ function diag17(g,t,a,A,ga,ta,D){const lem=k=>A[k]&&A[k].an&&A[k].an.e?A[k].an.e
  return null}
 /*L17:diagfn:end*/
 /*L18:diagfn*/
+/* lesson 18: uczyć się + genitive versus studiować + accusative; trzeba / można / warto + infinitive */
+function diag18(g,t,a,A,ga,ta,D){
+ if(D.includes('case')&&a.gov&&a.gov.k==='verb'&&!a.gov.neg&&(ta.pos==='noun'||ta.pos==='name')){const L=a.gov.e.lemma;
+  if((L==='uczyć się'||L==='nauczyć się')&&ta.case==='gen')return ['case',`${ital(g)} is the ${caseLbl(ga)}; <b>uczyć się</b> (learn) takes the <b>genitive</b>: ${ital(phraseOf(a,A))}. (studiować, at university, takes the accusative: studiuję historię.)`];
+  if(L==='studiować'&&ta.case==='acc')return ['case',`${ital(g)} is the ${caseLbl(ga)}; <b>studiować</b> (study at university) takes the <b>accusative</b>: ${ital(phraseOf(a,A))}. (uczyć się takes the genitive: uczę się historii.)`];
+  if(L==='zajmować się'&&ta.case==='ins')return ['case',`${ital(g)} is the ${caseLbl(ga)}; <b>zajmować się</b> takes the <b>instrumental</b>, like interesować się: ${ital(phraseOf(a,A))}.`]}
+ if(ta.pos==='verb'&&ta.vf==='inf'&&ga.vf==='fin'){const p=A[a.i-1],w=p&&p.t.w;if(/^(trzeba|można|warto|wolno)$/.test(w||''))return ['verb form',`${ital(g)} is the ${PERS_FORM[pi(ga)]}; ${fill(RULES.trzeba18.why,w)}: ${ital(w+' '+t)}.`]}
+ return null}
 /*L18:diagfn:end*/
 /*L19:diagfn*/
 /*L19:diagfn:end*/
@@ -2905,6 +2927,7 @@ function explainSub2(g,t,i,A,C,gc,a,ta){
    {const r17=diag17(g,t,a,A,ga,ta,D);if(r17)return r17}
    /*L17:diag:end*/
    /*L18:diag*/
+   {const r18=diag18(g,t,a,A,ga,ta,D);if(r18)return r18}
    /*L18:diag:end*/
    /*L19:diag*/
    /*L19:diag:end*/
@@ -2987,11 +3010,12 @@ const PHRASE_TRAPS=[
  /*L16:traps:end*/
  /*L17:traps*/
  /* lesson 17 */
- [/\b(gram|grasz|gra|gramy|gracie|grają|grać) na (tenisa|tenis|piłkę|piłka|koszykówkę|koszykówka|siatkówkę|siatkówka|szachy|szachach)\b/,()=>'A game takes <b>grać w</b> + the accusative: <i>gram w tenisa, w szachy</i>. <b>grać na</b> is for an instrument (grać na gitarze).'],
- [/^(pływać|biegać|czytać|pisać|palić|uprawiać|sprzątać|oglądać|robić|mówić|chodzić) (jest|zajmuje|szkodzi|to)\b/,()=>'When an activity is the subject, Polish uses the noun made from the verb: <i>pływać → pływanie</i>, <i>palić → palenie</i>: <i>Pływanie jest zdrowe.</i>'],
- [/\bzajmuje (mnie|ja|ty|ciebie|cię)\b/,()=>'With <b>zajmuje</b> the person is in the dative: <i>zajmuje mi</i> (me), <i>ci</i> (you), <i>panu / pani</i>: <i>Praca zajmuje mi dużo czasu.</i>'],
+ [/\b(gram|grasz|gra|gramy|gracie|grają|grać) na (tenisa|tenis|piłkę|piłka|koszykówkę|koszykówka|siatkówkę|siatkówka|szachy|szachach)(?=\s|$)/,()=>'A game takes <b>grać w</b> + the accusative: <i>gram w tenisa, w szachy</i>. <b>grać na</b> is for an instrument (grać na gitarze).'],
+ [/^(pływać|biegać|czytać|pisać|palić|uprawiać|sprzątać|oglądać|robić|mówić|chodzić) (jest|zajmuje|szkodzi|to)(?=\s|$)/,()=>'When an activity is the subject, Polish uses the noun made from the verb: <i>pływać → pływanie</i>, <i>palić → palenie</i>: <i>Pływanie jest zdrowe.</i>'],
+ [/\bzajmuje (mnie|ja|ty|ciebie|cię)(?=\s|$)/,()=>'With <b>zajmuje</b> the person is in the dative: <i>zajmuje mi</i> (me), <i>ci</i> (you), <i>panu / pani</i>: <i>Praca zajmuje mi dużo czasu.</i>'],
  /*L17:traps:end*/
  /*L18:traps*/
+ /* lesson 18: uczyć się / studiować mistakes are explained word by word (diag18) */
  /*L18:traps:end*/
  /*L19:traps*/
  /*L19:traps:end*/
@@ -3230,6 +3254,8 @@ const DECKS={
  czas17:{pl:'Zajmuje mi …',en:'pływanie, robienie, mycie · Ile czasu zajmuje ci …? · Chciałbym się dowiedzieć · lekcja 17'},
  /*L17:decks:end*/
  /*L18:decks*/
+ nauka18:{pl:'Nauka',en:'learning, memory, courses · uczyć się czego? studiować co? · lekcja 18'},
+ rek18:{pl:'Rekcja',en:'which case after the verb · Czego? Czym? O czym? · trzeba, warto · lekcja 18'},
  /*L18:decks:end*/
  /*L19:decks*/
  /*L19:decks:end*/
@@ -4016,6 +4042,107 @@ const SENT17=[['(Ja) bardzo lubię grać w tenisa.','I really like playing tenni
 sent17('verbs','vs17',SENT17);
 /*L17:terms:end*/
 /*L18:terms*/
+/* ---------- lesson 18 · Czy lubisz uczyć się języka polskiego? (podręcznik p. 160–165, zeszyt ćwiczeń p. 106–110) ----------
+   words: learning and memory, how and where you learn, courses (kurs + genitive), the scholarship application · patterns:
+   uczyć się + genitive versus studiować + accusative, which case each verb takes (rekcja), question words in the verb's case,
+   trzeba / można / warto / nie wolno + infinitive · verbs zapominać, powtarzać, notować, analizować, zajmować się, zwracać się
+   from the meaning · whole sentences. The helpers say17 / sent17 / hint17 are lesson 17's. Words only in the workbook: p. 160. */
+/* words and phrases (p. 160–161 ex. 2–7, zeszyt p. 109 “Czy już znasz te słowa i zwroty?”) */
+const NAU18=[['nauka','learning, studying',161,[],'Nauka jest dla mnie ważna.'],['uczenie się','learning (the process)',160,['uczenie'],'from uczyć się: się stays'],['pamięć','memory',160,[],'na pamięć = by heart'],
+ ['pamięć krótkotrwała','short-term memory',161],['pamięć trwała','long-term memory',161],['słowo','a word',160],['data','a date',160,[],'mieć pamięć do dat = to have a memory for dates']];
+say17('nauka18','nau18',NAU18,'Nauka · say it in Polish');
+const JAK18=[['na pamięć','by heart',160,[],'uczyć się na pamięć'],['w grupie','in a group',160],['indywidualnie','individually, on your own',160],['przez internet','online',160,[],'przez + accusative'],
+ ['efektywnie','effectively',160],['intensywnie','intensively',161]];
+say17('nauka18','jak18',JAK18,'Jak się uczysz? · say it in Polish');
+const GDZ18=[['na kursie','on a course',160,[],'na + locative: kurs → na kursie'],['na lekcji','in class',160,[],'na + locative: lekcja → na lekcji'],['na uniwersytecie','at university',160,[],'na + locative'],
+ ['do egzaminu','for an exam',160,[],'do + genitive: uczę się do egzaminu'],['do testu','for a test',160,[],'do + genitive'],['mieć dobrą pamięć','to have a good memory',160,[],'mieć + accusative: dobra pamięć → dobrą pamięć'],
+ ['mieć słabą pamięć','to have a poor memory',160],['mieć pamięć do dat','to have a memory for dates',160,[],'do + genitive plural: daty → dat']];
+say17('nauka18','gdz18',GDZ18,'Gdzie? Do czego? · say it in Polish');
+const SZK18=[['test','a test',160],['język obcy','a foreign language',161,[],'języki obce = foreign languages'],['prawo jazdy','a driving licence',161,[],'jazda → jazdy: “the right of driving”'],['szkolenie','a training course',160],
+ ['taniec','dance, dancing',161,[],'the e drops: kurs tańca'],['samoobrona','self-defence',161],['medytacja','meditation',161],['asertywność','assertiveness',161],['poezja','poetry',161],['kurs językowy','a language course',160]];
+say17('nauka18','kurs18',SZK18,'Kursy i szkolenia · say it in Polish');
+const POD18=[['podanie','a (formal) application',162],['stypendium','a scholarship, a grant',162,[],'-um: the same in every case of the singular'],['prośba','a request',162,[],'z prośbą o + accusative'],
+ ['załącznik','an enclosure, an attachment',162],['zaświadczenie','a certificate',162],['możliwość','a possibility, an opportunity',162],['znajomość języków','knowledge of languages',162,['znajomość języków obcych'],'znajomość + genitive'],
+ ['list polecający','a letter of recommendation',162]];
+say17('nauka18','pod18',POD18,'Podanie o stypendium · say it in Polish');
+
+/* kurs + genitive (p. 161 ex. 7a, zeszyt p. 109): [the course's subject, English] */
+const KG18=[['taniec','a dance course'],['samoobrona','a self-defence course'],['fotografia','a photography course'],['medytacja','a meditation course'],['asertywność','an assertiveness course'],['prawo jazdy','a driving course'],['język polski','a Polish course']];
+const genOf18=w=>w==='prawo jazdy'?'prawa jazdy':w==='język polski'?'języka polskiego':form(w,'gen');
+add('nauka18','kg18:',()=>{const [w,e]=pick(KG18),g=genOf18(w),pl=`kurs ${g}`;
+ return{eyebrow:'Kurs czego? · say it in Polish',prompt:e,en:e,sub:`kurs + ${w}`,answer:pl,accept:[pl,...(w==='język polski'?['kurs polskiego']:[])],sayAns:pl,note:`kurs + genitive: ${w} → ${g}`}});PG17(161);
+
+/* uczyć się + genitive versus studiować + accusative (p. 163 ex. 9a, p. 164 ex. 10c, zeszyt p. 109) */
+const SUBJ18=[['(Ja)','I',0],['On','He',2],['Ona','She',2],['(My)','We',3],['Oni','They',5,'men, or a mixed group']];
+const SUBJ18_EN=[['am learning','is learning','are learning'],['study','studies','study']];
+const UCZ18=[['historia','history'],['matematyka','maths'],['geografia','geography'],['filozofia','philosophy'],['chemia','chemistry'],['biologia','biology'],['fizyka','physics'],['ekonomia','economics'],['psychologia','psychology'],['socjologia','sociology']];
+const enV18=(k,which)=>SUBJ18_EN[which][k===0?0:k===2?1:2];
+add('rek18','ucz18:ucz',()=>{const [s,se,k,who]=pick(SUBJ18),[n,ne]=pick(UCZ18),v=LEMMA.get('uczyć się').f[k],G=form(n,'gen'),pl=`${s} ${v} się ${G}.`,acc=accOf(pl),en=`${se} ${k===0?'am learning':k===2?'is learning':'are learning'} ${ne}.`;
+ return{eyebrow:'uczyć się + dopełniacz · translate',prompt:en,en,sub:[who,`uczyć się · ${n}`].filter(Boolean).join(' · '),answer:acc[0],accept:acc,sayAns:acc[0],note:`uczyć się + genitive: ${n} → ${G}`}});PG17(163);
+add('rek18','ucz18:stud',()=>{const [s,se,k,who]=pick(SUBJ18),[n,ne]=pick([...UCZ18,['politologia','political science']]),v=LEMMA.get('studiować').f[k],A=form(n,'acc'),pl=`${s} ${v} ${A}.`,acc=accOf(pl),en=`${se} ${k===2?'studies':'study'} ${ne} (at university).`;
+ return{eyebrow:'studiować + biernik · translate',prompt:en,en,sub:[who,`studiować · ${n}`].filter(Boolean).join(' · '),answer:acc[0],accept:acc,sayAns:acc[0],note:`studiować + accusative: ${n} → ${A}`}});PG17(163);
+
+/* which case after the verb (p. 163 ex. 9a–9c, zeszyt p. 107 ex. 3 and key): one term per case; [Polish, English, sub, more] */
+const REK18={'rek18:gen':[['(Ja) lubię uczyć się języków obcych.','I like learning foreign languages.','języki obce',['(Ja) lubię się uczyć języków obcych.']],['(My) uczymy się języka polskiego.','We are learning Polish.','język polski',['(My) uczymy się polskiego.']],
+  ['(Ja) uczę się do egzaminu.','I am studying for an exam.','do + egzamin'],['(Ja) uczę się do testu z polskiego.','I am studying for a Polish test.','do + test, z + polski'],['Czy (ty) masz pamięć do dat historycznych?','Do you have a memory for historical dates?','to one friend · daty historyczne'],
+  ['(Ja) nie mam pamięci do nazwisk.','I have no memory for names.','nazwiska']],
+ 'rek18:acc':[['Maksym i Anastazja studiują politologię w Polsce.','Maksym and Anastazja study political science in Poland.','politologia',['Maksym i Anastazja studiują w Polsce politologię.']],['(My) poznajemy język polski.','We are getting to know the Polish language.','język polski'],
+  ['(Ja) lubię poznawać nowych ludzi.','I like getting to know new people.','nowi ludzie'],['(Ja) zawsze zapamiętuję ważne daty.','I always remember important dates.','ważne daty'],['(Ja) chodzę na kurs weekendowy.','I go to a weekend course.','na + kurs weekendowy'],
+  ['(Ja) często zapominam nowe słowa.','I often forget new words.','nowe słowa'],['Czy (ty) znasz języki obce?','Do you know foreign languages?','to one friend · języki obce']],
+ 'rek18:ins':[['(My) zajmujemy się projektami europejskimi.','We work on European projects.','projekty europejskie'],['On zajmuje się polityką.','He works in politics.','polityka'],
+  ['Do mojego profesora (ja) zwracam się tylko z ważnymi pytaniami.','I only go to my professor with important questions.','z + ważne pytania',['(Ja) zwracam się do mojego profesora tylko z ważnymi pytaniami.']],['(Ja) zwracam się z uprzejmą prośbą.','I am writing with a kind request.','z + uprzejma prośba']],
+ 'rek18:loc':[['(My) często rozmawiamy o polskiej gramatyce.','We often talk about Polish grammar.','o + polska gramatyka',['(My) rozmawiamy często o polskiej gramatyce.']],['(My) uczymy się polskiego na kursie językowym.','We learn Polish on a language course.','na + kurs językowy'],
+  ['(Ja) studiuję na uniwersytecie.','I study at university.','na + uniwersytet'],['(Ja) lubię uczyć się w grupie.','I like learning in a group.','w + grupa',['(Ja) lubię się uczyć w grupie.']],['Na lekcji języka polskiego mówimy tylko po polsku.','In the Polish class we only speak Polish.','na + lekcja']]};
+const REK18_NOTE={'rek18:gen':'genitive: uczyć się czego?, do + genitive (do egzaminu), pamięć do (do dat)','rek18:acc':'accusative: studiować, poznawać, zapamiętywać, zapominać, znać co?; chodzić na + accusative (na kurs)','rek18:ins':'instrumental: zajmować się czym?, zwracać się z (z prośbą)','rek18:loc':'locative: rozmawiać o czym?, na kursie, na uniwersytecie, w grupie'};
+Object.entries(REK18).forEach(([id,list])=>{add('rek18',id,()=>{const [pl,en,sub,more]=pick(list),acc=accOf(pl,...(more||[]));
+ return{eyebrow:'Rekcja · translate',prompt:en,en,sub,answer:acc[0],accept:acc,sayAns:acc[0],note:REK18_NOTE[id]}});PG17(163)});
+
+/* question words in the case of the verb (p. 164 ex. 10a–10c, zeszyt p. 106–108): [Polish, English, sub, more, page] */
+const PYT18=[['Co (ty) studiujesz?','What do you study?','to one friend · studiować + accusative',[],164],['Czego (ty) się uczysz?','What are you learning?','to one friend · uczyć się + genitive',['Czego (ty) uczysz się?'],164],
+ ['O czym (ty) chętnie rozmawiasz?','What do you like talking about?','to one friend · rozmawiać o + locative',['O czym (ty) rozmawiasz chętnie?'],164],['Na jaki kurs (ty) chodzisz?','Which course do you go to?','to one friend · chodzić na + accusative',[],164],
+ ['Kogo (ty) chciałbyś lepiej poznać?','Who would you like to get to know better?','to one friend, a man · poznać + accusative',['Kogo (ty) chciałbyś poznać lepiej?'],164],['Czym się pan zajmuje?','What do you do (for a living)?','formal, to a man · zajmować się + instrumental',['Czym pan się zajmuje?'],160],
+ ['Do czego (ty) się uczysz?','What are you studying for?','to one friend · do + genitive',['Do czego (ty) uczysz się?'],160],['Na którym (ty) jesteś roku?','Which year (of your studies) are you in?','to one friend · na + locative',['Na którym roku (ty) jesteś?'],160]];
+PYT18.forEach(([pl,en,sub,more,pg],i)=>{add('rek18',`pyt18:${i}`,()=>{const acc=accOf(pl,...more);
+ return{eyebrow:'Czego? Czym? O czym? · translate',prompt:en,en,sub,answer:acc[0],accept:acc,sayAns:acc[0],note:'the question word takes the case the verb (or preposition) needs'}});PG17(pg)});
+
+/* trzeba, można, warto, nie wolno + infinitive (p. 161 ex. 5–6a) */
+const TRZ18=[['Trzeba uczyć się telefonów i adresów na pamięć.','You have to learn phone numbers and addresses by heart.',['Trzeba się uczyć telefonów i adresów na pamięć.']],['Trzeba często powtarzać nowe słowa.','You have to revise new words often.',['Trzeba powtarzać często nowe słowa.','Często trzeba powtarzać nowe słowa.']],
+ ['Można uczyć się przez internet.','You can learn online.',['Można się uczyć przez internet.']],['Można chodzić na kursy.','You can go to courses.',[]],['Warto uczyć się w grupie.','It is worth learning in a group.',['Warto się uczyć w grupie.']],
+ ['Warto notować nowe słowa.','It is worth writing down new words.',[]],['Na lekcji nie wolno mówić po angielsku.','In class you must not speak English.',['Nie wolno mówić po angielsku na lekcji.']]];
+add('rek18','trz18:',()=>{const [pl,en,more]=pick(TRZ18),acc=accOf(pl,...more);const w=pl.match(/^(Trzeba|Można|Warto)|nie wolno/i)[0];
+ return{eyebrow:'trzeba · można · warto · translate',prompt:en,en,sub:`${lo(w)} + infinitive`,answer:acc[0],accept:acc,sayAns:acc[0],note:'trzeba, można, warto, nie wolno never change; the verb after them is the infinitive'}});PG17(161);
+
+/* the scholarship application (p. 162 ex. 8a–8b, zeszyt p. 110): [Polish (a man), English, more, sub, woman's form] */
+const FR18=[['Szanowni Państwo,','Dear Sir or Madam, (the start of a formal letter)',[],''],['Z wyrazami szacunku','Yours faithfully (the end of a formal letter)',[],''],
+ ['Zwracam się z uprzejmą prośbą o przyznanie mi stypendium.','I kindly request to be granted a scholarship.',['Zwracam się z uprzejmą prośbą o przyznanie stypendium.'],''],
+ ['Jestem studentem drugiego roku.','I am a second-year student.',[],'a man speaking','Jestem studentką drugiego roku.'],['Uczę się polskiego od pół roku.','I have been learning Polish for half a year.',['Uczę się języka polskiego od pół roku.'],''],
+ ['Chciałbym przyjechać na jeden semestr do Polski.','I would like to come to Poland for one semester.',['Chciałbym przyjechać do Polski na jeden semestr.'],'a man speaking','Chciałabym przyjechać na jeden semestr do Polski.'],
+ ['Nauka jest dla mnie bardzo ważna.','Learning is very important to me.',[],'']];
+FR18.forEach(([pl0,en,more,sub,fem],i)=>{add('nauka18',`fr18:${i}`,()=>{const f=fem&&Math.random()<.5,pl=f?fem:pl0,mo=f?more.map(x=>x.replace(/^Chciałbym/,'Chciałabym')):more;
+ return{eyebrow:'Podanie · say it in Polish',prompt:en,en,sub:f?'a woman speaking':sub,answer:pl,accept:[pl,...mo],sayAns:pl}});PG17(162)});
+
+/* the lesson 18 verbs, asked from the meaning */
+const VERBS18=['zapominać','powtarzać','notować','analizować','zajmować się','zwracać się'];
+VERBS18.forEach(l=>{const e=LEMMA.get(l),fam=/ować( się)?$/.test(l)?'esz':'am';VERBS[l]={en:e.en,f:e.f.map(x=>e.refl?x+' się':x),fam,les:18,stem:fam==='am'?e.f[0].slice(0,-2):l.replace(/ować( się)?$/,''),note:e.vnote||e.note}});
+VERBS18.forEach(inf=>{const v=VERBS[inf];v.f.forEach((f,i)=>{add('verbs',`v:${inf}:${i}`,()=>{const p=pick(PERS[i]),[s,d]=PRON_EN[p],en=enVerb(inf,s);
+ const acc=[f,`${p} ${f}`];if(f.endsWith(' się'))acc.push(`${p} się ${f.replace(' się','')}`);
+ const others=Object.keys(VERBS).filter(x=>x!==inf&&VERBS[x].les<=v.les).map(x=>VERBS[x].f[i]);
+ const q={eyebrow:`${inf} · ${v.en} · ${FAM_LBL[v.fam]}`,prompt:en,en,sub:d,answer:f,accept:acc,options:shuffle([f,...shuffle(v.f.filter(x=>x!==f)).slice(0,2),pick(others)]),sayAns:`${p} ${f}`,note:v.note};
+ q.hints=verbHints(inf,v,firstLetters(f.replace(' się',''))+(f.endsWith(' się')?' się':''));return q});PG17(LEMMA.get(inf).pg||160);
+ ITEMS[ITEMS.length-1].group=`verb:${inf}:${i<3?'sg':'pl'}`})});
+
+/* whole sentences (p. 160 ex. 4, p. 161 ex. 7b, zeszyt p. 106 ex. 2a and key): [Polish, English, verb, form, more, sub, page] */
+const SENT18=[['(Ja) muszę nauczyć się tych słów na pamięć.','I have to learn these words by heart.','nauczyć się','nauczyć',['(Ja) muszę się nauczyć tych słów na pamięć.'],'',160],
+ ['(Ja) mam słabą pamięć, często zapominam nowe słowa.','I have a poor memory – I often forget new words.','zapominać','zapominam',['(Ja) mam słabą pamięć, zapominam często nowe słowa.'],'',160],
+ ['Andrzej zapisał się wczoraj na kurs francuskiego.','Andrzej signed up for a French course yesterday.','zapisać się','zapisał',['Wczoraj Andrzej zapisał się na kurs francuskiego.','Andrzej wczoraj zapisał się na kurs francuskiego.','Andrzej zapisał się na kurs francuskiego wczoraj.'],'',160],
+ ['(Ja) lubię uczyć się w grupie, a mój kolega woli uczyć się indywidualnie.','I like learning in a group, and my friend prefers to learn on his own.','woleć','woli',['(Ja) lubię się uczyć w grupie, a mój kolega woli się uczyć indywidualnie.','(Ja) lubię uczyć się w grupie, a mój kolega woli się uczyć indywidualnie.','(Ja) lubię się uczyć w grupie, a mój kolega woli uczyć się indywidualnie.'],'',160],
+ ['Czy (ty) pamiętasz, czego lubiłeś się uczyć w szkole podstawowej?','Do you remember what you liked learning at primary school?','pamiętać','pamiętasz',['Czy (ty) pamiętasz, czego lubiłeś uczyć się w szkole podstawowej?'],'to one friend, a man',160],
+ ['(Ja) nie mogę jeździć samochodem, bo nie mam prawa jazdy.','I can’t drive because I don’t have a driving licence.','móc','mogę',['(Ja) nie mogę jeździć samochodem, ponieważ nie mam prawa jazdy.'],'',160],
+ ['Kiedy się uczymy, ważne jest, żeby często powtarzać materiał.','When we learn, it is important to revise the material often.','powtarzać','powtarzać',['Kiedy uczymy się, ważne jest, żeby często powtarzać materiał.','Kiedy się uczymy, ważne jest, żeby powtarzać często materiał.'],'',160],
+ ['Wybrałem kurs fotografii, ponieważ interesuję się fotografią.','I chose the photography course because I am interested in photography.','wybrać','wybrałem',['Wybrałem kurs fotografii, bo interesuję się fotografią.'],'a man speaking',161],
+ ['Stres nie jest dobry w procesie uczenia się.','Stress is not good in the learning process.','być','jest',[],'',161],
+ ['(Ja) zawsze chciałem zapisać się na kurs tańca.','I have always wanted to sign up for a dance course.','chcieć','chciałem',['(Ja) zawsze chciałem się zapisać na kurs tańca.'],'a man speaking',161]];
+sent17('verbs','vs18',SENT18);
 /*L18:terms:end*/
 /*L19:terms*/
 /*L19:terms:end*/
@@ -4096,6 +4223,12 @@ ITEMS.forEach(it=>{let m;
  if(/^vs17:/.test(it.id)){it.pattern=1;it.block='cf:sentence'}
  /*L17:patterns:end*/
  /*L18:patterns*/
+ /* lesson 18 patterns: one concept card, then straight to writing */
+ if(/^(ucz18|rek18):/.test(it.id)){it.pattern=1;it.block='cf:rek18'}
+ if(/^pyt18:/.test(it.id)){it.pattern=1;it.block='cf:pyt18'}
+ if(/^trz18:/.test(it.id)){it.pattern=1;it.block='cf:trz18'}
+ if(/^kg18:/.test(it.id)){it.pattern=1;it.block='cf:kg18'}
+ if(/^vs18:/.test(it.id)){it.pattern=1;it.block='cf:sentence'}
  /*L18:patterns:end*/
  /*L19:patterns*/
  /*L19:patterns:end*/
@@ -4137,6 +4270,7 @@ const LES_IDS={pre:['nar','zaw','jez','jez3','cz3','ins','insp','tj3','cech','in
 LES_IDS.pre.push('sp17','msc17','os17','wyn17','cech17','gra17','os17f','kto17','gw17','vn17','vn17x','zaj17','pyt17','vs17');LES_IDS.verbs.push('trenować','wygrywać','przegrywać');
 /*L17:ids:end*/
 /*L18:ids*/
+LES_IDS.pre.push('nau18','jak18','gdz18','kurs18','pod18','kg18','ucz18','rek18','pyt18','trz18','fr18','vs18');LES_IDS.verbs.push('zapominać','powtarzać','notować','analizować','zajmować się','zwracać się');
 /*L18:ids:end*/
 /*L19:ids*/
 /*L19:ids:end*/
@@ -4215,6 +4349,16 @@ const STAGES=[
  {n:'Sport to zdrowie · zdania',en:'whole sentences',les:17,m:/^vs17:/},
  /*L17:stages:end*/
  /*L18:stages*/
+ /* lesson 18 */
+ {n:'Jak się uczę?',en:'learning and memory · na pamięć, w grupie',les:18,m:/^(nau18:|jak18:|gdz18:)/},
+ {n:'Kursy i szkolenia',en:'kurs tańca, kurs językowy · prawo jazdy',les:18,m:/^(kurs18:|kg18:)/},
+ {n:'zapominać · powtarzać · notować',en:'the verbs of learning',les:18,m:/^v:(zapominać|powtarzać|notować|analizować|zajmować się|zwracać się):/},
+ {n:'Uczę się historii · studiuję historię',en:'uczyć się + genitive, studiować + accusative',les:18,m:/^ucz18:/},
+ {n:'Rekcja czasownika',en:'which case each verb takes',les:18,m:/^rek18:/},
+ {n:'Czego? Czym? O czym?',en:'question words in the right case',les:18,m:/^pyt18:/},
+ {n:'Trzeba, można, warto',en:'+ the infinitive',les:18,m:/^trz18:/},
+ {n:'Podanie o stypendium',en:'a formal application',les:18,m:/^(pod18:|fr18:)/},
+ {n:'Nauka · zdania',en:'whole sentences',les:18,m:/^vs18:/},
  /*L18:stages:end*/
  /*L19:stages*/
  /*L19:stages:end*/
@@ -4346,6 +4490,8 @@ const ENGINE=(()=>{
   ['vn17',/^vn17x?:/,'nouns from verbs (lesson 17)'],
   /*L17:families:end*/
   /*L18:families*/
+  ['nauka18',/^(nau18|jak18|gdz18|kurs18|pod18|fr18):/,'learning words (lesson 18)'],
+  ['rekcja',/^(ucz18|rek18|pyt18|kg18):/,'which case after the verb (lesson 18)'],
   /*L18:families:end*/
   /*L19:families*/
   /*L19:families:end*/
@@ -5643,6 +5789,12 @@ const BLOCKS={
  'cf:pyt17':{eyebrow:'Pattern · pytanie o informację',title:'Chciałbym się dowiedzieć, …',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Chciałbym się dowiedzieć, kiedy zaczyna się kurs.','a man'],['Chciałabym zapytać, czy siłownia jest otwarta.','a woman'],['Proszę mi powiedzieć, ile kosztuje bilet.',''],['Czy może mi pani powiedzieć, ile kosztuje kurs?','formal']].map(([a,e])=>ROWSAY(a,`${gl(a)}${e?` <span class="muted">· ${esc(e)}</span>`:''}`,'')).join('')}</tbody></table></div><div class="fam"><p>A polite opening, a comma, then the question word: <b>kiedy, czy, ile, jak długo</b>. The question itself does not change.</p></div>`},
  /*L17:blocks:end*/
  /*L18:blocks*/
+ /* lesson 18 */
+ 'cf:rek18':{eyebrow:'Pattern · rekcja czasownika',title:'Uczę się historii · Studiuję historię',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>czasownik</th><th>przypadek</th></tr></thead><tbody>${[['Uczę się historii.','czego? genitive'],['Uczę się do egzaminu.','do + genitive'],['Studiuję historię.','co? accusative'],['Lubię poznawać nowych ludzi.','kogo? accusative'],['Chodzę na kurs tańca.','na + accusative'],['Zajmuję się polityką.','czym? instrumental'],['Rozmawiamy o gramatyce.','o czym? locative'],['Uczę się na kursie.','na + locative']].map(([a,e])=>ROWSAY(a,`${gl(a)}`,`<span class="muted">${esc(e)}</span>`)).join('')}</tbody></table></div><div class="fam"><p>Each verb decides the case of what follows. <b>uczyć się</b> (learn) takes the genitive, <b>studiować</b> (at university) the accusative, <b>zajmować się</b> and <b>interesować się</b> the instrumental.</p></div>`},
+ 'cf:pyt18':{eyebrow:'Pattern · Czego? Czym? O czym?',title:'Czego się uczysz? Co studiujesz?',concept:1,plain:1,html:()=>picRows([['person','Uczę się polskiego.','Czego się uczysz?'],['person','Studiuję historię.','Co studiujesz?'],['person','Jestem lekarzem.','Czym się pan zajmuje?'],['talk','Rozmawiam o sporcie.','O czym rozmawiasz?'],['thing','Chodzę na kurs tańca.','Na jaki kurs chodzisz?']].map(r=>r[0]==='talk'?['person',r[1],r[2]]:r))
+  +ruleTiles([['person','czego? · co? · czym?','the case of the verb'],['thing','o czym? · na jaki?','the case of the preposition'],['person','kogo?','a person: Kogo chciałbyś poznać?',1]])},
+ 'cf:trz18':{eyebrow:'Pattern · trzeba, można, warto',title:'Trzeba powtarzać nowe słowa',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Trzeba często powtarzać nowe słowa.','you have to'],['Można uczyć się przez internet.','you can'],['Warto chodzić na kursy.','it is worth it'],['Na lekcji nie wolno mówić po angielsku.','you must not']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p><b>trzeba, można, warto, nie wolno</b> never change. The verb after them stays in the infinitive (dictionary form).</p></div>`},
+ 'cf:kg18':{eyebrow:'Pattern · kurs czego?',title:'kurs tańca · kurs fotografii',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${KG18.map(([w,e])=>ROWSAY('kurs '+genOf18(w),`${gl(w)} <span class="muted">· ${esc(e)}</span>`,`kurs <b class="end">${esc(genOf18(w))}</b>`)).join('')}</tbody></table></div><div class="fam"><p>What the course is in goes into the genitive: <b>kurs tańca</b>. With an adjective: <b>kurs językowy</b>, <b>intensywny kurs</b>.</p></div>`},
  /*L18:blocks:end*/
  /*L19:blocks*/
  /*L19:blocks:end*/
@@ -6148,6 +6300,11 @@ const RULE_DRILLS=[
  /*L19:drills*/
  /*L19:drills:end*/
  /*L18:drills*/
+ {k:'ucz18',les:18,pl:'Uczę się historii · Studiuję historię',en:'uczyć się + genitive, studiować + accusative',ic:'talk',b:['cf:rek18'],m:/^ucz18:/},
+ {k:'rek18',les:18,pl:'Rekcja czasownika',en:'which case each verb takes',ic:'talk',b:['cf:rek18'],m:/^rek18:/},
+ {k:'pyt18',les:18,pl:'Czego? Czym? O czym?',en:'question words in the right case',ic:'talk',b:['cf:pyt18'],m:/^pyt18:/},
+ {k:'trz18',les:18,pl:'trzeba · można · warto',en:'+ the infinitive',ic:'lamp',b:['cf:trz18'],m:/^trz18:/},
+ {k:'kg18',les:18,pl:'kurs tańca',en:'kurs + genitive',ic:'lamp',b:['cf:kg18'],m:/^kg18:/},
  /*L18:drills:end*/
  /*L17:drills*/
  {k:'gw17',les:17,pl:'Gram w tenisa · Jeżdżę na nartach',en:'grać w + accusative, jeździć na + locative',ic:'talk',b:['cf:gw17'],m:/^gw17:/},
@@ -6274,6 +6431,7 @@ function sheet(){
  ${''+/*L19:sheet*/
  /*L19:sheet:end*/''}
  ${''+/*L18:sheet*/
+ (TL>=18?sheet18(t):'')+
  /*L18:sheet:end*/''}
  ${''+/*L17:sheet*/
  (TL>=17?sheet17(t):'')+
@@ -6413,6 +6571,21 @@ function sheet17(t){const S17=[['piłka nożna','piłkarz','piłkarka','gra w pi
  </details>`}
 /*L17:sheetfn:end*/
 /*L18:sheetfn*/
+/* the cheat sheet for lesson 18 */
+function sheet18(t){return `<details open><summary>Lekcja 18 · Czy lubisz uczyć się języka polskiego?</summary>
+  ${t(['przypadek','pytanie','przykład'],[['dopełniacz','Czego się uczysz?','Uczę się historii. Uczę się do egzaminu.'],['biernik','Co studiujesz?','Studiuję historię. Chodzę na kurs tańca.'],['narzędnik','Czym się zajmujesz?','Zajmuję się polityką. Interesuję się sportem.'],['miejscownik','O czym rozmawiasz?','Rozmawiamy o gramatyce. Uczę się na kursie.']],[1,2])}
+  <p class="tip"><b>uczyć się + dopełniacz</b> (uczę się polskiego) · <b>studiować + biernik</b> (studiuję politologię) · <b>trzeba, można, warto, nie wolno + bezokolicznik</b>: Warto chodzić na kursy.</p>
+ </details>
+ <details><summary>Nauka · pamięć · kursy</summary>
+  ${t(['po polsku','meaning'],[...JAK18,...GDZ18,...SZK18,...KG18.map(([w,e])=>['kurs '+genOf18(w),e])].map(([pl,en])=>[pl,en.replace(/^an? /,'')]),[0])}
+ </details>
+ <details><summary>Podanie o stypendium</summary>
+  ${t(['po polsku','meaning'],[...FR18.map(([pl,en])=>[pl,en]),...POD18.map(([pl,en])=>[pl,en.replace(/^an? /,'')])],[0])}
+ </details>
+ <details><summary>Czasowniki · zapominać, powtarzać, notować …</summary>
+  ${t(['','zapominać','powtarzać','notować'],PERS_LBL.map((p,i)=>[p,...['zapominać','powtarzać','notować'].map(v=>VERBS[v].f[i])]),[1,2,3])}
+  ${t(['','analizować','zajmować się','zwracać się'],PERS_LBL.map((p,i)=>[p,...['analizować','zajmować się','zwracać się'].map(v=>VERBS[v].f[i])]),[1,2,3])}
+ </details>`}
 /*L18:sheetfn:end*/
 /*L19:sheetfn*/
 /*L19:sheetfn:end*/

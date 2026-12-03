@@ -68,6 +68,8 @@ const CASES=[
  [Q('I play tennis.',null,'Gram w tenisa.'),'Gram w tenis','','form','Same meaning, only the ending.'],
  /*L17:ysaid:end*/
  /*L18:ysaid*/
+ // lesson 18
+ [Q('I am learning history.',null,'Uczę się historii.'),'Uczę się historię','','form','Same meaning, only the ending.'],
  /*L18:ysaid:end*/
  /*L19:ysaid*/
  /*L19:ysaid:end*/

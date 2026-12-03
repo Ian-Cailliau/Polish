@@ -99,6 +99,15 @@ const TERMS=[
  ['vs17:7','W drużynie jest jedenaście zawodników.','jedenastu','number word','jedenastu'],
  /*L17:dterms:end*/
  /*L18:dterms*/
+ /* lesson 18 */
+ ['ucz18:ucz','Uczę się historię.','Uczę się historii','^case$','uczyć się.*genitive'],
+ ['ucz18:stud','Studiuję historii.','Studiuję historię','^case$','studiować.*accusative'],
+ ['rek18:ins','Zajmujemy się projekty europejskie.','projektami','^case$','instrumental'],
+ ['rek18:loc','Często rozmawiamy o polska gramatyka.','gramatyce','^case$','locative'],
+ ['pyt18:1','Co się uczysz?','','^case$','genitive'],
+ ['trz18:','Trzeba często powtarzam nowe słowa.','powtarzać','verb form','infinitive'],
+ ['v:zajmować się:0','zajmujesz się','','verb person','ty-form'],
+ ['kg18:','kurs taniec','tańca','^case$|stem change','tańca'],
  /*L18:dterms:end*/
  /*L19:dterms*/
  /*L19:dterms:end*/
@@ -260,6 +269,12 @@ const SYN=[
  [S('Work takes me a lot of time.','Praca zajmuje mi dużo czasu.'),'Praca zajmuje ja dużo czasu','^phrase$','dative'],
  /*L17:dsyn:end*/
  /*L18:dsyn*/
+ // lesson 18: uczyć się / studiować, rekcja, question words, trzeba + infinitive
+ [S('I am learning maths.','Uczę się matematyki.'),'Uczę się matematykę','^case$','uczyć się.*genitive'],
+ [S('She studies philosophy (at university).','Ona studiuje filozofię.'),'Ona studiuje filozofia','^case$','studiować.*accusative'],
+ [S('He works in politics.','On zajmuje się polityką.'),'On zajmuje się polityka','^case$','zajmować się.*instrumental'],
+ [S('What are you learning?','Czego się uczysz?'),'Co się uczysz?','^case$','genitive'],
+ [S('It is worth going to courses.','Warto chodzić na kursy.'),'Warto chodzę na kursy','verb form','infinitive'],
  /*L18:dsyn:end*/
  /*L19:dsyn*/
  /*L19:dsyn:end*/
