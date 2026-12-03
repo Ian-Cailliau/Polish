@@ -77,6 +77,8 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    ...Object.entries(P13).flatMap(([k,list])=>list.flatMap(([n,,,,num])=>ph13(k,n,num))),
    /*L13:gltexts:end*/
    /*L14:gltexts*/
+   /* lesson 14 */...[...PK14,...MB14,...WY14].map(t=>t[0]),...FR14.map(t=>t[0]),...SENT14.map(t=>t[0]),...Object.values(LM14).flat().map(([n])=>form(n,'nom','pl')),...TE14.map(t=>t[0]),
+   ...Object.values(SLW14).flat().map(t=>`${t[0]} ${t[1]} ${t[2]}.`),...Object.values(PP14).flat().map(([S,P,n,num])=>`${S} jest ${P} ${form(n,PPC14[P],num)}.`),...MIE14.map(([S,a,b])=>`${S} stoi między ${form(a,'ins')} a ${form(b,'ins')}.`),...SR14.map(t=>t[0]),
    /*L14:gltexts:end*/
    /*L15:gltexts*/
    /*L15:gltexts:end*/
@@ -115,6 +117,7 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    /* lesson 13 */'cf:gdk13','cf:nad13','cf:urq13',...VERBS13.flatMap(v=>[`${VALT[v]?'valt':'verb'}:${v}:sg`,`${VALT[v]?'valt':'verb'}:${v}:pl`]),
    /*L13:glcards:end*/
    /*L14:glcards*/
+   /* lesson 14 */'cf:lm14','cf:lma14','cf:slw14','cf:pp14','cf:pg14',...VERBS14.flatMap(v=>[`${VALT[v]?'valt':'verb'}:${v}:sg`,`${VALT[v]?'valt':'verb'}:${v}:pl`]),
    /*L14:glcards:end*/
    /*L15:glcards*/
    /*L15:glcards:end*/
@@ -150,6 +153,7 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    +sheet13(T)
    /*L13:glsheets:end*/
    /*L14:glsheets*/
+   +sheet14(T)
    /*L14:glsheets:end*/
    /*L15:glsheets*/
    /*L15:glsheets:end*/

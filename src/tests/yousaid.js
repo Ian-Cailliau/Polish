@@ -61,6 +61,9 @@ const CASES=[
  [Q('I am at the cinema.',null,'Jestem w kinie.'),'Jestem do kina','','meaning','I am to cinema.'],
  /*L13:ysaid:end*/
  /*L14:ysaid*/
+ // lesson 14
+ [Q('The cat is under the bed.',null,'Kot jest pod łóżkiem.'),'Kot jest nad łóżkiem','','meaning','The cat is above the bed.'],
+ [Q('The lamp is hanging from the ceiling.',null,'Lampa wisi na suficie.'),'Lampa stoi na suficie','','meaning','Lamp stands on ceiling.'],
  /*L14:ysaid:end*/
  /*L15:ysaid*/
  /*L15:ysaid:end*/

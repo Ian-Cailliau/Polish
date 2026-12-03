@@ -95,6 +95,17 @@ const TERMS=[
  ['s13:2','Renata była w fryzjera.','','.','u'],
  /*L13:dterms:end*/
  /*L14:dterms*/
+ /* lesson 14: plural of things, prepositions of place, stoi / leży / wisi */
+ ['pp14:gen','Garaż jest obok domem.','Garaż jest obok domu','^case$','domem is the instrumental.*obok.*genitive'],
+ ['pp14:ins','Kot jest pod łóżko.','Kot jest pod łóżkiem','^case$','łóżko is the nominative.*pod.*instrumental'],
+ ['pp14:miedzy','Stolik jest między sofa a fotelem.','Stolik jest między sofą','^case$','sofa is the nominative.*między.*instrumental'],
+ ['pp14:loc','Biurko jest przy ścianę.','Biurko jest przy ścianie','^case$','ścianę is the accusative.*przy.*locative'],
+ ['slw14:wisiec','Lampa stoi na suficie.','Lampa wisi na suficie','different verb','stać.*wisieć'],
+ ['slw14:lezec','Dywan wisi na podłodze.','Dywan leży','different verb','wisieć.*leżeć'],
+ ['lm14:te','Te lustra są bardzo drogi.','lustra','.','drogie'],
+ ['lm14:y','te sofa','sofy','number','sofa is singular'],
+ ['v:wisieć:0','wisi','','verb person','on / ona-form wisi.*ja-form'],
+ ['s14:6','Książki stoi na regale.','','verb','stoją'],
  /*L14:dterms:end*/
  /*L15:dterms*/
  /*L15:dterms:end*/
@@ -254,6 +265,9 @@ const SYN=[
  [S('We are going to the lake.','Jedziemy nad jezioro.'),'Jedziemy nad jeziorem.','^phrase$','Dokąd\\?.*nad jezioro'],
  /*L13:dsyn:end*/
  /*L14:dsyn*/
+ /* lesson 14 */
+ [S('There is a garage next to the house.','Obok domu jest garaż.'),'Obok dom jest garaż.','^case$','dom is the nominative.*obok.*genitive'],
+ [S('The lamp is above the table.','Lampa jest nad stołem.'),'Lampa jest nad stół.','^case$','nad.*instrumental'],
  /*L14:dsyn:end*/
  /*L15:dsyn*/
  /*L15:dsyn:end*/
