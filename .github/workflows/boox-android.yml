@@ -92,5 +92,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view devices -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create devices -R "$GITHUB_REPOSITORY" --title "Polski for the Nomad and the Boox" --notes "Latest builds from main. Boox: polski-boox.apk. Supernote Nomad plugin: PolskiSupernote.snplg." --prerelease || true
-          cp "devices/boox-android/app/build/outputs/apk/debug/polski-boox-debug.apk" "/tmp/polski-boox.apk"
+          cp "$GITHUB_WORKSPACE/devices/boox-android/app/build/outputs/apk/debug/polski-boox-debug.apk" "/tmp/polski-boox.apk"
           gh release upload devices "/tmp/polski-boox.apk" -R "$GITHUB_REPOSITORY" --clobber
