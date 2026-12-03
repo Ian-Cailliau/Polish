@@ -69,7 +69,7 @@ tail='''
    const merged=mergeS(S,remote);
    /* always take in the other device's progress (the more-practised copy of each term wins, so a running round is safe) */
    {const before=JSON.stringify(S),logV=AL.version();S=merged;saveLocal();
-    var aw=AL.mergeWire(ra);AL.seedFrom(S);if(aw)aw=AL.wire();var mk=aw?markOf(AL.events()):null;
+    var aw=AL.mergeWire(ra);AL.seedFrom(S);if(aw)aw=AL.wire();var mk=aw?markOf(AL.events()):null;if(typeof exSynced==='function')exSynced();
     if((JSON.stringify(S)!==before||AL.version()!==logV)&&!sess&&view==='home')home()}
    const files={};
    if(JSON.stringify(merged)!==JSON.stringify(remote))files['progress.json']={content:JSON.stringify(merged)};
@@ -213,6 +213,11 @@ json.dump({"name":"Polski · Hurra po polsku","short_name":"Polski","start_url":
  "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]},
  open(OUT+'manifest.webmanifest','w'),ensure_ascii=False,indent=1)
 open(OUT+'.nojekyll','w').write('')
+# the book exercises, encrypted (data/exercises.enc; the plain JSON is never built or committed): copied when building elsewhere
+ENC=os.path.abspath(HERE+'../data/exercises.enc')
+if os.path.exists(ENC) and os.path.abspath(OUT+'data/exercises.enc')!=ENC:
+    import shutil
+    os.makedirs(OUT+'data',exist_ok=True);shutil.copyfile(ENC,OUT+'data/exercises.enc')
 pass  # README.md is maintained by hand
 
 # ---------- dist/core.js: the device-independent part, for the Supernote plugin and the Boox shell ----------

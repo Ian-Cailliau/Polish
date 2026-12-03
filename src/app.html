@@ -2358,6 +2358,7 @@ const ENGINE=(()=>{
     id    unique: device + time + counter; 'seed:<term>' for the one-off import of progress from before the log
     t     ms since 1970 · term: the term id (ITEMS[].id)
     ev    'answer' · 'seen' (intro card) · 'known' (“I know this”) · 'easy' (“too easy”) · 'seed' · 'amend' (an answer corrected)
+          · 'ex' (a book exercise checked: term 'ex:<exercise id>', x = {n, r}; the model ignores it)
     kind  answers: 'type' · 'table' (written) · 'mc' (multiple choice) · 'reveal' (meaning card, marked yourself)
     res   answers: 'right' · 'wrong' · 'accent' (ogonki) · 'hint'; amend: the corrected result
     sid   the round it was given in · att: attempt number of this term in that round (1 = first) · mode: the kind of round
@@ -2377,9 +2378,10 @@ const ENGINE=(()=>{
     from its own copy of the old progress: the more-practised one wins (as in the old progress merge), then the earlier one */
  function better(a,b){const na=a.x&&a.x.n||0,nb=b.x&&b.x.n||0;if(na!==nb)return na>nb?a:b;if(a.t!==b.t)return a.t<b.t?a:b;
   return JSON.stringify(a)>=JSON.stringify(b)?a:b}
- /* keeps the newest MAX_EVENTS events; seeds stay (they are each term's starting point and there is at most one per term) */
+ /* keeps the newest MAX_EVENTS events; seeds stay (they are each term's starting point and there is at most one per term),
+    and so do book exercise results (ev 'ex', one per check) */
  function trim(log,max){max=max||MAX_EVENTS;if(log.events.length<=max)return log;
-  const seeds=log.events.filter(e=>e.ev==='seed'),rest=log.events.filter(e=>e.ev!=='seed');
+  const keep=e=>e.ev==='seed'||e.ev==='ex',seeds=log.events.filter(keep),rest=log.events.filter(e=>!keep(e));
   return {...log,events:[...seeds,...rest.slice(Math.max(0,rest.length-Math.max(0,max-seeds.length)))].sort(byTime)}}
  function mergeLogs(a,b){a=a||emptyLog();b=b||emptyLog();const resetAt=Math.max(a.resetAt||0,b.resetAt||0),m=new Map();
   for(const e of [...a.events,...b.events]){if(!validEvent(e)||e.t<resetAt)continue;const o=m.get(e.id);m.set(e.id,o?better(o,e):e)}
@@ -2604,7 +2606,7 @@ async function pushCloud(){
 /* a reset is a time stamp (_z): when one copy was reset after the other, the newer copy wins whole, so a reset reaches every
    device instead of being undone by the next sync */
 /* the scope and the calendar are not progress: a reset keeps them, and they merge across a reset like at any other time */
-const keepOnReset=s=>{const o={};if(s&&s._scope)o._scope=JSON.parse(JSON.stringify(s._scope));if(s&&s._cal)o._cal=JSON.parse(JSON.stringify(s._cal));return o};
+const keepOnReset=s=>{const o={};if(s&&s._scope)o._scope=JSON.parse(JSON.stringify(s._scope));if(s&&s._cal)o._cal=JSON.parse(JSON.stringify(s._cal));if(s&&s._exk)o._exk={...s._exk};return o};
 function mergeKeep(out,a,b){const sc=mergeScope(a._scope,b._scope);if(sc)out._scope=sc;else delete out._scope;
  const c=mergeCal(a._cal,b._cal);if(c)out._cal=c;else delete out._cal;return out}
 function mergeS(a,b){const za=a._z||0,zb=b._z||0;if(za!==zb)return mergeKeep(JSON.parse(JSON.stringify(za>zb?a:b)),a,b);const out={};if(za)out._z=za;
@@ -2618,6 +2620,8 @@ function mergeS(a,b){const za=a._z||0,zb=b._z||0;if(za!==zb)return mergeKeep(JSO
  if(a._bk||b._bk)out._bk={...(a._bk||{}),...(b._bk||{})};const sd=a._seed||b._seed;if(sd)out._seed=sd;
  /* the target lesson chosen by hand: the one set last wins, so it follows you to every device */
  {const ga=a._goal,gb=b._goal,g=!ga?gb:!gb?ga:(gb.set||0)>(ga.set||0)?gb:ga;if(g)out._goal={...g}}
+ /* exercises: the passphrase and the Popraw błędy hook, the one set last wins (see EXERCISES) */
+ ['_exk','_exfix'].forEach(k=>{const x=a[k],y=b[k],v=!x?y:!y?x:(y.set||0)>(x.set||0)?y:x;if(v)out[k]={...v}});
  /* the study scope (newest set wins) and the calendar (per event, newest set wins, deletions as tombstones) */
  return mergeKeep(out,a,b)}
 /*CORE:END merge*/
@@ -2629,7 +2633,7 @@ function updSync(){const el=document.getElementById('sync');if(el)el.textContent
  const ref=db.doc('data/users/'+uid+'/progress');
  const snap=await ref.get();const remote=snap.exists?((snap.data()||{}).s||{}):{};
  const merged=mergeS(S,remote);const changed=JSON.stringify(merged)!==JSON.stringify(remote);
- S=merged;saveLocal();AL.seedFrom(S);cloud=ref;syncState='cloud';
+ S=merged;saveLocal();AL.seedFrom(S);exSynced();cloud=ref;syncState='cloud';
  if(changed){cloudDirty=true;pushCloud()}
  if(view==='home'&&!sess)home();else updSync();
 }catch(e){}})();
@@ -2855,7 +2859,7 @@ const AL=(()=>{
   if(w===mine)return;log=merged;version++;if(w!==e.newValue)persist();subs.forEach(f=>{try{f()}catch(x){}})})}catch(e){}
  return {
   /* e: {term, ev, kind, res, sid, att, mode, ref, x}; id and time are added here. Returns the event, or null. */
-  add(e){if(frozen||!e||!ids.has(e.term))return null;const ev={...e,id:newId(),t:Date.now()};Object.keys(ev).forEach(k=>{if(ev[k]===undefined||ev[k]===null)delete ev[k]});
+  add(e){if(frozen||!e||!(ids.has(e.term)||/^ex:/.test(e.term)&&e.ev==='ex'))return null;const ev={...e,id:newId(),t:Date.now()};Object.keys(ev).forEach(k=>{if(ev[k]===undefined||ev[k]===null)delete ev[k]});
    if(!ENGINE.log.valid(ev))return null;const last=log.events[log.events.length-1];log.events.push(ev);if(last&&last.t>ev.t)log.events.sort((a,b)=>a.t-b.t||(a.id<b.id?-1:1));
    if(log.events.length>ENGINE.log.MAX_EVENTS)log=ENGINE.log.trim(log);changed();return ev},
   events:()=>log.events,count:()=>log.events.length,version:()=>version,resetAt:()=>log.resetAt||0,frozen:()=>frozen,device:()=>dev,
@@ -2910,6 +2914,200 @@ const MEM=(()=>{
   refit(){model=null;running=false;ensure(true)},
   clear(){model=null;st=null;try{localStorage.removeItem(KEY)}catch(e){}},
   onUpdate:f=>subs.push(f)}})();
+
+/* ========== EXERCISES:BEGIN ==========
+   The book's exercises (podręcznik + zeszyt ćwiczeń, lessons 0–20): backend only, no screen yet.
+   The repo and GitHub Pages are public, so the exercises ship encrypted: data/exercises.enc (tools/encrypt_exercises.py:
+   AES-256-GCM, key = PBKDF2-SHA256 of the passphrase, ≥ 200 000 iterations, salt and IV in a 38-byte header that is also the
+   GCM additional data). The passphrase lives in the synced progress (S._exk = {k, set}, only in the private gist) and in
+   localStorage 'pl-exk', so a device unlocks by itself after its first sync. The decrypted data is cached in IndexedDB
+   ('pl-ex' → kv → 'data', with the file's salt + IV as its tag) for offline use. With no passphrase nothing here runs.
+   · EX            the data: EX.boot(), EX.setKey(p), EX.forget(), EX.key(), EX.status(), EX.data(), EX.list(lesson), EX.get(id)
+   · exCheck(ex, answers)  → per item {ok, near, res, expected, parts, gaps, why, self}
+   · exRecord(ex, results, marks) → logs one answer-log event {term:'ex:<id>', ev:'ex', x:{n, r}} (union-merged like answers)
+   · exResult(id), exDone(id), exProgress(lesson)    progress from those events
+   · EX.fix() / EX.setFix(on)   missed words of a checked exercise go to Popraw błędy (off by default; S._exfix) */
+const EX_FILE='data/exercises.enc',EX_LS='pl-exk',EX_MAGIC='PLEX',EX_HDR=38,EX_MIN_IT=2e5,EX_MAX_IT=1e7,EX_GAP='___';
+/* the passphrase as the key derivation sees it (same as tools/encrypt_exercises.py): NFC, lower case, words joined by one space */
+const exNormPass=p=>String(p==null?'':p).normalize('NFC').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean).join(' ');
+function exHeader(u){if(!(u instanceof Uint8Array))u=new Uint8Array(u);
+ if(u.length<EX_HDR+16||String.fromCharCode(u[0],u[1],u[2],u[3])!==EX_MAGIC||u[4]!==1||u[5]!==1)return null;
+ const it=((u[6]<<24)>>>0)+(u[7]<<16)+(u[8]<<8)+u[9];if(it<EX_MIN_IT||it>EX_MAX_IT)return null;
+ const salt=u.slice(10,26),iv=u.slice(26,38),hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join('');
+ return {it,salt,iv,head:u.slice(0,EX_HDR),body:u.slice(EX_HDR),tag:hex(u.slice(10,38))}}
+/* decrypt the file's bytes with a passphrase → the data. Throws an Error with code 'format' | 'key' | 'crypto' */
+async function exDecrypt(buf,pass){const h=exHeader(buf),fail=(c,m)=>{const e=new Error(m);e.code=c;return e};
+ if(!h)throw fail('format','not an exercise file');
+ const C=(typeof crypto!=='undefined'&&crypto.subtle)||null;if(!C)throw fail('crypto','WebCrypto is not available (needs https)');
+ const km=await C.importKey('raw',new TextEncoder().encode(exNormPass(pass)),'PBKDF2',false,['deriveKey']);
+ const key=await C.deriveKey({name:'PBKDF2',salt:h.salt,iterations:h.it,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+ let pt;try{pt=await C.decrypt({name:'AES-GCM',iv:h.iv,additionalData:h.head,tagLength:128},key,h.body)}catch(e){throw fail('key','wrong passphrase')}
+ const d=JSON.parse(new TextDecoder().decode(pt));if(!d||!Array.isArray(d.exercises))throw fail('format','no exercises inside');return d}
+
+const EX=(()=>{
+ const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};
+ /* IndexedDB key-value store for the decrypted data (localStorage is too small next to the answer log) */
+ const idb=(mode,fn)=>new Promise(res=>{try{if(!window.indexedDB)return res(null);const rq=indexedDB.open('pl-ex',1);
+   rq.onupgradeneeded=()=>{try{rq.result.createObjectStore('kv')}catch(e){}};rq.onerror=()=>res(null);
+   rq.onsuccess=()=>{try{const db=rq.result,tx=db.transaction('kv',mode),st=tx.objectStore('kv'),r=fn(st);
+     tx.oncomplete=()=>{db.close();res(r&&'result' in r?r.result:true)};tx.onerror=tx.onabort=()=>{db.close();res(null)}}catch(e){res(null)}}}catch(e){res(null)}});
+ const cacheGet=()=>idb('readonly',st=>st.get('data')),cachePut=v=>idb('readwrite',st=>st.put(v,'data')),cacheDel=()=>idb('readwrite',st=>st.delete('data'));
+ let data=null,tag=null,state='off',busy=null,byId=null,loadedKey='';const subs=[];
+ const notify=()=>subs.forEach(f=>{try{f(state)}catch(e){}});
+ const set=(st,d,t)=>{state=st;if(d!==undefined){data=d;byId=null}if(t!==undefined)tag=t;notify()};
+ /* the passphrase: the synced one (newest set wins in mergeS; '' = forgotten), else this device's copy */
+ function key(){const s=S._exk;if(s&&typeof s==='object')return s.k||'';return ls.get(EX_LS)||''}
+ function storeKey(k){S._exk={k,set:Date.now()};ls.set(EX_LS,k);save()}
+ /* keep the device copy and the synced copy together: a key that arrived by sync is kept on the device; a key only on the
+    device (progress reset, or a copy without it) goes back into the progress, so the other devices get it too */
+ function reconcile(){const s=S._exk,l=ls.get(EX_LS)||'';
+  if(s&&typeof s==='object'){if((s.k||'')!==l)ls.set(EX_LS,s.k||'')}else if(l){S._exk={k:l,set:Date.now()};save()}}
+ async function fetchFile(){const r=await fetch(EX_FILE,{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);return new Uint8Array(await r.arrayBuffer())}
+ async function run(){reconcile();const k=key();if(!k){if(state!=='off')set('off',null,null);loadedKey='';await cacheDel();return status()}
+  if(!data){const c=await cacheGet();if(c&&c.data&&Array.isArray(c.data.exercises)&&key()===k){set('ready',c.data,c.tag||null);loadedKey=k}}
+  if(state!=='ready')set('loading');
+  let buf;try{buf=await fetchFile()}catch(e){if(state!=='ready')set('offline');return status()}
+  const h=exHeader(buf);if(!h){set(data?'ready':'error');return status()}
+  if(data&&h.tag===tag&&loadedKey===k){if(state!=='ready')set('ready');return status()}
+  try{const d=await exDecrypt(buf,k);if(key()!==k)return status();set('ready',d,h.tag);loadedKey=k;await cachePut({tag:h.tag,data:d,at:Date.now()})}
+  catch(e){set(e.code==='key'?'badkey':e.code==='crypto'?'nocrypto':'error')}
+  return status()}
+ function boot(){if(busy)return busy;busy=run().finally(()=>{busy=null});return busy}
+ function status(){return {state,n:data?data.exercises.length:0,tag,key:!!key()}}
+ return {
+  boot,status,key,ready:()=>state==='ready'&&!!data,data:()=>data,onChange:f=>subs.push(f),
+  /* try a passphrase on the file; stored (synced) only when it opens it. → {ok, reason?, n?} */
+  async setKey(p){const k=exNormPass(p);if(!k)return {ok:false,reason:'empty'};let buf;
+   try{buf=await fetchFile()}catch(e){return {ok:false,reason:'fetch'}}
+   try{const d=await exDecrypt(buf,k),h=exHeader(buf);storeKey(k);loadedKey=k;set('ready',d,h.tag);await cachePut({tag:h.tag,data:d,at:Date.now()});return {ok:true,n:d.exercises.length}}
+   catch(e){return {ok:false,reason:e.code||'error'}}},
+  /* forget the passphrase everywhere (a tombstone, so the next sync does not bring it back) and drop the cached data */
+  async forget(){S._exk={k:'',set:Date.now()};ls.set(EX_LS,null);save();loadedKey='';set('off',null,null);await cacheDel()},
+  lessons:()=>data?data.lessons:[],
+  list:les=>data?data.exercises.filter(e=>les==null||e.lesson===+les):[],
+  get(id){if(!data)return null;if(!byId){byId=new Map();data.exercises.forEach(e=>byId.set(e.id,e))}return byId.get(id)||null},
+  /* the Popraw błędy hook (synced setting, off by default) */
+  fix:()=>!!(S._exfix&&S._exfix.on),setFix(on){S._exfix={on:!!on,set:Date.now()};save()},
+  sync(){reconcile();const k=key();if(k?(state!=='ready'||loadedKey!==k):state!=='off')return boot();return Promise.resolve(status())},
+  _reset(){data=null;tag=null;state='off';byId=null;loadedKey=''}}})();
+/* after a sync merged another device's progress: a passphrase that just arrived unlocks this device (cheap when nothing changed) */
+function exSynced(){try{EX.sync()}catch(e){}}
+const ls_exk=()=>{try{return localStorage.getItem(EX_LS)||''}catch(e){return ''}};
+
+/* ---------- checking ----------
+   An item has `gaps` (number of ___ in its prompt) and `answer`: the accepted answers, each a list of max(1, gaps) parts.
+   Accepted as given: one text per gap, or one text for the whole item (the gaps filled in: "historia" for hist___ria,
+   "dużą rodzinę" for duż___ rodzin___, or the gap contents in a row: "mleko mleka"). An empty part is "no ending"
+   (test___ → "test"): an empty text, -, – or 0. A missing answer (null / undefined) is “not answered” (res '-'). Compared with norm() (case, punctuation and spaces do not count) unless the
+   item is case-sensitive (cs: the exercise is about capitals). Ogonki-only differences are near (res 'a'), capitals-only on a
+   case-sensitive item too (res 'c'). Self-check items (and exercises that are not doable) return the model answer. */
+const EX_PUNCT='.,!?;:…()[]"„”«»–-—',EX_EMPTY=new Set(['','-','–','—','0','ø','∅']);
+const exNorm=(s,cs)=>{s=String(s==null?'':s).normalize('NFC').replace(/[„”“"«»()\[\]]/g,' ').replace(/(^|\s)[–—-]+(?=\s|$)/g,' ');
+ return cs?s.replace(/[.,!?;:…]/g,'').replace(/\s+/g,' ').trim():norm(s)};
+const exTrimP=w=>{let a=0,b=w.length;while(a<b&&EX_PUNCT.includes(w[a]))a++;while(b>a&&EX_PUNCT.includes(w[b-1]))b--;return w.slice(a,b)};
+const exGapAt=p=>{const o=[];let i=p.indexOf(EX_GAP);while(i>=0){o.push(i);i=p.indexOf(EX_GAP,i+EX_GAP.length)}return o};
+const exTok=(p,s,e)=>{let i=s,j=e;while(i>0&&!/\s/.test(p[i-1]))i--;while(j<p.length&&!/\s/.test(p[j]))j++;return [i,j]};
+/* the words that hold the gaps (first to last), without punctuation at the ends */
+function exWindow(p){const g=exGapAt(p);if(!g.length)return '';const [i]=exTok(p,g[0],g[0]+3),[,j]=exTok(p,g[g.length-1],g[g.length-1]+3);return exTrimP(p.slice(i,j))}
+/* the word around gap k when it is the only gap in that word and touches a letter (a gap inside a word), else null */
+function exGapWord(p,k){const g=exGapAt(p),s=g[k];if(s==null)return null;const [i,j]=exTok(p,s,s+3),w=p.slice(i,j);
+ if(w.split(EX_GAP).length!==2)return null;const L=/\p{L}/u;if(!(L.test(p[s-1]||' ')||L.test(p[s+3]||' ')))return null;return exTrimP(w)}
+const exFill=(t,parts)=>{let k=0;return String(t).replace(/___/g,()=>parts[k++]??'')};
+const exIsSelf=(ex,it)=>!ex.doable||ex.checkable==='self-check'||!it.answer||!it.answer.length;
+/* the readable expected text of one accepted answer */
+function exShow(it,A){const g=it.gaps|0;if(!g)return A[0];const w=exWindow(it.prompt);
+ if(w.split(/\s+/).length<=g+2)return exFill(w,A);
+ return A.map((a,k)=>{const t=exGapWord(it.prompt,k);return t?exFill(t,[a]):a}).join(' … ')}
+const EX_RANK={r:3,c:2,a:2,w:1,'-':0};
+/* one given text against the forms it may take → 'r' | 'c' (capitals only) | 'a' (ogonki only) | 'w' | '-' (empty) */
+function exCmp(given,forms,cs){if(given==null)return '-';const raw=String(given).trim();
+ if(forms.some(f=>f===''))if(EX_EMPTY.has(raw))return 'r';
+ if(!raw)return '-';const G=exNorm(raw,cs);let best='w';
+ for(const f of forms){if(f==='')continue;const F=exNorm(f,cs);if(G===F)return 'r';
+  if(cs&&G.toLowerCase()===F.toLowerCase())best='c';else if(best==='w'&&strip(G.toLowerCase())===strip(F.toLowerCase()))best='a'}
+ return best}
+/* the why-text (HTML) from the app's diagnose() for one wrong word or phrase in its sentence */
+function exWhy(given,expect,ctxPrompt,res){
+ const fall=res==='a'?'Only the ogonki differ: <i>'+esc(expect)+'</i>.':res==='c'?'Check the capital letters: <i>'+esc(expect)+'</i>.':'';
+ if(!String(given||'').trim()||!/\p{L}{2,}/u.test(expect)||/^\p{L}$/u.test(expect.trim()))return fall;
+ if(res==='c')return fall;
+ try{const n=diagnose(given,{prompt:ctxPrompt||'',accept:[expect]});if(n&&n.length)return n.map(x=>x[1]).join(' ')}catch(e){}
+ return fall}
+/* what was given for a gap inside a word, as the whole word (the letters filled in, unless the whole word was typed) */
+function exAsWord(w,given){const [pre,post]=w.split(EX_GAP),G=exNorm(given),W=exNorm(w.replace(EX_GAP,''));
+ if(pre&&G.startsWith(exNorm(pre))||!pre&&post&&G.endsWith(exNorm(post))&&G.length>exNorm(post).length||G.length>=W.length)return String(given);
+ return exFill(w,[String(given==null?'':given)])}
+/* the prompt as diagnose() reads it: the other gaps filled with the expected parts, gap k (its whole word, if inside a word) as ___ */
+function exCtx(p,P,k){const s=exFill(p,P.map((x,j)=>j===k?'\u0004':x)),i=s.indexOf('\u0004');if(i<0)return p;
+ let a=i,b=i+1;if(exGapWord(p,k)!=null){while(a>0&&/\p{L}/u.test(s[a-1]))a--;while(b<s.length&&/\p{L}/u.test(s[b]))b++}
+ return s.slice(0,a)+EX_GAP+s.slice(b)}
+function exCheckItem(ex,it,given){const g=it.gaps|0,A=it.answer||[],cs=!!it.cs;
+ if(exIsSelf(ex,it)){const a=A[0]||null;return {ok:null,near:false,res:'s',self:true,expected:a?exShow(it,a):'',parts:a,gaps:null,why:''}}
+ if(given==null||Array.isArray(given)&&given.every(x=>x==null))return {ok:false,near:false,res:'-',expected:A[0]?exShow(it,A[0]):'',parts:A[0]||null,gaps:null,why:''};
+ let arr=Array.isArray(given)?given.map(x=>x==null?null:String(x)):null;const one=arr?(arr.length===1?arr[0]:null):String(given==null?'':given);
+ if(!arr&&g>1){const sp=one.split(/\s*[;|\/]\s*/);if(sp.length===g)arr=sp}
+ const tries=[];
+ A.forEach(P=>{
+  if(arr&&g>=1&&arr.length===g){const gs=P.map((p,k)=>{const w=exGapWord(it.prompt,k);return exCmp(arr[k],w?[p,exFill(w,[p])]:[p],cs)});
+   const res=gs.every(x=>x==='r')?'r':gs.some(x=>x==='w'||x==='-')?(gs.every(x=>x==='-')?'-':'w'):gs.includes('a')?'a':'c';
+   tries.push({P,res,gs,mode:'parts',right:gs.filter(x=>x==='r').length})}
+  if(one!=null){const forms=g?[...new Set([exFill(exWindow(it.prompt),P),P.join(' '),P.map((p,k)=>{const w=exGapWord(it.prompt,k);return w?exFill(w,[p]):p}).join(' ')])]:[P[0]];
+   const res=exCmp(one,forms,cs);tries.push({P,res,gs:null,mode:'one',right:res==='r'?1:0,forms})}});
+ /* the best accepted answer: the best result, then most gaps right, then the closest by letters */
+ const dist=t=>{const G=t.mode==='parts'?arr.join(' '):one,E=t.mode==='parts'?t.P.join(' '):(t.forms||[t.P[0]])[0];try{return editOps(exNorm(G,cs),exNorm(E,cs)).dist}catch(e){return 0}};
+ tries.forEach(t=>{t.d=dist(t)});
+ tries.sort((a,b)=>EX_RANK[b.res]-EX_RANK[a.res]||b.right-a.right||a.d-b.d);
+ const t=tries[0];if(!t)return {ok:false,near:false,res:'w',expected:'',parts:null,gaps:null,why:''};
+ const out={ok:t.res==='r',near:t.res==='a'||t.res==='c',res:t.res,expected:exShow(it,t.P),parts:t.P,gaps:t.gs,why:''};
+ if(t.res==='w'||out.near){
+  if(t.mode==='parts'){const notes=[];t.gs.forEach((st,k)=>{if(st==='r'||st==='-'||notes.length>=3)return;const w=exGapWord(it.prompt,k);
+    const exp=w?exFill(w,[t.P[k]]):t.P[k],y=exWhy(w?exAsWord(w,arr[k]):arr[k],exp,exCtx(it.prompt,t.P,k),st);if(y&&!notes.includes(y))notes.push(y)});out.why=notes.join(' ')}
+  else if(g<=1){const w=g?exGapWord(it.prompt,0):null,exp=w?exFill(w,t.P):t.P[0];
+   out.why=exWhy(w?exAsWord(w,one):one,exp,g?exCtx(it.prompt,t.P,0):'',t.res)}
+  else out.why=exWhy(one,exShow(it,t.P),'',t.res)}
+ return out}
+/* check an exercise (object or id): answers[i] is item i's answer, a text or one text per gap (missing = not answered) */
+function exCheck(ex,answers){if(typeof ex==='string')ex=EX.get(ex);if(!ex)return [];answers=answers||[];
+ return ex.items.map((it,i)=>exCheckItem(ex,it,answers[i]))}
+const exScore=rs=>({n:rs.length,ok:rs.filter(r=>r.res==='r').length,near:rs.filter(r=>r.near).length,wrong:rs.filter(r=>r.res==='w').length,
+ blank:rs.filter(r=>r.res==='-').length,self:rs.filter(r=>r.self).length});
+
+/* ---------- progress ----------
+   One answer-log event per check: {term:'ex:<id>', ev:'ex', x:{n: items, r: one letter per item}} with r = right,
+   a = ogonki only, c = capitals only, w = wrong, - = not answered / not in this check, s = model answer shown (self-check),
+   y / n = self-check marked right / wrong. Logs merge by union of event ids, so results from every device add up; the
+   memory model ignores these events. An item's state is its latest letter other than '-'. */
+function exRecord(ex,results,marks){if(typeof ex==='string')ex=EX.get(ex)||{id:ex,items:results.map(()=>({}))};marks=marks||{};
+ const r=results.map((x,i)=>x&&x.self?(marks[i]===true?'y':marks[i]===false?'n':'s'):x?(x.res||'-'):'-').join('');
+ const ev=AL.add({term:'ex:'+ex.id,ev:'ex',x:{n:results.length,r}});const fixed=EX.fix()?exPushFix(ex,results):[];return {ev,fixed}}
+let EXR_C=null;
+function exResult(id){const v=AL.version();if(!EXR_C||EXR_C.v!==v){const m=new Map();
+  AL.events().forEach(e=>{if(e.ev!=='ex'||!e.x||typeof e.x.r!=='string'||!/^ex:/.test(e.term))return;const k=e.term.slice(3);let o=m.get(k);
+   if(!o)m.set(k,o={tries:0,last:0,items:[]});o.tries++;o.last=Math.max(o.last,e.t);[...e.x.r].forEach((c,i)=>{if(c!=='-')o.items[i]=c})});EXR_C={v,m}}
+ const o=EXR_C.m.get(id),ex=EX.get(id),n=ex?ex.items.length:o?o.items.length:0;
+ const items=Array.from({length:n},(_,i)=>o&&o.items[i]||'');
+ const self=ex?ex.items.map(it=>exIsSelf(ex,it)):items.map(c=>'syn'.includes(c)&&!!c);
+ const right=items.filter((c,i)=>self[i]?c==='s'||c==='y':c==='r').length;
+ return {id,tries:o?o.tries:0,last:o?o.last:0,n,items,right,near:items.filter(c=>c==='a'||c==='c').length,wrong:items.filter(c=>c==='w'||c==='n').length,
+  done:n>0&&right===n}}
+const exDone=id=>exResult(id).done;
+/* a lesson's book exercises (only the doable ones count): how many are done / started, per book too. null until the data is loaded */
+function exProgress(les){if(!EX.ready())return null;const list=EX.list(les).filter(e=>e.doable),bk={podrecznik:{n:0,done:0,started:0},zeszyt:{n:0,done:0,started:0}};
+ let done=0,started=0,items=0,right=0;
+ list.forEach(e=>{const r=exResult(e.id),b=bk[e.book]||(bk[e.book]={n:0,done:0,started:0});b.n++;items+=r.n;right+=r.right;
+  if(r.done){done++;b.done++}if(r.tries){started++;b.started++}});
+ return {lesson:+les,n:list.length,done,started,items,right,books:bk,ids:list.map(e=>e.id)}}
+/* Popraw błędy: the expected words of wrong (or ogonki-only) items, when they are the answer of a term already met, put that
+   term on the list to fix (a mistake on it, due now; its level is not touched). Terms not met yet are left alone. */
+let EXK_IDX=null;
+function exPushFix(ex,results){if(!EXK_IDX){EXK_IDX=new Map();ITEMS.forEach(it=>{let k=null;try{k=answerKey(it)}catch(e){}if(k)(EXK_IDX.get(k)||EXK_IDX.set(k,[]).get(k)).push(it.id)})}
+ const out=new Set();results.forEach((r,i)=>{if(!r||r.self||!(r.res==='w'||r.res==='a'))return;const it=ex.items[i]||{},P=r.parts||[];
+  const words=new Set([r.expected,...P.map((p,k)=>{const w=it.prompt?exGapWord(it.prompt,k):null;return w?exFill(w,[p]):p})].filter(Boolean));
+  words.forEach(w=>(EXK_IDX.get(strip(norm(w)))||[]).forEach(id=>{const s=S[id];if(!s||hidden(id))return;S[id]={...s,w:(s.w||0)+1,ws:(s.ws||0)+1,due:round(),lr:'w'};out.add(id)}))});
+ if(out.size)save();return [...out]}
+/* start: only with a passphrase (on this device or in the synced progress) */
+try{if(EX.key()||ls_exk())setTimeout(()=>EX.boot(),0)}catch(e){}
+/* ========== EXERCISES:END ========== */
 
 /* ---------- speech (uses the phone's Polish voice when it has one) ---------- */
 const canSpeak='speechSynthesis' in window;let plVoice=null;
