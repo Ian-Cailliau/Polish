@@ -224,9 +224,11 @@ function Menu({v}) {
       <Text style={s.small}>{st.hasToken ? (st.syncMsg || 'Not synced yet.') : 'No token: sync is off.'}{v.gist ? ` · gist ${v.gist.slice(0, 8)}…` : ''}</Text>
       <View style={s.menuRow}><Btn flex={1} label="Eksport → EXPORT/Polski" onPress={() => C.exportNow()} /><Btn flex={1} label="Import ← MyStyle, EXPORT" onPress={() => C.importNow()} /></View>
       <View style={s.menuRow}><Btn flex={1} label={`Wymaż odpowiedź po Dalej: ${st.erase ? 'tak' : 'nie'}`} onPress={() => C.toggleErase()} /><Btn flex={1} label="Diagnostyka" onPress={() => C.go('diag')} /></View>
+      <View style={s.menuRow}><Btn flex={1} label="Sprawdź aktualizację treści" onPress={() => C.checkCore()} disabled={v.busy} /></View>
       <Flash v={v} />
       <View style={s.infoBox}>
-        <Text style={s.small}>Core: {st.coreVersion}{st.stub ? ' (STUB: sample terms only; progress is not sent to the gist)' : ''}</Text>
+        <Text style={s.small}>Core: {st.coreVersion} ({st.coreSource === 'live' ? 'updated over Wi-Fi' : 'came with the plugin'}){st.corePending ? ` · ${st.corePending} from the next round` : ''}{st.stub ? ' (STUB: sample terms only; progress is not sent to the gist)' : ''}</Text>
+        {st.coreMsg ? <Text style={s.small}>{st.coreMsg}</Text> : null}
         <Text style={s.small}>Answer log: {v.logCodec ? `${v.logCount} events (answers.json)` : 'no log codec in this core: answers go to supernote-answers.json'}</Text>
         <Text style={s.small}>Misreads logged: {v.misreads} · Storage: {st.persistent ? 'file in the plugin folder' : 'memory only'}</Text>
         {v.build ? <Text style={s.small}>Build {v.build.versionName} ({v.build.versionCode}) {v.build.sha} {v.build.builtAt}</Text> : null}

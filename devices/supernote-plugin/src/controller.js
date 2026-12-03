@@ -21,12 +21,17 @@ const {createSession, emptyState} = require('./session');
 const strokes = require('./strokes');
 const {memoryFs, createStore, exportFiles, readImport} = require('./storage');
 const {syncGist} = require('./sync');
+const {createUpdater} = require('./coreupdate');
 
 function createController(deps) {
-  const {core, sdk, ui, perm = async () => true, http, now = Date.now, info = {}} = deps;
+  const {sdk, ui, perm = async () => true, http, now = Date.now, info = {}} = deps;
+  let core = deps.core;
   const fs = deps.fs || memoryFs();
   const pub = deps.publicDirs || {exportDir: '/storage/emulated/0/EXPORT/Polski', importDirs: ['/storage/emulated/0/MyStyle/Polski', '/storage/emulated/0/EXPORT/Polski']};
   let store = null, session = null, route = 'main', readErr = null, busy = false, flash = '', speed = null, starting = false;
+  /* the core in use: the bundled one, or a newer one fetched over Wi-Fi (src/coreupdate.js), swapped in between rounds */
+  let updater = null, pendingCore = null;
+  const coreState = {source: 'bundled', version: String(info.version || core.version || ''), msg: '', at: null};
   const subs = new Set();
   const emit = () => subs.forEach(f => { try { f(); } catch (e) { /* a view error must not stop the flow */ } });
 
@@ -49,6 +54,51 @@ function createController(deps) {
     if (!session.state().queue.length) session.newRound();
     await persist();
     emit();
+    if (!info.stub && deps.autoUpdate !== false) {
+      updater = createUpdater({http, fs, dir, bundled: core, now, perm, base: deps.updateBase});
+      backgroundCore();
+    }
+  }
+
+  /* after the first screen: the kept newer core, then a look for an even newer one (at most every 6 hours) */
+  async function backgroundCore() {
+    try {
+      const kept = await updater.loadKept();
+      if (kept && kept.core) { pendingCore = kept; session.diag({kind: 'core', loaded: kept.version, ms: kept.ms}); swapIfIdle(); }
+      else if (kept && kept.error) { coreState.msg = 'kept core removed: ' + kept.error; session.diag({kind: 'error', where: 'core', msg: kept.error}); }
+      await checkCore({quiet: true});
+    } catch (e) { session.diag({kind: 'error', where: 'core', msg: String(e && e.message || e)}); }
+  }
+
+  async function checkCore({quiet = false, force = false} = {}) {
+    if (!updater) { if (!quiet) { flash = 'Content updates are off in this build.'; emit(); } return null; }
+    if (!quiet) { busy = true; emit(); }
+    const r = await updater.check({current: pendingCore || {version: coreState.version}, force: force || !quiet});
+    if (r.status === 'new') { pendingCore = {core: r.core, version: r.version, at: now()}; swapIfIdle(); }
+    if (r.status !== 'skip' || !quiet) coreState.msg = r.status === 'new' ? (coreState.version === r.version ? 'Updated to ' + r.version : 'New content ' + r.version + ': from the next round') : r.msg;
+    session.diag({kind: 'coreCheck', status: r.status, version: r.version || null, msg: r.msg});
+    if (!quiet) { busy = false; flash = coreState.msg; }
+    emit();
+    return r;
+  }
+
+  /* only between rounds, so a question is never checked by another core than the one that asked it */
+  function swapIfIdle(force = false) {
+    if (!pendingCore || !session) return false;
+    const name = session.screen().name;
+    if (!force && name !== 'empty' && name !== 'roundEnd') return false;
+    core = pendingCore.core;
+    session = createSession({core, now, state: session.snapshotState()});
+    coreState.source = 'live'; coreState.version = pendingCore.version; coreState.at = pendingCore.at || now();
+    coreState.msg = 'Content ' + pendingCore.version + ' (updated over Wi-Fi)';
+    pendingCore = null;
+    emit();
+    return true;
+  }
+
+  async function forgetCore() {
+    if (updater) await updater.forget();
+    flash = 'Back to the content that came with the plugin after a restart of the plugin.'; emit();
   }
 
   const st = () => session.state();
@@ -60,7 +110,7 @@ function createController(deps) {
     const base = {
       flash, busy,
       status: {
-        persistent: !!store && store.persistent, stub: !!info.stub, coreVersion: info.version || String(core.version || ''),
+        persistent: !!store && store.persistent, stub: !!info.stub, coreVersion: coreState.version || String(core.version || ''), coreSource: coreState.source, coreMsg: coreState.msg, corePending: pendingCore ? pendingCore.version : null,
         syncAt: s.sync.lastAt, syncMsg: s.sync.msg, hasToken: !!s.sync.token, erase: s.settings.erase !== false,
         writing: !!(s.snap && s.cur && s.snap.q === s.cur.id && s.snap.qAt === s.cur.shownAt),
       },
@@ -186,14 +236,17 @@ function createController(deps) {
     emit();
     await persist();
     if (sc.name === 'roundEnd') {
+      swapIfIdle();
       await autoExport();
       if (st().sync.token) syncNow({quiet: true});
+      if (updater) checkCore({quiet: true});
     }
   }
   const next = () => resolve('next');
   const misread = () => resolve('misread');
 
-  async function newRound() { route = 'main'; session.newRound(); emit(); await persist(); }
+  /* a new round drops the current question, so the new core can come in here */
+  async function newRound() { route = 'main'; swapIfIdle(true); session.newRound(); emit(); await persist(); }
 
   /* ---- menu ---- */
   function go(r) { route = r; flash = ''; emit(); }
@@ -280,7 +333,8 @@ function createController(deps) {
   return {
     init, view, subscribe: f => { subs.add(f); return () => subs.delete(f); },
     onButton, onClosed: () => startWriting({panelOpen: false}), open, write, check, retry, dontKnow, next, misread, newRound,
-    go, syncNow, setToken, toggleErase, exportNow, importNow, speedTest, setFlash,
+    go, syncNow, setToken, toggleErase, exportNow, importNow, speedTest, setFlash, checkCore, forgetCore,
+    _core: () => core,
     _session: () => session,
   };
 }

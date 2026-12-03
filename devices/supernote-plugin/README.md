@@ -71,6 +71,23 @@ shows the answer and records the question as wrong.
   - **Import** merges whatever of these it finds in `MyStyle/Polski/` or `EXPORT/Polski/`. It never replaces anything.
   - A fresh install with an empty plugin folder imports the last export by itself.
 
+## Content updates over Wi-Fi
+
+The terms, the checking and the explanations (the shared core, `dist/core.js`) update themselves, so new lessons and fixes
+reach the Nomad without reinstalling the plugin (`src/coreupdate.js`):
+- After the first screen, and after each round (at most every 6 hours), the plugin fetches
+  `https://ian-cailliau.github.io/Polish/dist/core.json` (version, api, length; written by `src/build.py`). When the
+  version differs and the api is the one this plugin speaks, it fetches `dist/core.js`, loads it, and tests it (the API
+  is there, the version is the one named, `item()` and `check()` answer on a real term). Only then is it kept as
+  `core-live.js` + `core-live.json` in the plugin folder. A cut-short or broken download is never kept.
+- A new core comes in between rounds (at the round's end, or when you start a new round), never in the middle of a
+  question. Your progress stays: it is the same state, now read by the new core.
+- At start the bundled core runs at once; the kept one is loaded in the background (the runtime compiles it from
+  source, which takes a moment on the Nomad). A kept core that no longer loads is deleted, so the bundled one stays.
+- A core with a higher api (one that needs new plugin code) is left alone until you install a new `.snplg`.
+- Więcej shows the core in use (came with the plugin / updated over Wi-Fi) and has **Sprawdź aktualizację treści**.
+- The plugin's own screens still come with a new `.snplg` (Add Plugin).
+
 ## Install
 
 1. Get `PolskiSupernote.snplg`:
