@@ -2300,6 +2300,8 @@ N('maszyna','f','machine','maszyna maszyny maszynie maszynę maszyną maszynie m
 PREP('około','about · around (a number)',{},{les:20,note:'około pięciu tysięcy osób',takes:['gen']});
 N('atut','m3','asset · trump card','atut atutu atutowi atut atutem atucie atucie','atuty atutów atutom atuty atutami atutach',{les:20});
 PREP('przeciw','against',{},{les:20,note:'przeciw konkurencji',takes:['dat']});
+['zepsuć się','zawiesić się','zalogować się','logować się','zawirusować się'].forEach(FIX_EN6);
+lxAdd('zatrudniać',{s3:'employs'});
 /*L20:lex:end*/
 /*CORE:END lex*/
 /*CORE:BEGIN rules*/
@@ -2420,6 +2422,10 @@ const RULES={
  wolacz:{t:'the vocative in greetings (Drogi Pawle! Szanowny Panie Profesorze!)',m:5,L:1,x:'When you address someone, Polish uses the vocative. Formal: Szanowny Panie + a title or name in the vocative: Panie Profesorze, Panie Karolu. A woman’s title does not change: Szanowna Pani Profesor, Pani Doktor, Pani Inżynier. Informal: Drogi / Kochany + a man’s name (Drogi Pawle, Piotrze, Michale), Droga / Kochana + a woman’s name (Droga Kasiu, Aniu, Kochana Zosiu, Aneto). A group: Szanowni Państwo, Moi Kochani, Moi Drodzy.'},
  /*L19:rules:end*/
  /*L20:rules*/
+ /* lesson 20: To jest moja wizytówka */
+ obce20:{t:'borrowed words decline like Polish words',m:8,L:1,x:'A borrowed noun gets a gender from its ending and then takes the usual endings: komputer, skaner, router, smartfon (masculine): bez skanera, w komputerze, w smartfonie; drukarka, klawiatura, ładowarka (feminine): nie mam drukarki, w drukarce; ksero (neuter) does not change. Borrowed verbs end in -ować and go like pracować: drukuję, faksujesz, kseruje, mailujemy, negocjujecie, resetują.'},
+ zepsul:{t:'Komputer się zepsuł · nie działa · jest zepsuty',m:5,L:1,x:'Something has broken: the past of zepsuć się, agreeing with the machine: telefon się zepsuł, drukarka się zepsuła, ksero się zepsuło; komputer się zawiesił (froze). Not working: nie działa (one), nie działają (several). A state: telefon jest zepsuty, drukarka jest zepsuta. A phone line in use: Telefon jest zajęty.'},
+ speech20:{t:'a short formal speech',m:6,L:1,x:'The opening: Szanowni Państwo! Koleżanki i Koledzy! Panie Ministrze! (the vocative) Witam Państwa na konferencji. The first sentence: To ważny moment dla naszej firmy (dla + genitive). The company: Przedsiębiorstwo nasze powstało dwadzieścia lat temu. Obecnie produkujemy / eksportujemy … The end: Mam nadzieję, że nasza współpraca będzie owocna. Dziękuję Państwu za uwagę.'},
  /*L20:rules:end*/
  /* spelling (module 1) */
  sp_acc:{t:'ogonki (accents)',m:1,L:1,x:'ą ę ć ł ń ó ś ź ż are letters of their own. Without the mark it is a different spelling, and sometimes a different word. They count on the test.'},
@@ -2584,8 +2590,8 @@ function analyse(toks){
  const RANK={noun:0,name:1,pron:2,wh:3,adj:4};
  /* on a tie, a word of lessons 0–4 comes first, then the later lessons in order (lata: rok before lato) */
  const LESR=x=>x.e.les>4?x.e.les:0;
- /* a card's greeting (Szanowny Panie Profesorze, Drogi Pawle, Droga Kasiu): there a vocative reading comes first */
- const greet=cl=>{const f=A.find(b=>(b.t.cl||0)===cl&&!b.t.hint);return !!f&&/^(szanown|drog|drodz|kochan)/.test(f.t.w)};
+ /* a card's greeting (Szanowny Panie Profesorze, Drogi Pawle, Droga Kasiu, Panie Ministrze!): there a vocative reading comes first */
+ const greet=cl=>{const C=A.filter(b=>(b.t.cl||0)===cl&&!b.t.hint),f=C[0];return !!f&&(/^(szanown|drog|drodz|kochan)/.test(f.t.w)||f.t.w==='panie'&&C.length>1&&/^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(C[1].t.raw))};
  const ruleOf=(g,an)=>{if(!g)return null;
   if(g.k==='prep')return czNa(g)&&an.case==='acc'?'czekac_na':g.e.lemma==='na'&&an.case==='acc'&&/^(imię|nazwisko)$/.test(an.e.lemma)?'na_imie':g.e.cases[an.case]||null;
   if(g.k==='num')return g.vir?'num_vir':g.coll?'num_coll':an.e.lemma==='rok'?(an.case==='gen'?'wiek5':'wiek24'):an.case==='gen'?'num5':'num24';
@@ -2650,8 +2656,10 @@ const gLbl=an=>an.pos==='noun'||an.pos==='name'?GEN_EN[an.e.g]||'':GEN_EN[an.g]|
 /* the 3rd-person pronoun's dictionary form for a gender: jej → ona */
 const pronNom=an=>an.e.lemma!=='on'?an.e.lemma:({m:'on',f:'ona',n:'ono',vir:'oni',nonvir:'one',pl:'oni / one'})[an.g]||'on';
 function verbEn(e,i){if(e.en6)return e.en6[i];const base=e.en.replace(/^to /,'');if(e.pf)return `${EN_SUBJ[i]} will ${base}`;return `${EN_SUBJ[i]} ${i===2?(e.s3||base.replace(/^(\S+)/,w=>/(s|sh|ch|x)$/.test(w)?w+'es':w+'s')):base}`}
+/* the past, the conditional and the future of być (forms of later lessons) */
+const VF_EN={past:'past tense',cond:'would …',fut:'future'},VF_G={m:'masculine',f:'feminine',n:'neuter',vir:'men or a mixed group',nonvir:'no men'};
 function anMean(an){const e=an.e;
- if(an.pos==='verb')return an.vf==='fin'?((e.fm&&e.fm[e.f[pi(an)]])||verbEn(e,pi(an))):e.en;
+ if(an.pos==='verb')return an.vf==='fin'?((e.fm&&e.fm[e.f[pi(an)]])||verbEn(e,pi(an))):an.vf==='cond'?(e.lemma==='chcieć'?'would like':`would ${(e.vb||e.en).replace(/^to /,'')}`):VF_EN[an.vf]?`${e.en.replace(/^to /,'')} (${VF_EN[an.vf]})`:e.en;
  if(an.pos==='noun')return an.num==='pl'&&e.g!=='pl'?(e.enpl||e.en+' (plural)'):e.en;
  if(an.pos==='pron')return an.en||(an.case==='nom'?({on:'he',ona:'she',ono:'it',oni:'they (men, or a mixed group)',one:'they (no men in the group)'})[pronNom(an)]||e.en:e.en);
  return e.en}
@@ -2660,7 +2668,7 @@ function formLbl(an){const e=an.e;
   case 'noun':if(e.indecl)return `noun, ${GEN_EN[e.g]}, does not change form`;
    return an.case==='nom'&&(an.num==='sg'||e.g==='pl')?(e.g==='pl'?'noun, plural only':`noun, ${GEN_EN[e.g]}`):`${e.lemma} in the ${CASE_EN[an.case]}${an.num==='pl'?(e.g!=='pl'?' plural':' (plural)'):''}${an.num==='sg'&&lo(e.sg[0])===lo(e.sg[CASES.indexOf(an.case)])?' (same as the dictionary form)':''}`;
   case 'name':return an.case==='nom'?'name':`${e.lemma} in the ${CASE_EN[an.case]}`;
-  case 'verb':return an.vf==='fin'?`${e.lemma}, ${PERS_FORM[pi(an)]}${e.pf?' (future: this verb has no present)':''}`:`infinitive (dictionary form), ${VCLASS[e.cls]} verb`;
+  case 'verb':return an.vf==='fin'?`${e.lemma}, ${PERS_FORM[pi(an)]}${e.pf?' (future: this verb has no present)':''}`:VF_EN[an.vf]?`${e.lemma}, ${VF_EN[an.vf]}${an.g?`, ${VF_G[an.g]||an.g}`:''}${an.pers&&an.pers<3?` (${an.num==='pl'?['my','wy'][an.pers-1]:['ja','ty'][an.pers-1]})`:''}`:`infinitive (dictionary form), ${VCLASS[e.cls]} verb`;
   case 'impers':return 'impersonal verb form';
   case 'adj':return e.wh?`question word, ${GEN_EN[an.g]} form`:`${e.lemma}, ${GEN_EN[an.g]}${an.case!=='nom'?' '+CASE_EN[an.case]:''}`;
   case 'pron':return an.case==='nom'?(e.refl?'reflexive pronoun, the same for every person':e.para?'personal pronoun':'pronoun'):e.refl?'reflexive pronoun, the same for every person':`${pronNom(an)} in the ${CASE_EN[an.case]}`;
@@ -2798,6 +2806,11 @@ function diag19(g,t,a,A,ga,ta,D){if(!D.includes('case'))return null;const G=a.go
  return null}
 /*L19:diagfn:end*/
 /*L20:diagfn*/
+/* lesson 20: machines that broke (się zepsuł / zepsuła / zepsuło agrees with the machine) */
+function diag20(g,t,a,A,ga,ta,D){
+ if(ta.pos==='verb'&&ta.vf==='past'&&ga.vf==='past'&&(D.includes('g')||D.includes('num'))&&/^(zepsuć się|zawiesić się|zawirusować się)$/.test(ta.e.lemma)){
+  const n=A.find(b=>b.an&&(b.an.pos==='noun')&&b.an.case==='nom');if(n)return ['gender',`${ital(g)} is ${GEN_EN[ga.g]||ga.g}; the past agrees with ${ital(n.t.w)}, which is ${GEN_EN[n.an.e.g]||n.an.e.g}: ${ital(t)} (telefon się zepsuł, drukarka się zepsuła, ksero się zepsuło).`]}
+ return null}
 /*L20:diagfn:end*/
 /* lesson 4: how the accusative singular you needed is made (brat → brata, siostra → siostrę, komputer stays) */
 function accEnd(ga,ta,t){if(!ta||ta.case!=='acc'||ga.case==='acc'||ta.num!=='sg')return '';const e=ta.e,L=e.lemma;
@@ -2952,6 +2965,7 @@ function explainSub2(g,t,i,A,C,gc,a,ta){
    {const r19=diag19(g,t,a,A,ga,ta,D);if(r19)return r19}
    /*L19:diag:end*/
    /*L20:diag*/
+   {const r20=diag20(g,t,a,A,ga,ta,D);if(r20)return r20}
    /*L20:diag:end*/
    if(!D.length&&ta.pos==='pron'&&ta.e.para==='pers'&&ga.e===ta.e&&lo(g)!==lo(t)){const pre=A[i-1]&&A[i-1].an&&A[i-1].an.pos==='prep';
     return ['pronoun form',pre?`After a preposition the pronoun takes its long form, with n- for on / ona / oni: ${ital(A[i-1].t.w+' '+t)} (na niego, na nią, na nich, na ciebie).`
@@ -3042,6 +3056,9 @@ const PHRASE_TRAPS=[
  [/^(wesołe święta|szczęśliwy nowy rok|wszystko najlepsze)(?=\s|$)/,()=>'A wish is in the genitive, as if after <b>życzę</b>: <i>Wesołych Świąt!</i> <i>Szczęśliwego Nowego Roku!</i> <i>Wszystkiego najlepszego!</i>'],
  /*L19:traps:end*/
  /*L20:traps*/
+ /* lesson 20 */
+ [/^(komputer|drukarka|mysz|myszka|klawiatura|ksero|telefon|skaner|router|monitor|modem|kursor|smartfon) nie (pracuje|funkcjonuje)(?=\s|$)/,()=>'A machine that is not working <b>nie działa</b>: <i>Komputer nie działa. Mysz nie działa.</i>'],
+ [/\b(jest|są) (zepsuł|zepsuła|zepsuło|zepsuli|zepsuły)(?=\s|$)/,()=>'Either the past with <b>się</b> (<i>Drukarka się zepsuła</i>) or <b>jest</b> + the adjective (<i>Drukarka jest zepsuta</i>).'],
  /*L20:traps:end*/
 ];
 function diagnose(given,q){given=String(given==null?'':given);
@@ -3284,6 +3301,8 @@ const DECKS={
  zycz19:{pl:'Życzenia',en:'Życzę ci … · Wesołych Świąt! · z okazji · Drogi Pawle! · lekcja 19'},
  /*L19:decks:end*/
  /*L20:decks*/
+ biuro20:{pl:'W biurze',en:'office machines · Komputer się zepsuł · nie działa · -ować verbs · lekcja 20'},
+ firma20:{pl:'Firma',en:'the company, people, money · a short speech · lekcja 20'},
  /*L20:decks:end*/
 };
 
@@ -4255,6 +4274,86 @@ const SENT19=[['Przed kolacją wigilijną dzielimy się opłatkiem i składamy �
 sent17('verbs','vs19',SENT19);
 /*L19:terms:end*/
 /*L20:terms*/
+/* ---------- lesson 20 · To jest moja wizytówka (podręcznik p. 172–177, zeszyt ćwiczeń p. 115–118) ----------
+   words: office machines, the company, its people and money · patterns: borrowed nouns decline like Polish words (nie mam
+   skanera, w smartfonie), borrowed -ować verbs (faksuję, kserujesz), Komputer się zepsuł / się zawiesił / nie działa / jest
+   zepsuty, problems in the office, a short formal speech (Panie Ministrze! Witam Państwa! Dziękuję Państwu za uwagę) · verbs
+   drukować, produkować, eksportować, inwestować, zatrudniać from the meaning · whole sentences. Words only in the workbook:
+   p. 172; the office dialogue (transcript p. 191) belongs to p. 176. Uses lesson 17's helpers (say17, sent17). */
+const BIU20=[['drukarka','a printer',172],['skaner','a scanner',172],['ksero','a photocopier',172,[],'does not change: Ksero nie działa.'],['urządzenie wielofunkcyjne','a multifunction device (printer, scanner, copier)',172],
+ ['monitor','a monitor, a screen',172],['klawiatura','a keyboard',172],['mysz','a (computer) mouse',172,['myszka'],'also myszka'],['router','a router',172],['ładowarka','a charger',172],['segregator','a ring binder',172],
+ ['spinacz','a paper clip',172],['smartfon','a smartphone',172],['faks','a fax',172],['modem','a modem',176],['kursor','a cursor',176],['plik','a (computer) file',176],['dokument','a document',172],['bateria','a battery',172],
+ ['papier','paper',176],['serwis','a repair service',176]];
+say17('biuro20','biu20',BIU20,'W biurze · say it in Polish');
+const FIR20=[['przedsiębiorstwo','an enterprise, a company',174],['budynek','a building',174],['siedziba','a head office, headquarters',174],['filia','a branch (of a company)',174],['dystrybucja','distribution',174],
+ ['konkurencja','the competition (rival companies)',173],['fabryka','a factory',173],['dyrektor','a director (a man)',174],['wicedyrektor','a deputy director (a man)',174],['menedżer','a manager (a man)',174],['prezes','a president, a CEO (a man)',173],
+ ['pracownik','an employee (a man)',173],['robotnik','a (manual) worker',174],['specjalista','a specialist (a man)',173,[],'ends in -a but is masculine'],['asystentka','an assistant (a woman)',174],['sekretarka','a secretary (a woman)',174],
+ ['właściciel','an owner (a man)',172],['założyciel','a founder (a man)',173],['wizytówka','a business card',172],['biznesplan','a business plan',174],['budżet','a budget',174],['koszty','costs',174,[],'plural of koszt'],
+ ['strata','a loss',174],['zysk','a profit',174],['kapitał','capital',172],['współpraca','cooperation',175]];
+say17('firma20','fir20',FIR20,'Firma · say it in Polish');
+const FRF20=[['rodzinna firma','a family firm',173,['firma rodzinna']],['zagraniczny kapitał','foreign capital',172,['kapitał zagraniczny']],['owocna współpraca','fruitful cooperation',175,['współpraca owocna']],
+ ['mocne strony','strengths',172,[],'mocny (strong) + strona (side)'],['słabe strony','weaknesses',172],['wysoko wykwalifikowani specjaliści','highly qualified specialists',175]];
+say17('firma20','frf20',FRF20,'Firma · say it in Polish');
+
+/* borrowed nouns decline like Polish words (p. 172 situations, p. 176 ex. 7): nie mam + genitive, w + locative */
+const NIE20=[['ładowarka','a charger'],['drukarka','a printer'],['skaner','a scanner'],['smartfon','a smartphone'],['router','a router'],['segregator','a ring binder'],['wizytówka','a business card'],['monitor','a monitor'],['klawiatura','a keyboard'],['modem','a modem']];
+add('biuro20','obce20:nie',()=>{const [n,e]=pick(NIE20),G=form(n,'gen'),[s,se,who]=pick([['(Ja) nie mam','I don’t have',''],['(My) nie mamy','We don’t have',''],['On nie ma','He doesn’t have','']]),pl=`${s} ${G}.`,acc=accOf(pl);
+ return{eyebrow:'Słowa obce · translate',prompt:`${se} ${e}.`,en:`${se} ${e}.`,sub:`noun: ${n}`,answer:acc[0],accept:acc,sayAns:acc[0],note:`nie mam + genitive: ${n} → ${G}, like any Polish ${LEMMA.get(n).g==='f'?'feminine':'masculine'} noun`}});PG17(176);
+const W20=[['Plik jest w komputerze.','The file is on the computer.','komputer'],['Plik jest w smartfonie.','The file is on the smartphone.','smartfon'],['Dokument jest w segregatorze.','The document is in the ring binder.','segregator'],
+ ['Papier jest w drukarce.','The paper is in the printer.','drukarka'],['Nie mogę znaleźć pliku w komputerze.','I can’t find the file on the computer.','plik, komputer']];
+add('biuro20','obce20:w',()=>{const [pl0,en,n]=pick(W20),acc=accOf(pl0);
+ return{eyebrow:'Słowa obce · translate',prompt:en,en,sub:`w + locative · ${n}`,answer:acc[0],accept:acc,sayAns:acc[0],note:'w + locative: w komputerze, w smartfonie, w segregatorze, w drukarce'}});PG17(176);
+/* borrowed -ować verbs (zeszyt p. 116 ex. 9 and key p. 138, p. 176 ex. 7e–7g): English cue, the verb named in the sub-line */
+const OW20=[['faksować','fax','faxes'],['kserować','photocopy','photocopies'],['kopiować','copy','copies'],['czatować','chat online','chats online'],['telefonować','phone','phones'],['negocjować','negotiate','negotiates'],
+ ['resetować','reset','resets'],['mailować','email','emails'],['surfować','surf (the internet)','surfs (the internet)'],['dyskutować','discuss','discusses'],['drukować','print','prints']];
+const OWP20=[[0,'I',''],[1,'you','one person, informal · ty'],[2,'he',''],[2,'she',''],[3,'we',''],[4,'you','several people, informal · wy'],[5,'they','men, or a mixed group · oni']];
+['sg','pl'].forEach(h=>add('biuro20',`ow20:${h}`,()=>{const [v,b,b3]=pick(OW20),[k,s,who]=pick(OWP20.filter(x=>h==='sg'?x[0]<3:x[0]>=3)),f=LEMMA.get(v).f[k],p=PERS[k][0],en=`${s} ${k===2?b3:b}`;
+ return{eyebrow:'Czasowniki obce · -ować',prompt:en,en,sub:[who,v].filter(Boolean).join(' · '),answer:f,accept:[f,`${s==='she'?'ona':p} ${f}`],sayAns:f,note:`${v} → ${f}: -ować verbs go like pracować (-uję, -ujesz, -uje, -ujemy, -ujecie, -ują)`}}));
+ITEMS.filter(it=>/^ow20:/.test(it.id)).forEach(it=>{it.pg=176});
+
+/* machines that break (p. 176 ex. 7a–7c, zeszyt p. 116 ex. 6 and key, p. 118 list) */
+const ZEP20=[['telefon','The phone'],['drukarka','The printer'],['ksero','The photocopier'],['komputer','The computer'],['skaner','The scanner'],['klawiatura','The keyboard'],['ładowarka','The charger'],['router','The router'],['smartfon','The smartphone'],['monitor','The monitor']];
+const pastOf20=(v,n)=>{const [on,ona]=LEMMA.get(v).past.split(' '),g=LEMMA.get(n).g;return g==='f'?ona:g==='n'?ona.slice(0,-1)+'o':on};
+add('biuro20','zep20:zepsul',()=>{const [n,e]=pick(ZEP20),N=n[0].toUpperCase()+n.slice(1),f=pastOf20('zepsuć się',n),pl=`${N} się ${f}.`;
+ return{eyebrow:'Co się stało? · translate',prompt:`${e} has broken down.`,en:`${e} has broken down.`,sub:`${n} · zepsuć się`,answer:pl,accept:[...new Set([pl,`${cap17(f)} się ${n}.`])],sayAns:pl,note:`the past agrees with ${n} (${GEN_EN[LEMMA.get(n).g]||''}): się ${f}`}});PG17(176);
+add('biuro20','zep20:nie',()=>{const [n,e]=pick([...ZEP20,['mysz','The mouse'],['kursor','The cursor'],['modem','The modem']]),N=n[0].toUpperCase()+n.slice(1),pl=`${N} nie działa.`,acc=[pl,...(n==='mysz'?['Myszka nie działa.']:[])];
+ return{eyebrow:'Co się stało? · translate',prompt:`${e} is not working.`,en:`${e} is not working.`,sub:n,answer:pl,accept:acc,sayAns:pl,note:'nie działa: działać (to work, to function) for a machine'}});PG17(176);
+add('biuro20','zep20:jest',()=>{const [n,e]=pick(ZEP20.filter(x=>x[0]!=='ksero').concat([['ksero','The photocopier']])),N=n[0].toUpperCase()+n.slice(1),A=agree('zepsuty',LEMMA.get(n).g==='f'?'f':LEMMA.get(n).g==='n'?'n':'m'),pl=`${N} jest ${A}.`;
+ return{eyebrow:'Co się stało? · translate',prompt:`${e} is broken.`,en:`${e} is broken.`,sub:`${n} · zepsuty`,answer:pl,accept:[pl],sayAns:pl,note:`zepsuty agrees with ${n}: ${A}`}});PG17(176);
+/* problems in the office (p. 176 ex. 7a–7c, transcript p. 191, zeszyt p. 116 ex. 6 key, p. 118): [Polish, English, more, sub, page] */
+const PROB20=[['Komputer się zawiesił.','The computer has frozen.',['Zawiesił się komputer.']],['Nie mogę się zalogować.','I can’t log in.',['Nie mogę zalogować się.']],['Drukarka nie chce drukować.','The printer won’t print.',[]],
+ ['Drukarka nie ma papieru.','The printer has no paper.',[]],['Telefon jest zajęty.','The line is busy.',[],'the phone'],['Tu nic nie działa.','Nothing works here.',['Nic tu nie działa.']],
+ ['Proszę go wyłączyć i włączyć.','Please switch it off and on again.',['Proszę wyłączyć go i włączyć.'],'it = the computer'],['Proszę go zresetować.','Please reset it.',['Proszę zresetować go.'],'it = the computer'],
+ ['Proszę zadzwonić do serwisu.','Please call the repair service.',[]],['Zepsuła się centrala telefoniczna.','The telephone exchange has broken down.',['Centrala telefoniczna się zepsuła.']],['Serwer się zawirusował.','The server has got a virus.',['Zawirusował się serwer.']]];
+PROB20.forEach(([pl,en,more,sub],i)=>{add('biuro20',`prob20:${i}`,()=>({eyebrow:'Problemy w biurze · translate',prompt:en,en,...(sub?{sub}:{}),answer:pl,accept:[pl,...more],sayAns:pl}));PG17(176)});
+
+/* a short formal speech (p. 175 ex. 6a–6c, zeszyt p. 115 ex. 3–4 and key p. 137, p. 117 list): [Polish, English, more, page] */
+const PRZ20=[['Koleżanki i Koledzy!','Dear colleagues! (the opening)',['Koleżanki i koledzy!'],175],['Panie Ministrze!','Minister! (addressing him)',[],175],['Panie Premierze!','Prime Minister! (addressing him)',[],175],['Panie Dyrektorze!','Director! (addressing him)',[],175],
+ ['Witam Państwa!','Welcome, everyone! (formal)',['Witam państwa!'],175],['Witam Państwa na konferencji.','Welcome to the conference. (formal)',['Witam państwa na konferencji.'],175],['To ważny moment dla naszej firmy.','This is an important moment for our company.',['To jest ważny moment dla naszej firmy.'],175],
+ ['Mam nadzieję, że nasza współpraca będzie owocna.','I hope that our cooperation will be fruitful.',[],175],['Dziękuję Państwu za uwagę.','Thank you for your attention. (formal)',['Dziękuję państwu za uwagę.','Dziękuję za uwagę.'],175],
+ ['Jeszcze raz dziękuję za uwagę.','Thank you once again for your attention.',['Jeszcze raz dziękuję Państwu za uwagę.'],175],['Wznoszę toast!','I propose a toast!',[],172],['To jest moja wizytówka.','This is my business card.',['To moja wizytówka.'],172]];
+say17('firma20','prz20',PRZ20.map(([pl,en,more,pg])=>[pl,en,pg,more]),'Przemówienie · say it in Polish');
+
+/* the lesson 20 verbs, asked from the meaning */
+const VERBS20=['drukować','produkować','eksportować','inwestować','zatrudniać'];
+VERBS20.forEach(l=>{const e=LEMMA.get(l),fam=/ować$/.test(l)?'esz':'am';VERBS[l]={en:e.en,f:e.f.slice(),fam,les:20,stem:fam==='am'?e.f[0].slice(0,-2):l.replace(/ować$/,''),note:e.vnote||e.note}});
+VERBS20.forEach(inf=>{const v=VERBS[inf];v.f.forEach((f,i)=>{add('verbs',`v:${inf}:${i}`,()=>{const p=pick(PERS[i]),[s,d]=PRON_EN[p],en=enVerb(inf,s);
+ const others=Object.keys(VERBS).filter(x=>x!==inf&&VERBS[x].les<=v.les).map(x=>VERBS[x].f[i]);
+ const q={eyebrow:`${inf} · ${v.en} · ${FAM_LBL[v.fam]}`,prompt:en,en,sub:d,answer:f,accept:[f,`${p} ${f}`],options:shuffle([f,...shuffle(v.f.filter(x=>x!==f)).slice(0,2),pick(others)]),sayAns:`${p} ${f}`,note:v.note};
+ q.hints=verbHints(inf,v,firstLetters(f));return q});PG17(LEMMA.get(inf).pg||172);
+ ITEMS[ITEMS.length-1].group=`verb:${inf}:${i<3?'sg':'pl'}`})});
+
+/* whole sentences (p. 173 ex. 3a, p. 174 ex. 5b, p. 175 ex. 6a, zeszyt p. 117): [Polish, English, verb, form, more, sub, page] */
+const SENT20=[['Przedsiębiorstwo nasze powstało dwadzieścia lat temu.','Our company was founded twenty years ago.','powstać','powstało',['Nasze przedsiębiorstwo powstało dwadzieścia lat temu.','Przedsiębiorstwo nasze powstało 20 lat temu.','Nasze przedsiębiorstwo powstało 20 lat temu.'],'',175],
+ ['Obecnie (my) mamy filie w 30 miastach Polski.','We currently have branches in 30 Polish cities.','mieć','mamy',['(My) mamy obecnie filie w 30 miastach Polski.'],'the number in digits',175],
+ ['Nasi pracownicy to wysoko wykwalifikowani specjaliści.','Our employees are highly qualified specialists.','',null,[],'',175],
+ ['(My) eksportujemy nowoczesne maszyny do wielu krajów.','We export modern machines to many countries.','eksportować','eksportujemy',[],'',173],
+ ['(My) zatrudniamy około pięciu tysięcy osób.','We employ about five thousand people.','zatrudniać','zatrudniamy',['(My) zatrudniamy około 5 tysięcy osób.','(My) zatrudniamy około 5000 osób.'],'',173],
+ ['Tradycja to nasz atut przeciw konkurencji.','Tradition is our advantage against the competition.','',null,[],'atut = asset, trump card',173],
+ ['(Ja) drukuję dokument.','I am printing a document.','drukować','drukuję',[],'',172],
+ ['Założycielem był mój dziadek.','My grandfather was the founder.','być','był',['Mój dziadek był założycielem.'],'',173],
+ ['Spotykamy się dziś na ceremonii.','We are meeting today at a ceremony.','spotykać się','spotykamy',['Dziś spotykamy się na ceremonii.','Spotykamy się na ceremonii dziś.'],'',175]];
+sent17('verbs','vs20',SENT20);
 /*L20:terms:end*/
 /* blocks: things taught together */
 /* only grammar sets are taught as groups: verb forms, pronouns, numbers */
@@ -4346,6 +4445,10 @@ ITEMS.forEach(it=>{let m;
  if(/^vs19:/.test(it.id)){it.pattern=1;it.block='cf:sentence'}
  /*L19:patterns:end*/
  /*L20:patterns*/
+ /* lesson 20 patterns: one concept card, then straight to writing */
+ if(/^(obce20|ow20):/.test(it.id)){it.pattern=1;it.block='cf:obce20'}
+ if(/^(zep20|prob20):/.test(it.id)){it.pattern=1;it.block='cf:zep20'}
+ if(/^vs20:/.test(it.id)){it.pattern=1;it.block='cf:sentence'}
  /*L20:patterns:end*/
  /* words that are (almost) English: one card for the set, then straight to writing (no own card, no warm-up) */
  if((m=it.id.match(LIKE_EN))){it.pattern=1;it.member=1;it.block='like:'+m[1]}
@@ -4389,6 +4492,7 @@ LES_IDS.pre.push('nau18','jak18','gdz18','kurs18','pod18','kg18','ucz18','rek18'
 LES_IDS.pre.push('sw19','bn19','wn19','nz19','fr19','zyc19','okaz19','wsz19','wol19','pocz19','vs19');LES_IDS.verbs.push('życzyć','dzielić się','obchodzić');
 /*L19:ids:end*/
 /*L20:ids*/
+LES_IDS.pre.push('biu20','fir20','frf20','obce20','ow20','zep20','prob20','prz20','vs20');LES_IDS.verbs.push('drukować','produkować','eksportować','inwestować','zatrudniać');
 /*L20:ids:end*/
 /* ---------- the learning path: small steps, in this order ---------- */
 const STAGES=[
@@ -4484,6 +4588,14 @@ const STAGES=[
  {n:'Wszystkiego najlepszego · zdania',en:'whole sentences',les:19,m:/^vs19:/},
  /*L19:stages:end*/
  /*L20:stages*/
+ /* lesson 20 */
+ {n:'W biurze',en:'office machines',les:20,m:/^biu20:/},
+ {n:'Komputer się zepsuł',en:'się zepsuł, nie działa, jest zepsuty · problems',les:20,m:/^(zep20:|prob20:)/},
+ {n:'Słowa obce',en:'nie mam skanera · faksuję, kseruję',les:20,m:/^(obce20:|ow20:)/},
+ {n:'Firma',en:'the company, people and money',les:20,m:/^(fir20:|frf20:)/},
+ {n:'drukować · produkować · eksportować',en:'-ować verbs and zatrudniać',les:20,m:/^v:(drukować|produkować|eksportować|inwestować|zatrudniać):/},
+ {n:'Przemówienie',en:'a short formal speech',les:20,m:/^prz20:/},
+ {n:'To jest moja wizytówka · zdania',en:'whole sentences',les:20,m:/^vs20:/},
  /*L20:stages:end*/
 ];
 /* duplicates of other terms (same exercise, same answer) are left out */
@@ -4619,6 +4731,8 @@ const ENGINE=(()=>{
   ['zycz19',/^(zyc19|okaz19|wsz19|wol19|pocz19):/,'wishes and greetings (lesson 19)'],
   /*L19:families:end*/
   /*L20:families*/
+  ['biuro20',/^(biu20|zep20|prob20|obce20|ow20):/,'office words and problems (lesson 20)'],
+  ['firma20',/^(fir20|frf20|prz20):/,'the company and the speech (lesson 20)'],
   /*L20:families:end*/
   ];
  const familyOf=id=>{for(const f of FAMILIES)if(f[1].test(id))return f[0];return 'other'};
@@ -5926,6 +6040,9 @@ const BLOCKS={
  'cf:wol19':{eyebrow:'Pattern · wołacz (addressing someone)',title:'Drogi Pawle! Szanowny Panie Profesorze!',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Szanowny Panie Profesorze,','a man, formal: pan → Panie, profesor → Profesorze'],['Szanowna Pani Profesor,','a woman, formal: the title does not change'],['Drogi Pawle,','a man’s name: Paweł → Pawle'],['Droga Kasiu,','a woman’s name: Kasia → Kasiu'],['Kochana Aneto,','Aneta → Aneto'],['Szanowni Państwo,','a group, formal'],['Moi Kochani,','family or friends']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>When you address someone, Polish uses the <b>vocative</b> (wołacz). Men’s names and titles change (Piotr → Piotrze, Michał → Michale, Karol → Karolu); -a names take -o, -ia names -iu.</p></div>`},
  /*L19:blocks:end*/
  /*L20:blocks*/
+ /* lesson 20 */
+ 'cf:obce20':{eyebrow:'Pattern · słowa obce',title:'nie mam skanera · faksuję',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Nie mam skanera.','skaner: masculine, -a'],['Nie mam smartfona.','smartfon → smartfona'],['Nie mam drukarki.','drukarka: feminine, -i'],['Plik jest w komputerze.','w + locative'],['Faksuję dokument.','faksować: -uję'],['Kserujemy dokumenty.','kserować: -ujemy']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>Borrowed nouns take the usual endings for their gender; ksero does not change. Borrowed verbs end in <b>-ować</b> and go like pracować: -uję, -ujesz, -uje, -ujemy, -ujecie, -ują.</p></div>`},
+ 'cf:zep20':{eyebrow:'Pattern · Co się stało?',title:'Komputer się zepsuł · nie działa',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Telefon się zepsuł.','masculine: -ł'],['Drukarka się zepsuła.','feminine: -ła'],['Ksero się zepsuło.','neuter: -ło'],['Komputer się zawiesił.','froze'],['Mysz nie działa.','is not working'],['Telefon jest zepsuty.','zepsuty, zepsuta, zepsute'],['Telefon jest zajęty.','the line is busy']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>The past of <b>zepsuć się</b> (break down) agrees with the machine. <b>nie działa</b> = is not working; <b>jest zepsuty</b> = is broken (a state).</p></div>`},
  /*L20:blocks:end*/
 'cf:formal':{eyebrow:'Pattern · formal questions',title:'pan / pani + the on / ona form',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>to a friend</th><th>formal</th></tr></thead><tbody>${[['Jak masz na imię?','Jak ma pan na imię?'],['Skąd jesteś?','Skąd pani jest?'],['Gdzie mieszkasz?','Gdzie pan mieszka?']].map(([a,b2])=>ROWSAY(b2,esc(a),`<b class="end">${esc(b2)}</b>`)).join('')}</tbody></table></div><div class="fam"><p>Replace <b>ty</b> by <b>pan</b> (a man) or <b>pani</b> (a woman), and put the verb in the <b>on / ona</b> form: masz → ma, jesteś → jest, mieszkasz → mieszka, nazywasz się → nazywa się.</p><p>From here every question is written straight away.</p></div>`},
  'cf:third':{eyebrow:'Pattern · about someone else',title:'on / ona + the on-form',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>to you</th><th>about him / her</th></tr></thead><tbody>${[['Jak masz na imię?','Jak ona ma na imię?'],['Skąd jesteś?','Skąd on jest?'],['Mieszkam w Gandawie.','Ona mieszka w Warszawie.']].map(([a,b2])=>ROWSAY(b2,esc(a),`<b class="end">${esc(b2)}</b>`)).join('')}</tbody></table></div><div class="fam"><p>Use <b>on</b> (he) or <b>ona</b> (she) and the same verb form as for pan / pani: ma, jest, mieszka, nazywa się. Answers about someone use that form too.</p><p>From here every question is written straight away.</p></div>`},
@@ -6423,6 +6540,8 @@ const RIC={adj:'<path d="M4 7h10M4 12h7M4 17h10"/><circle cx="18" cy="12" r="3"/
  talk:'<path d="M4 5h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'};
 const RULE_DRILLS=[
  /*L20:drills*/
+ {k:'zep20',les:20,pl:'Komputer się zepsuł',en:'się zepsuł, nie działa, jest zepsuty',ic:'lamp',b:['cf:zep20'],m:/^(zep20|prob20):/},
+ {k:'obce20',les:20,pl:'nie mam skanera · faksuję',en:'borrowed nouns and -ować verbs',ic:'lamp',b:['cf:obce20'],m:/^(obce20|ow20):/},
  /*L20:drills:end*/
  /*L19:drills*/
  {k:'zyc19',les:19,pl:'Życzę ci zdrowia',en:'życzyć + dative + genitive · short wishes',ic:'talk',b:['cf:zyc19'],m:/^(zyc19|wsz19):/},
@@ -6557,6 +6676,7 @@ function sheet(){
  <header class="row"><p class="eyebrow">Ściąga · cheat sheet</p><h1>${L(`Lekcje ${lesRange(TL)}`,`lessons ${lesRange(TL)}`,'lekcje = plural of lekcja')}</h1>
   <p class="lede">Built from the teacher's Test 1 overview (lessons 0–1) and ${TL>2?`lessons 2–${TL}`:'lesson 2'} of the book. ${canSpeak?'Tap any blue Polish text to hear it.':''}</p></header>
  ${''+/*L20:sheet*/
+ (TL>=20?sheet20(t):'')+
  /*L20:sheet:end*/''}
  ${''+/*L19:sheet*/
  (TL>=19?sheet19(t):'')+
@@ -6734,6 +6854,18 @@ function sheet19(t){return `<details open><summary>Lekcja 19 · Wszystkiego najl
  </details>`}
 /*L19:sheetfn:end*/
 /*L20:sheetfn*/
+/* the cheat sheet for lesson 20 */
+function sheet20(t){return `<details open><summary>Lekcja 20 · To jest moja wizytówka</summary>
+  ${t(['po polsku','meaning'],[['Telefon się zepsuł.','The phone has broken down.'],['Drukarka się zepsuła.','The printer has broken down.'],['Ksero się zepsuło.','The photocopier has broken down.'],['Komputer się zawiesił.','The computer has frozen.'],['Mysz nie działa.','The mouse is not working.'],['Telefon jest zepsuty.','The phone is broken.'],['Telefon jest zajęty.','The line is busy.'],...PROB20.slice(1).map(([pl,en])=>[pl,en])],[0])}
+  <p class="tip"><b>Słowa obce</b> decline like Polish words: nie mam skanera, smartfona, drukarki; w komputerze. <b>-ować:</b> faksuję, kserujesz, mailujemy.</p>
+ </details>
+ <details><summary>Przemówienie</summary>
+  ${t(['po polsku','meaning'],[...PRZ20.map(([pl,en])=>[pl,en]),['Przedsiębiorstwo nasze powstało dwadzieścia lat temu.','Our company was founded twenty years ago.'],['Nasi pracownicy to wysoko wykwalifikowani specjaliści.','Our employees are highly qualified specialists.']],[0])}
+ </details>
+ <details><summary>W biurze · firma</summary>
+  ${t(['po polsku','meaning'],[...BIU20,...FIR20,...FRF20].map(([pl,en])=>[pl,en.replace(/^an? /,'')]),[0])}
+  ${t(['','drukować','produkować','eksportować','inwestować','zatrudniać'],PERS_LBL.map((p,i)=>[p,...VERBS20.map(v=>VERBS[v].f[i])]),[1,2,3,4,5])}
+ </details>`}
 /*L20:sheetfn:end*/
 /* the cheat sheet for lesson 4, first while it is the lesson you are learning for */
 function sheet4(t){const P=[['ojciec','matka','father · mother'],['tata','mama','dad · mum'],['syn','córka','son · daughter'],['brat','siostra','brother · sister'],['dziadek','babcia','grandfather · grandmother'],['mąż','żona','husband · wife'],

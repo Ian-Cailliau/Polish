@@ -94,6 +94,8 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    ...OKAZ19.map(([n,g])=>`z okazji ${g}`),...WOL19['wol19:pan'].filter(x=>!/^[A-Z]/.test(x[0])||x[0]!=='Karol').map(x=>`Szanowny Panie ${x[1]}`),...POCZ19.map(t=>t[0]),...SENT19.map(t=>t[0]),
    /*L19:gltexts:end*/
    /*L20:gltexts*/
+   /* lesson 20 */...BIU20.map(t=>t[0]),...FIR20.map(t=>t[0]),...FRF20.map(t=>t[0]),...NIE20.map(([n])=>`Nie mam ${form(n,'gen')}.`),...W20.map(t=>t[0]),...OW20.flatMap(([v])=>LEMMA.get(v).f),
+   ...ZEP20.map(([n])=>`${n} się ${pastOf20('zepsuć się',n)}.`),...PROB20.map(t=>t[0]),...PRZ20.map(t=>t[0]),...SENT20.map(t=>t[0]),
    /*L20:gltexts:end*/
    ]
    .forEach(t=>{const d=document.createElement('div');d.innerHTML=gl(t);const n=tokens(t).length,g=d.querySelectorAll('.gw').length;if(g<n)tokens(t).forEach(z=>{if(!GLW(z.w)&&!/^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(z.raw))noGloss.add(z.w+' («'+t+'»)')})});
@@ -134,6 +136,7 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    /* lesson 19 */'cf:zyc19','cf:okaz19','cf:wol19',...VERBS19.flatMap(v=>[`verb:${v}:sg`,`verb:${v}:pl`]),
    /*L19:glcards:end*/
    /*L20:glcards*/
+   /* lesson 20 */'cf:obce20','cf:zep20',...VERBS20.flatMap(v=>[`verb:${v}:sg`,`verb:${v}:pl`]),
    /*L20:glcards:end*/
 ].map(n=>blockDef(n).html);
   {const d=document.createElement('div');const T=(h,rows,pc)=>rows.map(r=>r.map((c,i)=>pc.includes(i)?`<span>${gl(c)}</span>`:'').join('')).join('');d.innerHTML=cards.join('')+sheet3(T)+sheet4(T)
@@ -171,6 +174,7 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    +sheet19(T)
    /*L19:glsheets:end*/
    /*L20:glsheets*/
+   +sheet20(T)
    /*L20:glsheets:end*/
    ;
    d.querySelectorAll('*').forEach(el=>{if(![...el.children].some(c=>c.classList.contains('gw')))return;const c=el.cloneNode(true);[...c.children].forEach(x=>{if(!x.classList.contains('gw'))x.remove()});

@@ -112,7 +112,7 @@ const TERMS=[
  /*L19:dterms*/
  /* lesson 19 */
  ['zyc19:czego','Życzę ci dużo zdrowie!','dużo zdrowia','^case$','genitive'],
- ['zyc19:komu','Życzę ty wszystkiego najlepszego!','Życzę ci','^case$','dative'],
+ ['zyc19:komu','Życzę ty wszystkiego najlepszego!','Życzę ci wszystkiego najlepszego','^case$','dative'],
  ['okaz19:','Wszystkiego najlepszego z okazji urodziny!','urodzin','^case$','z okazji.*genitive'],
  ['wol19:pan','Szanowny Panie Profesor','Profesorze','^case$','vocative'],
  ['wsz19:Szczęśliwego Nowego Roku!','Szczęśliwy Nowy Rok!','','^phrase$','genitive'],
@@ -120,6 +120,12 @@ const TERMS=[
  ['v:dzielić się:3','dzielimy','','missing się','dzielić się'],
  /*L19:dterms:end*/
  /*L20:dterms*/
+ /* lesson 20 */
+ ['zep20:zepsul','Drukarka się zepsuł.','Drukarka','^gender$','drukarka.*feminine.*zepsuła'],
+ ['zep20:jest','Drukarka jest zepsuty.','Drukarka','^gender$','zepsuta'],
+ ['zep20:nie','Komputer nie pracuje.','Komputer','^phrase$','nie działa'],
+ ['obce20:nie','Nie mam skaner.','skanera','^case$','genitive'],
+ ['v:eksportować:3','eksportujecie','','verb person','wy-form'],
  /*L20:dterms:end*/
 ];
 /* 2. one or more wrong answers for every grammatical feature, on made-up questions */
@@ -293,6 +299,12 @@ const SYN=[
  [S('Dear Professor, (to a man)','Szanowny Panie Profesorze'),'Szanowny Pan Profesorze','^case$','vocative'],
  /*L19:dsyn:end*/
  /*L20:dsyn*/
+ // lesson 20: machines that broke, borrowed nouns and verbs, the speech
+ [S('The printer has broken down.','Drukarka się zepsuła.'),'Drukarka się zepsuło','^gender$','feminine'],
+ [S('The printer is broken.','Drukarka jest zepsuta.'),'Drukarka jest zepsuła','^phrase$','jest'],
+ [S('I don’t have a smartphone.','Nie mam smartfona.'),'Nie mam smartfon','^case$','genitive'],
+ [S('Thank you for your attention.','Dziękuję Państwu za uwagę.'),'Dziękuję Państwu za uwaga','^case$','accusative'],
+ [S('We fax the document.','Faksujemy dokument.'),'Faksuję dokument','verb (person|number)','my-form|we'],
  /*L20:dsyn:end*/
 ];
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||'/opt/pw-browsers/chromium'});const p=await b.newPage();

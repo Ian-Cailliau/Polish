@@ -76,6 +76,8 @@ const CASES=[
  [Q('I wish you lots of health!',null,'Życzę ci dużo zdrowia!'),'Życzę ci dużo zdrowie','','form','Same meaning, only the ending.'],
  /*L19:ysaid:end*/
  /*L20:ysaid*/
+ // lesson 20
+ [Q('I don’t have a scanner.',null,'Nie mam skanera.'),'Nie mam skaner','','form','Same meaning, only the ending.'],
  /*L20:ysaid:end*/
 ];
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||'/opt/pw-browsers/chromium'});const p=await b.newPage();
