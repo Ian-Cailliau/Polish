@@ -3,7 +3,7 @@
 // per version: a new build has a new version, installs in the background, takes over and deletes the old cache; open
 // pages are told ({type:'polski-update'}), so the app can offer “Nowa wersja · odśwież”. GitHub (API, gists) always goes
 // to the network.
-const V="polski-348f204bd9",FONT_CSS="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Lato:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Poltawski+Nowy:ital,wght@0,400..700;1,400..700&display=swap";
+const V="polski-4a10492f0c",FONT_CSS="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Lato:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Poltawski+Nowy:ital,wght@0,400..700;1,400..700&display=swap";
 const CORE=["./", "index.html", "nomad-test.html", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png"],OPTIONAL=["data/exercises.enc"];
 const tell=()=>self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>cs.forEach(c=>c.postMessage({type:'polski-update',v:V})));
 /* the fonts: the stylesheet, and its latin and latin-ext files (the Polish letters are in latin-ext) */

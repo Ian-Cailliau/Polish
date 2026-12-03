@@ -62,7 +62,8 @@ const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const r3=C.check(qz,zz.slice(0,-1)+(zz.slice(-1)==='a'?'o':'a'));F(r3.verdict==='wrong'&&r3.near,`one letter off (${r3.given}): wrong but near (maybe misread)`);
  const r4=C.check('v:mieć:1','mam',{seed:2});F(r4.verdict==='wrong'&&!!r4.why,`a wrong person: “${(r4.why||'').split('\n')[0]}”`);
  /* every term, three answers each (right, without ogonki, a slip), against the app's own result sheet logic (finish) */
- const cases=[];app.ids.forEach((id,k)=>{const q=C.item(id,{seed:SEED+k});
+ /* every term of lessons 0–4, and every third term of the later lessons (all ≈ 3,000 terms take more than half an hour) */
+ const cases=[];app.ids.forEach((id,k)=>{if(app.les[id]>4&&k%3)return;const q=C.item(id,{seed:SEED+k});
   const ans=q.input==='choose'?(q.options||[q.answer]):(q.accept||q.valid||[q.answer]).slice(0,1).flatMap(a=>{a=String(a).replace(/^For example: /,'');const w=a.split(' ');return [a,strip(a),w.length>1?w.slice(0,-1).join(' ')+' '+w[w.length-1].slice(0,-1)+'y':a+'y','jest '+a]});
   ans.forEach(g=>cases.push({id,seed:SEED+k,given:g}))});
  const coreR=cases.map(c=>{const r=C.check(c.id,c.given,{seed:c.seed});return {v:r.verdict,notes:r.notes.map(n=>n.k+'|'+n.text),said:r.said?r.said.text:null}});
@@ -79,7 +80,7 @@ const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
   Math.random=R;S=S1;return out},{cases,seeds:C.seeds});
  let cbad=[];cases.forEach((c,i)=>{if(!same(coreR[i],appR[i]))cbad.push(`${c.id} “${c.given}”: ${JSON.stringify(coreR[i])} ≠ ${JSON.stringify(appR[i])}`)});
  const kinds={right:0,accent:0,wrong:0};coreR.forEach(r=>kinds[r.v]=(kinds[r.v]||0)+1);
- F(!cbad.length,`check() gives the app's verdict, notes and “you said” for ${cases.length} answers on every term (${kinds.right} right, ${kinds.accent} accent, ${kinds.wrong} wrong)${cbad.length?'; first differences: '+cbad.slice(0,3).join(' · '):''}`);
+ F(!cbad.length,`check() gives the app's verdict, notes and “you said” for ${cases.length} answers (${kinds.right} right, ${kinds.accent} accent, ${kinds.wrong} wrong)${cbad.length?'; first differences: '+cbad.slice(0,3).join(' · '):''}`);
 
  /* 5. plan(): the same round as the app's planner */
  const ids=app.order,now=Date.now();

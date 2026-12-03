@@ -60,7 +60,7 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
   S._scope={kind:'page',book:'podr',upTo:29,set:Date.now()};v=vis();P=piles(v);
   F(P.unseen.length>0&&P.unseen.every(i=>pageOf(i)<=29)&&P.unseen.some(i=>lesOf(i)===3)&&!P.unseen.some(i=>lesOf(i)===4),`scope up to page 29: new terms only from pages ≤ 29 (${P.unseen.length}, lesson 3 in, lesson 4 out)`);
   F(TGT().les===3,'TGT() with scope up to page 29: lesson 3');
-  S._scope={kind:'lessons',from:5,to:6,set:Date.now()};F(TGT().les===Math.max(...LES_IN_APP.filter(l=>l<=6)),'TGT() with lessons not yet in the app: the highest lesson in the app');
+  S._scope={kind:'lessons',from:21,to:22,set:Date.now()};F(TGT().les===Math.max(...LES_IN_APP.filter(l=>l<=22)),'TGT() with lessons not yet in the app: the highest lesson in the app');
   F(vis().every(i=>!!S[i.id]),'scope of lessons not in the app: only met terms stay (nothing new)');
   S._scope={kind:'lessons',from:4,to:4,set:Date.now()};refreshExam();
   {const rp=readyPool();F(rp.length&&rp.every(i=>lesOf(i)===4)&&!rp.some(i=>i.id==='nar:Polak'),'readiness with a scope: measured over the scope only (not the met terms outside it)')}

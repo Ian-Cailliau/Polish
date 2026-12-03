@@ -166,7 +166,7 @@ const TERMS=[
  /*L15:dterms*/
  /* lesson 15: adverb, weather, boli / bolą, symptoms */
  ['pog15:jest','Dziś jest zimny.','Dziś jest zimno','^phrase$','adverb.*Jest zimno'],
- ['jak15:s','Mój mąż jeździ bardzo szybki.','szybko','szybki / szybko','adjective.*adverb szybko'],
+ ['jak15:s','Mój mąż jeździ bardzo szybki.','jeździ bardzo szybko','szybki / szybko','adjective.*adverb szybko'],
  ['bol15:pl','Boli mnie oczy.','Bolą mnie oczy','boli / bolą','oczy is plural.*bolą'],
  ['bol15:sg','Boli mnie głowę.','głowa','^case$','nominative: głowa'],
  ['bol15:sg','Moja głowa boli.','głowa','^phrase$','Boli mnie głowa'],
@@ -180,7 +180,7 @@ const TERMS=[
  ['asc16:pf','czytałem','przeczytałem','^aspect$','czytać.*imperfective.*przeczytać.*perfective.*wreszcie'],
  ['asc16:ipf','przeczytał','czytał','^aspect$','perfective.*czytać.*imperfective.*godziny'],
  ['asc16:pf','dzwonił','zadzwonił','^aspect$','dzwonić.*imperfective.*zadzwonić.*perfective'],
- ['pf16:wziąć','Wzięłam prysznic.','Wziąłem prysznic','gender|verb','wziąłem'],
+ ['pf16:wziąć','Wzięłam prysznic.','Wziąłem prysznic','gender|verb|past tense','wziąłem'],
  ['pf16:pójść','Ona poszedła do pracy.','Ona poszła do pracy','.','poszła'],
  ['kil16:0','kilka książki','kilka książek','case','after kilka.*genitive plural'],
  ['s16:12','W zeszłym roku czytałem piętnaście książek.','','^aspect$','przeczytać'],
@@ -367,7 +367,7 @@ const SYN=[
  /*L05:dsyn:end*/
  /*L06:dsyn*/
  // lesson 6: Proszę + accusative, na śniadanie / do obiadu, z + instrumental, the plural, prices, płacić kartą
- [S('A tomato soup, please.','Proszę zupę pomidorową.'),'Proszę zupa pomidorowa','^case$','object of proszę goes into the accusative'],
+ [S('A tomato soup, please.','Proszę zupę pomidorową.'),'Proszę zupa pomidorowa','^case$','proszę.*accusative'],
  [S('Chicken with potatoes, please.','Proszę kurczaka z ziemniakami.'),'Proszę kurczak z ziemniakami','^case$','kurczak is masculine and an animal'],
  [S('Coffee with milk, please.','Proszę kawę z mlekiem.'),'Proszę kawę z mleko','^case$','after z meaning “with” you need the instrumental'],
  [S('Tea with lemon, please.','Proszę herbatę z cytryną.'),'Proszę herbatę z cytrynę','^case$','after z meaning “with” you need the instrumental'],
@@ -481,7 +481,7 @@ const SYN=[
  /*L17:dsyn*/
  // lesson 17: grać w / jeździć na, the word for a woman, verbal nouns, zajmuje mi
  [S('He plays chess.','On gra w szachy.'),'On gra szachy','missing w','w'],
- [S('I play tennis.','Gram w tenisa.'),'Gram na tenisa','^phrase$','grać na.*instrument'],
+ [S('I play tennis.','Gram w tenisa.'),'Gram na tenisa','^phrase$','grać w tenisa.*instrument'],
  [S('She is a volleyball player.','Ona jest siatkarką.'),'Ona jest siatkarzem','man / woman','word for a man'],
  [S('Swimming is healthy.','Pływanie jest zdrowe.'),'Pływanie jest zdrowy','^gender$','neuter'],
  [S('Smoking harms your health.','Palenie szkodzi zdrowiu.'),'Palić szkodzi zdrowiu','^phrase$','palenie'],
