@@ -1707,13 +1707,13 @@ N('pozdrowienie','n','greeting','pozdrowienie pozdrowienia pozdrowieniu pozdrowi
 ADJ('serdeczny','warm · cordial','serdeczni',{les:13,note:'serdeczne pozdrowienia'});
 ADJ('gorący','hot · warm','gorący',{les:13,note:'gorące pozdrowienia',adv:'gorąco'});
 ADJ('kochany','dear (loving)','kochani',{les:13,pg:122,note:'Kochana Mamo! (in a letter)'});
-V('lecieć','isz','to fly (now, one trip)','lecę lecisz leci lecimy lecicie lecą',{les:13,pg:123,note:'t → c: lecę, lecą; lecieć samolotem; regularly: latać',s3:'flies',past:'leciał leciała lecieli'});
+V('lecieć','isz','to fly (now, one trip)','lecę lecisz leci lecimy lecicie lecą',{les:13,pg:123,note:'lecę, lecisz, leci, lecimy, lecicie, lecą (no i before -ę, -ą); lecieć samolotem = to fly (now, one trip); many times or regularly: latać',s3:'flies (now, one trip)',past:'leciał leciała lecieli'});
 V('nocować','esz','to stay overnight','nocuję nocujesz nocuje nocujemy nocujecie nocują',{les:13,pg:116,s3:'stays overnight',past:'nocował nocowała nocowali'});
 V('opalać się','am','to sunbathe','opalam opalasz opala opalamy opalacie opalają',{refl:1,les:13,pg:116,past:'opalał opalała opalali',en6:['I sunbathe','you sunbathe','he ',' she sunbathes','we sunbathe','you (all) sunbathe','they sunbathe']});
-V('rezerwować','esz','to book · to reserve','rezerwuję rezerwujesz rezerwuje rezerwujemy rezerwujecie rezerwują',{les:13,pg:118,pfv:'zarezerwować',gov:'acc',past:'rezerwował rezerwowała rezerwowali'});
+V('rezerwować','esz','to book · to reserve','rezerwuję rezerwujesz rezerwuje rezerwujemy rezerwujecie rezerwują',{les:13,pg:118,pfv:'zarezerwować',gov:'acc',vb:'to book (a room, a ticket)',s3:'books (a room, a ticket)',past:'rezerwował rezerwowała rezerwowali'});
 V('zarezerwować','esz','to book (once)','zarezerwuję zarezerwujesz zarezerwuje zarezerwujemy zarezerwujecie zarezerwują',{les:13,pg:119,note:'Chciałbym zarezerwować pokój.',ipf:'rezerwować',gov:'acc',pf:1,past:'zarezerwował zarezerwowała zarezerwowali'});
-V('pozdrawiać','am','to greet · to send regards','pozdrawiam pozdrawiasz pozdrawia pozdrawiamy pozdrawiacie pozdrawiają',{les:13,pg:122,note:'Pozdrawiam serdecznie! (at the end of a letter)',gov:'acc',past:'pozdrawiał pozdrawiała pozdrawiali'});
-V('przesyłać','am','to send','przesyłam przesyłasz przesyła przesyłamy przesyłacie przesyłają',{les:13,pg:122,note:'Przesyłam pozdrowienia.',gov:'acc',past:'przesyłał przesyłała przesyłali'});
+V('pozdrawiać','am','to greet · to send regards','pozdrawiam pozdrawiasz pozdrawia pozdrawiamy pozdrawiacie pozdrawiają',{les:13,pg:122,note:'Pozdrawiam serdecznie! (at the end of a letter)',gov:'acc',vb:'to send greetings (to)',s3:'sends greetings (to)',past:'pozdrawiał pozdrawiała pozdrawiali'});
+V('przesyłać','am','to send','przesyłam przesyłasz przesyła przesyłamy przesyłacie przesyłają',{les:13,pg:122,note:'Przesyłam pozdrowienia.',gov:'acc',vb:'to send (greetings, regards)',s3:'sends (greetings, regards)',past:'przesyłał przesyłała przesyłali'});
 lx({pos:'pron',lemma:'siebie',en:'oneself',les:13,pg:116,note:'ze sobą = with oneself: Co bierzesz ze sobą? (sobie is the dative and locative)',forms:[['siebie','gen'],['siebie','acc'],['sobą','ins']]});
 ADJ('palący','smoking','palący',{les:13,pg:118,note:'as a noun: palący = a smoker (przedział dla palących)'});
 W('przykro','adv','sorry (przykro mi = I am sorry)',{les:13,pg:118,note:'Przykro mi. = I am sorry.',gov:'dat'});
@@ -1730,10 +1730,13 @@ ADJ('wdzięczny','grateful','wdzięczni',{les:13,pg:122,note:'Będę wdzięczny 
 N('poważanie','n','respect','poważanie poważania poważaniu poważanie poważaniem poważaniu poważanie',null,{les:13,pg:122,note:'Z poważaniem = Yours faithfully (at the end of a formal letter)'});
 N('ochota','f','wish · desire','ochota ochoty ochocie ochotę ochotą ochocie ochoto',null,{les:13,pg:124,note:'mieć ochotę na + accusative / + infinitive = to feel like'});
 lxAdd('u',{L:1,les:13});
+/* lesson 13 uses some words of lesson 14 (pokój, nad, pod, chętnie: their les is 13 there) and za: za granicę (+ accusative: where to;
+   za tydzień = in a week), za granicą (+ instrumental: where). Cases another lesson gave za are kept. */
+{const z=lxAdd('za',{},'prep');z.cases={acc:'za_acc13',ins:'za_ins13',...z.cases}}
 /*L13:lex:end*/
 /*L14:lex*/
 /* lesson 14 · Szukam mieszkania. (podręcznik p. 126–131, zeszyt ćwiczeń p. 84–89) */
-N('pokój','m3','room','pokój pokoju pokojowi pokój pokojem pokoju pokoju','pokoje pokoi pokojom pokoje pokojami pokojach',{les:14,pg:127,note:'ó → o: w pokoju; pokój dzienny = living room'});
+N('pokój','m3','room','pokój pokoju pokojowi pokój pokojem pokoju pokoju','pokoje pokoi pokojom pokoje pokojami pokojach',{les:13,pg:119,note:'ó → o: w pokoju; pokój dzienny = living room'});
 ADJ('dzienny','day (adj.)','dzienni',{les:14,pg:127,note:'pokój dzienny = living room'});
 N('sypialnia','f','bedroom','sypialnia sypialni sypialni sypialnię sypialnią sypialni sypialnio','sypialnie sypialni sypialniom sypialnie sypialniami sypialniach',{les:14,pg:127});
 N('przedpokój','m3','hall (in a flat)','przedpokój przedpokoju przedpokojowi przedpokój przedpokojem przedpokoju przedpokoju','przedpokoje przedpokoi przedpokojom przedpokoje przedpokojami przedpokojach',{les:14,pg:127});
@@ -1784,16 +1787,16 @@ ADJ('jednopokojowy','one-room (flat)','jednopokojowi',{les:14,pg:130});
 ADJ('dwupokojowy','two-room (flat)','dwupokojowi',{les:14,pg:130});
 ADJ('studencki','student (adj.)','studenccy',{les:14,pg:130});
 W('tanio','adv','cheaply · cheap',{les:14,pg:130,adj:'tani'});
-W('chętnie','adv','gladly · with pleasure',{les:14,pg:130});
+W('chętnie','adv','gladly · with pleasure',{les:13,pg:116,note:'Gdzie chętnie spędzasz urlop? = Where do you like to spend your holiday?'});
 W('blisko','adv','near · close',{les:14,pg:130,note:'blisko + genitive: blisko centrum'});
-PREP('nad','above · over · by (the water)',{},{les:14,pg:129,note:'nad stołem = above the table; nad morzem = at the seaside (instrumental); nad morze = to the seaside (accusative)',takes:['ins','acc']});
-PREP('pod','under',{},{les:14,pg:129,note:'pod stołem = under the table (instrumental)',takes:['ins','acc']});
-PREP('między','between',{},{les:14,pg:129,note:'między oknem a drzwiami',takes:['ins']});
-PREP('obok','next to',{},{les:14,pg:129,note:'obok szafy',takes:['gen']});
-PREP('naprzeciwko','opposite',{},{les:14,pg:126,note:'naprzeciwko okna',takes:['gen']});
+PREP('nad','above · over · by (the water)',{ins:'nad_ins',acc:'nad_acc'},{les:13,pg:123,mean:{ins:'above · by (the water)',acc:'to (the water)'},note:'nad stołem = above the table; nad morzem = at the seaside (instrumental); nad morze = to the seaside (accusative)',takes:['ins','acc']});
+PREP('pod','under',{ins:'pod_ins'},{les:13,pg:116,note:'pod stołem = under the table (instrumental)',takes:['ins','acc']});
+PREP('między','between',{ins:'miedzy_ins'},{les:14,pg:129,note:'między oknem a drzwiami',takes:['ins']});
+PREP('obok','next to',{gen:'obok_gen'},{les:14,pg:129,note:'obok szafy',takes:['gen']});
+PREP('naprzeciwko','opposite',{gen:'naprz_gen'},{les:14,pg:129,note:'naprzeciwko okna',takes:['gen']});
 V('stać','isz','to stand','stoję stoisz stoi stoimy stoicie stoją',{les:14,pg:128,note:'irregular stem: stoję, stoisz',past:'stał stała stali'});
-V('wisieć','isz','to hang','wiszę wisisz wisi wisimy wisicie wiszą',{les:14,pg:128,note:'s → sz in the ja and oni forms: wiszę, wiszą',past:'wisiał wisiała wisieli'});
-V('trzymać','am','to keep · to hold','trzymam trzymasz trzyma trzymamy trzymacie trzymają',{les:14,gov:'acc',past:'trzymał trzymała trzymali'});
+V('wisieć','isz','to hang','wiszę wisisz wisi wisimy wisicie wiszą',{les:14,pg:128,vb:'to hang (= be hanging somewhere)',s3:'hangs (= is hanging somewhere)',note:'s → sz in the ja and oni forms: wiszę, wiszą',past:'wisiał wisiała wisieli'});
+V('trzymać','am','to keep · to hold','trzymam trzymasz trzyma trzymamy trzymacie trzymają',{les:14,pg:128,gov:'acc',vb:'to keep (something somewhere)',s3:'keeps (something somewhere)',note:'Rower trzymam w piwnicy. = I keep my bike in the cellar.',past:'trzymał trzymała trzymali'});
 N('wynajęcie','n','renting','wynajęcie wynajęcia wynajęciu wynajęcie wynajęciem wynajęciu wynajęcie',null,{les:14,pg:130,note:'do wynajęcia = for rent'});
 W('zaraz','adv','in a moment · right away',{les:14,pg:130,note:'od zaraz = from right away'});
 V('sprzedać','irr','to sell','sprzedam sprzedasz sprzeda sprzedamy sprzedacie sprzedadzą',{les:14,pg:130,note:'like dać: sprzedam, sprzedasz, sprzedadzą; Sprzedam … = For sale (in an advertisement)',ipf:'sprzedawać',gov:'acc',pf:1,past:'sprzedał sprzedała sprzedali'});
@@ -1802,6 +1805,8 @@ N('zostawienie','n','leaving','zostawienie zostawienia zostawieniu zostawienie z
 N('wiadomość','f','message · (piece of) news','wiadomość wiadomości wiadomości wiadomość wiadomością wiadomości wiadomości','wiadomości wiadomości wiadomościom wiadomości wiadomościami wiadomościach',{les:14,pg:130});
 N('sygnał','m3','signal · tone','sygnał sygnału sygnałowi sygnał sygnałem sygnale sygnale','sygnały sygnałów sygnałom sygnały sygnałami sygnałach',{les:14,pg:130,note:'po sygnale = after the tone'});
 /* ten in the plural (te książki, tych słów); the fifth item is the lesson where the form is taught */ lxAdd('ten',{}).forms.push(['te','nom','nonvir',null,6],['ci','nom','vir',null,14],['tych','gen','pl',null,9],['tym','dat','pl',null,14],['tych','acc','vir',null,14],['te','acc','nonvir',null,6],['tymi','ins','pl',null,14],['tych','loc','pl',null,12]);
+/* lesson 14: przed (in front of) + instrumental; cases another lesson gave przed are kept */
+{const z=lxAdd('przed',{},'prep');z.cases={ins:'przed_ins14',...z.cases}}
 /*L14:lex:end*/
 /*L15:lex*/
 /* lesson 15 · Jest zimno i wszystko mnie boli! (podręcznik p. 132–141, zeszyt ćwiczeń p. 90–94) */
@@ -1819,7 +1824,7 @@ ADJ('pochmurny','cloudy','pochmurni',{les:15,pg:134,adv:'pochmurno'});
 ADJ('silny','strong','silni',{les:15,pg:132});
 W('zimno','adv','cold (it is cold)',{les:15,pg:132,note:'Jest zimno. = It is cold.',adj:'zimny'});
 W('ciepło','adv','warm (it is warm)',{les:15,pg:132,note:'Jest ciepło.',adj:'ciepły'});
-W('gorąco','adv','hot (it is hot)',{les:15,pg:133,note:'Jest gorąco.',adj:'gorący'});
+W('gorąco','adv','hot (it is hot) · warmly',{les:13,pg:122,note:'Jest gorąco. (lesson 15) · Gorąco pozdrawiamy! = Warm greetings! (lesson 13)',adj:'gorący'});
 W('słonecznie','adv','sunny (it is sunny)',{les:15,pg:132,adj:'słoneczny'});
 W('pochmurno','adv','cloudy (it is cloudy)',{les:15,pg:132,adj:'pochmurny'});
 W('deszczowo','adv','rainy (it is rainy)',{les:15,adj:'deszczowy'});
@@ -1897,7 +1902,7 @@ V('zbadać','am','to examine','zbadam zbadasz zbada zbadamy zbadacie zbadają',{
 V('rozebrać się','esz','to get undressed','rozbiorę rozbierzesz rozbierze rozbierzemy rozbierzecie rozbiorą',{refl:1,les:15,pg:139,note:'Proszę się rozebrać.',ipf:'rozbierać się',pf:1,past:'rozebrał rozebrała rozebrali',en6:['I will get undressed','you will get undressed','he ',' she will get undressed','we will get undressed','you (all) will get undressed','they will get undressed']});
 V('złamać','esz','to break (a bone)','złamię złamiesz złamie złamiemy złamiecie złamią',{les:15,pg:137,note:'Złamałem / złamałam rękę.',gov:'acc',pf:1,past:'złamał złamała złamali'});
 W('trzeba','impers','one has to · it is necessary',{les:15,pg:132,note:'trzeba + infinitive: Trzeba dużo pić.'});
-V('stresować się','esz','to get stressed','stresuję stresujesz stresuje stresujemy stresujecie stresują',{refl:1,les:15,pg:140,past:'stresował stresowała stresowali',en6:['I get stressed','you get stressed','he ',' she gets stressed','we get stressed','you (all) get stressed','they get stressed']});
+V('stresować się','esz','to get stressed','stresuję stresujesz stresuje stresujemy stresujecie stresują',{refl:1,les:15,pg:140,s3:'gets stressed',past:'stresował stresowała stresowali',en6:['I get stressed','you get stressed','he ',' she gets stressed','we get stressed','you (all) get stressed','they get stressed']});
 N('rada','f','(piece of) advice','rada rady radzie radę radą radzie rado','rady rad radom rady radami radach',{les:15,pg:140});
 N('parasol','m3','umbrella','parasol parasola parasolowi parasol parasolem parasolu parasolu','parasole parasoli parasolom parasole parasolami parasolach',{les:15,pg:132});
 N('prognoza','f','forecast','prognoza prognozy prognozie prognozę prognozą prognozie prognozo','prognozy prognoz prognozom prognozy prognozami prognozach',{les:15,pg:132,note:'prognoza pogody = weather forecast'});
@@ -1918,6 +1923,8 @@ W('interesująco','adv','interestingly',{les:15,adj:'interesujący'});
 ADJ('ostatni','last','ostatni',{les:15,note:'a soft adjective: ostatni, ostatnia, ostatnie; w ostatni weekend'});
 lxAdd('pomagać',{L:1,les:15});
 /* od pięciu do piętnastu stopni: genitive forms, taught in this lesson ([form, lesson]) */ lxAdd('pięć',{}).forms.push(['pięciu',15]);lxAdd('piętnaście',{}).forms.push(['piętnastu',15]);
+/* lesson 15: the adverbs of older adjectives get their adjective, so szybki / szybko mix-ups are named */
+lxAdd('szybko',{adj:'szybki'},'adv');lxAdd('blisko',{adj:'bliski'},'adv');
 /*L15:lex:end*/
 /*L16:lex*/
 /* lesson 16 · Urodziłem się w Polsce (podręcznik p. 142–151, zeszyt ćwiczeń p. 95–101) */
@@ -2035,6 +2042,9 @@ lxAdd('robić',{pfv:'zrobić'});
 lxAdd('uczyć się',{pfv:'nauczyć się'});
 lxAdd('prosić',{pfv:'poprosić'});
 lxAdd('pomagać',{pfv:'pomóc'});
+/* lesson 16: the two verbs of an aspect pair share a para (asp:<imperfective>), so the explainer can tell czytałem from przeczytałem
+   as the same pair (an aspect note) and not as two unrelated verbs */
+LEX.forEach(e=>{if(e.pos!=='verb'||!e.pfv||e.para)return;const p=LEX.find(x=>x.pos==='verb'&&x.lemma===e.pfv);if(p&&!p.para&&(p.les||0)<=16&&(e.les||0)<=16)e.para=p.para='asp:'+e.lemma});
 /*L16:lex:end*/
 /*L17:lex*/
 /* lesson 17 · Sport to zdrowie? (podręcznik p. 152–159, zeszyt ćwiczeń p. 102–105) */
@@ -2536,12 +2546,39 @@ const RULES={
  strona12:{t:'po prawej / po lewej stronie',m:10,L:1,x:'po prawej stronie = on the right, po lewej stronie = on the left: po + the locative.',why:'in <b>po prawej / lewej stronie</b> (on the right / left) the words are in the <b>locative</b>',gl:'locative: po prawej / lewej stronie = on the right / left'},
  /*L12:rules:end*/
  /*L13:rules*/
+ /* lesson 13: Jadę na urlop! */
+ gdzie_dokad:{t:'Gdzie? or Dokąd? (where · where to)',m:12,L:1,x:'Being somewhere (jestem, mieszkam, czekam, nocuję): Gdzie? → u + genitive for people (u kolegi, u fryzjera), w + locative (w Polsce, w kinie), na + locative (na poczcie, na kawie), w górach, nad + instrumental (nad morzem). Going somewhere (idę, jadę, lecę): Dokąd? → do + genitive (do kolegi, do Polski, do kina), na + accusative (na pocztę, na kawę), w góry, nad + accusative (nad morze). Learn them in pairs: u kolegi – do kolegi, w Polsce – do Polski, na poczcie – na pocztę, w górach – w góry, nad morzem – nad morze, za granicą – za granicę.'},
+ nad_ins:{t:'nad + instrumental (where: at the water)',m:9,L:1,x:'nad + instrumental says where: nad morzem (at the seaside), nad jeziorem (at the lake), nad Wisłą (Kraków leży nad Wisłą); and above something: nad stołem, nad biurkiem.',why:'after <b>nad</b>, saying where (Gdzie?), you need the <b>instrumental</b>',gl:'instrumental because nad says where'},
+ nad_acc:{t:'nad + accusative (where to: to the water)',m:12,L:1,x:'nad + accusative says where you are going: Jadę nad morze, nad jezioro, nad Wisłę.',why:'after <b>nad</b> for going somewhere (Dokąd?) you need the <b>accusative</b>',gl:'accusative because nad says where to'},
+ pod_ins:{t:'pod + instrumental (under)',m:9,L:1,x:'pod (under) + instrumental says where: pod namiotem (in a tent, camping), pod łóżkiem, pod stołem.',why:'after <b>pod</b>, saying where, you need the <b>instrumental</b>',gl:'instrumental because pod (under) says where'},
+ za_acc13:{t:'za + accusative (za granicę, za tydzień)',m:12,L:1,x:'za + accusative: going abroad is za granicę (Jadę za granicę). In time, za means “in … from now”: za tydzień (in a week), za dwa tygodnie. For how long is na: na tydzień (for a week).',why:'after <b>za</b> (abroad: where to, or “in” a time) you need the <b>accusative</b>',gl:'accusative because of za (where to, or in … time)'},
+ za_ins13:{t:'za + instrumental (za granicą)',m:9,L:1,x:'za + instrumental says where: za granicą (abroad: being there; going there is za granicę, accusative), and behind something: za szafą, za domem, za drzwiami.',why:'after <b>za</b>, saying where, you need the <b>instrumental</b>',gl:'instrumental because za says where (behind, abroad)'},
  /*L13:rules:end*/
  /*L14:rules*/
+ /* lesson 14: Szukam mieszkania. */
+ pl14:{t:'the plural of things: -y, -i, -e, -a (nominative = accusative)',m:5,L:1,x:'For things (and every noun that is not a group of men) the plural nominative and accusative are the same. Masculine and feminine: -y (sofa → sofy, regał → regały), -i after k and g (stolik → stoliki, szafka → szafki), -e after c, cz, sz, ż, l, j and -nia (materac → materace, fotel → fotele, garaż → garaże, pokój → pokoje, sypialnia → sypialnie). Neuter: -a (lustro → lustra, łóżko → łóżka, mieszkanie → mieszkania). Adjectives: -e (nowe meble, drogie lustra); ten → te (te stoliki).'},
+ slw14:{t:'stoi, leży, wisi (where things are)',m:3,L:1,x:'Polish says how a thing is placed: standing things stoją (stać: Książka stoi na półce, Krzesła stoją przy stole), flat things leżą (leżeć: Dywan leży na podłodze), things on a wall or a ceiling wiszą (wisieć: Lampa wisi na suficie, Obrazy wiszą na ścianach). jest / są is always possible too.'},
+ przed_ins14:{t:'przed + instrumental (in front of)',m:9,L:1,x:'przed (in front of) + instrumental: przed domem, przed sofą. (In time: przed południem = before noon.)',why:'after <b>przed</b> you need the <b>instrumental</b>',gl:'instrumental because of przed (in front of)'},
+ miedzy_ins:{t:'między … a … + instrumental (between)',m:9,L:1,x:'między (between) + instrumental, for both nouns, joined by a: między szafą a łóżkiem, między sofą a fotelem.',why:'after <b>między</b> (between) both nouns go into the <b>instrumental</b>',gl:'instrumental because of między (between)'},
+ obok_gen:{t:'obok + genitive (next to)',m:8,L:1,x:'obok (next to) takes the genitive: obok domu, obok łóżka, obok regału.',why:'after <b>obok</b> (next to) you need the <b>genitive</b>',gl:'genitive because of obok (next to)'},
+ naprz_gen:{t:'naprzeciwko + genitive (opposite)',m:8,L:1,x:'naprzeciwko (opposite) takes the genitive: naprzeciwko okna, naprzeciwko telewizora.',why:'after <b>naprzeciwko</b> (opposite) you need the <b>genitive</b>',gl:'genitive because of naprzeciwko (opposite)'},
  /*L14:rules:end*/
  /*L15:rules*/
+ /* lesson 15: Jest zimno i wszystko mnie boli! */
+ adv15:{t:'Jaki? or Jak? (zimny or zimno)',m:5,L:1,x:'An adjective (Jaki? Jaka? Jakie?) goes with a noun and agrees with it: zimny dzień, zimna woda, szybki samochód. An adverb (Jak?) goes with a verb, or says what the weather or a place is like, and never changes: Jest zimno, Mój mąż jeździ szybko, Ładnie wyglądasz. Most adverbs end in -o (zimno, szybko, tanio, daleko), many -ny adjectives give -nie (ładnie, słonecznie, pięknie, świetnie); dobry → dobrze, zły → źle.'},
+ pogoda15:{t:'Jest zimno · było zimno · będzie zimno',m:5,L:1,x:'The weather is jest + an adverb, with no subject: Jest zimno. Jest słonecznie. In the past było, in the future będzie: Wczoraj było gorąco. Jutro będzie pochmurno. Rain and snow fall: pada deszcz, pada śnieg; the wind blows: wieje wiatr; the sun shines: świeci słońce. Temperatures: Jest 25 stopni, Jest minus 15 stopni.'},
+ pory15:{t:'wiosną, latem, jesienią, zimą · w grudniu',m:9,L:1,x:'In a season: the season in the instrumental, with no preposition: wiosną, latem, jesienią, zimą (also w zimie). In a month: w + locative: w grudniu, w lipcu, we wrześniu.'},
+ boli15:{t:'Boli mnie głowa · Bolą mnie oczy',m:4,L:1,x:'Polish says “the head hurts me”: what hurts is the subject (nominative), the person is in the accusative. One thing: boli (Boli mnie głowa, Boli go ucho); more than one, or plecy: bolą (Bolą mnie oczy, Bolą mnie plecy). With a name: Mamę boli głowa, Marka bolą oczy. Ask: Co cię boli? Co panu / pani dolega?'},
+ objaw15:{t:'Mam gorączkę · Nie mam grypy',m:4,L:1,x:'Symptoms go with mieć + accusative: Mam gorączkę (gorączka → gorączkę), katar, kaszel, dreszcze, grypę. After nie the genitive: Nie mam grypy, gorączki, kataru. Jestem przeziębiony / przeziębiona = I have a cold.'},
+ rada15:{t:'można · trzeba · nie wolno + infinitive',m:3,L:1,x:'można (one can, it is allowed), trzeba (one has to) and nie wolno (one must not) never change and take the infinitive: Trzeba pić mleko. Można dużo spacerować. Nie wolno palić. To one person, formally: Musi pan / pani + infinitive: Musi pani uprawiać sport.'},
  /*L15:rules:end*/
  /*L16:rules*/
+ /* lesson 16: Urodziłem się w Polsce */
+ aspekt16:{t:'imperfective or perfective? (czytałem · przeczytałem)',m:3,L:1,x:'Most verbs come in pairs. The imperfective (czytać) is an action as a process: how long (dwie godziny, przez godzinę), how often (często, zwykle, codziennie), a habit. The perfective (przeczytać) is one finished action with a result: done to the end, once, often with nagle, nareszcie, wreszcie, w końcu. In a story the background is imperfective, the event perfective: Czytałam gazetę i nagle zadzwonił telefon. A perfective verb has no present: “I am reading” is always czytam.'},
+ pary16:{t:'aspect pairs: napisać, kupić, powiedzieć',m:3,L:1,x:'The perfective is made 1) with a prefix: pisać → napisać, czytać → przeczytać, robić → zrobić, pić → wypić, jeść → zjeść, rozmawiać → porozmawiać, pytać → zapytać, czekać → poczekać, kończyć → skończyć, uczyć się → nauczyć się; 2) by changing the middle: kupować → kupić, otwierać → otworzyć, wstawać → wstać, dawać → dać, wracać → wrócić, zamykać → zamknąć, zaczynać → zacząć; 3) with another verb: mówić → powiedzieć, brać → wziąć, oglądać → obejrzeć, widzieć → zobaczyć, iść → pójść. Some verbs have no pair: być, mieć, mieszkać, pracować, musieć.'},
+ past16:{t:'tricky past forms (wziął, poszedł, zjadł)',m:3,L:1,x:'wziąć: wziąłem, wziął, wzięła, wzięli · zacząć: zacząłem, zaczął, zaczęła · zamknąć: zamknął, zamknęła · pójść: poszedłem, poszedł, poszła, poszli · przyjść: przyszedł, przyszła · zjeść: zjadłem, zjadł, zjedli · umrzeć: umarł, umarła · znaleźć: znalazł, znaleźli · ukraść: ukradł. -eć verbs: -eli for men (obejrzeli, zapomnieli, powiedzieli). Endings as in the past of lesson 10: wstałem / wstałam, wstałeś / wstałaś, wstaliśmy, wstaliście.'},
+ kilka16:{t:'kilka, kilkanaście, kilkadziesiąt, kilkaset + genitive plural',m:8,L:1,x:'After kilka (a few), kilkanaście (a dozen or so), kilkadziesiąt (several dozen), kilkaset (several hundred) and wiele (many) the noun is in the genitive plural, as after 5 and up: kilka książek, kilkanaście razy, kilkaset osób. Ile książek przeczytałeś? After nie: nie przeczytałem żadnej książki.'},
+ slub16:{t:'ożenić się z … · wyjść za mąż za …',m:9,L:1,x:'A man ożenił się z + instrumental (Józef ożenił się z Marią); a woman wyszła za mąż za + accusative (Maria wyszła za mąż za Józefa).'},
  /*L16:rules:end*/
  /*L17:rules*/
  /*L17:rules:end*/
@@ -2669,6 +2706,8 @@ function analyse(toks){
  /* verbs first: the reflexive one (nazywać się, mieć się) when się is in the sentence */
  A.forEach(a=>{const v=a.c.filter(x=>x.pos==='verb');
   if(v.length&&a.c.some(x=>x.pos==='pron')&&A.some(b=>b!==a&&same(b,a)&&b.c.length&&b.c.every(x=>x.pos==='verb')))return;
+  /* right after a number or a preposition a noun reading wins (pięćdziesiąt cztery lata: rok, not latać) */
+  if(v.length&&a.c.some(x=>x.pos==='noun')&&a.i>0&&same(A[a.i-1],a)&&(P(a.i-1).has('num')||P(a.i-1).has('prep')))return;
   if(v.length)a.an=v.find(x=>!!x.e.refl===sie(a.t.cl||0))||v.find(x=>!x.e.refl)||v[0]});
  A.forEach(a=>{if(!a.an&&a.c.length&&a.c.every(x=>x.pos===a.c[0].pos)&&!NOMINAL(a.c[0])&&a.c[0].pos!=='adj')a.an=a.c[0]});
  const govOf=i=>govL(i)||govR(i);
@@ -3097,6 +3136,25 @@ function locHow12(ta,t){const e=ta.e,L=lo(e.lemma),T=lo(t);if(!e||e.indecl)retur
  const p=r.split('|');p[2]=nx.rule==='po_loc'?'po + the locative: after (po pracy) or around, all over (po parku)':'po prawej / lewej stronie = on the right / left';return p.map(x=>String(x).replace(/\|/g,'/')).join('|')}}
 /*L12:diagfn:end*/
 /*L13:diagfn*/
+/* lesson 13: Gdzie? (being somewhere) or Dokąd? (going somewhere). A phrase with a preposition says “where” (u + genitive; w, na +
+   locative; nad, pod, za + instrumental) or “where to” (do + genitive; w, na, nad, za + accusative); the verb decides which one fits */
+const GO13=/^(iść|jechać|lecieć|chodzić|jeździć|latać|wracać|pójść|pojechać|odjeżdżać)$/,BE13V=/^(być|mieszkać|czekać|pracować|nocować|spędzać|leżeć|studiować|spać|opalać się|stać|wisieć)$/;
+const TIME13=/^(tydzień|miesiąc|rok|dzień|weekend|godzina|minuta|chwila|moment|poniedziałek|wtorek|środa|czwartek|piątek|sobota|niedziela|styczeń|luty|marzec|kwiecień|maj|czerwiec|lipiec|sierpień|wrzesień|październik|listopad|grudzień|semestr)$/;
+function phr13(A,strict){const out=[];A.forEach((a,i)=>{if(!a.an||(a.an.pos!=='noun'&&a.an.pos!=='name')||!a.gov||a.gov.k!=='prep'||TIME13.test(a.an.e.lemma||''))return;const g=a.gov,P=g.e.lemma,c=a.an.case;
+  const kind=P==='u'?(c==='gen'?'gdzie':null):P==='do'?(c==='gen'?'dokad':null):/^(w|na)$/.test(P)?(c==='loc'?'gdzie':c==='acc'?'dokad':null):/^(nad|pod|za)$/.test(P)?(c==='ins'?'gdzie':c==='acc'?'dokad':null):null;if(!kind)return;
+  /* a form that is also the dictionary form (w Gdańsk, nad morze) is more likely a missing ending than the other question */
+  /* and a form that also fits the other kind with another preposition (do Brukseli / w Brukseli: genitive = locative) is a slip of the preposition only */
+  if(strict){const R=lookup(a.t.w).filter(x=>x.e===a.an.e);if(R.some(x=>x.case==='nom'&&x.num===a.an.num)||(P==='do'&&R.some(x=>x.case==='loc'))||(/^(w|na)$/.test(P)&&c==='loc'&&R.some(x=>x.case==='gen')))return}
+  let v=null;for(let j=g.j-1;j>=0;j--){const b=A[j];if((b.t.cl||0)!==(a.t.cl||0))break;if(b.an&&b.an.pos==='verb'){v=b;break}}
+  out.push({kind,P,noun:a.an.e.lemma,verb:v&&v.an.e.lemma,vw:v&&v.t.w,ph:A.slice(g.j,i+1).map(b=>b.t.w).join(' ')})});return out}
+/* the trap's test sees only the answer, its note only the question: the match found in the answer waits here */
+let GDK13=null;
+function gdkTest13(s){let A;try{A=analyse(tokens(s))}catch(e){return false}
+ const m=phr13(A,1).find(p=>p.verb&&(GO13.test(p.verb)&&p.kind==='gdzie'||BE13V.test(p.verb)&&p.kind==='dokad'));if(m)GDK13=m;return !!m}
+function gdkNote13(q){const m=GDK13||{};let r=null;
+ for(const a of (q.accept||[])){let A;try{A=analyse(tokens(norm(String(a))))}catch(e){continue}const ps=phr13(A);r=ps.find(p=>p.noun===m.noun&&p.kind!==m.kind)||ps.find(p=>p.kind!==m.kind);if(r)break}
+ const go=m.kind==='gdzie';
+ return `<b>${esc(m.vw||'')}</b> ${go?'is going somewhere, so the question is <b>Dokąd?</b> (where to)':'says where you are, so the question is <b>Gdzie?</b> (where)'}${r?`: <i>${esc(r.ph)}</i>`:''}. <i>${esc(m.ph||'')}</i> answers <b>${go?'Gdzie?':'Dokąd?'}</b> (${go?'where you are':'where you are going'}). Gdzie? u + genitive · w, na + locative · nad + instrumental. Dokąd? do + genitive · na, w, nad + accusative.`}
 /*L13:diagfn:end*/
 /*L14:diagfn*/
 /*L14:diagfn:end*/
@@ -3203,8 +3261,8 @@ function spellNote(g,t,a,A){const ta=a&&a.an;const L=ta&&ta.e?lo(ta.e.lemma):'';
  if(/[ij]i$/.test(t)&&g.replace(/j/g,'i')===t.replace(/j/g,'i'))return ['-ii / -ji',`${ital(t)}, not ${ital(g)}. ${RULES.sp_ij.x}`];
  if(ta&&(ta.pos==='noun'||ta.pos==='name'||ta.pos==='adj'||ta.pos==='verb')){const stem=(L||t).slice(0,Math.max(3,Math.min(5,(L||t).length-2)));
   if(g.startsWith(stem.slice(0,Math.min(stem.length,t.length-1)))&&g.length>=3){
-   const what=ta.pos==='verb'?(ta.vf==='fin'?`the ${PERS_FORM[pi(ta)]}`:'the infinitive (dictionary form)'):ta.case?`the ${caseLbl(ta)}`:'this form';
-   const why=ta.pos==='verb'?(ta.vf==='fin'?subjWhy(a,ta):a.rule?RULES[a.rule].why:''):a.rule?caseWhy(a,A):'';
+   const what=ta.pos==='verb'?(ta.vf==='fin'?`the ${PERS_FORM[pi(ta)]}`:ta.vf==='past'?`the past tense, ${PERS_FORM[pi(ta)]}`:'the infinitive (dictionary form)'):ta.case?`the ${caseLbl(ta)}`:'this form';
+   const why=ta.pos==='verb'?(ta.vf==='fin'?subjWhy(a,ta):ta.vf==='past'?`the <b>past tense</b> is needed, and ${subjWhy(a,ta)}`:a.rule?RULES[a.rule].why:''):a.rule?caseWhy(a,A):'';
    return ['ending',`Right word, wrong ending: ${ital(g)} is not a form of ${esc(ta.e.lemma)}. ${why?cap(why):'Here you need '+what}: ${ital(ta.pos==='verb'?t:phraseOf(a,A))}.`]}}
  const d=editOps([...g],[...t]).dist;
  if(d<=2&&t.length>=4)return ['spelling',`Close: check the spelling of ${ital(t)}.`];
@@ -3278,10 +3336,29 @@ function explainSub2(g,t,i,A,C,gc,a,ta){
    /*L13:diag*/
    /*L13:diag:end*/
    /*L14:diag*/
+   /* lesson 14: a noun left singular after a plural word (te sofa → te sofy, ładne sofa → ładne sofy) */
+   if(ta.pos==='noun'&&ga.num==='sg'&&lo(g)!==lo(t)&&i>0&&lookup(t).some(x=>x.e===ta.e&&x.case==='nom'&&x.num==='pl')&&lookup(A[i-1].t.w).some(x=>x.pos==='adj'&&x.num==='pl')){
+    const T=lo(t),how=/a$/.test(T)?'neuter nouns take <b>-a</b>':/[kg]i$/.test(T)?'<b>-i</b> after k and g':/e$/.test(T)?'<b>-e</b> after c, cz, ż, l, j and -nia':'<b>-y</b>';
+    return ['number',`${ital(g)} is singular; after ${ital(A[i-1].t.w)} it is more than one, so the plural: ${ital(t)} (${how}). For things the plural accusative is the same: Mam dwie sofy.`]}
    /*L14:diag:end*/
    /*L15:diag*/
+   /* lesson 15: boli for one thing, bolą for more (Bolą mnie oczy); what hurts stays in the nominative (Boli mnie głowa) */
+   if(ta.pos==='verb'&&ta.e.lemma==='boleć'&&ga.e===ta.e&&ga.vf==='fin'&&ga.pers===3&&ga.num!==ta.num){const n=A.find(b=>b.an&&b.an.pos==='noun'&&b.an.case==='nom');
+    return ['verb number · boli / bolą',`${ital(g)} is for ${ga.num==='sg'?'one thing':'more than one thing'}; ${n?`${ital(n.t.w)} is ${n.an.num==='pl'?'plural':'one thing'}`:'here'}, so ${ital(t)}: what hurts is the subject (Boli mnie głowa · Bolą mnie oczy).`]}
+   if(ta.pos==='noun'&&ta.case==='nom'&&ga.case!=='nom'&&A.some(b=>b.an&&b.an.pos==='verb'&&b.an.e.lemma==='boleć'))
+    return ['case',`${ital(g)} is the ${caseLbl(ga)}; with <b>boli / bolą</b> what hurts is the subject, in the <b>nominative</b>: ${ital(t)}. The person is in the accusative: Boli mnie ${esc(t)}.`];
    /*L15:diag:end*/
    /*L16:diag*/
+   /* lesson 16: the other verb of an aspect pair (czytałem for przeczytałem, napisał for pisał) */
+   if(ga.pos==='verb'&&ga.e!==ta.e&&ga.e.para&&ga.e.para===ta.e.para&&/^asp:/.test(ta.e.para)){const pf=!!ta.e.pf,ws=' '+A.map(b=>b.t.w).join(' ')+' ';
+    const cue=(pf?ws.match(/ (nagle|nareszcie|wreszcie|w końcu|jeden raz|raz) /):ws.match(/ (często|zwykle|codziennie|rzadko|godzinę|godziny|godzin|długo|przez) /))||[];
+    return ['aspect',`${ital(g)} is from <b>${esc(ga.e.lemma)}</b> (${pf?'imperfective: a process, how long, how often':'perfective: one finished action'}); here you need <b>${esc(ta.e.lemma)}</b> (${pf?'perfective: done, finished, once':'imperfective: a process or a habit'})${cue[1]?`, as <i>${esc(cue[1])}</i> shows`:''}: ${ital(t)}.`]}
+   /* lesson 16: kilka, kilkanaście … + genitive plural */
+   if(ta.pos==='noun'&&a.gov&&a.gov.k==='num'&&/^(kilka|kilkanaście|kilkadziesiąt|kilkaset|wiele)$/.test(a.gov.w)&&(ga.case!=='gen'||ga.num!=='pl'))
+    return ['case + number',`${ital(g)} is the ${CASE_EN[ga.case]} ${ga.num==='pl'?'plural':'singular'}; after <b>${esc(a.gov.w)}</b> the noun is in the <b>genitive plural</b>: ${ital(a.gov.w+' '+t)}.`];
+   /* lesson 16: a present form or the infinitive where the past is needed (ożeni, ożenić for ożenił) */
+   if(ta.pos==='verb'&&ta.vf==='past'&&ga.pos==='verb'&&ga.vf!=='past'&&ga.e===ta.e)
+    return ['tense',`${ital(g)} is ${ga.vf==='inf'?'the infinitive (dictionary form)':ga.vf==='fin'?`the present${ta.e.pf?' (for a perfective verb: the future)':''}, ${PERS_FORM[pi(ga)]}`:'not the past'}; here it is the <b>past tense</b>: ${ital(t)} (${PERS_FORM[pi(ta)]}${ta.g==='f'?', a woman':ta.g==='nonvir'?', no men':ta.g==='m'?', a man':ta.g==='vir'?', men or a mixed group':''}).`];
    /*L16:diag:end*/
    /*L17:diag*/
    /*L17:diag:end*/
@@ -3299,6 +3376,8 @@ function explainSub2(g,t,i,A,C,gc,a,ta){
    if(D.length){const n=featNote(g,t,ga,a,A,D);if(n)return n}}
   if(ta.pos==='num'&&ta.e.coll&&gc.some(c=>c.pos==='num'))return ['number word',`${ital(t)}, not ${ital(g)}: children are counted with <b>dwoje, troje, czworo</b>: troje dzieci.`];
   const p=pairNote(g,t,gc,a,A,C);if(p)return p;
+  /* only the ogonki differ from the word you needed: a spelling slip, even if it happens to be another word (maja = of May, for mają) */
+  if(ta&&strip(lo(g))===strip(lo(t)))return spellNote(g,t,a,A);
   const x=(ta&&gc.find(c=>c.pos===ta.pos))||gc[0];if(x.e&&x.e.en)return ['different word',`${ital(g)} means “${esc(anMean(x))}”; here you need ${ital(t)} (“${esc(anMean(ta))}”).`];}
  if(!gc.length)return spellNote(g,t,a,A);
  return null}
@@ -3389,10 +3468,19 @@ const PHRASE_TRAPS=[
  [/(^|\s)o (ja|ty|on|ona|ono|my|wy|oni|one)(?![a-ząćęłńóśźż])/,()=>'After a preposition the pronoun takes its locative form: <i>o mnie, o tobie, o nim, o niej, o nas, o was, o nich</i>.'],
  /*L12:traps:end*/
  /*L13:traps*/
+ /* lesson 13: a “where” phrase with a verb of going (Jadę nad morzem) or a “where to” phrase with a verb of being (Jestem do kina) */
+ [{test:gdkTest13},q=>gdkNote13(q)],
+ /* na tydzień (for a week) or za tydzień (in a week) */
+ [/\bna (tydzień|dwa tygodnie|trzy tygodnie|miesiąc|weekend)(?= |$)/,()=>'<b>za</b> + accusative = in (… from now): <i>za tydzień</i> (in a week), <i>za dwa tygodnie</i>. <b>na</b> + accusative = for (how long): <i>na tydzień</i> (for a week).'],
+ [/\bza (tydzień|dwa tygodnie|trzy tygodnie|miesiąc|weekend)(?= |$)/,()=>'<b>na</b> + accusative = for (how long: Na jak długo?): <i>na tydzień</i>, <i>na dwa tygodnie</i>. <b>za</b> + accusative = in (… from now): <i>za tydzień</i> (in a week).'],
  /*L13:traps:end*/
  /*L14:traps*/
  /*L14:traps:end*/
  /*L15:traps*/
+ /* lesson 15: “my head hurts” word for word (Moja głowa boli) */
+ [/\b(moja|mój|moje|moi) \S+ (boli|bolą)(?= |$)/,()=>'Polish says “the head hurts <b>me</b>”: <i>Boli mnie głowa</i>, <i>Bolą mnie oczy</i>: what hurts is the subject, the person is in the accusative (mnie, cię, go, ją).'],
+ /* the weather with an adjective (Jest zimny) */
+ [/^(dziś |dzisiaj |wczoraj |jutro )?(jest|było|będzie) (dziś |dzisiaj |wczoraj |jutro )?(zimny|zimna|ciepły|ciepła|gorący|gorąca|słoneczny|słoneczna|pochmurny|pochmurna|deszczowy|ciemny)$/,()=>'The weather goes with the <b>adverb</b> (Jak?), with no subject: <i>Jest zimno</i>, <i>Jest słonecznie</i>, <i>Było gorąco</i>. The adjective needs a noun: <i>zimny dzień</i>.'],
  /*L15:traps:end*/
  /*L16:traps*/
  /*L16:traps:end*/
@@ -3633,12 +3721,18 @@ const DECKS={
  gdzie12:{pl:'Gdzie jesteś?',en:'the locative: w mieście, na stole, o tobie · asking the way · lekcja 12'},
  /*L12:decks:end*/
  /*L13:decks*/
+ urlop13:{pl:'Jadę na urlop!',en:'holidays, travel, booking a room, postcards · lekcja 13'},
+ gdzie13:{pl:'Gdzie? Dokąd?',en:'u / do, w / do, na + locative / accusative, w górach / w góry, nad morzem / nad morze · lekcja 13'},
  /*L13:decks:end*/
  /*L14:decks*/
+ dom14:{pl:'Szukam mieszkania',en:'rooms, furniture, the plural of things, nad / pod / obok … · lekcja 14'},
  /*L14:decks:end*/
  /*L15:decks*/
+ pogoda15:{pl:'Jaka dziś jest pogoda?',en:'weather, seasons, adjective or adverb · lekcja 15'},
+ zdrowie15:{pl:'Wszystko mnie boli!',en:'the body, at the doctor’s, Boli mnie …, trzeba / nie wolno · lekcja 15'},
  /*L15:decks:end*/
  /*L16:decks*/
+ bio16:{pl:'Urodziłem się w Polsce',en:'a life story, the past of perfective verbs, aspect pairs, kilka … · lekcja 16'},
  /*L16:decks:end*/
  /*L17:decks*/
  /*L17:decks:end*/
@@ -5256,12 +5350,479 @@ const FR12=[['Przepraszam, gdzie jest Rynek?','Excuse me, where is the Main Squa
 FR12.forEach(([pl,en,p,more],i)=>add12('gdzie12',`fr12:${i}`,p,()=>({eyebrow:'Say it in Polish',prompt:en,en,answer:pl,accept:[...acceptOf(pl),...(more||[]).flatMap(acceptOf)],options:mc(pl,FR12.map(c=>c[0])),sayAns:sp(pl)})));
 /*L12:terms:end*/
 /*L13:terms*/
+/* ---------- lesson 13 · Jadę na urlop! (podręcznik p. 116–125, zeszyt ćwiczeń p. 76–83) ----------
+   words: holidays, accommodation, packing, at the station and the airport, postcards · patterns: Gdzie? or Dokąd? (u / do,
+   w + locative / do, na + locative / na + accusative, w górach / w góry, nad morzem / nad morze, za granicą / za granicę), the
+   holiday questions (Na jak długo? Kiedy? Czym? Z kim? Gdzie nocujesz?) · verbs lecieć, nocować, opalać się, rezerwować,
+   pozdrawiać, przesyłać · phrases (dialogues, booking a room, letters) · whole sentences. Everything is asked from English;
+   every term carries its textbook page (pg). Words of earlier lessons (spacer, wakacje, bar, termin, rezerwacja) get no card here. */
+const add13=(deck,id,pg,make)=>{add(deck,id,make);ITEMS[ITEMS.length-1].pg=pg};
+const say13=(deck,id,pg,pl,en,pool,eyebrow,x,sub)=>{sayItem(deck,id,pl,en,pool,eyebrow,x,sub);ITEMS[ITEMS.length-1].pg=pg};
+/* words: [Polish, English, page, more accepted, note] */
+const UR13=[['podróż','a journey · travel',116],['za granicę','abroad (going there: Dokąd?)',116],['wieś','the countryside · a village',116],['plaża','a beach',119],['fryzjer','a hairdresser',123],
+ ['peron','a platform (at the station)',123],['wykład','a lecture',123],['Tatry','the Tatra Mountains',123],['Mazury','Masuria (the lake district)',123],['Bałtyk','the Baltic Sea',123],['Wisła','the Vistula (river)',123],
+ ['samolot','a plane',116],['autostop','hitch-hiking',116],['zimą','in winter',116],['latem','in summer',116]];
+const NOC13=[['pensjonat','a guest house',116],['namiot','a tent',116],['kemping','a campsite',118],['zakwaterowanie','accommodation',118],['pełne wyżywienie','full board (all meals)',118],
+ ['pokój jednoosobowy','a single room',118,['jednoosobowy pokój']],['pokój dwuosobowy','a double room',119,['dwuosobowy pokój']],['pokój trzyosobowy','a triple room',119,['trzyosobowy pokój']],
+ ['łazienka','a bathroom',118],['widok','a view',119],['przytulny','cosy',116]];
+const BAG13=[['paszport','a passport',116],['karta kredytowa','a credit card',116],['śpiwór','a sleeping bag',116],['latarka','a torch · a flashlight',117],['słownik','a dictionary',117],['ołówek','a pencil',117],
+ ['zeszyt','a notebook · an exercise book',117],['strój kąpielowy','a swimsuit',117],['kąpielówki','swimming trunks',117],['balsam do opalania','suntan lotion',117],['buty górskie','hiking boots',117],
+ ['kurtka przeciwdeszczowa','a rain jacket',117],['walizka','a suitcase',117],['plecak','a rucksack · a backpack',117],['deszcz','rain',116],['deszczowy','rainy',122],['słoneczny','sunny',122]];
+const DW13=[['przedział','a compartment (on a train)',118],['kuszetka','a couchette (a bed on a night train)',118],['miejscówka','a seat reservation (on a train)',118],['wagon','a carriage (of a train)',118],
+ ['bilet zwykły','a standard (full-price) ticket',118,['bilet normalny']],['lot','a flight',118],['bagaż podręczny','hand luggage',118],['karta pokładowa','a boarding pass',118],['dowód osobisty','an ID card',118],
+ ['granica','a border',118],['biuro podróży','a travel agency',118],['ciężki','heavy',118]];
+const POZ13=[['pozdrowienia','greetings · regards (in a letter)',122],['serdeczny','warm · cordial',122],['gorący','hot',122],['kochany','dear (to family, in a letter)',122]];
+const NOTE13={'za granicę':'za granicę = going abroad (Dokąd?); za granicą = being abroad (Gdzie?)',wieś:'na wsi (in the countryside), na wieś (to the countryside)',fryzjer:'u fryzjera (at the hairdresser’s), do fryzjera (to the hairdresser’s)',
+ zimą:'zima (winter) → zimą: “in winter”',latem:'lato (summer) → latem: “in summer”',kąpielówki:'plural only: te kąpielówki',Tatry:'plural: w Tatry (where to), w Tatrach (where)',Mazury:'plural: na Mazury (where to), na Mazurach (where)',
+ 'pełne wyżywienie':'z pełnym wyżywieniem = with full board','bilet zwykły':'zwykły = ordinary: bilet zwykły (full price), not ulgowy (reduced)',przytulny:'przytulny pokój, przytulny pensjonat'};
+const wordTerms13=(deck,pre,list,eyebrow)=>list.forEach(([pl,en,pg,more])=>say13(deck,`${pre}:${pl}`,pg,pl,en,list,eyebrow,{note:NOTE13[pl]||noteOf(pl),accept:[pl,...(more||[])]},pl==='kochany'?'masculine form · not drogi':/^(przytulny|serdeczny|gorący|ciężki|deszczowy|słoneczny)$/.test(pl)?'masculine form':''));
+wordTerms13('urlop13','ur13',UR13,'Urlop · say it in Polish');
+wordTerms13('urlop13','noc13',NOC13,'Nocleg · say it in Polish');
+wordTerms13('urlop13','bag13',BAG13,'Co bierzesz ze sobą? · say it in Polish');
+wordTerms13('urlop13','dw13',DW13,'Na dworcu, na lotnisku · say it in Polish');
+wordTerms13('urlop13','poz13',POZ13,'Pozdrowienia · say it in Polish');
+
+/* Gdzie? (being somewhere) and Dokąd? (going somewhere), p. 123 ex. 9a–9e: one term per pair of prepositions, each draws a
+   place and a person. [noun, English “where”, English “where to”, 1 = nearby (iść or jechać) / 0 = far (jechać), number, “my” may be added] */
+const P13={
+ u:[['kolega','at a friend’s (a man)','to a friend’s (a man)',1],['przyjaciel','at my friends’','to my friends’',1,'pl',1],['rodzina','at my family’s','to my family',1,'sg',1],['fryzjer','at the hairdresser’s','to the hairdresser’s',1],
+  ['rodzice','at my parents’','to my parents’',1,'pl',1],['dentysta','at the dentist’s','to the dentist’s',1]],
+ w:[['Polska','in Poland','to Poland',0],['Kraków','in Kraków','to Kraków',0],['dom','at home','home',1],['kawiarnia','in the café','to the café',1],['kino','at the cinema','to the cinema',1],['park','in the park','to the park',1],['teatr','at the theatre','to the theatre',1]],
+ na:[['plac','on the square','to the square',1],['peron','on the platform','to the platform',1],['parking','in the car park','to the car park',1],['Mazury','in Masuria','to Masuria',0,'pl'],['wyspa','on the island','to the island',0],
+  ['poczta','at the post office','to the post office',1],['uniwersytet','at the university','to the university',1],['dworzec','at the station','to the station',1]],
+ ev:[['kawa','out for a coffee','for a coffee',1],['piwo','out for a beer','for a beer',1],['spacer','on a walk','for a walk',1],['wykład','at a lecture','to a lecture',1],['kurs','on a course','to a course',1],['obiad','at lunch','to lunch',1],['urlop','on holiday','on holiday',1]],
+ gory:[['góra','in the mountains','to the mountains',0,'pl'],['Tatry','in the Tatras','to the Tatras',0,'pl']],
+ nad:[['morze','at the seaside','to the seaside',0],['jezioro','at the lake','to the lake',1],['rzeka','by the river','to the river',1],['Bałtyk','at the Baltic (on the coast)','to the Baltic',0],['Wisła','by the Vistula','to the Vistula',1]],
+ za:[['granica','abroad','abroad',0]]};
+/* the two phrases of a pair, [where, where to]; pos = a possessive in the genitive (mojej, naszych, jego …) put before the noun */
+const ph13=(k,n,num,pos)=>{const f=c=>(pos?pos+' ':'')+form(n,c,num||'sg');
+ return k==='u'?[`u ${f('gen')}`,`do ${f('gen')}`]:k==='w'?[`w ${f('loc')}`,`do ${f('gen')}`]:k==='na'||k==='ev'?[`na ${f('loc')}`,`na ${f('acc')}`]:k==='gory'?[`w ${f('loc')}`,`w ${f('acc')}`]:k==='nad'?[`nad ${f('ins')}`,`nad ${f('acc')}`]:[`za ${f('ins')}`,`za ${f('acc')}`]};
+const RULE13={u:['u + genitive','do + genitive'],w:['w + locative','do + genitive'],na:['na + locative','na + accusative'],ev:['na + locative','na + accusative'],gory:['w + locative','w + accusative'],nad:['nad + instrumental','nad + accusative'],za:['za + instrumental','za + accusative']};
+/* [subject + verb, the same with jechać (nearby places), English, whose (my / our / his / her), possessive lemma or word] */
+const BE13=[['(Ja) jestem','','I am','my','mój'],['(My) jesteśmy','','We are','our','nasz'],['On jest','','He is','his','jego'],['Ona jest','','She is','her','jej']];
+const GO13L=[['(Ja) idę','(Ja) jadę','I am going','my','mój'],['(My) idziemy','(My) jedziemy','We are going','our','nasz'],['Ona idzie','Ona jedzie','She is going','her','jej'],['On idzie','On jedzie','He is going','his','jego']];
+const GO13F=[['(Ja) jadę','','I am going','my','mój'],['(My) jedziemy','','We are going','our','nasz'],['On jedzie','','He is going','his','jego'],['Ona jedzie','','She is going','her','jej']];
+const poss13=(p,n,num)=>/^(jego|jej)$/.test(p)?p:agree(p,num==='pl'?'pl':gOf(n),'gen');
+const gdk13=(k,dyn)=>()=>{const [n,ew,ed,local,num,my]=pick(P13[k]),[s,s2,se,en1,p1]=pick(dyn?(local?GO13L:GO13F):BE13);
+ /* only mój / nasz: for on / ona the possessive that refers back to the subject is swój (not jego / jej), not taught yet */
+ const ph=ph13(k,n,num)[dyn?1:0],php=my&&!/^(jego|jej)$/.test(p1)?ph13(k,n,num,poss13(p1,n,num))[dyn?1:0]:null;
+ const pl=`${s} ${ph}.`,acc=accOf(pl,...[s2&&`${s2} ${ph}.`,php&&`${s} ${php}.`,php&&s2&&`${s2} ${php}.`].filter(Boolean)),en=`${se} ${(dyn?ed:ew).replace(/\bmy\b/,en1)}.`;
+ return{eyebrow:`${dyn?'Dokąd?':'Gdzie?'} · translate`,prompt:en,en,sub:`${dyn?'where you are going':'where you are'} · ${num==='pl'?form(n,'nom','pl'):n}`,answer:acc[0],accept:acc,sayAns:acc[0],note:`${dyn?'Dokąd?':'Gdzie?'} ${RULE13[k][dyn?1:0]}: ${n} → ${ph}`}};
+Object.keys(P13).forEach(k=>{add13('gdzie13',`gd13:${k}`,123,gdk13(k,0));add13('gdzie13',`dk13:${k}`,123,gdk13(k,1))});
+/* the question words (p. 124 ex. 9d–9e): [Polish, English, more accepted] */
+const GDQ13=[['Dokąd (ty) idziesz?','Where are you going? (to a friend)',['Dokąd (ty) jedziesz?']],['Gdzie (ty) jesteś?','Where are you? (to a friend)'],['Do kogo (ty) idziesz?','Whose place are you going to? (to a friend)',['Do kogo (ty) jedziesz?']],
+ ['U kogo (ty) nocujesz?','Whose place are you staying at? (to a friend)'],['Dokąd (ty) jedziesz na urlop?','Where are you going on holiday? (to a friend)',['Dokąd jedziesz na wakacje?','Na urlop dokąd jedziesz?']],['Gdzie (wy) będziecie czekać?','Where will you wait? (to several friends)',['Gdzie (wy) będziecie czekali?','Gdzie (wy) będziecie czekały?']]];
+add13('gdzie13','gd13:q',124,()=>{const [pl,en,more]=pick(GDQ13),acc=accOf(pl,...(more||[]));
+ return{eyebrow:'Gdzie? Dokąd? · translate',prompt:en,en,answer:acc[0],accept:acc,sayAns:acc[0],note:'Gdzie? = where (being there) · Dokąd? = where to (going there) · U kogo? = at whose place · Do kogo? = to whose place'}});
+
+/* the holiday questions (p. 116 ex. 1a–2a, zeszyt p. 80 ex. 10) */
+const URQ13={
+ 'urq13:jak':[['(My) jedziemy na urlop na tydzień.','We are going on holiday for a week.',['(My) jedziemy na tydzień na urlop.']],['(Ja) jadę na urlop na dwa tygodnie.','I am going on holiday for two weeks.',['(Ja) jadę na dwa tygodnie na urlop.']],
+  ['Oni jadą do Krakowa na weekend.','They are going to Kraków for the weekend.',['Oni jadą na weekend do Krakowa.']],['(Ja) jadę do Polski na miesiąc.','I am going to Poland for a month.',['(Ja) jadę na miesiąc do Polski.']]],
+ 'urq13:za':[['(My) jedziemy na urlop za tydzień.','We are going on holiday in a week.',['Za tydzień (my) jedziemy na urlop.','(My) jedziemy za tydzień na urlop.']],['(Ja) jadę na urlop za dwa tygodnie.','I am going on holiday in two weeks.',['Za dwa tygodnie (ja) jadę na urlop.','(Ja) jadę za dwa tygodnie na urlop.']],
+  ['Ona jedzie do Polski za miesiąc.','She is going to Poland in a month.',['Za miesiąc (ona) jedzie do Polski.','Ona jedzie za miesiąc do Polski.']]],
+ 'urq13:czym':[['(My) jedziemy pociągiem.','We are going by train.'],['(Ja) podróżuję samochodem.','I travel by car.',['(Ja) jeżdżę samochodem.']],['(My) lecimy samolotem.','We are flying (by plane).'],['On jedzie autostopem.','He is hitch-hiking.',['On podróżuje autostopem.']],
+  ['(Ja) jadę autobusem.','I am going by bus.'],['(Ja) idę pieszo.','I am going on foot.']],
+ 'urq13:zkim':[['(Ja) jadę na urlop z rodziną.','I am going on holiday with my family.',['(Ja) jadę z rodziną na urlop.','(Ja) jadę na urlop z moją rodziną.','(Ja) jadę z moją rodziną na urlop.']],
+  ['(Ja) jadę na urlop ze znajomymi.','I am going on holiday with friends.',['(Ja) jadę ze znajomymi na urlop.','(Ja) jadę na urlop z przyjaciółmi.','(Ja) jadę z przyjaciółmi na urlop.','(Ja) jadę na urlop z kolegami.','(Ja) jadę z kolegami na urlop.']],
+  ['(Ja) jadę na urlop sam.','I am going on holiday alone. (you are a man)',['(Ja) jadę sam na urlop.']],['(Ja) jadę na urlop sama.','I am going on holiday alone. (you are a woman)',['(Ja) jadę sama na urlop.']],
+  ['Ona jedzie na urlop z przyjaciółką.','She is going on holiday with a friend (a woman).',['Ona jedzie z przyjaciółką na urlop.','Ona jedzie na urlop z koleżanką.','Ona jedzie z koleżanką na urlop.']],['On jedzie na urlop z przyjacielem.','He is going on holiday with a friend (a man).',['On jedzie z przyjacielem na urlop.','On jedzie na urlop z kolegą.','On jedzie z kolegą na urlop.']]],
+ 'urq13:noc':[['(My) nocujemy pod namiotem.','We stay overnight in a tent.',['(My) śpimy pod namiotem.','(My) nocujemy w namiocie.','(My) śpimy w namiocie.']],['(Ja) nocuję w pensjonacie.','I stay overnight in a guest house.',['(Ja) śpię w pensjonacie.']],
+  ['(My) nocujemy u znajomych.','We stay overnight at our friends’.',['(My) śpimy u znajomych.','(My) nocujemy u przyjaciół.','(My) śpimy u przyjaciół.','(My) nocujemy u naszych znajomych.','(My) nocujemy u naszych przyjaciół.']],['Oni nocują w hotelu.','They stay overnight in a hotel.',['Oni śpią w hotelu.']],
+  ['(Ja) nocuję u rodziny.','I stay overnight with my family.',['(Ja) śpię u rodziny.','(Ja) nocuję u mojej rodziny.','(Ja) śpię u mojej rodziny.']],['(My) nocujemy na kempingu.','We stay overnight at a campsite.',['(My) śpimy na kempingu.']]]};
+const URQ13_NOTE={'urq13:jak':'Na jak długo? na + accusative: na tydzień, na dwa tygodnie, na weekend','urq13:za':'Kiedy? za + accusative = in (… from now): za tydzień, za dwa tygodnie; na tydzień = for a week',
+ 'urq13:czym':'Czym? the instrumental: samochodem, pociągiem, autobusem; a plane: lecieć samolotem; pieszo = on foot','urq13:zkim':'Z kim? z + instrumental: z rodziną, ze znajomymi, z przyjacielem; alone: sam (a man), sama (a woman)',
+ 'urq13:noc':'Gdzie nocujesz? w hotelu, w pensjonacie, na kempingu (locative), pod namiotem (instrumental), u znajomych (genitive)'};
+Object.entries(URQ13).forEach(([id,list])=>add13('urlop13',id,116,()=>{const [pl,en,more]=pick(list),acc=accOf(pl,...(more||[]));
+ return{eyebrow:'Urlop · translate',prompt:en,en,...(SENT_WHO(pl)?{sub:SENT_WHO(pl)}:{}),answer:acc[0],accept:acc,sayAns:acc[0],note:URQ13_NOTE[id]}}));
+
+/* phrases (dialogues p. 118, booking p. 119, letters p. 122, p. 124 ex. 9c): [Polish, English, page, more accepted] */
+const FR13=[['Gdzie chętnie spędzasz urlop?','Where do you like to spend your holiday? (to a friend)',116,['Gdzie lubisz spędzać urlop?','Gdzie ty chętnie spędzasz urlop?','Gdzie ty lubisz spędzać urlop?','Gdzie lubisz spędzać wakacje?','Gdzie chętnie spędzasz wakacje?']],['Lubisz jeździć za granicę?','Do you like going abroad? (to a friend)',116,['Czy lubisz jeździć za granicę?']],
+ ['Czym wolisz podróżować?','How do you prefer to travel? (by what; to a friend)',116,['Czym ty wolisz podróżować?']],['Co bierzesz ze sobą na urlop?','What do you take with you on holiday? (to a friend)',116,['Co bierzesz na urlop ze sobą?','Co ty bierzesz ze sobą na urlop?','Co bierzesz ze sobą na wakacje?']],
+ ['Na jak długo?','For how long?',116],['Proszę jeden bilet zwykły do Gdyni.','One standard ticket to Gdynia, please.',118,['Poproszę jeden bilet zwykły do Gdyni.','Jeden bilet zwykły do Gdyni, proszę.','Proszę bilet zwykły do Gdyni.','Poproszę bilet zwykły do Gdyni.']],
+ ['Przykro mi, ale nie można.','I’m sorry, but you can’t.',118,['Przykro mi, ale tu nie można.','Przykro mi, ale nie wolno.']],['Ile płacę?','How much do I pay?',118],
+ ['Mam nadzieję, że nie jest za ciężka.','I hope it isn’t too heavy. (the suitcase: walizka)',118,['Mam nadzieję, że ona nie jest za ciężka.']],['Czy ma pani bagaż podręczny?','Do you have hand luggage? (formal, to a woman)',118,['Ma pani bagaż podręczny?','Czy pani ma bagaż podręczny?','Pani ma bagaż podręczny?']],
+ ['Proszę dowód osobisty.','Your ID card, please.',118,['Poproszę dowód osobisty.','Dowód osobisty, proszę.']],['Czy ma pan coś do oclenia?','Do you have anything to declare? (formal, to a man)',118,['Ma pan coś do oclenia?','Czy pan ma coś do oclenia?']],
+ ['Z którego stanowiska odjeżdża autobus?','Which bay does the bus leave from?',118,['Z którego stanowiska odjeżdża ten autobus?']],['Słucham.','Hello? (answering the phone: “I’m listening”)',119,['Halo.']],
+ ['Jan Kowalski z tej strony.','This is Jan Kowalski speaking. (on the phone)',119,['Tu Jan Kowalski.','Mówi Jan Kowalski.']],['Czy mają państwo jeszcze wolne pokoje?','Do you still have free rooms? (formal, to the hotel)',119,['Mają państwo jeszcze wolne pokoje?','Czy państwo mają jeszcze wolne pokoje?','Czy mają państwo wolne pokoje?']],
+ ['Jaki termin pana interesuje?','What dates are you interested in? (formal, to a man)',119,['Jaki termin interesuje pana?','Jakie terminy pana interesują?']],['Chciałbym zarezerwować pokój dwuosobowy z łazienką.','I would like to book a double room with a bathroom. (you are a man)',119,['Chciałbym zarezerwować dwuosobowy pokój z łazienką.']],
+ ['Chciałabym zarezerwować pokój jednoosobowy.','I would like to book a single room. (you are a woman)',119,['Chciałabym zarezerwować jednoosobowy pokój.']],['Czy w cenie jest śniadanie?','Is breakfast included in the price?',119,['W cenie jest śniadanie?','Czy śniadanie jest w cenie?','Śniadanie jest w cenie?']],
+ ['pokój z widokiem na morze','a room with a sea view',119],['Czy mogę prosić o telefon kontaktowy?','Could I have a contact phone number?',119,['Czy mogę prosić o numer telefonu?','Mogę prosić o telefon kontaktowy?','Mogę prosić o numer telefonu?']],['Do zobaczenia w piątek.','See you on Friday.',119],
+ ['Szanowni Państwo,','Dear Sir or Madam, (starting a formal letter)',122],['Jestem zainteresowany Państwa ofertą.','I am interested in your offer. (formal letter, you are a man)',122],['Będę wdzięczna za szybką odpowiedź.','I would be grateful for a quick reply. (formal letter, you are a woman)',122],
+ ['Z poważaniem','Yours faithfully (ending a formal letter)',122],['Pozdrawiam serdecznie.','Warm regards. (ending a letter to a friend)',122,['Serdecznie pozdrawiam.','Serdeczne pozdrowienia.','Pozdrawiam gorąco.','Gorąco pozdrawiam.','Gorące pozdrowienia.']],
+ ['Gorąco pozdrawiamy ze stolicy Czech.','Warm greetings from the Czech capital. (a postcard from us)',122,['Pozdrawiamy gorąco ze stolicy Czech.','Gorące pozdrowienia ze stolicy Czech.','Serdecznie pozdrawiamy ze stolicy Czech.','Pozdrawiamy serdecznie ze stolicy Czech.','Serdeczne pozdrowienia ze stolicy Czech.']],['Ludzie są tu bardzo sympatyczni.','People here are very nice.',122,['Ludzie tu są bardzo sympatyczni.','Tu ludzie są bardzo sympatyczni.','Ludzie są tu bardzo mili.']],
+ ['Masz ochotę iść ze mną na spacer?','Do you feel like going for a walk with me? (to a friend)',124,['Czy masz ochotę iść ze mną na spacer?','Masz ochotę pójść ze mną na spacer?','Czy masz ochotę pójść ze mną na spacer?']]];
+FR13.forEach(([pl,en,pg,more],i)=>add13('urlop13',`fr13:${i}`,pg,()=>({eyebrow:'Say it in Polish',prompt:en,en,answer:pl,accept:[...acceptOf(pl),...(more||[]).flatMap(acceptOf)],options:mc(pl,FR13.map(c=>c[0])),sayAns:sp(pl)})));
+
+/* the lesson 13 verbs, asked from the meaning (lecieć: -ę / -isz with t → c; the -ować verbs; the -am / -asz verbs) */
+const VERBS13=['lecieć','nocować','opalać się','rezerwować','pozdrawiać','przesyłać'];
+VERBS13.forEach(l=>{const e=LEMMA.get(l),fam=e.cls;VERBS[l]={en:e.en,f:e.f.map(x=>e.refl?x+' się':x),fam,les:13,
+ stem:fam==='am'?e.f[0].slice(0,-2):fam==='esz'?l.replace(/ować$/,''):e.f[1].slice(0,-3),note:e.vnote||e.note}});
+/* verbs whose verb card needs its own line about a changing consonant (the card is the usual one with that line swapped in) */
+const VALT={lecieć:'No i before -ę and -ą: lecę, lecą (but lecisz, leci, lecimy)'};
+VERBS13.forEach(inf=>{const v=VERBS[inf];v.f.forEach((f,i)=>{add13('verbs',`v:${inf}:${i}`,LEMMA.get(inf).pg||116,()=>{const p=pick(PERS[i]),[s,d]=PRON_EN[p],en=enVerb(inf,s);
+ const acc=[f,`${p} ${f}`];if(f.endsWith(' się'))acc.push(`${p} się ${f.replace(' się','')}`);
+ const others=Object.keys(VERBS).filter(x=>x!==inf&&VERBS[x].les<=v.les).map(x=>VERBS[x].f[i]);
+ const q={eyebrow:`${inf} · ${v.en} · ${FAM_LBL[v.fam]}`,prompt:en,en,sub:d,answer:f,accept:acc,options:shuffle([f,...shuffle(v.f.filter(x=>x!==f)).slice(0,2),pick(others)]),sayAns:`${p} ${f}`,note:v.note};
+ q.hints=verbHints(inf,v,firstLetters(f.replace(' się',''))+(f.endsWith(' się')?' się':''));return q});
+ ITEMS[ITEMS.length-1].group=`${VALT[inf]?'valt':'verb'}:${inf}:${i<3?'sg':'pl'}`})});
+/* whole sentences (p. 116–124, zeszyt p. 76–80): [Polish, English, verb, the verb's form, page, more accepted] */
+const SENT13=[['W zeszłym roku (my) byliśmy nad morzem.','Last year we were at the seaside.','być','byliśmy',123,['(My) byliśmy nad morzem w zeszłym roku.','(My) byliśmy w zeszłym roku nad morzem.','W zeszłym roku (my) byłyśmy nad morzem.','(My) byłyśmy nad morzem w zeszłym roku.']],
+ ['Zimą (my) jesteśmy w górach, a latem jeździmy nad morze.','In winter we are in the mountains, and in summer we go to the seaside.','jeździć','jeździmy',123,['Zimą (my) jesteśmy w górach, latem jeździmy nad morze.','Zimą (my) jesteśmy w górach i latem jeździmy nad morze.']],
+ ['Renata była u fryzjera.','Renata was at the hairdresser’s.','być','była',123],['(Ja) muszę iść na pocztę.','I have to go to the post office.','musieć','muszę',123,['(Ja) muszę pójść na pocztę.']],
+ ['W piątek (ja) idę z kolegami na piwo.','On Friday I am going for a beer with friends.','iść','idę',123,['W piątek (ja) idę na piwo z kolegami.','W piątek (ja) idę ze znajomymi na piwo.','W piątek (ja) idę na piwo ze znajomymi.','W piątek (ja) idę z przyjaciółmi na piwo.','W piątek (ja) idę na piwo z przyjaciółmi.']],
+ ['(Ja) jadę do Polski na tydzień.','I am going to Poland for a week.','jechać','jadę',116,['(Ja) jadę na tydzień do Polski.']],
+ ['(My) jedziemy za granicę za dwa tygodnie.','We are going abroad in two weeks.','jechać','jedziemy',116,['Za dwa tygodnie (my) jedziemy za granicę.','(My) jedziemy za dwa tygodnie za granicę.']],
+ ['Czy (ty) wolisz urlop w górach czy nad morzem?','Do you prefer a holiday in the mountains or at the seaside?','woleć','wolisz',116],
+ ['Na urlopie (my) nocujemy pod namiotem.','On holiday we stay overnight in a tent.','nocować','nocujemy',116,['(My) nocujemy pod namiotem na urlopie.','Na urlopie (my) śpimy pod namiotem.','Na urlopie (my) nocujemy w namiocie.','Na urlopie (my) śpimy w namiocie.']],
+ ['Kraków i Warszawa leżą nad Wisłą.','Kraków and Warsaw lie on the Vistula.','leżeć','leżą',124],
+ ['(My) lecimy samolotem do Hiszpanii.','We are flying to Spain (by plane).','lecieć','lecimy',116,['(My) lecimy do Hiszpanii samolotem.','(My) lecimy do Hiszpanii.']],
+ ['(Ja) zawsze biorę ze sobą paszport i kartę kredytową.','I always take a passport and a credit card with me.','brać','biorę',116,['Zawsze biorę ze sobą paszport i kartę kredytową.','(Ja) zawsze biorę paszport i kartę kredytową ze sobą.']],
+ ['Ona rezerwuje pokój w hotelu.','She is booking a room in a hotel.','rezerwować','rezerwuje',118],
+ ['Serdecznie pozdrawiamy z Zakopanego.','Warm greetings from Zakopane. (from us)','pozdrawiać','pozdrawiamy',122,['Pozdrawiamy serdecznie z Zakopanego.','Gorąco pozdrawiamy z Zakopanego.','Pozdrawiamy gorąco z Zakopanego.','Serdeczne pozdrowienia z Zakopanego.','Gorące pozdrowienia z Zakopanego.']],
+ ['Oni przesyłają pozdrowienia z Mazur.','They send greetings from Masuria.','przesyłać','przesyłają',122],
+ ['Czy (ty) opalasz się na plaży?','Do you sunbathe on the beach?','opalać się','opalasz',116]];
+/* the hint ladder for a sentence: the verb, its family (or the past tense), the sentence with the verb left out */
+const FAMH13={am:'-am / -asz family: -am, -asz, -a, -amy, -acie, -ają',isz:'-ę / -isz family: -ę, -isz, -i, -imy, -icie, -ą (after cz, sz, rz, ż: -ysz, -y …)',ow:'-ować verbs: -uję, -ujesz, -uje, -ujemy, -ujecie, -ują',
+ esz:'-ę / -esz family: -ę, -esz, -e, -emy, -ecie, -ą',past:'the past tense: -łem, -łeś, -ł · -łam, -łaś, -ła · -liśmy, -liście, -li (women only: -łyśmy, -łyście, -ły)'};
+const hints13=(v,a,ans)=>{const e=LEMMA.get(v),x=lookup(a).find(y=>y.e===e&&y.pos==='verb');
+ return [`${v} · ${e.en}`,x&&x.vf==='past'?FAMH13.past:e.cls==='esz'?(/ować( się)?$/.test(v)?FAMH13.ow:FAMH13.esz):FAMH13[e.cls]||'irregular: learn its forms',ans.replace(new RegExp(`(^|\\s)${a}(?=[\\s.?!,])`,'i'),'$1___')]};
+SENT13.forEach(([pl,en,v,a,pg,more],i)=>add13('verbs',`s13:${i}`,pg,()=>{const acc=accOf(pl,...(more||[])),ans=acc[0];
+ const q={eyebrow:`${v} · translate the sentence`,prompt:en,en,sub:SENT_WHO(pl),answer:ans,accept:acc,sayAns:ans,note:(VERBS[v]&&VERBS[v].note)||noteOf(v)};
+ q.hints=hints13(v,a,ans);return q}));
 /*L13:terms:end*/
 /*L14:terms*/
+/* ---------- lesson 14 · Szukam mieszkania. (podręcznik p. 126–131, zeszyt ćwiczeń p. 84–89) ----------
+   words: rooms, furniture and equipment, renting (adverts) · patterns: the plural of things (nominative = accusative: -y, -i, -e,
+   -a, adjectives -e), stoi / leży / wisi, nad, pod, przed, za, między + instrumental, obok, naprzeciwko + genitive, przy, w, na +
+   locative · verbs stać, wisieć, trzymać · phrases (adverts, phone calls) · whole sentences. Everything is asked from English. */
+const add14=(deck,id,pg,make)=>{add(deck,id,make);ITEMS[ITEMS.length-1].pg=pg};
+const PK14=[['pokój dzienny','a living room',127,['salon']],['sypialnia','a bedroom',127],['przedpokój','a hall (in a flat)',127],['jadalnia','a dining room',127],['gabinet','a study (a room to work in)',127],
+ ['piwnica','a cellar',127],['garaż','a garage',127],['taras','a terrace',127],['balkon','a balcony',127],['ogród','a garden',130],['ściana','a wall',128],['podłoga','a floor',128],['sufit','a ceiling',128],['środek','the middle',128]];
+const MB14=[['meble','furniture',128],['biurko','a desk',126],['dywan','a rug · a carpet',126],['fotel','an armchair',126],['kwiatek','a (pot) plant · a little flower',126],['lodówka','a fridge',126],['lustro','a mirror',126],
+ ['łóżko','a bed',126],['obraz','a picture · a painting',126],['odtwarzacz DVD','a DVD player',126],['półka','a shelf',126],['pralka','a washing machine',126],['regał','a bookcase · a shelving unit',126],['sedes','a toilet (the bowl)',126],
+ ['sofa','a sofa',126],['szafa','a wardrobe',126],['szafka','a cupboard · a cabinet',126],['umywalka','a washbasin',126],['telewizor','a TV set',126],['wanna','a bath (tub)',126],['zlew','a (kitchen) sink',126],
+ ['kuchenka','a cooker · a stove',126],['materac','a mattress',128],['poduszka','a cushion · a pillow',128]];
+const WY14=[['ogłoszenie','an advert (in the paper, online)',130],['do wynajęcia','for rent',130],['remont','a renovation',130],['nieruchomości','real estate · property',130],['umeblowany','furnished',130],['wyposażony','equipped · fitted',130],
+ ['mieszkanie jednopokojowe','a one-room flat',130,['jednopokojowe mieszkanie']],['mieszkanie dwupokojowe','a two-room flat',130,['dwupokojowe mieszkanie']],['studencki','student (adjective: for students)',130],['tanio','cheaply · cheap',130],['blisko','near · close by',130],['od zaraz','(available) from now on',130]];
+const NOTE14={'pokój dzienny':'w pokoju dziennym (ó → o)',przedpokój:'w przedpokoju',ogród:'w ogrodzie (ó → o, d → dz)',podłoga:'na podłodze (g → dz)',środek:'na środku pokoju = in the middle of the room',
+ meble:'plural of mebel; furniture is plural in Polish: nowe meble',nieruchomości:'biuro nieruchomości = an estate agency','do wynajęcia':'Mieszkanie do wynajęcia = flat for rent'};
+const word14=(pre,list,eyebrow)=>list.forEach(([pl,en,pg,more])=>{sayItem('dom14',`${pre}:${pl}`,pl,en,list,eyebrow,{note:NOTE14[pl]||noteOf(pl),accept:[pl,...(more||[])]},/^(umeblowany|wyposażony|studencki)$/.test(pl)?'masculine form':'');ITEMS[ITEMS.length-1].pg=pg});
+word14('pk14',PK14,'W mieszkaniu · say it in Polish');
+word14('mb14',MB14,'Meble · say it in Polish');
+word14('wy14',WY14,'Ogłoszenia · say it in Polish');
+
+/* the plural of things (p. 128 table, zeszyt p. 85 ex. 5a): one term per ending; [noun, English plural] */
+const LM14={'lm14:y':[['sofa','sofas'],['szafa','wardrobes'],['regał','bookcases'],['stół','tables'],['dom','houses'],['balkon','balconies'],['taras','terraces'],['obraz','pictures'],['dywan','rugs'],['telewizor','TV sets']],
+ 'lm14:i':[['stolik','small tables'],['szafka','cupboards'],['półka','shelves'],['łazienka','bathrooms'],['lodówka','fridges'],['kuchenka','cookers'],['poduszka','cushions'],['umywalka','washbasins']],
+ 'lm14:e':[['fotel','armchairs'],['materac','mattresses'],['sypialnia','bedrooms'],['kuchnia','kitchens'],['garaż','garages'],['pokój','rooms'],['piwnica','cellars'],['prysznic','showers'],['mebel','pieces of furniture (furniture)']],
+ 'lm14:a':[['lustro','mirrors'],['łóżko','beds'],['okno','windows'],['krzesło','chairs'],['mieszkanie','flats'],['biurko','desks'],['zdjęcie','photos'],['ogłoszenie','adverts']]};
+const LM14_HOW={'lm14:y':'-y','lm14:i':'-i after k and g','lm14:e':'-e after c, cz, ż, l, j, -ni(a), -c(a)','lm14:a':'neuter: -o, -e → -a'};
+Object.entries(LM14).forEach(([id,list])=>add14('dom14',id,128,()=>{const [n,en]=pick(list),p0=form(n,'nom','pl'),pl=`te ${p0}`;
+ return{eyebrow:'Liczba mnoga · say it in Polish',prompt:`these ${en}`,en:`these ${en}`,sub:`plural · ${({f:'ta',n:'to'})[LEMMA.get(n).g]||'ten'} ${n}`,answer:pl,accept:[pl],options:mc(pl,list.map(x=>'te '+form(x[0],'nom','pl'))),sayAns:pl,note:`${n} → ${p0} (${LM14_HOW[id]}); ten → te`}}));
+/* adjectives in the plural (zeszyt p. 85 ex. 5b–5c): [subject + verb, English, adjective, noun, English, adjective after the noun] */
+const LMA14=[['(Ja) kupuję','I am buying','biurowy','mebel','office furniture',1],['(My) mamy','We have','wygodny','fotel','comfortable armchairs'],['Oni mają','They have','duży','garaż','big garages'],['(Ja) lubię','I like','stary','mebel','old furniture'],
+ ['(My) mamy','We have','mały','pokój','small rooms'],['(Ja) mam','I have','kuchenny','szafka','kitchen cupboards',1],['(My) kupujemy','We are buying','nowy','łóżko','new beds'],['(Ja) mam','I have','słoneczny','pokój','sunny rooms'],['Oni mają','They have','duży','piwnica','big cellars']];
+add14('dom14','lm14:adj',128,()=>{const [s,se,a,n,ne,post]=pick(LMA14),A=agree(a,'nonvir'),N=form(n,'acc','pl'),ph=post?`${N} ${A}`:`${A} ${N}`,pl=`${s} ${ph}.`,acc=accOf(pl,...(post?[`${s} ${A} ${N}.`]:[])),en=`${se} ${ne}.`;
+ return{eyebrow:'Liczba mnoga · translate',prompt:en,en,...(SENT_WHO(pl)?{sub:SENT_WHO(pl)}:{}),answer:acc[0],accept:acc,sayAns:acc[0],note:`${a} ${n} → ${ph}: things in the plural, adjective -e`}});
+const TE14=[['lustro','drogi','These mirrors are expensive.'],['fotel','wygodny','These armchairs are comfortable.'],['pokój','mały','These rooms are small.'],['stolik','niski','These small tables are low.'],['mieszkanie','nowy','These flats are new.'],['piwnica','duży','These cellars are big.'],['meble','stary','This furniture is old.']];
+add14('dom14','lm14:te',128,()=>{const [n0,a,en]=pick(TE14),n=n0==='meble'?'mebel':n0,N=form(n,'nom','pl'),pl=`Te ${N} są ${agree(a,'nonvir')}.`,acc=accOf(pl);
+ return{eyebrow:'Te … są … · translate',prompt:en,en,sub:`${n0==='meble'?'meble':n} · ${a}`,answer:acc[0],accept:acc,sayAns:acc[0],note:`ten → te, ${a} → ${agree(a,'nonvir')}: the plural of things`}});
+
+/* stoi, leży, wisi (p. 128): [subject, verb, place, English] */
+const SLW14={'slw14:stac':[['Książka','stoi','na półce','The book is standing on the shelf.'],['Książki','stoją','na regale','The books are standing on the bookcase.'],['Lampa','stoi','na biurku','The lamp is standing on the desk.'],
+  ['Krzesła','stoją','przy stole','The chairs are standing by the table.'],['Telewizor','stoi','w pokoju dziennym','The TV set is standing in the living room.'],['Łóżko','stoi','przy oknie','The bed is standing by the window.']],
+ 'slw14:lezec':[['Dywan','leży','na podłodze','The rug is lying on the floor.'],['Poduszki','leżą','na sofie','The cushions are lying on the sofa.'],['Gazeta','leży','na stole','The newspaper is lying on the table.'],['Książka','leży','na łóżku','The book is lying on the bed.'],['Dywany','leżą','w przedpokoju','The rugs are lying in the hall.']],
+ 'slw14:wisiec':[['Lampa','wisi','na suficie','The lamp is hanging from the ceiling.',['Lampa wisi u sufitu.','U sufitu wisi lampa.']],['Obrazy','wiszą','na ścianach','The pictures are hanging on the walls.'],['Lustro','wisi','w łazience','The mirror is hanging in the bathroom.'],['Obraz','wisi','nad sofą','The picture is hanging above the sofa.'],['Lampy','wiszą','nad stołem','The lamps are hanging above the table.']]};
+const SLW14_NOTE={'slw14:stac':'stać: standing things (a book on a shelf, a table, a lamp on a desk): stoi, stoją','slw14:lezec':'leżeć: lying flat (a rug, a newspaper, cushions): leży, leżą','slw14:wisiec':'wisieć: on a wall or a ceiling (a picture, a lamp): wisi, wiszą'};
+const lc14=s=>s.charAt(0).toLowerCase()+s.slice(1),uc14=s=>s.charAt(0).toUpperCase()+s.slice(1);
+Object.entries(SLW14).forEach(([id,list])=>add14('dom14',id,128,()=>{const [S,V,P,en,more]=pick(list),pl=`${S} ${V} ${P}.`;
+ return{eyebrow:'Stoi, leży, wisi · translate',prompt:en,en,answer:pl,accept:[pl,`${uc14(P)} ${V} ${lc14(S)}.`,...(more||[])],sayAns:pl,note:SLW14_NOTE[id]}}));
+
+/* where things are (p. 129 ex. 7, zeszyt p. 86–87 ex. 6–7): [subject, preposition, noun, number, English, other verbs that fit] */
+const PP14={'pp14:ins':[['Lampa','nad','biurko','sg','The lamp is above the desk.',['wisi']],['Obraz','nad','sofa','sg','The picture is above the sofa.',['wisi']],['Kot','pod','łóżko','sg','The cat is under the bed.',['leży','śpi']],
+  ['Pies','pod','stół','sg','The dog is under the table.',['leży','śpi']],['Ogród','przed','dom','sg','The garden is in front of the house.'],['Stolik','przed','sofa','sg','The small table is in front of the sofa.',['stoi']],
+  ['Garaż','za','dom','sg','The garage is behind the house.'],['Rower','za','drzwi','pl','The bike is behind the door.',['stoi']]],
+ 'pp14:gen':[['Garaż','obok','dom','sg','The garage is next to the house.'],['Stolik','obok','łóżko','sg','The small table is next to the bed.',['stoi']],['Fotel','obok','regał','sg','The armchair is next to the bookcase.',['stoi']],
+  ['Szafa','naprzeciwko','okno','sg','The wardrobe is opposite the window.',['stoi']],['Sofa','naprzeciwko','telewizor','sg','The sofa is opposite the TV set.',['stoi']]],
+ 'pp14:loc':[['Biurko','przy','ściana','sg','The desk is by the wall.',['stoi']],['Łóżko','przy','okno','sg','The bed is by the window.',['stoi']],['Ubrania','w','szafa','sg','The clothes are in the wardrobe.',['wiszą','leżą']],
+  ['Komputer','na','biurko','sg','The computer is on the desk.',['stoi']],['Lodówka','w','kuchnia','sg','The fridge is in the kitchen.',['stoi']],['Pralka','w','łazienka','sg','The washing machine is in the bathroom.',['stoi']],
+  ['Rower','w','piwnica','sg','The bike is in the cellar.',['stoi']],['Samochód','w','garaż','sg','The car is in the garage.',['stoi']]]};
+const PPC14={nad:'ins',pod:'ins',przed:'ins',za:'ins',obok:'gen',naprzeciwko:'gen',przy:'loc',w:'loc',na:'loc'};
+const PP14_NOTE={'pp14:ins':'nad, pod, przed, za + the instrumental: nad biurkiem, pod łóżkiem, przed domem, za drzwiami','pp14:gen':'obok, naprzeciwko + the genitive: obok domu, naprzeciwko okna','pp14:loc':'przy, w, na + the locative: przy ścianie, w szafie, na biurku'};
+const isPl14=s=>/^(Ubrania)$/.test(s);
+Object.entries(PP14).forEach(([id,list])=>add14('dom14',id,129,()=>{const [S,P,n,num,en,vs]=pick(list),N=form(n,PPC14[P],num),be=isPl14(S)?'są':'jest',ph=`${P} ${N}`;
+ const acc=[be,...(vs||[])].flatMap(v=>[`${S} ${v} ${ph}.`,`${uc14(ph)} ${v} ${lc14(S)}.`]);
+ return{eyebrow:'Gdzie to jest? · translate',prompt:en,en,sub:`${P} + ${n==='drzwi'?'drzwi':n}`,answer:acc[0],accept:acc,sayAns:acc[0],note:PP14_NOTE[id]}}));
+const MIE14=[['Stolik','sofa','fotel','The small table is between the sofa and the armchair.'],['Fotel','szafa','łóżko','The armchair is between the wardrobe and the bed.'],['Biurko','okno','szafa','The desk is between the window and the wardrobe.'],['Lampa','łóżko','szafa','The lamp is between the bed and the wardrobe.']];
+add14('dom14','pp14:miedzy',129,()=>{const [S,a,b,en]=pick(MIE14),ph=`między ${form(a,'ins')} a ${form(b,'ins')}`,ph2=ph.replace(' a ',' i ');
+ const acc=['jest','stoi'].flatMap(v=>[ph,ph2].flatMap(p=>[`${S} ${v} ${p}.`,`${uc14(p)} ${v} ${lc14(S)}.`]));
+ return{eyebrow:'Gdzie to jest? · translate',prompt:en,en,sub:`między + ${a}, ${b}`,answer:acc[0],accept:acc,sayAns:acc[0],note:'między … a … + the instrumental: both nouns, e.g. między szafą a łóżkiem'}});
+const SR14=[['Stół jest na środku pokoju.','The table is in the middle of the room.',['Stół stoi na środku pokoju.','Na środku pokoju jest stół.','Na środku pokoju stoi stół.']],['Łóżko jest po prawej stronie.','The bed is on the right-hand side.',['Łóżko stoi po prawej stronie.','Po prawej stronie jest łóżko.','Po prawej stronie stoi łóżko.','Łóżko jest po prawej.','Łóżko stoi po prawej.','Po prawej jest łóżko.','Po prawej stoi łóżko.']],
+ ['Szafa jest po lewej stronie.','The wardrobe is on the left-hand side.',['Szafa stoi po lewej stronie.','Po lewej stronie jest szafa.','Po lewej stronie stoi szafa.','Szafa jest po lewej.','Szafa stoi po lewej.','Po lewej jest szafa.','Po lewej stoi szafa.']]];
+add14('dom14','pp14:sr',129,()=>{const [pl,en,more]=pick(SR14);return{eyebrow:'Gdzie to jest? · translate',prompt:en,en,answer:pl,accept:[pl,...more],sayAns:pl,note:'na środku pokoju = in the middle of the room · po prawej / po lewej stronie = on the right / left'}});
+
+/* phrases (adverts p. 130 ex. 10a, phone calls ex. 11–13): [Polish, English, page, more accepted] */
+const FR14=[['Dzwonię w sprawie mieszkania do wynajęcia.','I am calling about the flat for rent.',130,['Dzwonię w sprawie mieszkania.']],['Czy mieszkanie jest z balkonem?','Does the flat have a balcony?',130,['Mieszkanie jest z balkonem?','Czy mieszkanie ma balkon?','Mieszkanie ma balkon?','Czy to mieszkanie jest z balkonem?','Czy to mieszkanie ma balkon?']],
+ ['Czy mogę zobaczyć pokój?','Can I see the room?',130,['Mogę zobaczyć pokój?','Czy mogę zobaczyć ten pokój?','Mogę zobaczyć ten pokój?']],
+ ['Czy dzisiaj jest to możliwe?','Is it possible today?',130,['Czy to jest możliwe dzisiaj?','Czy dzisiaj to jest możliwe?','Czy to jest dzisiaj możliwe?','Czy dziś jest to możliwe?','Czy to możliwe dzisiaj?','Czy dzisiaj to możliwe?','Czy to jest możliwe dziś?','Czy dziś to jest możliwe?','Czy to jest dziś możliwe?','Czy to możliwe dziś?','Czy dziś to możliwe?','Czy jest to możliwe dzisiaj?']],
+ ['Bardzo proszę o kontakt.','Please get in touch. (in a message)',130,['Proszę o kontakt.']],['Prosimy o zostawienie wiadomości po sygnale.','Please leave a message after the tone. (an answering machine)',130],
+ ['dla osoby niepalącej','for a non-smoker (in an advert)',130],['blisko centrum','close to the centre',130],['mieszkanie z balkonem i z ogrodem','a flat with a balcony and a garden',130,['mieszkanie z balkonem i ogrodem']],
+ ['mieszkanie do remontu','a flat that needs renovating',130],['mieszkanie po remoncie','a renovated flat (after renovation)',130],['wyposażona kuchnia','a fitted kitchen',130,['kuchnia wyposażona']],
+ ['Mieszkanie jest umeblowane.','The flat is furnished.',130],['Sprzedam mieszkanie.','Flat for sale. (an advert: “I will sell a flat”)',130],['Mieszkanie do wynajęcia od zaraz.','Flat for rent, available now.',130]];
+FR14.forEach(([pl,en,pg,more],i)=>add14('dom14',`fr14:${i}`,pg,()=>({eyebrow:'Say it in Polish',prompt:en,en,answer:pl,accept:[...acceptOf(pl),...(more||[]).flatMap(acceptOf)],options:mc(pl,FR14.map(c=>c[0])),sayAns:sp(pl)})));
+
+/* the lesson 14 verbs: stać (stoję, stoisz), wisieć (wiszę, wisisz), trzymać (-am / -asz) */
+const VERBS14=['stać','wisieć','trzymać'];
+Object.assign(VALT,{stać:'j before -ę and -ą: stoję, stoją (the infinitive is stać)',wisieć:'s → sz before -ę and -ą: wiszę, wiszą (but wisisz, wisi)'});
+VERBS14.forEach(l=>{const e=LEMMA.get(l),fam=e.cls;VERBS[l]={en:e.en,f:e.f.slice(),fam,les:14,stem:fam==='am'?e.f[0].slice(0,-2):e.f[1].slice(0,-3),note:e.vnote||e.note}});
+VERBS14.forEach(inf=>{const v=VERBS[inf];v.f.forEach((f,i)=>{add14('verbs',`v:${inf}:${i}`,LEMMA.get(inf).pg||128,()=>{const p=pick(PERS[i]),[s,d]=PRON_EN[p],en=enVerb(inf,s);
+ const others=Object.keys(VERBS).filter(x=>x!==inf&&VERBS[x].les<=v.les).map(x=>VERBS[x].f[i]);
+ const q={eyebrow:`${inf} · ${v.en} · ${FAM_LBL[v.fam]}`,prompt:en,en,sub:d,answer:f,accept:[f,`${p} ${f}`],options:shuffle([f,...shuffle(v.f.filter(x=>x!==f)).slice(0,2),pick(others)]),sayAns:`${p} ${f}`,note:v.note};
+ q.hints=verbHints(inf,v,firstLetters(f));return q});
+ ITEMS[ITEMS.length-1].group=`${VALT[inf]?'valt':'verb'}:${inf}:${i<3?'sg':'pl'}`})});
+/* whole sentences (p. 126–131, zeszyt p. 84–89): [Polish, English, verb, the verb's form, page, more accepted] */
+const SENT14=[['Lampa wisi nad stołem.','The lamp is hanging above the table.','wisieć','wisi',129,['Nad stołem wisi lampa.']],['Dywan leży na podłodze.','The rug is lying on the floor.','leżeć','leży',128,['Na podłodze leży dywan.']],
+ ['Za naszym domem jest ogród.','There is a garden behind our house.','być','jest',129,['Ogród jest za naszym domem.']],['Pies śpi pod stołem.','The dog is sleeping under the table.','spać','śpi',129,['Pod stołem śpi pies.']],
+ ['Między szafą a łóżkiem stoi fotel.','Between the wardrobe and the bed there is an armchair (standing).','stać','stoi',129,['Fotel stoi między szafą a łóżkiem.','Między szafą i łóżkiem stoi fotel.','Fotel stoi między szafą i łóżkiem.']],
+ ['Na ścianach wiszą obrazy.','Pictures are hanging on the walls.','wisieć','wiszą',128,['Obrazy wiszą na ścianach.']],['Książki stoją na regale.','The books are standing on the bookcase.','stać','stoją',128,['Na regale stoją książki.']],
+ ['(Ja) mam w pokoju dwie ładne sofy.','I have two nice sofas in the room.','mieć','mam',128,['W pokoju (ja) mam dwie ładne sofy.','(Ja) mam dwie ładne sofy w pokoju.']],['Ile kosztują te niskie stoliki?','How much are these low tables?','kosztować','kosztują',128,['Ile kosztują te niskie stoły?']],
+ ['Te lustra są bardzo drogie.','These mirrors are very expensive.','być','są',128],['(Ja) trzymam rower w piwnicy albo w garażu.','I keep my bike in the cellar or in the garage.','trzymać','trzymam',128,['Rower (ja) trzymam w piwnicy albo w garażu.','(Ja) trzymam mój rower w piwnicy albo w garażu.']],
+ ['(Ja) szukam mieszkania.','I am looking for a flat.','szukać','szukam',126],['Czy mieszkanie jest umeblowane?','Is the flat furnished?','być','jest',130,['Czy to mieszkanie jest umeblowane?']],
+ ['Na środku pokoju stoi stół i cztery krzesła.','In the middle of the room there is a table and four chairs.','stać','stoi',128,['Na środku pokoju stoją stół i cztery krzesła.','Na środku pokoju jest stół i cztery krzesła.']],
+ ['W łazience jest wanna, prysznic i umywalka.','In the bathroom there is a bath, a shower and a washbasin.','być','jest',128,['W łazience są wanna, prysznic i umywalka.']]];
+SENT14.forEach(([pl,en,v,a,pg,more],i)=>add14('verbs',`s14:${i}`,pg,()=>{const acc=accOf(pl,...(more||[])),ans=acc[0];
+ const q={eyebrow:`${v} · translate the sentence`,prompt:en,en,sub:SENT_WHO(pl),answer:ans,accept:acc,sayAns:ans,note:(VERBS[v]&&VERBS[v].note)||noteOf(v)};
+ q.hints=hints13(v,a,ans);return q}));
 /*L14:terms:end*/
 /*L15:terms*/
+/* ---------- lesson 15 · Jest zimno i wszystko mnie boli! (podręcznik p. 132–141, zeszyt ćwiczeń p. 90–94) ----------
+   words: weather, seasons, the body, at the doctor's · patterns: adjective or adverb (zimny / zimno), Jest zimno · było · będzie,
+   pada deszcz, wieje wiatr, temperatures (stopni), wiosną / latem / w grudniu, Boli mnie … / Bolą mnie …, Mam gorączkę /
+   Nie mam grypy, można · trzeba · nie wolno + infinitive · verbs czuć się, stresować się · phrases · whole sentences. */
+const add15=(deck,id,pg,make)=>{add(deck,id,make);ITEMS[ITEMS.length-1].pg=pg};
+const POG15=[['śnieg','snow',132],['wiatr','wind',132],['burza','a storm',132],['stopień','a degree (of temperature)',132],['temperatura','temperature',132],['zimny','cold',134],['pochmurny','cloudy',134],['silny','strong',132],
+ ['prognoza pogody','a weather forecast',132],['parasol','an umbrella',132]];
+const PR15=[['pora roku','a season (of the year)',133],['wiosna','spring',133],['lato','summer',133],['jesień','autumn',133],['zima','winter',133],['wiosną','in spring',133],['jesienią','in autumn',133]];
+const JAK15W=[['daleki','far · distant',134],['bliski','near · close',134],['ciemny','dark',134],['głośny','loud',135],['ciekawy','interesting',134]];
+const CIAL15=[['ciało','the body'],['głowa','a head'],['twarz','a face'],['oko','an eye'],['oczy','eyes'],['ucho','an ear'],['uszy','ears'],['nos','a nose'],['usta','a mouth (plural only)'],['gardło','a throat'],['włosy','hair (on the head)'],
+ ['brew','an eyebrow'],['rzęsa','an eyelash'],['ręka','a hand · an arm'],['ręce','hands · arms'],['ramię','a shoulder · an upper arm'],['dłoń','a palm (of the hand)'],['palec','a finger · a toe'],['paznokieć','a nail (on a finger or toe)'],['brzuch','a belly · a stomach'],
+ ['plecy','a back (plural only)'],['pierś','a breast · a chest'],['noga','a leg'],['kolano','a knee'],['udo','a thigh'],['stopa','a foot'],['pupa','a bottom (colloquial)'],['pośladek','a buttock']].map(x=>[...x,136]);
+const LEK15=[['gorączka','a fever · a (high) temperature',138],['katar','a runny nose',138],['kaszel','a cough',138],['dreszcze','the shivers · chills',138],['grypa','the flu',137],['migrena','a migraine',137],['przeziębiony','having a cold',137],
+ ['lekarstwo','a medicine',138],['recepta','a prescription',139],['termometr','a thermometer',138],['doktor','a doctor (title: panie doktorze)',139],['pacjent','a patient (a man)',139],['pacjentka','a patient (a woman)',139],['przychodnia','an outpatient clinic',139],
+ ['wizyta','a visit · an appointment',139],['rada','a piece of advice',140],['trzeba','one has to · it is necessary',140]];
+const NOTE15={oczy:'plural of oko (irregular)',uszy:'plural of ucho (irregular)',ręce:'plural of ręka (irregular): ręce, rąk',włosy:'plural of włos: włosy = hair',noga:'noga = the whole leg (and, in everyday speech, the foot); stopa = the foot',
+ 'pora roku':'Jaka jest twoja ulubiona pora roku?','prognoza pogody':'prognoza (forecast) + pogody (of the weather)',wiosną:'wiosna → wiosną: “in spring”, the instrumental, no preposition',jesienią:'jesień → jesienią: “in autumn”',
+ przeziębiony:'Jestem przeziębiony / przeziębiona.',stopień:'Jest 25 stopni (after 5 and up: stopni).',trzeba:'trzeba + infinitive: Trzeba pić mleko.'};
+const word15=(deck,pre,list,eyebrow)=>list.forEach(([pl,en,pg])=>{sayItem(deck,`${pre}:${pl}`,pl,en,list,eyebrow,{note:NOTE15[pl]||noteOf(pl)},/^(zimny|pochmurny|silny|daleki|bliski|ciemny|głośny|ciekawy|przeziębiony)$/.test(pl)?'masculine form':'');ITEMS[ITEMS.length-1].pg=pg});
+word15('pogoda15','pog15',POG15,'Pogoda · say it in Polish');
+word15('pogoda15','pr15',PR15,'Pory roku · say it in Polish');
+word15('pogoda15','jak15w',JAK15W,'Jaki? · say it in Polish');
+word15('zdrowie15','cial15',CIAL15,'Ciało · say it in Polish');
+word15('zdrowie15','lek15',LEK15,'U lekarza · say it in Polish');
+
+/* adjective → adverb (p. 134 box, ex. 4b–4f; zeszyt p. 91 ex. 6): [adjective, adverb, English] */
+const ADV15={'jak15:o':[['zimny','zimno','cold · (it is) cold'],['ciepły','ciepło','warmly · (it is) warm'],['mały','mało','little · not much'],['tani','tanio','cheaply'],['stary','staro','old (to look old: wyglądać …)'],['brzydki','brzydko','in an ugly way · badly'],
+  ['niski','nisko','low'],['duży','dużo','a lot · much'],['szybki','szybko','fast · quickly'],['młody','młodo','young (to look young: wyglądać …)'],['wesoły','wesoło','cheerfully'],['wąski','wąsko','narrowly'],['szeroki','szeroko','widely'],['daleki','daleko','far (away)'],
+  ['bliski','blisko','near · close by'],['gorący','gorąco','hot · (it is) hot'],['pochmurny','pochmurno','(it is) cloudy'],['nudny','nudno','boringly · (it is) boring'],['ciemny','ciemno','(it is) dark'],['głośny','głośno','loudly'],['deszczowy','deszczowo','(it is) rainy'],
+  ['interesujący','interesująco','interestingly'],['szczupły','szczupło','slim (to look slim: wyglądać …)'],['gruby','grubo','fat (to look fat: wyglądać …)']],
+ 'jak15:nie':[['ładny','ładnie','nicely'],['słoneczny','słonecznie','(it is) sunny'],['świetny','świetnie','brilliantly · great'],['piękny','pięknie','beautifully'],['modny','modnie','fashionably'],['smaczny','smacznie','tastily'],['ciekawy','ciekawie','interestingly']],
+ 'jak15:irr':[['dobry','dobrze','well'],['zły','źle','badly']]};
+const ADV15_HOW={'jak15:o':'-y → -o','jak15:nie':'-ny → -nie, -wy → -wie','jak15:irr':'irregular: learn it'};
+Object.entries(ADV15).forEach(([id,list])=>add15('pogoda15',id,134,()=>{const [a,adv,en]=pick(list);
+ return{eyebrow:'Jaki? → Jak? · the adverb',prompt:en,en,sub:`the adverb of ${a}`,answer:adv,accept:[adv],options:mc(adv,list.map(x=>x[1])),sayAns:adv,note:`${a} → ${adv} (${ADV15_HOW[id]})`}}));
+/* adjective or adverb in a sentence (p. 134–135 ex. 4c–4f): [Polish, English, more accepted] */
+const JAK15S=[['Dziś jest ciepło, ale wczoraj było zimno.','Today it is warm, but yesterday it was cold.',['Dzisiaj jest ciepło, ale wczoraj było zimno.']],['Polacy mówią bardzo szybko.','Poles speak very fast.',['Polacy bardzo szybko mówią.']],
+ ['(Ja) mówię już dobrze po polsku.','I already speak Polish well.',['(Ja) już dobrze mówię po polsku.','(Ja) mówię już po polsku dobrze.','(Ja) już mówię dobrze po polsku.','(Ja) dobrze mówię już po polsku.']],['Ta kawa jest bardzo dobra.','This coffee is very good.'],
+ ['On zna dobrze język angielski.','He knows English well.',['On dobrze zna język angielski.','On zna dobrze angielski.','On dobrze zna angielski.']],['(Ja) mieszkam daleko od centrum.','I live far from the centre.'],
+ ['Ten samochód jest bardzo szybki.','This car is very fast.'],['Mój mąż jeździ bardzo szybko.','My husband drives very fast.',['Mój mąż bardzo szybko jeździ.','Mąż jeździ bardzo szybko.','Mąż bardzo szybko jeździ.']],['(Ja) lubię pić gorącą herbatę.','I like to drink hot tea.'],
+ ['W weekend było bardzo gorąco.','At the weekend it was very hot.'],['Bartek świetnie gotuje.','Bartek cooks brilliantly.',['Bartek gotuje świetnie.']],['Ładnie wyglądasz!','You look nice! (to a friend)',['Ty ładnie wyglądasz!','Wyglądasz ładnie!','Ty wyglądasz ładnie!']]];
+add15('pogoda15','jak15:s',134,()=>{const [pl,en,more]=pick(JAK15S),acc=accOf(pl,...(more||[])),who=/^Ładnie/.test(pl)?'to one friend · ty':SENT_WHO(pl);
+ return{eyebrow:'Jaki? or Jak? · translate',prompt:en,en,...(who?{sub:who}:{}),answer:acc[0],accept:acc,sayAns:acc[0],note:'adjective (Jaki?) with a noun: szybki samochód · adverb (Jak?) with a verb or for the weather: jeździ szybko, jest zimno'}});
+
+/* the weather (p. 132–133, zeszyt p. 92 ex. 8a): Jest zimno · było · będzie */
+const T15=[['Dziś','Today','jest','it is','Dzisiaj'],['Wczoraj','Yesterday','było','it was'],['Jutro','Tomorrow','będzie','it will be']];
+const W15=[['zimno','cold'],['ciepło','warm'],['gorąco','hot'],['słonecznie','sunny'],['pochmurno','cloudy'],['brzydko','horrible (weather)'],['deszczowo','rainy']];
+add15('pogoda15','pog15:jest',132,()=>{const [t,te,v,ve,t2]=pick(T15),[a,ae]=pick(W15),pl=`${t} ${v} ${a}.`,en=`${te} ${ve} ${ae}.`,lc=t.toLowerCase();
+ const acc=[pl,`${uc14(v)} ${lc} ${a}.`,...(t2?[`${t2} ${v} ${a}.`,`${uc14(v)} ${t2.toLowerCase()} ${a}.`]:[]),...(a==='brzydko'?[`${t} ${({jest:'jest',było:'była',będzie:'będzie'})[v]} brzydka pogoda.`]:[])];
+ return{eyebrow:'Jaka jest pogoda? · translate',prompt:en,en,answer:pl,accept:acc,sayAns:pl,note:'the weather: jest (było, będzie) + the adverb, with no subject: Jest zimno, not jest zimny'}});
+const PADA15=[['Pada deszcz.','It is raining.',['Pada.','Deszcz pada.']],['Pada śnieg.','It is snowing.',['Śnieg pada.']],['Wieje wiatr.','The wind is blowing.',['Wiatr wieje.']],['Świeci słońce.','The sun is shining.',['Słońce świeci.']],['Jest burza.','There is a storm.'],
+ ['Wczoraj padał deszcz.','Yesterday it rained.',['Wczoraj padało.','Deszcz padał wczoraj.','Wczoraj deszcz padał.']],['Jutro będzie padać.','Tomorrow it will rain.',['Jutro będzie padał deszcz.','Jutro będzie padać deszcz.','Jutro będzie padało.','Jutro będzie deszcz.','Będzie jutro padać.']],['Latem często świeci słońce.','In summer the sun often shines.',['Latem słońce często świeci.','W lecie często świeci słońce.']],
+ ['Jesienią często pada deszcz.','In autumn it often rains.',['Jesienią często pada.']],['Zimą pada śnieg.','In winter it snows.',['W zimie pada śnieg.']]];
+add15('pogoda15','pog15:pada',132,()=>{const [pl,en,more]=pick(PADA15);return{eyebrow:'Jaka jest pogoda? · translate',prompt:en,en,answer:pl,accept:[pl,...(more||[])],sayAns:pl,note:'pada deszcz, pada śnieg (padać) · wieje wiatr (wiać) · świeci słońce (świecić): the verb usually comes first'}});
+const ST15=[5,6,7,8,9,10,11,12,15,17,18,20,21,25,26,28,30];
+add15('pogoda15','pog15:st',132,()=>{const n=pick(ST15),minus=Math.random()<.4,w=numWord(n),pl=`Jest ${minus?'minus ':''}${w} stopni.`,en=`It is ${minus?'minus ':''}${n} degrees.`;
+ return{eyebrow:'Temperatura · translate',prompt:en,en,sub:'the number as a word or in digits',answer:pl,accept:[pl,`Jest ${minus?'minus ':''}${n} stopni.`,...(minus?[]:[`Jest plus ${w} stopni.`,`Jest plus ${n} stopni.`])],sayAns:pl,note:`${n} stopni: after 5 and up the noun is in the genitive plural (stopień → stopni)`}});
+/* seasons and months (p. 133 ex. 3a–3d): [Polish, English, more accepted] */
+const PR15S=[['Zimą jest zimno.','In winter it is cold.',['W zimie jest zimno.','Jest zimno zimą.']],['Latem jest gorąco.','In summer it is hot.',['Jest gorąco latem.','W lecie jest gorąco.']],['Wiosną jest ciepło.','In spring it is warm.',['Jest ciepło wiosną.','Na wiosnę jest ciepło.']],
+ ['W grudniu jest zimno.','In December it is cold.',['Jest zimno w grudniu.']],['W lipcu było gorąco.','In July it was hot.',['Było gorąco w lipcu.']],['We wrześniu zaczyna się jesień.','Autumn begins in September.',['Jesień zaczyna się we wrześniu.']],
+ ['W marcu zaczyna się wiosna.','Spring begins in March.',['Wiosna zaczyna się w marcu.']],['W czerwcu zaczyna się lato.','Summer begins in June.',['Lato zaczyna się w czerwcu.']],['Jesienią jest pochmurno.','In autumn it is cloudy.',['Jest pochmurno jesienią.']]];
+add15('pogoda15','pr15:kiedy',133,()=>{const [pl,en,more]=pick(PR15S);return{eyebrow:'Pory roku · translate',prompt:en,en,answer:pl,accept:[pl,...(more||[])],sayAns:pl,note:'a season: the instrumental, no preposition (wiosną, latem, jesienią, zimą) · a month: w + locative (w grudniu, we wrześniu)'}});
+
+/* Boli mnie … / Bolą mnie … (p. 137 box, ex. 7a–7c; zeszyt p. 91 ex. 5, p. 93 ex. 9) */
+const BOL15S=[['głowa','My head hurts. (I have a headache.)'],['gardło','My throat hurts. (I have a sore throat.)'],['brzuch','My stomach hurts. (I have a stomach ache.)'],['ząb','My tooth hurts. (I have toothache.)'],['ucho','My ear hurts.'],['ręka','My hand hurts.'],['noga','My leg hurts.'],['kolano','My knee hurts.']];
+const BOL15P=[['oczy','My eyes hurt.'],['plecy','My back hurts. (plecy: plural only)'],['nogi','My legs hurt.'],['zęby','My teeth hurt.'],['ręce','My hands hurt.'],['uszy','My ears hurt.']];
+const bolAcc=(who,v,n)=>[`${uc14(v)} ${who} ${n}.`,`${uc14(n)} ${who} ${v}.`,`${uc14(who)} ${v} ${n}.`];
+add15('zdrowie15','bol15:sg',137,()=>{const [n,en]=pick(BOL15S),acc=bolAcc('mnie','boli',n);return{eyebrow:'Co cię boli? · translate',prompt:en,en,sub:n,answer:acc[0],accept:acc,sayAns:acc[0],note:`one thing hurts: boli · the person in the accusative: Boli mnie ${n}.`}});
+add15('zdrowie15','bol15:pl',137,()=>{const [n,en]=pick(BOL15P),acc=bolAcc('mnie','bolą',n);return{eyebrow:'Co cię boli? · translate',prompt:en,en,sub:n,answer:acc[0],accept:acc,sayAns:acc[0],note:`several things (or a plural-only noun) hurt: bolą · Bolą mnie ${n}.`}});
+/* someone else: [Polish, English, sub-line, more accepted] */
+const BOLK15=[['Boli go ucho.','His ear hurts.','',['Ucho go boli.']],['Boli ją ręka.','Her hand hurts.','',['Ręka ją boli.']],['Czy boli cię głowa?','Do you have a headache? (to a friend)','',['Boli cię głowa?','Czy głowa cię boli?','Głowa cię boli?']],
+ ['Czy boli pana gardło?','Do you have a sore throat? (formal, to a man)','',['Boli pana gardło?','Czy pana boli gardło?','Pana boli gardło?']],['Beatę bolą nogi.','Beata’s legs hurt.','Beata',['Bolą Beatę nogi.','Nogi bolą Beatę.']],
+ ['Marka bolą oczy.','Marek’s eyes hurt.','Marek',['Bolą Marka oczy.','Oczy bolą Marka.']],['Bolą nas plecy.','Our backs hurt.','',['Plecy nas bolą.','Nas bolą plecy.']],['Mamę boli głowa.','Mum has a headache.','mama',['Boli mamę głowa.','Głowa boli mamę.']],
+ ['Dziadka bolą nogi.','Grandpa’s legs hurt.','dziadek',['Bolą dziadka nogi.','Nogi bolą dziadka.']],['Co cię boli?','What hurts? (to a friend)','',['Co ciebie boli?']]];
+add15('zdrowie15','bol15:kogo',137,()=>{const [pl,en,sub,more]=pick(BOLK15);return{eyebrow:'Co cię boli? · translate',prompt:en,en,...(sub?{sub}:{}),answer:pl,accept:[pl,...(more||[])],sayAns:pl,note:'the person who hurts is in the accusative: mnie, cię, go, ją, nas · mamę, Marka, dziadka'}});
+
+/* symptoms with mieć (p. 137–139): [subject + mieć, English, who] × symptom; and nie + genitive */
+const MAM15=[['(Ja) mam','I have'],['On ma','He has'],['Ona ma','She has'],['Czy (ty) masz','Do you have','to one friend · ty'],['Czy pani ma','Do you have','formal, to a woman · pani']];
+const SYM15=[['gorączka','a temperature'],['katar','a runny nose'],['kaszel','a cough'],['dreszcze','the shivers'],['grypa','the flu'],['migrena','a migraine']];
+add15('zdrowie15','lek15:mam',138,()=>{const [s,se,who]=pick(MAM15),[n,ne]=pick(SYM15),A=form(n,'acc',LEMMA.get(n).g==='pl'?'pl':'sg'),q=/^Czy/.test(s),pl=`${s} ${A}${q?'?':'.'}`,acc=accOf(pl,...(/pani/.test(s)?[`Czy ma pani ${A}?`,`Ma pani ${A}?`]:[])),en=`${se} ${ne}${q?'?':'.'}`;
+ return{eyebrow:'U lekarza · translate',prompt:en,en,...(who?{sub:who}:{}),answer:acc[0],accept:acc,sayAns:acc[0],note:`mieć + accusative: ${n} → ${A}`}});
+const NIE15=[['grypa','the flu'],['gorączka','a temperature'],['katar','a runny nose'],['kaszel','a cough']];
+add15('zdrowie15','lek15:nie',137,()=>{const [n,ne]=pick(NIE15),G=form(n,'gen'),pl=`(Ja) nie mam ${G}.`,acc=accOf(pl);
+ return{eyebrow:'U lekarza · translate',prompt:`I do not have ${ne}.`,en:`I do not have ${ne}.`,answer:acc[0],accept:acc,sayAns:acc[0],note:`after nie the object goes into the genitive: ${n} → nie mam ${G}`}});
+/* advice (p. 140 ex. 9a–9b): można · trzeba · nie wolno + infinitive */
+const RADA15=[['Trzeba pić mleko.','You should drink milk. (one has to)'],['Można dużo spacerować.','You can walk a lot. (one can)'],['Nie wolno palić.','You must not smoke. (it is not allowed)'],['Nie wolno tłusto jeść.','You must not eat fatty food. (it is not allowed · with an adverb)',['Nie wolno jeść tłusto.']],
+ ['Trzeba uprawiać sport.','You should do sport. (one has to)'],['Trzeba dużo spać.','You should sleep a lot. (one has to)',['Trzeba spać dużo.']],['Nie wolno się stresować.','You must not get stressed. (it is not allowed)',['Nie wolno stresować się.']],
+ ['Można jeść owoce i warzywa.','You can eat fruit and vegetables. (one can)'],['Musi pani jeść owoce i warzywa.','You must eat fruit and vegetables. (formal, to a woman)',['Pani musi jeść owoce i warzywa.']],['Musi pan dużo pić.','You must drink a lot. (formal, to a man)',['Pan musi dużo pić.','Musi pan pić dużo.']]];
+add15('zdrowie15','rada15:0',140,()=>{const [pl,en,more]=pick(RADA15);return{eyebrow:'Proszę o radę · translate',prompt:en,en,answer:pl,accept:[pl,...(more||[])],sayAns:pl,note:'można (one can), trzeba (one has to), nie wolno (one must not) + the infinitive; they never change'}});
+
+/* phrases (p. 132–140, zeszyt p. 94): [Polish, English, page, more accepted] */
+const FR15=[['Jaka dziś jest pogoda?','What is the weather like today?',132,['Jaka jest dziś pogoda?','Jaka jest dzisiaj pogoda?','Jaka dzisiaj jest pogoda?','Jaka jest pogoda dzisiaj?','Jaka jest pogoda dziś?']],['Ale dziś zimno!','It is so cold today!',132,['Ale dzisiaj zimno!','Ale dziś jest zimno!','Ale dzisiaj jest zimno!','Ale zimno dzisiaj!','Ale zimno dziś!']],
+ ['Jest pochmurno i zaraz będzie padać.','It is cloudy and it is going to rain any minute.',132,['Jest pochmurno i zaraz będzie deszcz.','Jest pochmurno i zaraz będzie padało.','Jest pochmurno i zaraz będzie padał deszcz.']],['Proszę pamiętać o parasolach!','Remember your umbrellas! (in a forecast)',132],
+ ['Jaka jest twoja ulubiona pora roku?','What is your favourite season? (to a friend)',133],['Moim zdaniem …','In my opinion …',136],['Co o tym myślisz?','What do you think about it? (to a friend)',136,['Co ty o tym myślisz?']],
+ ['Jak się czujesz?','How do you feel? (to a friend)',139,['Jak ty się czujesz?']],['Źle się czuję.','I feel bad. (unwell)',139,['Czuję się źle.']],['Co panu dolega?','What seems to be the problem? (doctor to a man)',139],
+ ['Czy ma pani gorączkę?','Do you have a temperature? (formal, to a woman)',139,['Ma pani gorączkę?','Czy pani ma gorączkę?','Pani ma gorączkę?']],['Jestem przeziębiona.','I have a cold. (a woman)',137],['Nie mam grypy, jestem tylko przeziębiony.','I do not have the flu, I just have a cold. (a man)',137,['Nie mam grypy, tylko jestem przeziębiony.']],
+ ['Ma pan grypę.','You have the flu. (formal, to a man)',139,['Pan ma grypę.']],['Muszę panią zbadać.','I must examine you. (doctor to a woman)',139],['Proszę się rozebrać.','Please get undressed.',139],['Proszę leżeć w łóżku.','Please stay in bed.',139],
+ ['Złamałem rękę.','I have broken my arm. (a man)',137],['Chciałbym zarejestrować się do doktora Nowaka.','I would like to make an appointment with Doctor Nowak. (a man)',139,['Chciałbym się zarejestrować do doktora Nowaka.']],
+ ['Na którą godzinę?','For what time?',139],['Na jakie nazwisko?','Under what name?',139],['Dzień dobry, panie doktorze.','Good morning, doctor. (to a man)',139],['Proszę o radę.','I am asking for advice.',140],
+ ['karnet miesięczny','a monthly pass (gym, club)',140,['miesięczny karnet']],['stały klient','a regular customer',140]];
+FR15.forEach(([pl,en,pg,more],i)=>add15('zdrowie15',`fr15:${i}`,pg,()=>({eyebrow:'Say it in Polish',prompt:en,en,answer:pl,accept:[...acceptOf(pl),...(more||[]).flatMap(acceptOf)],options:mc(pl,FR15.map(c=>c[0])),sayAns:sp(pl)})));
+
+/* the lesson 15 verbs: czuć się (-ę / -esz: czuję, czujesz), stresować się (-ować) */
+const VERBS15=['czuć się','stresować się'];
+/* verbs the usual card would call irregular: their own line instead (VIRR) */
+const VIRR={'czuć się':'-ę / -esz on the stem czuj-: czuję, czujesz, czuje, czujemy, czujecie, czują (+ się), like pić: piję, pijesz'};
+VERBS15.forEach(l=>{const e=LEMMA.get(l);VERBS[l]={en:e.en,f:e.f.map(x=>x+' się'),fam:/ować/.test(l)?'esz':'irr',les:15,stem:/ować/.test(l)?l.replace(/ować się$/,''):'czu',note:e.vnote||e.note}});
+VERBS15.forEach(inf=>{const v=VERBS[inf];v.f.forEach((f,i)=>{add15('verbs',`v:${inf}:${i}`,LEMMA.get(inf).pg||139,()=>{const p=pick(PERS[i]),[s,d]=PRON_EN[p],en=enVerb(inf,s),g=f.replace(' się','');
+ const others=Object.keys(VERBS).filter(x=>x!==inf&&VERBS[x].les<=v.les).map(x=>VERBS[x].f[i]);
+ const q={eyebrow:`${inf} · ${v.en} · ${v.fam==='esz'?FAM_LBL.esz:'-ę / -esz: czuję, czujesz'}`,prompt:en,en,sub:d,answer:f,accept:[f,`${p} ${f}`,`${p} się ${g}`],options:shuffle([f,...shuffle(v.f.filter(x=>x!==f)).slice(0,2),pick(others)]),sayAns:`${p} ${f}`,note:v.note};
+ q.hints=[`${inf} · ${v.en}`,v.fam==='esz'?FAMH13.ow:FAMH13.esz+' (czuję, czujesz …)',firstLetters(g)+' się'];return q});
+ ITEMS[ITEMS.length-1].group=`${VIRR[inf]?'virr':'verb'}:${inf}:${i<3?'sg':'pl'}`})});
+/* whole sentences (p. 132–141, zeszyt p. 90–94): [Polish, English, verb, the verb's form, page, more accepted] */
+const SENT15=[['Dziś jest zimno.','It is cold today.','być','jest',132,['Dzisiaj jest zimno.','Jest dziś zimno.','Jest dzisiaj zimno.']],['Pada deszcz i wieje wiatr.','It is raining and the wind is blowing.','padać','pada',132,['Wieje wiatr i pada deszcz.']],
+ ['Dziś jest pochmurno, ale wczoraj było słonecznie.','Today it is cloudy, but yesterday it was sunny.','być','było',132,['Dzisiaj jest pochmurno, ale wczoraj było słonecznie.']],
+ ['Zimą w Polsce jest bardzo zimno i często pada śnieg.','In winter it is very cold in Poland and it often snows.','padać','pada',133,['W Polsce zimą jest bardzo zimno i często pada śnieg.','W zimie w Polsce jest bardzo zimno i często pada śnieg.']],
+ ['Jest minus piętnaście stopni.','It is minus fifteen degrees.','być','jest',132,['Jest minus 15 stopni.']],
+ ['Bolą mnie oczy, bo wczoraj za długo oglądałem telewizję.','My eyes hurt, because yesterday I watched television for too long. (a man)','boleć','bolą',137,['Bolą mnie oczy, bo wczoraj oglądałem za długo telewizję.','Oczy mnie bolą, bo wczoraj za długo oglądałem telewizję.','Oczy mnie bolą, bo wczoraj oglądałem za długo telewizję.']],
+ ['Co pani dolega?','What seems to be the problem? (doctor to a woman)','dolegać','dolega',139],['(Ja) mam gorączkę, katar i kaszel.','I have a temperature, a runny nose and a cough.','mieć','mam',138],
+ ['Nie mam grypy, jestem tylko przeziębiona.','I do not have the flu, I just have a cold. (a woman)','być','jestem',137,['Nie mam grypy, tylko jestem przeziębiona.']],['Proszę się rozebrać. Zbadam pana.','Please get undressed. I will examine you. (doctor to a man)','zbadać','zbadam',139],
+ ['Ma pan grypę. Proszę leżeć w łóżku.','You have the flu. Please stay in bed. (formal, to a man)','leżeć','leżeć',139,['Pan ma grypę. Proszę leżeć w łóżku.']],['Złamałam nogę.','I have broken my leg. (a woman)','złamać','złamałam',137],
+ ['Trzeba uprawiać sport i nie stresować się.','You should do sport and not get stressed. (one has to)','stresować się','stresować',140,['Trzeba uprawiać sport i się nie stresować.']],
+ ['Jak (ty) się czujesz?','How do you feel? (to a friend)','czuć się','czujesz',139],['Dziadek czuje się dobrze.','Grandpa feels well.','czuć się','czuje',139,['Dziadek dobrze się czuje.','Dziadek się dobrze czuje.']],
+ ['(My) nie stresujemy się.','We do not get stressed.','stresować się','stresujemy',140,['My się nie stresujemy.']]];
+SENT15.forEach(([pl,en,v,a,pg,more],i)=>add15('verbs',`s15:${i}`,pg,()=>{const acc=accOf(pl,...(more||[])),ans=acc[0];
+ const q={eyebrow:`${v} · translate the sentence`,prompt:en,en,sub:SENT_WHO(pl),answer:ans,accept:acc,sayAns:ans,note:(VERBS[v]&&VERBS[v].note)||noteOf(v)};
+ q.hints=hints13(v,a,ans);return q}));
 /*L15:terms:end*/
 /*L16:terms*/
+/* ---------- lesson 16 · Urodziłem się w Polsce (podręcznik p. 142–151, zeszyt ćwiczeń p. 95–101) ----------
+   words: a life story, time words (nagle, wreszcie, w końcu), kilka … kilkaset · patterns: the past of the perfective verbs of a
+   life story and of a day (urodziłem się, wstałem, wziąłem prysznic, poszedłem …), aspect pairs (pisać → napisać, kupować → kupić,
+   mówić → powiedzieć), imperfective or perfective in a sentence (process or fact: czytał / przeczytał), kilka … + genitive plural ·
+   phrases (collocations of a biography and a day, Myślę, że …) · whole sentences. The book's long lists (≈ 450 items: every past
+   form of every verb) are trimmed to the core: the gap-fills, the pairs the book prints, one past-form term per useful verb. */
+const add16=(deck,id,pg,make)=>{add(deck,id,make);ITEMS[ITEMS.length-1].pg=pg};
+const CZAS16=[['nagle','suddenly',145],['w końcu','in the end (two words)',145],['wreszcie','at last (one word, not nareszcie)',145],['kilka','a few · several',146],['kilkanaście','a dozen or so (11–19)',146],['kilkadziesiąt','several dozen',146],['kilkaset','several hundred',146],
+ ['wiele razy','many times',146],['żaden','no · not a single (one)',146]];
+const BIO16=[['biografia','a biography',142],['życiorys','a CV · a life story',142],['matura','the school-leaving exam',142],['liceum','a secondary school (high school)',142],['szkoła podstawowa','a primary school',142],['studia','studies (at university)',142],
+ ['nagroda','a prize · an award',142],['ślub','a wedding',142],['sukces','a success',142]];
+const NOTE16={'w końcu':'koniec (end) → w końcu',żaden:'with nie: Nie przeczytałem żadnej książki.',kilka:'kilka + genitive plural: kilka książek',kilkanaście:'kilkanaście razy, kilkanaście filmów',liceum:'-um: the same in every singular case (w liceum)',studia:'plural only: skończyć studia',matura:'zdać maturę = to pass the school-leaving exam'};
+[['czas16',CZAS16,'Kiedy? Ile? · say it in Polish'],['bio16',BIO16,'Biografia · say it in Polish']].forEach(([pre,list,eb])=>list.forEach(([pl,en,pg])=>{sayItem('bio16',`${pre}:${pl}`,pl,en,list,eb,{note:NOTE16[pl]||noteOf(pl)},pl==='żaden'?'masculine form':'');ITEMS[ITEMS.length-1].pg=pg}));
+
+/* the past of the perfective verbs (podr. p. 142–148, zeszyt p. 97 ex. 3a, p. 100 list): one term per verb, drawing a person.
+   [verb, English past (with “|” the plural form), Polish rest of the sentence, page, persons (indexes into P16), English rest] */
+const P16=[['(Ja)','I',0,'you are a man'],['(Ja)','I',3,'you are a woman'],['On','He',2,''],['Ona','She',5,''],['Oni','They',9,'men, or a mixed group'],['(My)','We',7,'men, or a mixed group']];
+const PF16=[['urodzić się','was born|were born','w Polsce',142,[0,1,2,3,4,5],'in Poland'],['skończyć','finished','szkołę',142,[0,1,2,3,4,5],'school'],['zdać','passed','maturę',142,[0,1,2,3,4,5],'the school-leaving exam'],
+ ['zacząć','started','studiować',142,[0,1,2,3,4,5],'studying'],['poznać','met','nowych ludzi',142,[0,1,2,3,4,5],'new people'],['przerwać','dropped out of','studia',142,[0,1,2,3],'university (studies)'],
+ ['wyemigrować','emigrated','do Ameryki',142,[2,3,4],'to America'],['wrócić','came back','do Polski',142,[0,1,2,3,4,5],'to Poland'],['otworzyć','opened','bar',142,[0,1,2,3,4],'a bar'],['zarobić','earned','dużo pieniędzy',142,[0,1,2,3,4],'a lot of money'],
+ ['ożenić się','got married','',142,[0,2],'(a man)'],['wyjść','got married','za mąż',142,[1,3],'(a woman: wyjść za mąż)'],['zachorować','fell ill','',142,[0,1,2,3],''],['zestarzeć się','grew old','',142,[2,3,4],''],['umrzeć','died','',142,[2,3],''],
+ ['obudzić się','woke up','o siódmej',145,[0,1,2,3],'at seven'],['wstać','got up','o szóstej',145,[0,1,2,3,4,5],'at six'],['umyć','brushed','zęby',145,[0,1,2,3],'(my, his …) teeth'],['wziąć','took','prysznic',145,[0,1,2,3],'a shower'],
+ ['ubrać się','got dressed','',145,[0,1,2,3,4,5],''],['zjeść','had','śniadanie',145,[0,1,2,3,4,5],'breakfast'],['wypić','drank','kawę',145,[0,1,2,3],'a coffee'],['pójść','went','do pracy',145,[0,1,2,3,4,5],'to work (on foot)'],
+ ['pojechać','went','do Krakowa',145,[0,1,2,3,4,5],'to Kraków (by car, by train)'],['obejrzeć','watched','film',145,[0,1,2,3,4,5],'a film'],['zrobić','did','zakupy',145,[0,1,2,3,4,5],'the shopping'],['przeczytać','read','książkę',146,[0,1,2,3],'a book (to the end)'],
+ ['napisać','wrote','zadanie',147,[0,1,2,3,5],'the homework (to the end)'],['zadzwonić','phoned','do mamy',145,[0,1,2,3],'Mum'],['kupić','bought','chleb',147,[0,1,2,3,4],'bread'],['powiedzieć','told','prawdę',147,[0,1,2,3,4],'the truth'],
+ ['znaleźć','found','mieszkanie',147,[0,1,2,3,4,5],'a flat'],['zamknąć','closed','okno',147,[0,1,2,3],'the window'],['zapomnieć','forgot','',147,[0,1,2,3,4],''],['przyjść','came','na imprezę',148,[0,1,2,3,4,5],'to the party'],
+ ['ukraść','stole','samochód',147,[2,4],'a car'],['porozmawiać','had a talk','z bratem',145,[0,1,2,3,4,5],'with (my, his …) brother']];
+const PAST16_NOTE={wziąć:'wziąć: wziąłem, wziął · wzięłam, wzięła · wzięli',zacząć:'zacząć: zacząłem, zaczął · zaczęłam, zaczęła · zaczęli',zamknąć:'zamknąć: zamknąłem, zamknął · zamknęłam · zamknęli',pójść:'pójść: poszedłem, poszedł · poszłam, poszła · poszli',
+ przyjść:'przyjść: przyszedłem, przyszedł · przyszłam · przyszli',wyjść:'wyjść za mąż (a woman): wyszłam, wyszła za mąż',zjeść:'zjeść: zjadłem, zjadł · zjadłam · zjedli',umrzeć:'umrzeć: umarł, umarła, umarli',znaleźć:'znaleźć: znalazłem, znalazł · znalazłam · znaleźli',
+ ukraść:'ukraść: ukradł, ukradła, ukradli',obejrzeć:'-eć: obejrzał, obejrzała, but obejrzeli',zapomnieć:'-eć: zapomniał, zapomniała, but zapomnieli',zestarzeć:'-eć: zestarzał się, but zestarzeli się',powiedzieć:'-eć: powiedział, powiedziała, but powiedzieli',
+ 'ożenić się':'a man ożenił się (z + instrumental); a woman wyszła za mąż (za + accusative)'};
+/* more objects accepted for a verb (zacząć studia; zadanie domowe) */
+const EXTRA16={zacząć:['studia'],napisać:['zadanie domowe']};
+const enPast16=(en,i)=>{const [sg,pl]=en.split('|');return i>=4&&pl?pl:i<=1&&sg==='was born'?'was born':sg};
+PF16.forEach(([v,en,rest,pg,who,enr])=>add16('bio16',`pf16:${v}`,pg,()=>{const e=LEMMA.get(v),k=pick(who),[s,se,ix,sub]=P16[k],f=pastForms(e)[ix][0],sie=e.refl?' się':'';
+ const R=[rest,...(EXTRA16[v]||[])],pl=`${s} ${f}${sie}${rest?' '+rest:''}.`,acc=accOf(pl,...R.slice(1).map(r=>`${s} ${f}${sie} ${r}.`),...(sie?R.map(r=>`${s.replace(/[()]/g,'')} się ${f}${r?' '+r:''}.`):[])).filter(x=>!/^Się /.test(x)),en1=`${se} ${enPast16(en,k)}${enr?' '+enr.replace(/\(my, his …\) /,{0:'my ',1:'my ',2:'his ',3:'her ',4:'their ',5:'our '}[k]):''}.`.replace(' .','.');
+ const q={eyebrow:'Co się stało? · translate',prompt:en1,en:en1,sub:sub?`perfective · ${sub}`:'perfective (done, finished)',answer:acc[0],accept:acc,sayAns:acc[0],note:PAST16_NOTE[v]||PAST16_NOTE[v.replace(' się','')]||`${v} (perfective: done, finished): ${pastForms(e)[2][0]}, ${pastForms(e)[5][0]}, ${pastForms(e)[9][0]}`};
+ q.hints=[`${v} · ${e.en} (perfective)`,PAST16_NOTE[v]||FAMH13.past,acc[0].replace(new RegExp(`(^|\\s)${f}(?=[\\s.?!,])`,'i'),'$1___')];return q}));
+
+/* aspect pairs (zeszyt p. 96 ex. 2a, podr. p. 144 ex. 2b–2c, p. 147 ex. 5a): [imperfective, perfective] */
+const ASP16={'asp16:pre':[['pisać','napisać'],['czytać','przeczytać'],['robić','zrobić'],['rozmawiać','porozmawiać'],['pytać','zapytać'],['czekać','poczekać'],['pić','wypić'],['jeść','zjeść'],['kończyć','skończyć'],['uczyć się','nauczyć się'],
+  ['dzwonić','zadzwonić'],['jechać','pojechać'],['kraść','ukraść'],['słuchać','posłuchać'],['szukać','poszukać'],['myśleć','pomyśleć'],['starzeć się','zestarzeć się'],['żenić się','ożenić się'],['emigrować','wyemigrować'],['decydować się','zdecydować się'],
+  ['próbować','spróbować'],['sprzątać','posprzątać'],['pukać','zapukać'],['chorować','zachorować']],
+ 'asp16:mid':[['kupować','kupić'],['otwierać','otworzyć'],['wstawać','wstać'],['dawać','dać'],['dostawać','dostać'],['wracać','wrócić'],['znajdować','znaleźć'],['zamykać','zamknąć'],['zaczynać','zacząć'],['odpowiadać','odpowiedzieć'],
+  ['opowiadać','opowiedzieć'],['spotykać się','spotkać się'],['wybierać','wybrać'],['ubierać się','ubrać się'],['zarabiać','zarobić'],['zmieniać','zmienić'],['sprawdzać','sprawdzić'],['używać','użyć'],['przerywać','przerwać'],['wymyślać','wymyślić']],
+ 'asp16:inny':[['mówić','powiedzieć'],['brać','wziąć'],['oglądać','obejrzeć'],['widzieć','zobaczyć'],['iść','pójść']]};
+const ASP16_HOW={'asp16:pre':'a prefix is added','asp16:mid':'the middle of the verb changes','asp16:inny':'a different verb'};
+Object.entries(ASP16).forEach(([id,list])=>add16('bio16',id,144,()=>{const [a,b]=pick(list);
+ return{eyebrow:'Para aspektowa · the perfective',prompt:`${a} → ?`,sub:`${LEMMA.get(a).en} · the perfective (done, finished)`,answer:b,accept:[b],options:mc(b,list.map(x=>x[1])),sayAns:`${a}, ${b}`,note:`${a} – ${b}: ${ASP16_HOW[id]}`}}));
+
+/* imperfective or perfective? gap-fills (podr. p. 145 ex. 3a–3b, p. 146 ex. 4a, zeszyt p. 97–98 ex. 3a, 4): [sentence, answer, the pair · who] */
+const ASC16={'asc16:ipf':[['Wczoraj Marek dwie godziny ___ książkę.','czytał','czytać / przeczytać'],['Jak często ___ w zeszłym roku drogie książki?','kupowałaś','kupować / kupić · ty, a woman'],
+  ['Wczoraj ___ zadanie przez dwie godziny.','pisaliśmy','pisać / napisać · my, men'],['Andrzej często ___ e-maile do przyjaciół.','pisał','pisać / napisać'],['Marzena ___ wczoraj dwie godziny języka niemieckiego.','uczyła się','uczyć się / nauczyć się'],
+  ['Czy często ___ o urlopie?','myślałeś','myśleć / pomyśleć · ty, a man'],['Jak często Paweł ___ prysznic na wakacjach?','brał','brać / wziąć'],['Nauczycielka zwykle ___ do studentów po polsku.','mówiła','mówić / powiedzieć']],
+ 'asc16:pf':[['We wtorek Tomek jeden raz ___ do Marty.','zadzwonił','dzwonić / zadzwonić'],['Czytałam gazetę i nagle ___ telefon.','zadzwonił','dzwonić / zadzwonić'],['Nareszcie ___ do mnie e-mail!','napisałeś','pisać / napisać · ty, a man'],
+  ['W zeszłym tygodniu Marek ___ z Krystyną.','ożenił się','żenić się / ożenić się'],['Wczoraj nagle sąsiad ___ do drzwi.','zapukał','pukać / zapukać'],['Wczoraj wreszcie ___ tę książkę.','przeczytałem','czytać / przeczytać · ja, a man'],
+  ['Nareszcie ___ zima.','skończyła się','kończyć się / skończyć się'],['Najpierw ___ mieszkanie, a potem przyszli do nich znajomi.','posprzątali','sprzątać / posprzątać · oni'],['O której godzinie ___ wczoraj do domu?','wróciliście','wracać / wrócić · wy, men'],
+  ['O której godzinie Paweł ___ wczoraj prysznic?','wziął','brać / wziąć']],
+ 'asc16:mix':[['Mariusz ___ ten e-mail godzinę i w końcu go napisał.','pisał','pisać / napisać'],['Mariusz pisał ten e-mail godzinę i w końcu go ___.','napisał','pisać / napisać'],
+  ['Pan Kowalski zwykle ___ chleb w małym sklepie, ale dzisiaj kupił go w sklepie spożywczym.','kupował','kupować / kupić'],['Pan Kowalski zwykle kupował chleb w małym sklepie, ale dzisiaj ___ go w sklepie spożywczym.','kupił','kupować / kupić'],
+  ['Nauczycielka zwykle mówiła do studentów po polsku, ale dzisiaj ___ jedno zdanie po angielsku.','powiedziała','mówić / powiedzieć'],['W zimie często ___ wieczorem telewizję i obejrzeliśmy kilkanaście dobrych filmów.','oglądaliśmy','oglądać / obejrzeć · my'],
+  ['W zimie często oglądaliśmy wieczorem telewizję i ___ kilkanaście dobrych filmów.','obejrzeliśmy','oglądać / obejrzeć · my']]};
+const ASC16_NOTE={'asc16:ipf':'a process: how long (dwie godziny), how often (często, zwykle) → imperfective','asc16:pf':'one finished action, a result, once, suddenly (nagle, nareszcie, wreszcie) → perfective','asc16:mix':'the background or a habit: imperfective · the finished event: perfective'};
+Object.entries(ASC16).forEach(([id,list])=>add16('bio16',id,145,()=>{const [p,a,sub]=pick(list),acc=[a,...(/ się$/.test(a)?['się '+a.replace(/ się$/,'')]:[])];
+ return{eyebrow:'Proces czy fakt? · fill the gap',prompt:p,sub,answer:a,accept:acc,sayAns:p.replace('___',a),note:ASC16_NOTE[id]}}));
+
+/* kilka … + genitive plural (podr. p. 146 ex. 4b–4c): [English, Polish] */
+const KIL16=[['a few books','kilka książek'],['a dozen or so times','kilkanaście razy'],['several dozen books','kilkadziesiąt książek'],['several hundred people','kilkaset osób',['kilkaset ludzi']],['a few days','kilka dni'],['many times','wiele razy',['dużo razy']],
+ ['a few films','kilka filmów'],['several dozen delicious dinners','kilkadziesiąt pysznych obiadów',['kilkadziesiąt pysznych kolacji']],['a few hours','kilka godzin'],['two, three, four times','dwa, trzy, cztery razy']];
+add16('bio16','kil16:0',146,()=>{const [en,pl,more]=pick(KIL16);return{eyebrow:'Ile? · say it in Polish',prompt:en,en,answer:pl,accept:[pl,...(more||[])],sayAns:pl,note:'kilka, kilkanaście, kilkadziesiąt, kilkaset, wiele (and 5 and up) + the genitive plural; 2, 3, 4 razy: nominative plural'}});
+
+/* phrases: the collocations of a life story and of a day (zeszyt p. 100–101 list), opinions (podr. p. 143) */
+const FR16=[['skończyć szkołę podstawową','to finish primary school',142],['zdać maturę','to pass the school-leaving exam',142],['pójść na studia','to go to university',142,['pójść na uniwersytet'],'perfective (once)'],['przerwać studia','to drop out of university',142],
+ ['poznać nowych ludzi','to meet new people',151],['zarobić pierwsze pieniądze','to earn your first money',142],['otworzyć firmę','to open a company',142],['otrzymać nagrodę','to receive an award',142,['dostać nagrodę']],
+ ['ożenić się z Marią','to marry Maria (said of a man)',142],['wyjść za mąż za Józefa','to marry Józef (said of a woman)',142],['spodziewać się dziecka','to expect a baby',142],['mieszkać za granicą','to live abroad',142],
+ ['wziąć prysznic','to take a shower',145,null,'perfective (once, done)'],['umyć zęby','to brush your teeth',145,null,'perfective (once, done)'],['zjeść kolację','to have supper',145,null,'perfective (once, done)'],['zrobić zakupy','to do the shopping',145,null,'perfective (once, done)'],['pójść na zakupy','to go shopping',145,null,'perfective (once)'],['wrócić do domu','to come back home',145,null,'perfective (once)'],
+ ['porozmawiać przez telefon','to talk on the phone',145,null,'perfective (once, for a while)'],['pójść spać','to go to bed',145,null,'perfective (once)'],['przez dwie godziny','for two hours',146,['dwie godziny']],['Urodziłem się w Polsce.','I was born in Poland. (a man)',142,['Ja urodziłem się w Polsce.','Ja się urodziłem w Polsce.']],
+ ['Gdzie się pani urodziła?','Where were you born? (formal, to a woman)',150,['Gdzie pani się urodziła?','Gdzie urodziła się pani?']],['Ile książek przeczytałaś w zeszłym roku?','How many books did you read last year? (to a woman friend)',146],
+ ['W zeszłym roku nie przeczytałam żadnej książki.','Last year I did not read a single book. (a woman)',146,['Nie przeczytałam żadnej książki w zeszłym roku.']],['Jak długo wczoraj pisał pan zadanie z polskiego?','How long did you spend writing your Polish homework yesterday? (formal, to a man)',147,['Jak długo pisał pan wczoraj zadanie z polskiego?']],
+ ['O której godzinie napisał pan zadanie z polskiego?','At what time did you finish writing your Polish homework? (formal, to a man)',147,['O której napisał pan zadanie z polskiego?','O której godzinie skończył pan pisać zadanie z polskiego?','O której skończył pan pisać zadanie z polskiego?']],['Myślę, że …','I think that …',143],['Wydaje mi się, że …','It seems to me that …',143],['Naszym zdaniem …','In our opinion …',143]];
+FR16.forEach(([pl,en,pg,more,sub],i)=>add16('bio16',`fr16:${i}`,pg,()=>({eyebrow:'Say it in Polish',prompt:en,en,...(sub?{sub}:{}),answer:pl,accept:[...acceptOf(pl),...(more||[]).flatMap(acceptOf)],options:mc(pl,FR16.map(c=>c[0])),sayAns:sp(pl)})));
+
+/* whole sentences (podr. p. 142–151, zeszyt p. 95–101): [Polish, English, verb, the verb's form, page, more accepted] */
+const SENT16=[['Mikołaj urodził się w Polsce.','Mikołaj was born in Poland.','urodzić się','urodził',142],['Kiedy miał dziesięć lat, jego rodzice wyemigrowali do Ameryki.','When he was ten, his parents emigrated to America.','wyemigrować','wyemigrowali',142,['Kiedy miał 10 lat, jego rodzice wyemigrowali do Ameryki.','Kiedy miał dziesięć lat, rodzice wyemigrowali do Ameryki.','Kiedy miał 10 lat, rodzice wyemigrowali do Ameryki.']],
+ ['Skończył studia i wrócił do Polski.','He finished his studies and came back to Poland.','wrócić','wrócił',142,['On skończył studia i wrócił do Polski.']],['Maria wyszła za mąż za Józefa.','Maria married Józef.','wyjść','wyszła',142],['Józef ożenił się z Marią.','Józef married Maria.','ożenić się','ożenił',142],
+ ['Wczoraj (ja) uczyłem się dwie godziny.','Yesterday I studied for two hours. (a man)','uczyć się','uczyłem',145,['Wczoraj (ja) uczyłem się przez dwie godziny.','Wczoraj (ja) się uczyłem dwie godziny.','Wczoraj (ja) się uczyłem przez dwie godziny.','Uczyłem się wczoraj dwie godziny.','Uczyłem się wczoraj przez dwie godziny.','Wczoraj przez dwie godziny się uczyłem.']],
+ ['Czytałam gazetę i nagle zadzwonił telefon.','I was reading the paper and suddenly the phone rang. (a woman)','zadzwonić','zadzwonił',145,['Czytałam gazetę i nagle telefon zadzwonił.']],['Nareszcie zadzwoniłaś!','At last you called! (to a woman friend)','zadzwonić','zadzwoniłaś',145,['Nareszcie do mnie zadzwoniłaś!','Wreszcie zadzwoniłaś!','Wreszcie do mnie zadzwoniłaś!']],
+ ['Wstałem o szóstej, wziąłem prysznic i ubrałem się.','I got up at six, took a shower and got dressed. (a man)','wziąć','wziąłem',145,['Wstałem o szóstej, wziąłem prysznic i się ubrałem.']],
+ ['Wypił dwie kawy, zjadł małe śniadanie i poszedł do pracy.','He drank two coffees, ate a small breakfast and went to work (on foot).','pójść','poszedł',145,['On wypił dwie kawy, zjadł małe śniadanie i poszedł do pracy.']],
+ ['Wrócił do domu i dał żonie kwiaty.','He came back home and gave his wife flowers.','dać','dał',145,['Wrócił do domu i dał kwiaty żonie.']],
+ ['W zeszłym roku (ja) przeczytałem piętnaście książek.','Last year I read fifteen books. (a man)','przeczytać','przeczytałem',146,['W zeszłym roku (ja) przeczytałem 15 książek.']],['W zeszłym roku (ja) nie przeczytałem żadnej książki.','Last year I did not read a single book. (a man)','przeczytać','przeczytałem',146,['Nie przeczytałem żadnej książki w zeszłym roku.']],
+ ['O której godzinie (ty) poszedłeś wczoraj spać?','What time did you go to bed yesterday? (to a man friend)','pójść','poszedłeś',147,['O której (ty) poszedłeś wczoraj spać?','O której godzinie wczoraj (ty) poszedłeś spać?','O której wczoraj (ty) poszedłeś spać?']],
+ ['Marian zachorował i musiał pojechać do szpitala.','Marian fell ill and had to go to hospital.','zachorować','zachorował',142,['Marian zachorował i musiał pójść do szpitala.','Marian zachorował i musiał iść do szpitala.','Marian zachorował i musiał jechać do szpitala.']],['Zdał maturę i poszedł na studia.','He passed the school-leaving exam and went to university.','zdać','zdał',142,['Zdał maturę i poszedł na uniwersytet.']],
+ ['Bardzo szybko się zestarzała i nagle umarła.','She grew old very quickly and died suddenly.','umrzeć','umarła',142,['Zestarzała się bardzo szybko i nagle umarła.','Bardzo szybko zestarzała się i nagle umarła.','Ona bardzo szybko się zestarzała i nagle umarła.']],
+ ['Kiedy (ty) zacząłeś uczyć się polskiego?','When did you start learning Polish? (to a man friend)','zacząć','zacząłeś',142,['Kiedy (ty) zacząłeś się uczyć polskiego?','Kiedy (ty) zacząłeś uczyć się języka polskiego?','Kiedy (ty) zacząłeś się uczyć języka polskiego?']],['(Ja) kupiłam tylko kilka książek.','I bought only a few books. (a woman)','kupić','kupiłam',146,['Kupiłam tylko kilka książek.']]];
+SENT16.forEach(([pl,en,v,a,pg,more],i)=>add16('verbs',`s16:${i}`,pg,()=>{const acc=accOf(pl,...(more||[])),ans=acc[0];
+ const q={eyebrow:`${v} · translate the sentence`,prompt:en,en,sub:SENT_WHO(pl),answer:ans,accept:acc,sayAns:ans,note:PAST16_NOTE[v]||noteOf(v)};
+ q.hints=hints13(v,a,ans);return q}));
 /*L16:terms:end*/
 /*L17:terms*/
 /*L17:terms:end*/
@@ -5392,12 +5953,36 @@ ITEMS.forEach(it=>{let m;
  if(/^s12:/.test(it.id)){it.pattern=1;it.block='cf:sentence'}
  /*L12:patterns:end*/
  /*L13:patterns*/
+ /* lesson 13 patterns: one concept card, then straight to writing */
+ if(/^(gd13|dk13):(u|w|na|ev|q)$/.test(it.id)){it.pattern=1;it.block='cf:gdk13'}
+ if(/^(gd13|dk13):(gory|nad|za)$/.test(it.id)){it.pattern=1;it.block='cf:nad13'}
+ if(/^urq13:/.test(it.id)){it.pattern=1;it.block='cf:urq13'}
+ if(/^s13:/.test(it.id)){it.pattern=1;it.block='cf:sentence'}
  /*L13:patterns:end*/
  /*L14:patterns*/
+ /* lesson 14 patterns */
+ if(/^lm14:(y|i|e|a)$/.test(it.id)){it.pattern=1;it.block='cf:lm14'}
+ if(/^lm14:(adj|te)$/.test(it.id)){it.pattern=1;it.block='cf:lma14'}
+ if(/^slw14:/.test(it.id)){it.pattern=1;it.block='cf:slw14'}
+ if(/^pp14:(ins|miedzy)$/.test(it.id)){it.pattern=1;it.block='cf:pp14'}
+ if(/^pp14:(gen|loc|sr)$/.test(it.id)){it.pattern=1;it.block='cf:pg14'}
+ if(/^s14:/.test(it.id)){it.pattern=1;it.block='cf:sentence'}
  /*L14:patterns:end*/
  /*L15:patterns*/
+ /* lesson 15 patterns */
+ if(/^jak15:(o|nie|irr|s)$/.test(it.id)){it.pattern=1;it.block='cf:adv15'}
+ if(/^(pog15:(jest|pada|st)|pr15:kiedy)$/.test(it.id)){it.pattern=1;it.block='cf:pog15'}
+ if(/^bol15:/.test(it.id)){it.pattern=1;it.block='cf:bol15'}
+ if(/^(lek15:(mam|nie)|rada15:0)$/.test(it.id)){it.pattern=1;it.block='cf:lek15'}
+ if(/^s15:/.test(it.id)){it.pattern=1;it.block='cf:sentence'}
  /*L15:patterns:end*/
  /*L16:patterns*/
+ /* lesson 16 patterns */
+ if(/^pf16:/.test(it.id)){it.pattern=1;it.block='cf:pf16'}
+ if(/^asp16:/.test(it.id)){it.pattern=1;it.block='cf:asp16'}
+ if(/^asc16:/.test(it.id)){it.pattern=1;it.block='cf:asc16'}
+ if(/^kil16:0$/.test(it.id)){it.pattern=1;it.block='cf:kil16'}
+ if(/^s16:/.test(it.id)){it.pattern=1;it.block='cf:sentence'}
  /*L16:patterns:end*/
  /*L17:patterns*/
  /*L17:patterns:end*/
@@ -5444,12 +6029,16 @@ LES_IDS.pre.push('vfb11','vf11','vfm11','kd11','jd11','w11','tel11','vn11','cz11
 LES_IDS.pre.push('kr12','mp12','mia12','zab12','dr12','loc12','pp12','locp12','zl12','vn12','s12','fr12');LES_IDS.verbs.push('marzyć','spędzać');
 /*L12:ids:end*/
 /*L13:ids*/
+LES_IDS.pre.push('ur13','noc13','bag13','dw13','poz13','gd13','dk13','urq13','fr13','s13');LES_IDS.verbs.push(...VERBS13);
 /*L13:ids:end*/
 /*L14:ids*/
+LES_IDS.pre.push('pk14','mb14','wy14','lm14','slw14','pp14','fr14','s14');LES_IDS.verbs.push(...VERBS14);
 /*L14:ids:end*/
 /*L15:ids*/
+LES_IDS.pre.push('pog15','pr15','jak15w','jak15','cial15','lek15','bol15','rada15','fr15','s15');LES_IDS.verbs.push(...VERBS15);
 /*L15:ids:end*/
 /*L16:ids*/
+LES_IDS.pre.push('czas16','bio16','pf16','asp16','asc16','kil16','fr16','s16');
 /*L16:ids:end*/
 /*L17:ids*/
 /*L17:ids:end*/
@@ -5582,12 +6171,47 @@ const STAGES=[
  {n:'W polskich górach · o mnie',en:'the locative plural · o mnie, o tobie',les:12,m:/^(locp12:|zl12:|s12:(1[1-35])$)/},
  /*L12:stages:end*/
  /*L13:stages*/
+ /* lesson 13 */
+ {n:'Urlop',en:'holiday words · Na jak długo? Kiedy? Czym? Z kim?',les:13,m:/^(ur13:|urq13:(jak|za|czym|zkim)$|fr13:[0-4]$)/},
+ {n:'Gdzie? Dokąd?',en:'u / do, w / do, na + locative / na + accusative',les:13,m:/^(gd13|dk13):(u|w|na|ev|q)$/},
+ {n:'W górach · nad morzem',en:'w góry, nad morze, za granicę · and where you are',les:13,m:/^(gd13|dk13):(gory|nad|za)$/},
+ {n:'Co bierzesz ze sobą?',en:'packing · rain and sun',les:13,m:/^bag13:/},
+ {n:'Na dworcu, na lotnisku',en:'travel dialogues · lecieć',les:13,m:/^(dw13:|v:lecieć:|fr13:([5-9]|1[0-2])$)/},
+ {n:'Rezerwacja · pocztówka',en:'a room, a booking, postcards and letters',les:13,m:/^(noc13:|poz13:|urq13:noc$|fr13:(1[3-9]|2\d|30)$)/},
+ {n:'nocować · opalać się · rezerwować',en:'the new verbs · pozdrawiać, przesyłać',les:13,m:/^v:(nocować|opalać się|rezerwować|pozdrawiać|przesyłać):/},
+ {n:'Jadę na urlop! · zdania',en:'whole sentences',les:13,m:/^s13:/},
  /*L13:stages:end*/
  /*L14:stages*/
+ /* lesson 14 */
+ {n:'W mieszkaniu',en:'rooms, walls, floors',les:14,m:/^pk14:/},
+ {n:'Meble',en:'furniture and equipment',les:14,m:/^mb14:/},
+ {n:'Sofy, stoliki, lustra',en:'the plural of things: -y, -i, -e, -a',les:14,m:/^lm14:(y|i|e|a)$/},
+ {n:'Nowe meble',en:'adjectives in the plural · te',les:14,m:/^lm14:(adj|te)$/},
+ {n:'Stoi, leży, wisi',en:'stać, leżeć, wisieć · trzymać',les:14,m:/^(slw14:|v:(stać|wisieć|trzymać):)/},
+ {n:'Nad, pod, przed, za, między',en:'+ the instrumental',les:14,m:/^pp14:(ins|miedzy)$/},
+ {n:'Obok, naprzeciwko, przy',en:'+ the genitive · + the locative',les:14,m:/^pp14:(gen|loc|sr)$/},
+ {n:'Szukam mieszkania',en:'adverts and phone calls',les:14,m:/^(wy14:|fr14:)/},
+ {n:'Szukam mieszkania · zdania',en:'whole sentences',les:14,m:/^s14:/},
  /*L14:stages:end*/
  /*L15:stages*/
+ /* lesson 15 */
+ {n:'Jaka dziś jest pogoda?',en:'weather words · Jest zimno · pada deszcz',les:15,m:/^(pog15:|fr15:[0-3]$)/},
+ {n:'Pory roku',en:'seasons and months · wiosną, w grudniu',les:15,m:/^(pr15:|fr15:4$)/},
+ {n:'Jaki? → Jak?',en:'adjective or adverb',les:15,m:/^(jak15w:|jak15:|fr15:[56]$)/},
+ {n:'Części ciała',en:'parts of the body',les:15,m:/^cial15:/},
+ {n:'Boli mnie … / Bolą mnie …',en:'saying what hurts',les:15,m:/^bol15:/},
+ {n:'U lekarza',en:'at the doctor’s · czuć się',les:15,m:/^(lek15:|v:czuć się:|fr15:([7-9]|1\d|2[0-2])$)/},
+ {n:'Trzeba · nie wolno',en:'advice · stresować się',les:15,m:/^(rada15:0$|v:stresować się:|fr15:2[3-9]$)/},
+ {n:'Wszystko mnie boli! · zdania',en:'whole sentences',les:15,m:/^s15:/},
  /*L15:stages:end*/
  /*L16:stages*/
+ /* lesson 16 */
+ {n:'Biografia',en:'a life story: urodziłem się, skończyłem, zdałem',les:16,m:/^(bio16:|pf16:(urodzić się|skończyć|zdać|zacząć|poznać|przerwać|wyemigrować|wrócić|otworzyć|zarobić|ożenić się|wyjść|zachorować|zestarzeć się|umrzeć)$|fr16:([0-9]|1[01]|2[12])$)/},
+ {n:'Mój dzień',en:'what I did: wstałem, wziąłem prysznic, poszedłem',les:16,m:/^(pf16:|fr16:1[2-9]$)/},
+ {n:'Pary aspektowe',en:'pisać → napisać, kupować → kupić, mówić → powiedzieć',les:16,m:/^asp16:/},
+ {n:'Jak długo? Ile razy?',en:'nagle, wreszcie · kilka, kilkanaście + genitive plural',les:16,m:/^(czas16:|kil16:0$|fr16:(2[0-9]|3\d)$)/},
+ {n:'Proces czy fakt?',en:'choosing the aspect',les:16,m:/^asc16:/},
+ {n:'Urodziłem się w Polsce · zdania',en:'whole sentences',les:16,m:/^s16:/},
  /*L16:stages:end*/
  /*L17:stages*/
  /*L17:stages:end*/
@@ -5725,12 +6349,32 @@ const ENGINE=(()=>{
   ['locative',/^(loc12|locp12|pp12|zl12):/,'the locative: w mieście, o tobie'],
   /*L12:families:end*/
   /*L13:families*/
+  ['where13',/^(gd13|dk13):/,'Gdzie? Dokąd? (lesson 13)'],
+  ['word13',/^(ur13|noc13|bag13|dw13|poz13):/,'holiday words (lesson 13)'],
+  ['phrase13',/^(urq13|fr13):/,'holiday phrases (lesson 13)'],
+  ['sentence13',/^s13:/,'sentences (lesson 13)'],
   /*L13:families:end*/
   /*L14:families*/
+  ['plural14',/^lm14:/,'the plural of things (lesson 14)'],
+  ['place14',/^(pp14|slw14):/,'where things are (lesson 14)'],
+  ['word14',/^(pk14|mb14|wy14):/,'rooms and furniture (lesson 14)'],
+  ['phrase14',/^fr14:/,'adverts and phone calls (lesson 14)'],
+  ['sentence14',/^s14:/,'sentences (lesson 14)'],
   /*L14:families:end*/
   /*L15:families*/
+  ['adverb15',/^jak15:/,'adjective or adverb (lesson 15)'],
+  ['weather15',/^(pog15:(jest|pada|st)|pr15:kiedy)$/,'the weather in sentences (lesson 15)'],
+  ['hurt15',/^(bol15:|lek15:(mam|nie)$|rada15:0$)/,'boli mnie · mam gorączkę · trzeba (lesson 15)'],
+  ['word15',/^(pog15|pr15|jak15w|cial15|lek15):/,'weather and body words (lesson 15)'],
+  ['phrase15',/^fr15:/,'phrases (lesson 15)'],
+  ['sentence15',/^s15:/,'sentences (lesson 15)'],
   /*L15:families:end*/
   /*L16:families*/
+  ['past16',/^pf16:/,'the past of perfective verbs (lesson 16)'],
+  ['aspect16',/^(asp16|asc16):/,'aspect pairs and choice (lesson 16)'],
+  ['word16',/^(czas16|bio16|kil16)/,'life-story and time words (lesson 16)'],
+  ['phrase16',/^fr16:/,'phrases (lesson 16)'],
+  ['sentence16',/^s16:/,'sentences (lesson 16)'],
   /*L16:families:end*/
   /*L17:families*/
   /*L17:families:end*/
@@ -7089,12 +7733,36 @@ const BLOCKS={
  'cf:droga12':{eyebrow:'Pattern · Jak dojść do …?',title:'Proszę iść prosto, potem skręcić w lewo',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Przepraszam, jak dojść do Rynku?','on foot'],['Jak dojechać do dworca?','by transport'],['Proszę iść prosto.','go straight on'],['Proszę skręcić w prawo.','turn right'],['Hotel jest po prawej stronie.','on the right'],['Gdzie znajduje się poczta?','where is … (located)']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>Jak dojść / dojechać <b>do</b> + the genitive. The answer: <b>Proszę</b> + the infinitive (iść, skręcić, zawrócić, przejść). Where: po prawej / po lewej stronie, na rogu, niedaleko.</p></div>`},
  /*L12:blocks:end*/
  /*L13:blocks*/
+ /* lesson 13 */
+ 'cf:gdk13':{eyebrow:'Pattern · Gdzie? or Dokąd?',title:'Jestem u kolegi · Idę do kolegi',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>Gdzie? · jestem</th><th>Dokąd? · idę, jadę</th></tr></thead><tbody>${[['u kolegi','do kolegi'],['u fryzjera','do fryzjera'],['w Polsce','do Polski'],['w kinie','do kina'],['w domu','do domu'],['na poczcie','na pocztę'],['na dworcu','na dworzec'],['na kawie','na kawę'],['na wykładzie','na wykład']].map(([a,b])=>`<tr><td class="say" data-say="${esc(a)}">${gl(a)}</td><td class="say" data-say="${esc(b)}">${gl(b)}</td></tr>`).join('')}</tbody></table></div><div class="fam"><p><b>Gdzie?</b> (being there: jestem, mieszkam, czekam): <b>u</b> + genitive for people, <b>w</b> or <b>na</b> + locative for places.</p><p><b>Dokąd?</b> (going there: idę, jadę, lecę): <b>do</b> + genitive; with places that take na (poczta, dworzec, uniwersytet, plac) and events (kawa, spacer, wykład) <b>na</b> + accusative.</p></div>`},
+ 'cf:nad13':{eyebrow:'Pattern · mountains, water, abroad',title:'w górach · w góry · nad morzem · nad morze',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>Gdzie? · jestem</th><th>Dokąd? · jadę</th></tr></thead><tbody>${[['w górach','w góry'],['w Tatrach','w Tatry'],['nad morzem','nad morze'],['nad jeziorem','nad jezioro'],['nad Wisłą','nad Wisłę'],['na Mazurach','na Mazury'],['za granicą','za granicę']].map(([a,b])=>`<tr><td class="say" data-say="${esc(a)}">${gl(a)}</td><td class="say" data-say="${esc(b)}">${gl(b)}</td></tr>`).join('')}</tbody></table></div><div class="fam"><p>Mountains: <b>w</b> + locative (where) · <b>w</b> + accusative (where to). Water: <b>nad</b> + instrumental (where) · <b>nad</b> + accusative (where to).</p><p>${gl('Kraków i Warszawa leżą nad Wisłą.')}</p></div>`},
+ 'cf:urq13':{eyebrow:'Pattern · holiday questions',title:'Na jak długo? Czym? Z kim?',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Na jak długo?','na weekend · na tydzień · na miesiąc'],['Kiedy?','latem · zimą · za tydzień · za dwa tygodnie'],['Czym?','samochodem · pociągiem · autobusem · samolotem · autostopem'],['Z kim?','z rodziną · ze znajomymi · z przyjacielem · sam · sama'],['Gdzie nocujesz?','w hotelu · w pensjonacie · na kempingu · pod namiotem · u znajomych']].map(([a,b])=>ROWSAY(a,gl(a),gl(b))).join('')}</tbody></table></div><div class="fam"><p><b>na</b> + accusative = for how long (na tydzień); <b>za</b> + accusative = in … from now (za tydzień). How you travel is the instrumental: jadę pociągiem, lecę samolotem; on foot: <b>pieszo</b>.</p></div>`},
+ /* verbs whose stem consonant changes (VALT): the usual verb card with its own line about that */
+ ...Object.fromEntries(Object.keys(VALT).flatMap(v=>['sg','pl'].map(h=>{const B=verbBlock(`${v}:${h}`);return [`valt:${v}:${h}`,{eyebrow:B.eyebrow,title:B.title,html:()=>verbBlock(`${v}:${h}`).html.replace(/\. After \S+ an i comes before -ę and -ą too: [^<]*?\.<\/p>/,`. ${esc(VALT[v])}.</p>`)}]}))),
  /*L13:blocks:end*/
  /*L14:blocks*/
+ /* lesson 14 */
+ 'cf:lm14':{eyebrow:'Pattern · the plural of things',title:'sofy · stoliki · fotele · lustra',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['sofa','sofy','-y'],['regał','regały','-y'],['stolik','stoliki','-i after k, g'],['szafka','szafki','-i after k, g'],['fotel','fotele','-e after l, c, ż, j, -nia'],['materac','materace','-e'],['pokój','pokoje','-e'],['sypialnia','sypialnie','-e'],['lustro','lustra','neuter: -a'],['łóżko','łóżka','neuter: -a']].map(([s,p,w])=>ROWSAY(p,`${gl(s)} <span class="muted">· ${esc(w)}</span>`,`<b class="end">${esc(p)}</b>`)).join('')}</tbody></table></div><div class="fam"><p>Things in the plural: the accusative is the same as the nominative: <b>Mam dwie sofy. Kupuję lustra.</b></p></div>`},
+ 'cf:lma14':{eyebrow:'Pattern · adjectives in the plural',title:'nowe meble · te stoliki',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Kupuję meble biurowe.','I am buying office furniture.'],['Mamy wygodne fotele.','We have comfortable armchairs.'],['Te lustra są drogie.','These mirrors are expensive.'],['Ile kosztują te niskie stoliki?','How much are these low tables?'],['Mam w pokoju dwie ładne sofy.','I have two nice sofas in the room.']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>For things the adjective ends in <b>-e</b> in the plural (nowe, drogie, wygodne), in the nominative and in the accusative. ten → <b>te</b>.</p></div>`},
+ 'cf:slw14':{eyebrow:'Pattern · stoi, leży, wisi',title:'Książka stoi · dywan leży · lampa wisi',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Książka stoi na półce.','standing: stać'],['Książki stoją na regale.','stoją'],['Dywan leży na podłodze.','lying flat: leżeć'],['Poduszki leżą na sofie.','leżą'],['Lampa wisi na suficie.','hanging: wisieć'],['Obrazy wiszą na ścianach.','wiszą']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>Polish says how a thing is placed: <b>stoi</b> (standing), <b>leży</b> (lying), <b>wisi</b> (hanging).</p><p><span>The place may come first:</span> ${gl('Na ścianie wisi obraz.')}</p></div>`},
+ 'cf:pp14':{eyebrow:'Pattern · nad, pod, przed, za, między',title:'nad stołem · pod łóżkiem',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['nad biurkiem','above'],['pod łóżkiem','under'],['przed domem','in front of'],['za szafą','behind'],['za drzwiami','behind (drzwi: plural)'],['między szafą a łóżkiem','between']].map(([a,e])=>ROWSAY(a,gl(a),esc(e))).join('')}</tbody></table></div><div class="fam"><p>All five take the <b>instrumental</b>: masculine and neuter <b>-em</b> (-iem after k, g), feminine <b>-ą</b>, plural <b>-ami</b>.</p></div>`},
+ 'cf:pg14':{eyebrow:'Pattern · obok, naprzeciwko, przy, w, na',title:'obok domu · przy oknie',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['obok domu','next to: genitive'],['naprzeciwko okna','opposite: genitive'],['przy ścianie','by: locative'],['w szafie','in: locative'],['na biurku','on: locative'],['na środku pokoju','in the middle of the room'],['po prawej stronie','on the right']].map(([a,e])=>ROWSAY(a,gl(a),esc(e))).join('')}</tbody></table></div><div class="fam"><p><b>obok</b>, <b>naprzeciwko</b> + genitive. <b>przy</b>, <b>w</b>, <b>na</b> + locative (as in lesson 12).</p></div>`},
  /*L14:blocks:end*/
  /*L15:blocks*/
+ /* lesson 15 */
+ 'cf:adv15':{eyebrow:'Pattern · Jaki? or Jak?',title:'zimny dzień · jest zimno',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>Jaki?</th><th>Jak?</th></tr></thead><tbody>${[['zimny','zimno'],['szybki','szybko'],['tani','tanio'],['daleki','daleko'],['ładny','ładnie'],['słoneczny','słonecznie'],['ciekawy','ciekawie'],['dobry','dobrze'],['zły','źle']].map(([a,b])=>`<tr><td class="say" data-say="${esc(a)}">${gl(a)}</td><td class="say" data-say="${esc(b)}">${gl(b)}</td></tr>`).join('')}</tbody></table></div><div class="fam"><p>The adjective goes with a noun: <b>szybki samochód</b>. The adverb with a verb or for the weather: <b>jeździ szybko</b>, <b>jest zimno</b>. Most adverbs: <b>-o</b>; -ny often <b>-nie</b>; dobry → <b>dobrze</b>, zły → <b>źle</b>.</p></div>`},
+ 'cf:pog15':{eyebrow:'Pattern · the weather',title:'Jest zimno · Pada deszcz',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Dziś jest zimno.','Today it is cold.'],['Wczoraj było gorąco.','Yesterday it was hot.'],['Jutro będzie słonecznie.','Tomorrow it will be sunny.'],['Pada deszcz. Pada śnieg.','It is raining. It is snowing.'],['Wieje wiatr. Świeci słońce.','The wind blows. The sun shines.'],['Jest dwadzieścia pięć stopni.','It is 25 degrees.'],['Zimą jest zimno. W lipcu jest gorąco.','In winter it is cold. In July it is hot.']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>The weather: <b>jest / było / będzie</b> + the adverb, no subject. Seasons in the instrumental: wiosną, latem, jesienią, zimą; months with <b>w</b>: w grudniu.</p></div>`},
+ 'cf:bol15':{eyebrow:'Pattern · Co cię boli?',title:'Boli mnie głowa · Bolą mnie oczy',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Boli mnie głowa.','one thing: boli'],['Bolą mnie oczy.','more than one: bolą'],['Bolą mnie plecy.','plecy: plural only'],['Boli go ucho.','go: him'],['Mamę boli głowa.','mama → mamę'],['Marka bolą oczy.','Marek → Marka']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>What hurts is the subject (nominative); the person is in the accusative: mnie, cię, go, ją, nas, was, ich.</p></div>`},
+ 'cf:lek15':{eyebrow:'Pattern · u lekarza',title:'Mam gorączkę · Trzeba dużo pić',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Mam gorączkę i katar.','mieć + accusative'],['Nie mam grypy.','nie + genitive'],['Jestem przeziębiony.','I have a cold (a man)'],['Trzeba pić mleko.','one has to'],['Można dużo spacerować.','one can'],['Nie wolno palić.','one must not'],['Musi pani uprawiać sport.','you must (formal)']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>można, trzeba, nie wolno never change: they take the infinitive.</p></div>`},
+ /* verbs the usual card calls irregular (VIRR): the usual card with their own line */
+ ...Object.fromEntries(Object.keys(VIRR).flatMap(v=>['sg','pl'].map(h=>{const B=verbBlock(`${v}:${h}`);return [`virr:${v}:${h}`,{eyebrow:B.eyebrow.replace('irregular verb','-ę / -esz verb'),title:B.title,html:()=>verbBlock(`${v}:${h}`).html.replace(/<p><b>Irregular\.<\/b>[^<]*<\/p>/,`<p>${esc(VIRR[v])}.</p>`)}]}))),
  /*L15:blocks:end*/
  /*L16:blocks*/
+ /* lesson 16 */
+ 'cf:pf16':{eyebrow:'Pattern · what happened',title:'Urodziłem się · Wstałem · Poszedłem',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Urodziłem się w Polsce.','I was born (a man)'],['Urodziłam się w Polsce.','I was born (a woman)'],['Skończył studia.','he finished'],['Wstałam o szóstej.','I got up (a woman)'],['Wziąłem prysznic.','wziąć: wziąłem, wzięła, wzięli'],['Poszła do pracy.','pójść: poszedł, poszła, poszli'],['Zjedli kolację.','zjeść: zjadł, zjedli'],['Obejrzeli film.','-eć: obejrzał, but obejrzeli']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>A finished event (a life story, the steps of a day) is <b>perfective</b>. The past endings are those of lesson 10: -łem / -łam, -łeś / -łaś, -ł / -ła, -liśmy, -liście, -li (-ły).</p></div>`},
+ 'cf:asp16':{eyebrow:'Pattern · aspect pairs',title:'pisać → napisać · kupować → kupić',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>process</th><th>done</th></tr></thead><tbody>${[['pisać','napisać'],['czytać','przeczytać'],['robić','zrobić'],['kupować','kupić'],['wstawać','wstać'],['wracać','wrócić'],['mówić','powiedzieć'],['brać','wziąć'],['oglądać','obejrzeć']].map(([a,b])=>`<tr><td class="say" data-say="${esc(a)}">${gl(a)}</td><td class="say" data-say="${esc(b)}">${gl(b)}</td></tr>`).join('')}</tbody></table></div><div class="fam"><p>A prefix (na-, prze-, z-, wy-, po-, za-), a changed middle (kupować → kupić), or another verb (mówić → powiedzieć). Learn the two verbs together.</p></div>`},
+ 'cf:asc16':{eyebrow:'Pattern · process or fact?',title:'czytałam · przeczytałam',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Wczoraj uczyłem się dwie godziny.','how long: imperfective'],['Często pisał e-maile.','how often: imperfective'],['Czytałam gazetę i nagle zadzwonił telefon.','background · event'],['Nareszcie napisałeś!','finished, at last: perfective'],['Wczoraj przeczytałem tę książkę.','to the end: perfective']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p><b>Imperfective</b>: how long, how often, the background. <b>Perfective</b>: one finished action, its result; nagle, nareszcie, wreszcie, w końcu.</p></div>`},
+ 'cf:kil16':{eyebrow:'Pattern · a few …',title:'kilka książek · kilkanaście razy',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['kilka książek','a few books'],['kilkanaście razy','a dozen or so times'],['kilkadziesiąt książek','several dozen books'],['kilkaset osób','several hundred people'],['wiele razy','many times'],['dwa, trzy, cztery razy','2, 3, 4 times']].map(([a,e])=>ROWSAY(a,gl(a),esc(e))).join('')}</tbody></table></div><div class="fam"><p>After kilka, kilkanaście, kilkadziesiąt, kilkaset and wiele, as after 5 and up: the <b>genitive plural</b>.</p></div>`},
  /*L16:blocks:end*/
  /*L17:blocks*/
  /*L17:blocks:end*/
@@ -7608,12 +8276,26 @@ const RULE_DRILLS=[
  /*L17:drills*/
  /*L17:drills:end*/
  /*L16:drills*/
+ {k:'pf16',les:16,pl:'Urodziłem się · Wstałem',en:'the past of perfective verbs',ic:'verb',b:['cf:pf16'],m:/^pf16:/},
+ {k:'asp16',les:16,pl:'pisać → napisać',en:'aspect pairs',ic:'verb',b:['cf:asp16'],m:/^asp16:/},
+ {k:'asc16',les:16,pl:'czytałam · przeczytałam',en:'process or fact?',ic:'verb',b:['cf:asc16'],m:/^asc16:/},
+ {k:'kil16',les:16,pl:'kilka książek',en:'kilka … + genitive plural',ic:'num',b:['cf:kil16'],m:/^kil16:0$/},
  /*L16:drills:end*/
  /*L15:drills*/
+ {k:'adv15',les:15,pl:'zimny → zimno',en:'adjective or adverb',ic:'adj',b:['cf:adv15'],m:/^jak15:/},
+ {k:'pog15',les:15,pl:'Jest zimno · Pada deszcz',en:'the weather, seasons, temperatures',ic:'lamp',b:['cf:pog15'],m:/^(pog15:(jest|pada|st)|pr15:kiedy)$/},
+ {k:'bol15',les:15,pl:'Boli mnie głowa',en:'boli / bolą + the person in the accusative',ic:'person',b:['cf:bol15'],m:/^bol15:/},
+ {k:'lek15',les:15,pl:'Mam gorączkę · Trzeba …',en:'symptoms and advice',ic:'talk',b:['cf:lek15'],m:/^(lek15:(mam|nie)|rada15:0)$/},
  /*L15:drills:end*/
  /*L14:drills*/
+ {k:'lm14',les:14,pl:'sofy · stoliki · fotele · lustra',en:'the plural of things',ic:'thing',b:['cf:lm14','cf:lma14'],m:/^lm14:/},
+ {k:'slw14',les:14,pl:'stoi · leży · wisi',en:'where things are: stand, lie, hang',ic:'lamp',b:['cf:slw14'],m:/^slw14:/},
+ {k:'pp14',les:14,pl:'nad · pod · obok · przy …',en:'prepositions of place',ic:'table',b:['cf:pp14','cf:pg14'],m:/^pp14:/},
  /*L14:drills:end*/
  /*L13:drills*/
+ {k:'gdk13',les:13,pl:'Gdzie? · Dokąd?',en:'u / do · w / do · na + locative / accusative',ic:'globe',b:['cf:gdk13'],m:/^(gd13|dk13):(u|w|na|ev|q)$/},
+ {k:'nad13',les:13,pl:'w górach · nad morze',en:'mountains, water, abroad',ic:'globe',b:['cf:nad13'],m:/^(gd13|dk13):(gory|nad|za)$/},
+ {k:'urq13',les:13,pl:'Na jak długo? Czym? Z kim?',en:'holiday questions',ic:'talk',b:['cf:urq13'],m:/^urq13:/},
  /*L13:drills:end*/
  /*L12:drills*/
  {k:'loc12',les:12,pl:'w sklepie · na stole · w domu',en:'the locative singular',ic:'globe',b:['cf:loc12'],m:/^loc12:(ie|e|kg|u|y|0)$/},
@@ -7761,12 +8443,16 @@ function sheet(){
  ${''+/*L17:sheet*/
  /*L17:sheet:end*/''}
  ${''+/*L16:sheet*/
+ (TL>=16?sheet16(t):'')+
  /*L16:sheet:end*/''}
  ${''+/*L15:sheet*/
+ (TL>=15?sheet15(t):'')+
  /*L15:sheet:end*/''}
  ${''+/*L14:sheet*/
+ (TL>=14?sheet14(t):'')+
  /*L14:sheet:end*/''}
  ${''+/*L13:sheet*/
+ (TL>=13?sheet13(t):'')+
  /*L13:sheet:end*/''}
  ${''+/*L12:sheet*/
  (TL>=12?sheet12(t):'')+
@@ -8017,12 +8703,55 @@ function sheet12(t){
  </details>`}
 /*L12:sheetfn:end*/
 /*L13:sheetfn*/
+/* the cheat sheet for lesson 13 */
+function sheet13(t){return `<details open><summary>Lekcja 13 · Jadę na urlop!</summary>
+  ${t(['Gdzie? · jestem','Dokąd? · idę, jadę','how'],[['u kolegi','do kolegi','people: u / do + genitive'],['w Polsce','do Polski','w + locative / do + genitive'],['w kinie','do kina',''],['na poczcie','na pocztę','na + locative / na + accusative'],['na kawie','na kawę','events'],['w górach','w góry','w + locative / w + accusative'],['nad morzem','nad morze','nad + instrumental / nad + accusative'],['za granicą','za granicę','za + instrumental / za + accusative']],[0,1])}
+  ${t(['pytanie','odpowiedź'],[['Na jak długo?','na weekend, na tydzień, na miesiąc'],['Kiedy?','latem, zimą, za tydzień, za dwa tygodnie'],['Czym?','samochodem, pociągiem, samolotem, autostopem, pieszo'],['Z kim?','z rodziną, ze znajomymi, sam, sama'],['Gdzie nocujesz?','w hotelu, w pensjonacie, pod namiotem, u znajomych']],[0,1])}
+  <p class="tip"><b>idę / chodzę, jadę / jeżdżę, lecę / latam</b> go with Dokąd?; <b>jestem, mieszkam, czekam, nocuję</b> with Gdzie?</p>
+ </details>
+ <details><summary>Na dworcu · w hotelu · pocztówka</summary>
+  ${t(['po polsku','meaning'],[...DW13,...NOC13.slice(0,9)].map(([pl,en])=>[pl,en]),[0])}
+  ${t(['zwrot','meaning'],[['Proszę jeden bilet zwykły do Gdyni.','One standard ticket to Gdynia, please.'],['Chciałbym zarezerwować pokój dwuosobowy.','I would like to book a double room.'],['Czy w cenie jest śniadanie?','Is breakfast included?'],['Pozdrawiam serdecznie.','Warm regards.'],['Z poważaniem','Yours faithfully']],[0])}
+ </details>
+ <details><summary>Czasowniki · lekcja 13</summary>
+  ${t(['',...VERBS13],PERS_LBL.map((p,i)=>[p,...VERBS13.map(v=>VERBS[v].f[i])]),[1,2,3,4,5,6])}
+ </details>`}
 /*L13:sheetfn:end*/
 /*L14:sheetfn*/
+/* the cheat sheet for lesson 14 */
+function sheet14(t){return `<details open><summary>Lekcja 14 · Szukam mieszkania.</summary>
+  ${t(['jeden','dwa, trzy …','how'],[['sofa','sofy','-y'],['stolik','stoliki','-i after k, g'],['fotel','fotele','-e'],['pokój','pokoje','-e'],['lustro','lustra','neuter: -a'],['nowy mebel','nowe meble','adjective -e'],['ten stolik','te stoliki','ten → te']],[0,1])}
+  ${t(['gdzie?','+ case'],[['nad stołem · pod łóżkiem · przed domem · za szafą · między szafą a łóżkiem','instrumental'],['obok domu · naprzeciwko okna','genitive'],['przy ścianie · w szafie · na biurku · na środku pokoju','locative']],[0])}
+  <p class="tip"><b>stoi</b> (standing) · <b>leży</b> (lying) · <b>wisi</b> (hanging): Lampa wisi nad stołem. Dywan leży na podłodze. Książki stoją na regale.</p>
+ </details>
+ <details><summary>Mieszkanie · meble</summary>
+  ${t(['po polsku','meaning'],[...PK14,...MB14].map(([pl,en])=>[pl,en]),[0])}
+  ${t(['ogłoszenie','meaning'],[['Mieszkanie do wynajęcia od zaraz.','Flat for rent, available now.'],['blisko centrum','close to the centre'],['dla osoby niepalącej','for a non-smoker'],['Dzwonię w sprawie mieszkania do wynajęcia.','I am calling about the flat for rent.']],[0])}
+  ${t(['',...VERBS14],PERS_LBL.map((p,i)=>[p,...VERBS14.map(v=>VERBS[v].f[i])]),[1,2,3])}
+ </details>`}
 /*L14:sheetfn:end*/
 /*L15:sheetfn*/
+/* the cheat sheet for lesson 15 */
+function sheet15(t){return `<details open><summary>Lekcja 15 · Jest zimno i wszystko mnie boli!</summary>
+  ${t(['Jaki?','Jak?'],Object.values(ADV15).flat().slice(0,12).map(([a,b])=>[a,b]).concat([['dobry','dobrze'],['zły','źle']]),[0,1])}
+  ${t(['pogoda','meaning'],[['Jest zimno · ciepło · gorąco','it is cold · warm · hot'],['Jest słonecznie · pochmurno','it is sunny · cloudy'],['Pada deszcz · śnieg','it is raining · snowing'],['Wieje wiatr · Świeci słońce','the wind blows · the sun shines'],['Wczoraj było zimno · Jutro będzie ciepło','it was · it will be'],['Jest 25 stopni · minus 15 stopni','25 degrees · minus 15'],['wiosną · latem · jesienią · zimą','in spring · summer · autumn · winter']],[0])}
+ </details>
+ <details><summary>Ciało · u lekarza</summary>
+  ${t(['zwrot','meaning'],[['Boli mnie głowa.','my head hurts'],['Bolą mnie oczy · plecy.','my eyes · my back hurt'],['Co cię boli? · Co panu dolega?','what hurts? · what is the problem?'],['Mam gorączkę, katar, kaszel.','I have a temperature, a runny nose, a cough'],['Nie mam grypy.','I do not have the flu'],['Jestem przeziębiony / przeziębiona.','I have a cold'],['Trzeba · Można · Nie wolno','one has to · one can · one must not (+ the infinitive)']],[0])}
+  ${t(['po polsku','meaning'],CIAL15.map(([pl,en])=>[pl,en]),[0])}
+  ${t(['',...VERBS15],PERS_LBL.map((p,i)=>[p,...VERBS15.map(v=>VERBS[v].f[i])]),[1,2])}
+ </details>`}
 /*L15:sheetfn:end*/
 /*L16:sheetfn*/
+/* the cheat sheet for lesson 16 */
+function sheet16(t){return `<details open><summary>Lekcja 16 · Urodziłem się w Polsce</summary>
+  ${t(['niedokonany','dokonany'],[...ASP16['asp16:pre'].slice(0,10),...ASP16['asp16:mid'].slice(0,10),...ASP16['asp16:inny']],[0,1])}
+  <p class="tip"><b>Imperfective</b>: a process, how long, how often (Czytałem dwie godziny). <b>Perfective</b>: one finished action (Przeczytałem książkę); nagle, nareszcie, wreszcie, w końcu.</p>
+ </details>
+ <details><summary>Czas przeszły · biografia</summary>
+  ${t(['on','ona','oni'],PF16.map(([v])=>{const P=pastForms(LEMMA.get(v)),s=LEMMA.get(v).refl?' się':'';return [P[2][0]+s,P[5][0]+s,P[9][0]+s]}),[0,1,2])}
+  ${t(['ile?','+ genitive plural'],[['kilka','kilka książek'],['kilkanaście','kilkanaście razy'],['kilkadziesiąt','kilkadziesiąt książek'],['kilkaset','kilkaset osób'],['wiele','wiele razy']],[0,1])}
+ </details>`}
 /*L16:sheetfn:end*/
 /*L17:sheetfn*/
 /*L17:sheetfn:end*/

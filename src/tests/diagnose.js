@@ -133,12 +133,57 @@ const TERMS=[
  ['zl12:ty','o ty','','^phrase$','o tobie'],
  /*L12:dterms:end*/
  /*L13:dterms*/
+ /* lesson 13: Gdzie? or Dokąd? */
+ ['dk13:nad','Jadę nad morzem.','Jadę nad morze.','^phrase$','Jadę.*Dokąd\\?.*nad morze.*nad morzem.*Gdzie\\?'],
+ ['gd13:u','Jestem do kolegi.','Jestem u kolegi','^phrase$','Jestem.*Gdzie\\?.*u kolegi.*do kolegi.*Dokąd\\?'],
+ ['dk13:w','Idę w kinie.','Idę do kina','^phrase$','idę.*Dokąd\\?.*do kina'],
+ ['dk13:gory','Jadę w górach.','Jadę w góry','^phrase$','Dokąd\\?.*w góry'],
+ ['gd13:na','Jestem na pocztę.','Jestem na poczcie','^phrase$','Gdzie\\?.*na poczcie'],
+ ['gd13:nad','Jestem nad morzu.','Jestem nad morzem','^case$','morzu is the locative.*nad.*instrumental'],
+ ['dk13:u','Idę do kolega.','Idę do kolegi','^case$','kolega is the nominative.*do.*genitive'],
+ ['urq13:za','Jedziemy na urlop na tydzień.','za tydzień','^phrase$','za.*in.*na.*for'],
+ ['urq13:jak','Jedziemy na urlop za tydzień.','na tydzień','^phrase$','na.*for.*za.*in'],
+ ['urq13:czym','Jedziemy pociąg.','pociągiem','^case$','pociąg is the nominative.*instrumental'],
+ ['urq13:zkim','Jadę na urlop z rodzina.','z rodziną','^case$','rodzina is the nominative.*z meaning “with”.*instrumental'],
+ ['v:nocować:3','nocuje','','verb person','on / ona-form nocuje.*my-form'],
+ ['v:lecieć:0','leci','','verb person','on / ona-form leci.*ja-form'],
+ ['s13:9','Kraków i Warszawa leży nad Wisłą.','','verb','leżą'],
+ ['s13:2','Renata była w fryzjera.','','.','u'],
  /*L13:dterms:end*/
  /*L14:dterms*/
+ /* lesson 14: plural of things, prepositions of place, stoi / leży / wisi */
+ ['pp14:gen','Garaż jest obok domem.','Garaż jest obok domu','^case$','domem is the instrumental.*obok.*genitive'],
+ ['pp14:ins','Kot jest pod łóżko.','Kot jest pod łóżkiem','^case$','łóżko is the nominative.*pod.*instrumental'],
+ ['pp14:miedzy','Stolik jest między sofa a fotelem.','Stolik jest między sofą','^case$','sofa is the nominative.*między.*instrumental'],
+ ['pp14:loc','Biurko jest przy ścianę.','Biurko jest przy ścianie','^case$','ścianę is the accusative.*przy.*locative'],
+ ['slw14:wisiec','Lampa stoi na suficie.','Lampa wisi na suficie','different verb','stać.*wisieć'],
+ ['slw14:lezec','Dywan wisi na podłodze.','Dywan leży','different verb','wisieć.*leżeć'],
+ ['lm14:te','Te lustra są bardzo drogi.','lustra','.','drogie'],
+ ['lm14:y','te sofa','sofy','number','sofa is singular'],
+ ['v:wisieć:0','wisi','','verb person','on / ona-form wisi.*ja-form'],
+ ['s14:6','Książki stoi na regale.','','verb','stoją'],
  /*L14:dterms:end*/
  /*L15:dterms*/
+ /* lesson 15: adverb, weather, boli / bolą, symptoms */
+ ['pog15:jest','Dziś jest zimny.','Dziś jest zimno','^phrase$','adverb.*Jest zimno'],
+ ['jak15:s','Mój mąż jeździ bardzo szybki.','szybko','szybki / szybko','adjective.*adverb szybko'],
+ ['bol15:pl','Boli mnie oczy.','Bolą mnie oczy','boli / bolą','oczy is plural.*bolą'],
+ ['bol15:sg','Boli mnie głowę.','głowa','^case$','nominative: głowa'],
+ ['bol15:sg','Moja głowa boli.','głowa','^phrase$','Boli mnie głowa'],
+ ['lek15:mam','Mam gorączka.','Mam gorączkę','^case$','gorączka is the nominative.*mieć.*accusative'],
+ ['lek15:nie','Nie mam grypę.','grypy','^case$','grypę is the accusative.*nie.*genitive'],
+ ['v:czuć się:0','czujesz się','','verb person','ty-form czujesz.*ja-form'],
+ ['pr15:kiedy','W grudzień jest zimno.','W grudniu','^case$','grudzień is the nominative.*w.*locative'],
  /*L15:dterms:end*/
  /*L16:dterms*/
+ /* lesson 16: aspect, past forms, kilka + genitive plural */
+ ['asc16:pf','czytałem','przeczytałem','^aspect$','czytać.*imperfective.*przeczytać.*perfective.*wreszcie'],
+ ['asc16:ipf','przeczytał','czytał','^aspect$','perfective.*czytać.*imperfective.*godziny'],
+ ['asc16:pf','dzwonił','zadzwonił','^aspect$','dzwonić.*imperfective.*zadzwonić.*perfective'],
+ ['pf16:wziąć','Wzięłam prysznic.','Wziąłem prysznic','gender|verb','wziąłem'],
+ ['pf16:pójść','Ona poszedła do pracy.','Ona poszła do pracy','.','poszła'],
+ ['kil16:0','kilka książki','kilka książek','case','after kilka.*genitive plural'],
+ ['s16:12','W zeszłym roku czytałem piętnaście książek.','','^aspect$','przeczytać'],
  /*L16:dterms:end*/
  /*L17:dterms*/
  /*L17:dterms:end*/
@@ -377,12 +422,26 @@ const SYN=[
  [S('The hotel is on the right.','Hotel jest po prawej stronie.'),'Hotel jest po prawej strona','^case$','po prawej / lewej stronie.*locative'],
  /*L12:dsyn:end*/
  /*L13:dsyn*/
+ /* lesson 13 */
+ [S('I am going to the theatre.','Idę do teatru.'),'Idę w teatrze.','^phrase$','Dokąd\\?.*do teatru'],
+ [S('We were at the seaside.','Byliśmy nad morzem.'),'Byliśmy do morza.','^phrase$','Gdzie\\?.*nad morzem'],
+ [S('They live in the countryside.','Oni mieszkają na wsi.'),'Oni mieszkają na wieś.','^case$','na \\(on, at\\), saying where.*locative: na wsi'],
+ [S('We are going to the lake.','Jedziemy nad jezioro.'),'Jedziemy nad jeziorem.','^phrase$','Dokąd\\?.*nad jezioro'],
  /*L13:dsyn:end*/
  /*L14:dsyn*/
+ /* lesson 14 */
+ [S('There is a garage next to the house.','Obok domu jest garaż.'),'Obok dom jest garaż.','^case$','dom is the nominative.*obok.*genitive'],
+ [S('The lamp is above the table.','Lampa jest nad stołem.'),'Lampa jest nad stół.','^case$','nad.*instrumental'],
  /*L14:dsyn:end*/
  /*L15:dsyn*/
+ /* lesson 15 */
+ [S('It is sunny today.','Dziś jest słonecznie.'),'Dziś jest słoneczny.','^phrase$','adverb'],
+ [S('Mum has a headache.','Mamę boli głowa.'),'Mama boli głowa.','^case$','mama is the nominative.*accusative'],
  /*L15:dsyn:end*/
  /*L16:dsyn*/
+ /* lesson 16 */
+ [S('I was reading the paper and suddenly the phone rang.','Czytałam gazetę i nagle zadzwonił telefon.'),'Czytałam gazetę i nagle dzwonił telefon.','^aspect$','zadzwonić.*nagle'],
+ [S('Yesterday I studied for two hours.','Wczoraj uczyłem się dwie godziny.'),'Wczoraj nauczyłem się dwie godziny.','^aspect$','uczyć się.*imperfective'],
  /*L16:dsyn:end*/
  /*L17:dsyn*/
  /*L17:dsyn:end*/

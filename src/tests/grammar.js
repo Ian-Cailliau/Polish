@@ -96,12 +96,20 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    ...Object.values(LP12).flat().map(t=>t[0]),...ZL12.map(t=>t[0]),...S12.map(t=>t[0]),...FR12.map(t=>t[0]),'Gdzie znajduje się poczta?','Gdzie znajdują się zabytki?',
    /*L12:gltexts:end*/
    /*L13:gltexts*/
+   /* lesson 13 */...[...UR13,...NOC13,...BAG13,...DW13,...POZ13].map(t=>t[0]),...FR13.map(t=>t[0]),...SENT13.map(t=>t[0]),...GDQ13.map(t=>t[0]),...Object.values(URQ13).flat().map(t=>t[0]),
+   ...Object.entries(P13).flatMap(([k,list])=>list.flatMap(([n,,,,num])=>ph13(k,n,num))),
    /*L13:gltexts:end*/
    /*L14:gltexts*/
+   /* lesson 14 */...[...PK14,...MB14,...WY14].map(t=>t[0]),...FR14.map(t=>t[0]),...SENT14.map(t=>t[0]),...Object.values(LM14).flat().map(([n])=>form(n,'nom','pl')),...TE14.map(t=>t[0]),
+   ...Object.values(SLW14).flat().map(t=>`${t[0]} ${t[1]} ${t[2]}.`),...Object.values(PP14).flat().map(([S,P,n,num])=>`${S} jest ${P} ${form(n,PPC14[P],num)}.`),...MIE14.map(([S,a,b])=>`${S} stoi między ${form(a,'ins')} a ${form(b,'ins')}.`),...SR14.map(t=>t[0]),
    /*L14:gltexts:end*/
    /*L15:gltexts*/
+   /* lesson 15 */...[...POG15,...PR15,...JAK15W,...CIAL15,...LEK15].map(t=>t[0]),...Object.values(ADV15).flat().map(t=>t[1]),...JAK15S.map(t=>t[0]),...PADA15.map(t=>t[0]),...PR15S.map(t=>t[0]),...BOLK15.map(t=>t[0]),
+   ...BOL15S.map(([n])=>`Boli mnie ${n}.`),...BOL15P.map(([n])=>`Bolą mnie ${n}.`),...RADA15.map(t=>t[0]),...FR15.map(t=>t[0]),...SENT15.map(t=>t[0]),...W15.map(([a])=>`Jutro będzie ${a}.`),
    /*L15:gltexts:end*/
    /*L16:gltexts*/
+   /* lesson 16 */...[...CZAS16,...BIO16].map(t=>t[0]),...FR16.map(t=>t[0]),...SENT16.map(t=>t[0]),...KIL16.map(t=>t[1]),...Object.values(ASP16).flat().flat(),
+   ...Object.values(ASC16).flat().map(([p,a])=>p.replace('___',a)),...PF16.flatMap(([v,,rest])=>{const P=pastForms(LEMMA.get(v)),s=LEMMA.get(v).refl?' się':'';return [0,2,3,5,9].map(i=>`${P[i][0]}${s}${rest?' '+rest:''}`)}),
    /*L16:gltexts:end*/
    /*L17:gltexts*/
    /*L17:gltexts:end*/
@@ -141,12 +149,16 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    /* lesson 12 */'cf:kier12','cf:loc12','cf:locadj12','cf:pp12','cf:locp12','zl12','cf:droga12',...VERBS12.flatMap(v=>[`verb:${v}:sg`,`verb:${v}:pl`]),
    /*L12:glcards:end*/
    /*L13:glcards*/
+   /* lesson 13 */'cf:gdk13','cf:nad13','cf:urq13',...VERBS13.flatMap(v=>[`${VALT[v]?'valt':'verb'}:${v}:sg`,`${VALT[v]?'valt':'verb'}:${v}:pl`]),
    /*L13:glcards:end*/
    /*L14:glcards*/
+   /* lesson 14 */'cf:lm14','cf:lma14','cf:slw14','cf:pp14','cf:pg14',...VERBS14.flatMap(v=>[`${VALT[v]?'valt':'verb'}:${v}:sg`,`${VALT[v]?'valt':'verb'}:${v}:pl`]),
    /*L14:glcards:end*/
    /*L15:glcards*/
+   /* lesson 15 */'cf:adv15','cf:pog15','cf:bol15','cf:lek15',...VERBS15.flatMap(v=>[`${VIRR[v]?'virr':'verb'}:${v}:sg`,`${VIRR[v]?'virr':'verb'}:${v}:pl`]),
    /*L15:glcards:end*/
    /*L16:glcards*/
+   /* lesson 16 */'cf:pf16','cf:asp16','cf:asc16','cf:kil16',
    /*L16:glcards:end*/
    /*L17:glcards*/
    /*L17:glcards:end*/
@@ -183,12 +195,16 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    +sheet12(T)
    /*L12:glsheets:end*/
    /*L13:glsheets*/
+   +sheet13(T)
    /*L13:glsheets:end*/
    /*L14:glsheets*/
+   +sheet14(T)
    /*L14:glsheets:end*/
    /*L15:glsheets*/
+   +sheet15(T)
    /*L15:glsheets:end*/
    /*L16:glsheets*/
+   +sheet16(T)
    /*L16:glsheets:end*/
    /*L17:glsheets*/
    /*L17:glsheets:end*/

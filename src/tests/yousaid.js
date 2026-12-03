@@ -77,12 +77,24 @@ const CASES=[
  [Q('I work at school.',null,'Pracuję w szkole.'),'Pracuję w szkoła','','form','Same meaning, only the ending.'],
  /*L12:ysaid:end*/
  /*L13:ysaid*/
+ // lesson 13
+ [Q('I am going to the cinema.',null,'Idę do kina.'),'Idę w kinie','','meaning','I am going in the cinema.'],
+ [Q('We are at the seaside.',null,'Jesteśmy nad morzem.'),'Jesteśmy nad morze','','meaning','We are to sea.'],
+ [Q('I am at the cinema.',null,'Jestem w kinie.'),'Jestem do kina','','meaning','I am to cinema.'],
  /*L13:ysaid:end*/
  /*L14:ysaid*/
+ // lesson 14
+ [Q('The cat is under the bed.',null,'Kot jest pod łóżkiem.'),'Kot jest nad łóżkiem','','meaning','The cat is above the bed.'],
+ [Q('The lamp is hanging from the ceiling.',null,'Lampa wisi na suficie.'),'Lampa stoi na suficie','','meaning','Lamp stands on ceiling.'],
  /*L14:ysaid:end*/
  /*L15:ysaid*/
+ // lesson 15
+ [Q('It is cold today.',null,'Dziś jest zimno.'),'Dziś jest ciepło','','meaning','It is warm today.'],
+ [Q('My head hurts.',null,'Boli mnie głowa.'),'Boli mnie noga','','meaning','My leg hurts.'],
  /*L15:ysaid:end*/
  /*L16:ysaid*/
+ // lesson 16
+ [Q('I got up at six.',null,'Wstałem o szóstej.'),'Wstałam o szóstej','','form','Same meaning, only the form.'],
  /*L16:ysaid:end*/
  /*L17:ysaid*/
  /*L17:ysaid:end*/
