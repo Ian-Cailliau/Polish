@@ -20,6 +20,8 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
     if((e.g==='m1'||e.g==='m2')&&!/a$/.test(e.lemma))F(acc===e.sg[C('gen')],`${e.lemma} (${e.g}): accusative must equal genitive`);
     if(e.g==='m3'||e.g==='n')F(acc===e.sg[0],`${e.lemma} (${e.g}): accusative must equal nominative`);
     if(e.g==='f'||/a$/.test(e.lemma))F(/[ęą]$/.test(acc)||acc===e.sg[0],`${e.lemma} (f): accusative ${acc}`)}
+   /* nouns that decline like an adjective (znajomy, złoty) have adjective endings in the plural: -ych, -ym */
+   if(e.pl&&e.adjn){F(e.pl.length===6,`${e.lemma}: needs 6 plural forms`);return}
    if(e.pl){F(e.pl.length===6,`${e.lemma}: needs 6 plural forms, has ${e.pl.length}`);const vir=e.g==='m1'||e.vir;
     F(vir?e.pl[C('acc')]===e.pl[C('gen')]:e.pl[C('acc')]===e.pl[0],`${e.lemma}: plural accusative must equal ${vir?'genitive (men)':'nominative'}`);
     F(/ach$|ech$/.test(e.pl[C('loc')])||e.g==='pl'&&/ach$|ech$|u$/.test(e.pl[C('loc')]),`${e.lemma}: plural locative ${e.pl[C('loc')]}`);
@@ -53,12 +55,111 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    ...SENT4.map(t=>t[0]),...RODZ4.flatMap(f=>[0,1,2,3].map(()=>f()[0])),...ROK4.map(t=>t[0]),...[2,5,12,14,21,22,25,31,44,89].map(n=>`Mam ${numWord(n)} ${yrs(n)}.`),
    ...Object.values(POS4).flatMap(([p,,list])=>list.map(([n,,g])=>`${agree(p,g||gTag(n))} ${n}`)),...POS4J.map(([p,n])=>`To jest ${p} ${n}.`),
    ...Object.values(ACC4).flat().map(([s,,n])=>`${s} ${form(n,'acc')}`),...Object.values(ACCA4).flat().map(([s,,a,n])=>`${s} ${accAdj(a,n)} ${form(n,'acc')}`),
-   ...Object.values(ACCP4).flat().map(t=>t[0]),...KOG4.map(t=>t[0]),...KOGJ4.map(t=>t[0])]
+   ...Object.values(ACCP4).flat().map(t=>t[0]),...KOG4.map(t=>t[0]),...KOGJ4.map(t=>t[0]),
+   /*L05:gltexts*/
+   /*L05:gltexts:end*/
+   /*L06:gltexts*/
+   /*L06:gltexts:end*/
+   /*L07:gltexts*/
+   /*L07:gltexts:end*/
+   /*L08:gltexts*/
+   /*L08:gltexts:end*/
+   /*L09:gltexts*/
+   /*L09:gltexts:end*/
+   /*L10:gltexts*/
+   /*L10:gltexts:end*/
+   /*L11:gltexts*/
+   /*L11:gltexts:end*/
+   /*L12:gltexts*/
+   /*L12:gltexts:end*/
+   /*L13:gltexts*/
+   /*L13:gltexts:end*/
+   /*L14:gltexts*/
+   /*L14:gltexts:end*/
+   /*L15:gltexts*/
+   /*L15:gltexts:end*/
+   /*L16:gltexts*/
+   /*L16:gltexts:end*/
+   /*L17:gltexts*/
+   /*L17:gltexts:end*/
+   /*L18:gltexts*/
+   /*L18:gltexts:end*/
+   /*L19:gltexts*/
+   /*L19:gltexts:end*/
+   /*L20:gltexts*/
+   /*L20:gltexts:end*/
+   ]
    .forEach(t=>{const d=document.createElement('div');d.innerHTML=gl(t);const n=tokens(t).length,g=d.querySelectorAll('.gw').length;if(g<n)tokens(t).forEach(z=>{if(!GLW(z.w)&&!/^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(z.raw))noGloss.add(z.w+' («'+t+'»)')})});
   /* lesson 3 teaching cards and the cheat sheet: every word that gl() wrapped sits next to Polish words that must have a gloss too */
   const cards=['cf:ins','cf:tj3','cf:cech','cf:insp','cf:int','cf:jez','cf:nj','jez','like:zaw',...VERBS3.flatMap(v=>[`verb:${v}:sg`,`verb:${v}:pl`]),
-   /* lesson 4 */'n4:tens','cf:n4','mail','cf:wiek','cf:pos','cf:acc','cf:accadj','cf:accposs','cf:kog','cf:accp',...VERBS4.flatMap(v=>[`verb:${v}:sg`,`verb:${v}:pl`])].map(n=>blockDef(n).html);
-  {const d=document.createElement('div');const T=(h,rows,pc)=>rows.map(r=>r.map((c,i)=>pc.includes(i)?`<span>${gl(c)}</span>`:'').join('')).join('');d.innerHTML=cards.join('')+sheet3(T)+sheet4(T);
+   /* lesson 4 */'n4:tens','cf:n4','mail','cf:wiek','cf:pos','cf:acc','cf:accadj','cf:accposs','cf:kog','cf:accp',...VERBS4.flatMap(v=>[`verb:${v}:sg`,`verb:${v}:pl`]),
+   /*L05:glcards*/
+   /*L05:glcards:end*/
+   /*L06:glcards*/
+   /*L06:glcards:end*/
+   /*L07:glcards*/
+   /*L07:glcards:end*/
+   /*L08:glcards*/
+   /*L08:glcards:end*/
+   /*L09:glcards*/
+   /*L09:glcards:end*/
+   /*L10:glcards*/
+   /*L10:glcards:end*/
+   /*L11:glcards*/
+   /*L11:glcards:end*/
+   /*L12:glcards*/
+   /*L12:glcards:end*/
+   /*L13:glcards*/
+   /*L13:glcards:end*/
+   /*L14:glcards*/
+   /*L14:glcards:end*/
+   /*L15:glcards*/
+   /*L15:glcards:end*/
+   /*L16:glcards*/
+   /*L16:glcards:end*/
+   /*L17:glcards*/
+   /*L17:glcards:end*/
+   /*L18:glcards*/
+   /*L18:glcards:end*/
+   /*L19:glcards*/
+   /*L19:glcards:end*/
+   /*L20:glcards*/
+   /*L20:glcards:end*/
+].map(n=>blockDef(n).html);
+  {const d=document.createElement('div');const T=(h,rows,pc)=>rows.map(r=>r.map((c,i)=>pc.includes(i)?`<span>${gl(c)}</span>`:'').join('')).join('');d.innerHTML=cards.join('')+sheet3(T)+sheet4(T)
+   /*L05:glsheets*/
+   /*L05:glsheets:end*/
+   /*L06:glsheets*/
+   /*L06:glsheets:end*/
+   /*L07:glsheets*/
+   /*L07:glsheets:end*/
+   /*L08:glsheets*/
+   /*L08:glsheets:end*/
+   /*L09:glsheets*/
+   /*L09:glsheets:end*/
+   /*L10:glsheets*/
+   /*L10:glsheets:end*/
+   /*L11:glsheets*/
+   /*L11:glsheets:end*/
+   /*L12:glsheets*/
+   /*L12:glsheets:end*/
+   /*L13:glsheets*/
+   /*L13:glsheets:end*/
+   /*L14:glsheets*/
+   /*L14:glsheets:end*/
+   /*L15:glsheets*/
+   /*L15:glsheets:end*/
+   /*L16:glsheets*/
+   /*L16:glsheets:end*/
+   /*L17:glsheets*/
+   /*L17:glsheets:end*/
+   /*L18:glsheets*/
+   /*L18:glsheets:end*/
+   /*L19:glsheets*/
+   /*L19:glsheets:end*/
+   /*L20:glsheets*/
+   /*L20:glsheets:end*/
+   ;
    d.querySelectorAll('*').forEach(el=>{if(![...el.children].some(c=>c.classList.contains('gw')))return;const c=el.cloneNode(true);[...c.children].forEach(x=>{if(!x.classList.contains('gw'))x.remove()});
     tokens(c.textContent).forEach(z=>{if(!GLW(z.w)&&!/^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(z.raw))noGloss.add(z.w+' (lesson 3–4 card: «'+c.textContent.trim().slice(0,50)+'»)')})})}
   noGloss.forEach(w=>fail.push('no gloss: '+w));

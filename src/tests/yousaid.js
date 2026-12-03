@@ -38,6 +38,38 @@ const CASES=[
  [Q('I have a brother.',null,'Mam brata.'),'Mam brat','','form','Same meaning, only the ending.'],
  [Q('This is his wife.',null,'To jest jego żona.'),'To jest jej żona','','meaning','This is her wife.'],
  [{...Q('I have a sister.',null,'Mam siostrę.'),en:'I have a sister.'},'Mam brata','','meaning','I have a brother.'],
+ /*L05:ysaid*/
+ /*L05:ysaid:end*/
+ /*L06:ysaid*/
+ /*L06:ysaid:end*/
+ /*L07:ysaid*/
+ /*L07:ysaid:end*/
+ /*L08:ysaid*/
+ /*L08:ysaid:end*/
+ /*L09:ysaid*/
+ /*L09:ysaid:end*/
+ /*L10:ysaid*/
+ /*L10:ysaid:end*/
+ /*L11:ysaid*/
+ /*L11:ysaid:end*/
+ /*L12:ysaid*/
+ /*L12:ysaid:end*/
+ /*L13:ysaid*/
+ /*L13:ysaid:end*/
+ /*L14:ysaid*/
+ /*L14:ysaid:end*/
+ /*L15:ysaid*/
+ /*L15:ysaid:end*/
+ /*L16:ysaid*/
+ /*L16:ysaid:end*/
+ /*L17:ysaid*/
+ /*L17:ysaid:end*/
+ /*L18:ysaid*/
+ /*L18:ysaid:end*/
+ /*L19:ysaid*/
+ /*L19:ysaid:end*/
+ /*L20:ysaid*/
+ /*L20:ysaid:end*/
 ];
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME||'/opt/pw-browsers/chromium'});const p=await b.newPage();
  const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto('http://127.0.0.1:'+PORT+'/');await p.waitForTimeout(400);
