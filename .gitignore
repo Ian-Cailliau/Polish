@@ -1,0 +1,4 @@
+# the book exercises in plain text: never committed (the repo is public); only data/exercises.enc is
+data/exercises.json
+*.plain.json
+__pycache__/

@@ -56,7 +56,7 @@ tail='''
    const merged=mergeS(S,remote);
    /* always take in the other device's progress (the more-practised copy of each term wins, so a running round is safe) */
    {const before=JSON.stringify(S),logV=AL.version();S=merged;saveLocal();
-    var aw=AL.mergeWire(ra);AL.seedFrom(S);if(aw)aw=AL.wire();
+    var aw=AL.mergeWire(ra);AL.seedFrom(S);if(aw)aw=AL.wire();if(typeof exSynced==='function')exSynced();
     if((JSON.stringify(S)!==before||AL.version()!==logV)&&!sess&&view==='home')home()}
    const files={};
    if(JSON.stringify(merged)!==JSON.stringify(remote))files['progress.json']={content:JSON.stringify(merged)};
@@ -186,5 +186,10 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;
  e.respondWith(fetch(r).then(res=>{if(res.ok||res.type==='opaque'){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res}).catch(()=>caches.match(r).then(m=>m||caches.match('index.html'))))});
 ''')
 open(OUT+'.nojekyll','w').write('')
+# the book exercises, encrypted (data/exercises.enc; the plain JSON is never built or committed): copied when building elsewhere
+ENC=os.path.abspath(HERE+'../data/exercises.enc')
+if os.path.exists(ENC) and os.path.abspath(OUT+'data/exercises.enc')!=ENC:
+    import shutil
+    os.makedirs(OUT+'data',exist_ok=True);shutil.copyfile(ENC,OUT+'data/exercises.enc')
 pass  # README.md is maintained by hand
 print('built', OUT+'index.html', '(progress import: %d terms)' % (len(seed) if seed else 0))
