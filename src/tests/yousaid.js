@@ -50,6 +50,8 @@ const CASES=[
  [{...Q('Tea with lemon, please.',null,'Proszę herbatę z cytryną.'),en:'Tea with lemon, please.'},'Proszę herbatę bez cytryny','','meaning','Tea without lemon, please.'],
  /*L06:ysaid:end*/
  /*L07:ysaid*/
+ // lesson 7
+ [Q('I go to work by tram.',null,'Jeżdżę do pracy tramwajem.'),'Jeżdżę do pracy tramwaj','','form','Same meaning, only the ending.'],
  /*L07:ysaid:end*/
  /*L08:ysaid*/
  /*L08:ysaid:end*/

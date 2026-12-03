@@ -80,6 +80,12 @@ const TERMS=[
  ['s6:9','Ja nie jem mięso','','^case$','after nie, the object goes into the genitive'],
  /*L06:dterms:end*/
  /*L07:dterms*/
+ /* lesson 7 */
+ ['ruch7:isc','Dzisiaj chodzę do kina','kina','^phrase$','chodzić</b> = going on foot, regularly; here it is <b>iść|chodzić = going on foot, regularly; here it is iść'],
+ ['ruch7:jezdz','Codziennie jadę do pracy tramwajem','tramwajem','^phrase$','here it is jeździć'],
+ ['czym7:f','Jeżdżę do pracy taksówka','Jeżdżę','^case$','instrumental, without a preposition'],
+ ['zegar7:wpol','Jest wpół do trzecia','','^(case|gender)$|.','.'],
+ ['v:iść:0','idzie','','verb person','ja-form'],
  /*L07:dterms:end*/
  /*L08:dterms*/
  /*L08:dterms:end*/
@@ -260,6 +266,15 @@ const SYN=[
  [S('fresh tomatoes','świeże pomidory'),'świeży pomidory','^(case|number|gender)','agrees with pomidory'],
  /*L06:dsyn:end*/
  /*L07:dsyn*/
+ // lesson 7: iść / chodzić, jechać / jeździć, czym, umieć, ze mną, w poniedziałek, the hours
+ [S('Today I am going to the cinema.','Dzisiaj idę do kina.'),'Dzisiaj chodzę do kina','^phrase$','going on foot, regularly; here it is iść'],
+ [S('I go to work by tram every day.','Codziennie jeżdżę do pracy tramwajem.'),'Codziennie jadę do pracy tramwajem','^phrase$','here it is jeździć'],
+ [S('I go to work by tram.','Jeżdżę do pracy tramwajem.'),'Jeżdżę do pracy tramwaj','^case$','instrumental, without a preposition'],
+ [S('Can you swim?','Czy umiesz pływać?'),'Czy umiesz pływasz','verb form','after umiesz|infinitive'],
+ [S('Are you coming with us?','Idziesz z nami?'),'Idziesz z my','^case$','instrumental'],
+ [S('On Monday I am going to Warsaw.','W poniedziałek jadę do Warszawy.'),'W poniedziałku jadę do Warszawy','^case$','w takes the accusative'],
+ [S('It is twenty past four.','Jest dwadzieścia po czwartej.'),'Jest dwadzieścia po czwarta','^(case|gender)$','after po.*-ej'],
+ [S('He gets up.','On wstaje.'),'On wstawa','.','wstaje'],
  /*L07:dsyn:end*/
  /*L08:dsyn*/
  /*L08:dsyn:end*/
