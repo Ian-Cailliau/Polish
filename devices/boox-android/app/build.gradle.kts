@@ -13,7 +13,7 @@ val defaultSource: String = providers.gradleProperty("polskiSource").getOrElse("
 android {
     namespace = "app.polski.boox"
     compileSdk {
-        version = release(37)
+        version = release(36)
     }
 
     defaultConfig {
@@ -135,7 +135,7 @@ dependencies {
         exclude(group = "com.tencent", module = "mmkv")
     }
     // The Onyx SDK calls hidden Android APIs and runs on RxJava 2.
-    implementation("org.lsposed.hiddenapibypass:hiddenapibypass:6.2")
+    implementation("org.lsposed.hiddenapibypass:hiddenapibypass:4.3")
     implementation("io.reactivex.rxjava2:rxjava:2.2.21")
     implementation("io.reactivex.rxjava2:rxandroid:2.1.1")
 }
