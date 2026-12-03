@@ -1,0 +1,18 @@
+{
+  "name": "Polski",
+  "desc": "Hurra po polsku 1: answer by writing in NOTE; the plugin reads and checks it.",
+  "author": "Ian",
+  "iconPath": "assets/icon.png",
+  "versionName": "0.1.0",
+  "versionCode": "1",
+  "pluginID": "rdxq5w74x55xuy68",
+  "pluginKey": "PolskiSupernote",
+  "jsMainPath": "index",
+  "supportTypes": ["NOTE"],
+  "uses-permissions": [
+    "plugin.permission.FILE:READ",
+    "plugin.permission.FILE:WRITE",
+    "plugin.permission.FILE:DELETE",
+    "plugin.permission.INTERNET"
+  ]
+}

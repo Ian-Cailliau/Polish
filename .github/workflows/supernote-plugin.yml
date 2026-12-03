@@ -1,0 +1,86 @@
+name: Supernote plugin
+
+# Builds the Polski plugin for the Supernote Nomad (devices/supernote-plugin) and uploads the .snplg as a run artifact.
+# The native step (react-native-fs, so the plugin can keep its progress in a file) needs the Android SDK, the NDK and
+# Gradle; the ubuntu runner has the SDK, Gradle fetches the rest.
+
+on:
+  push:
+    paths:
+      - 'devices/supernote-plugin/**'
+      - '.github/workflows/supernote-plugin.yml'
+      - 'src/app.html'
+      - 'src/build.py'
+  pull_request:
+    paths:
+      - 'devices/supernote-plugin/**'
+      - '.github/workflows/supernote-plugin.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: supernote-plugin-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: devices/supernote-plugin
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: devices/supernote-plugin/package-lock.json
+
+      # Gradle 8.13 (RN 0.79) wants JDK 17
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      # The shared core: src/build.py emits dist/core.js (DEVICES.md, "Core API"). Until it does, the plugin is built with
+      # core-stub.js and says so in its panel.
+      - name: Shared core
+        working-directory: .
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -q 'core.js' src/build.py; then
+            pip install --quiet pillow
+            python3 src/build.py "$RUNNER_TEMP/site"
+          fi
+          for p in dist/core.js "$RUNNER_TEMP/site/dist/core.js" "$RUNNER_TEMP/site/core.js"; do
+            if [ -f "$p" ]; then echo "POLSKI_CORE=$(realpath "$p")" >> "$GITHUB_ENV"; echo "core: $p"; break; fi
+          done
+
+      - run: npm ci
+
+      - run: npm test
+
+      # versionCode must go up with every build, or the device refuses the update ("The plugin version is too low")
+      - name: Version
+        shell: bash
+        run: |
+          echo "VERSION_CODE=$((1000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
+          echo "VERSION_NAME=$(jq -r .version package.json)" >> "$GITHUB_ENV"
+
+      # buildPlugin.sh (the official one from sn-plugin-template) exits 0 even when Gradle fails; verify-package.js
+      # (run by `npm run build`) fails the job if app.npk with react-native-fs is missing.
+      - name: Build .snplg
+        run: npm run build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PolskiSupernote-${{ env.VERSION_NAME }}-${{ env.VERSION_CODE }}
+          path: devices/supernote-plugin/build/outputs/PolskiSupernote.snplg
+          if-no-files-found: error
+          retention-days: 30
