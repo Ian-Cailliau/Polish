@@ -61,6 +61,16 @@ const TERMS=[
  ['v:kochać:0','kochasz','','verb person','ty-form kochasz'],
  ['s4:12','Nasz syn ma osiem lata.','osiem lat','^case$','after osiem the years are lat'],
  /*L05:dterms*/
+ /* lesson 5 */
+ ['hob5:grać w tenisa','grać w tenis','','^case$','grać w \\+ the accusative.*tenisa'],
+ ['hob5:grać na gitarze','grać na gitara','','^case$','instrument goes with grać na \\+ the locative'],
+ ['hob5:grać na gitarze','grać w gitarze','','^phrase$','instrument goes with na'],
+ ['hob5:chodzić po górach','chodzić po góry','','^case$','po means around'],
+ ['hob5:słuchać muzyki','słuchać muzykę','','^case$','słuchać is always in the genitive'],
+ ['jc5:nigdy','Nigdy chodzimy do kina','kina','^phrase$','nigdy.*keeps nie'],
+ ['v:móc:1','może','','verb person','ty-form'],
+ ['v:jeździć:0','jeździę','','stem change','Here you need the ja-form'],
+ ['s5:4','Oni gra w tenisa','','verb number','oni / one-form'],
  /*L05:dterms:end*/
  /*L06:dterms*/
  /*L06:dterms:end*/
@@ -215,6 +225,19 @@ const SYN=[
  [S('What is your e-mail address?','Jaki masz adres e-mailowy?'),'Jaki masz adres e-mailowa?','^gender$','e-mailowa is feminine; it agrees with adres'],
 
  /*L05:dsyn*/
+ // lesson 5: lubić + infinitive / accusative, interesować się + instrumental, nigdy nie, chcieć / móc + infinitive, hobby phrases
+ [S('I like reading books.','Lubię czytać książki.'),'Lubię czytam książki','verb form','after lubię the second verb stays in the infinitive'],
+ [S('I want to study economics.','Chcę studiować ekonomię.'),'Chcę studiuję ekonomię','verb form','after chcę the second verb stays in the infinitive'],
+ [S('Can you speak more slowly?','Czy możesz mówić wolniej?'),'Czy możesz mówisz wolniej','verb form','after możesz.*infinitive'],
+ [S('I like music.','Lubię muzykę.'),'Lubię muzyką','^phrase$','instrumental.*interesować się'],
+ [S('I am interested in music.','Interesuję się muzyką.'),'Interesuję się muzykę','^case$','muzykę is the accusative.*instrumental'],
+ [S('She never watches television.','Ona nigdy nie ogląda telewizji.'),'Ona nigdy nie ogląda telewizję','^case$','after nie, the object goes into the genitive'],
+ [S('We never go to the cinema.','Nigdy nie chodzimy do kina.'),'Nigdy chodzimy do kina','^phrase$','keeps nie'],
+ [S('I like skiing.','Lubię jeździć na nartach.'),'Lubię jeździć na narty','^case$','jeździć na takes the locative'],
+ [S('I like going to the disco.','Lubię chodzić na dyskotekę.'),'Lubię chodzić na dyskoteka','^case$','event goes with chodzić na \\+ the accusative'],
+ [S('Do you play tennis?','Czy grasz w tenisa?'),'Czy grasz na tenisa','^phrase$','A game goes with w'],
+ [S('Could you speak more slowly?','Czy może pan mówić wolniej?'),'Czy możesz pan mówić wolniej','verb person','subject is pan'],
+ [S('I meet up with friends.','Spotykam się z kolegami.'),'Spotykam się z koledzy','^case$','after z meaning “with” you need the instrumental'],
  /*L05:dsyn:end*/
  /*L06:dsyn*/
  /*L06:dsyn:end*/

@@ -57,6 +57,9 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    ...Object.values(ACC4).flat().map(([s,,n])=>`${s} ${form(n,'acc')}`),...Object.values(ACCA4).flat().map(([s,,a,n])=>`${s} ${accAdj(a,n)} ${form(n,'acc')}`),
    ...Object.values(ACCP4).flat().map(t=>t[0]),...KOG4.map(t=>t[0]),...KOGJ4.map(t=>t[0]),
    /*L05:gltexts*/
+   /* lesson 5 */...HOB5.map(h=>h[0]),...RZ5.map(r=>r[0]),...LUD5.map(r=>r[0]),...NAUK5.map(r=>r[0]),...JC5W.map(r=>r[0]),...FR5.map(t=>t[0].replace('pan / pani','pani')),
+   ...SENT5.map(t=>t[0]),...Object.values(JC5).flat().map(t=>t[0]),...LUB5N.map(([n])=>`Lubię ${form(n,'acc')}. Interesuję się ${form(n,'ins')}.`),...LUB5S.map(([s])=>s),...LUBI5S.map(([s])=>s),
+   ...CHCE5V.map(([v])=>'Chcę '+v),...MOC5V.map(([v])=>'Czy możesz '+v),
    /*L05:gltexts:end*/
    /*L06:gltexts*/
    /*L06:gltexts:end*/
@@ -94,6 +97,7 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
   const cards=['cf:ins','cf:tj3','cf:cech','cf:insp','cf:int','cf:jez','cf:nj','jez','like:zaw',...VERBS3.flatMap(v=>[`verb:${v}:sg`,`verb:${v}:pl`]),
    /* lesson 4 */'n4:tens','cf:n4','mail','cf:wiek','cf:pos','cf:acc','cf:accadj','cf:accposs','cf:kog','cf:accp',...VERBS4.flatMap(v=>[`verb:${v}:sg`,`verb:${v}:pl`]),
    /*L05:glcards*/
+   /* lesson 5 */'cf:lub5','cf:jc5','cf:mod5','cf:konj5','like:hob5','like:nauk5',...VERBS5.flatMap(v=>[`vb5:${v}:sg`,`vb5:${v}:pl`]),
    /*L05:glcards:end*/
    /*L06:glcards*/
    /*L06:glcards:end*/
@@ -128,6 +132,7 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
 ].map(n=>blockDef(n).html);
   {const d=document.createElement('div');const T=(h,rows,pc)=>rows.map(r=>r.map((c,i)=>pc.includes(i)?`<span>${gl(c)}</span>`:'').join('')).join('');d.innerHTML=cards.join('')+sheet3(T)+sheet4(T)
    /*L05:glsheets*/
+   +sheet5(T)
    /*L05:glsheets:end*/
    /*L06:glsheets*/
    /*L06:glsheets:end*/

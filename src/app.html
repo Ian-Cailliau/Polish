@@ -981,6 +981,25 @@ W('że','conj','that',{les:5,pg:48,note:'Myślę, że … = I think that …'});
 N('prawda','f','truth','prawda prawdy prawdzie prawdę prawdą prawdzie prawdo',null,{les:5,pg:43,note:'To prawda. = That is true.'});
 N('nieprawda','f','untruth','nieprawda nieprawdy nieprawdzie nieprawdę nieprawdą nieprawdzie nieprawdo',null,{les:5,pg:43,note:'To nieprawda. = That is not true.'});
 lxAdd('jeść',{L:1,les:5,pg:47,past:'jadł jadła jedli',pfv:'zjeść'});
+/* lesson 5 build: English cues for the verbs asked from their meaning (enVerb: “he runs”, “I can”) */
+lxAdd('biegać',{vb:'run',s3:'runs'});lxAdd('jeździć',{vb:'go (by vehicle, regularly)'});lxAdd('słuchać',{s3:'listens (to)'});lxAdd('spotykać się',{s3:'meets (up)'});
+lxAdd('surfować',{s3:'surfs (the internet)'});lxAdd('dyskutować',{vb:'discuss',s3:'discusses'});lxAdd('dzwonić',{vb:'call',s3:'calls'});lxAdd('móc',{vb:'can',s3:'can'});
+/* lesson 5 build: English cues for the verbs asked from their meaning (enVerb: “he runs”, “I can”) */
+lxAdd('biegać',{vb:'run',s3:'runs'});lxAdd('jeździć',{vb:'go (by vehicle, regularly)'});lxAdd('słuchać',{s3:'listens (to)'});lxAdd('spotykać się',{s3:'meets (up)'});
+lxAdd('surfować',{s3:'surfs (the internet)'});lxAdd('dyskutować',{vb:'discuss',s3:'discusses'});lxAdd('dzwonić',{vb:'call',s3:'calls'});lxAdd('móc',{vb:'can',s3:'can'});
+lxAdd('tenis',{note:'grać w tenisa: tenis takes -a in the accusative, like a person or an animal (tenisa)'});
+/* lesson 5 build: English cues for the verbs asked from their meaning (enVerb: “he runs”, “I can”) */
+lxAdd('biegać',{vb:'run',s3:'runs'});lxAdd('jeździć',{vb:'go (by vehicle, regularly)'});lxAdd('słuchać',{s3:'listens (to)'});lxAdd('spotykać się',{s3:'meets (up)'});
+lxAdd('surfować',{s3:'surfs (the internet)'});lxAdd('dyskutować',{vb:'discuss',s3:'discusses'});lxAdd('dzwonić',{vb:'call',s3:'calls'});lxAdd('móc',{vb:'can',s3:'can'});
+lxAdd('tenis',{note:'grać w tenisa: tenis takes -a in the accusative, like a person or an animal (tenisa)'});
+/* lesson 5 build: English cues for the verbs asked from their meaning (enVerb: “he runs”, “I can”) */
+lxAdd('biegać',{vb:'run',s3:'runs'});lxAdd('jeździć',{vb:'go (by vehicle, regularly)'});lxAdd('słuchać',{s3:'listens (to)'});lxAdd('spotykać się',{s3:'meets (up)'});
+lxAdd('surfować',{s3:'surfs (the internet)'});lxAdd('dyskutować',{vb:'discuss',s3:'discusses'});lxAdd('dzwonić',{vb:'call',s3:'calls'});lxAdd('móc',{vb:'can',s3:'can'});
+lxAdd('tenis',{note:'grać w tenisa: tenis takes -a in the accusative, like a person or an animal (tenisa)'});
+/* lesson 5 build: English cues for the verbs asked from their meaning (enVerb: “he runs”, “I can”) */
+lxAdd('biegać',{vb:'run',s3:'runs'});lxAdd('jeździć',{vb:'go (by vehicle, regularly)'});lxAdd('słuchać',{s3:'listens (to)'});lxAdd('spotykać się',{s3:'meets (up)'});
+lxAdd('surfować',{s3:'surfs (the internet)'});lxAdd('dyskutować',{vb:'discuss',s3:'discusses'});lxAdd('dzwonić',{vb:'call',s3:'calls'});lxAdd('móc',{vb:'can',s3:'can'});
+lxAdd('tenis',{note:'grać w tenisa: tenis takes -a in the accusative, like a person or an animal (tenisa)'});
 /*L05:lex:end*/
 /*L06:lex*/
 /* lesson 6 · Proszę rachunek (podręcznik p. 50–61, zeszyt ćwiczeń p. 35–39) */
@@ -1238,7 +1257,7 @@ N('sprawa','f','matter · affair','sprawa sprawy sprawie sprawę sprawą sprawie
 N('ekspres','m3','express (train)','ekspres ekspresu ekspresowi ekspres ekspresem ekspresie ekspresie','ekspresy ekspresów ekspresom ekspresy ekspresami ekspresach',{les:8});
 ADJ('pośpieszny','fast (train)','pośpieszni',{les:8,note:'another spelling of pospieszny (the workbook writes pośpieszny)'});
 lxAdd('kuchnia',{L:1,les:8,pg:76,en:'kitchen · cuisine'});
-lxAdd('od',{L:1,les:8,pg:70});
+lxAdd('od',{L:1,les:5,pg:46}); /* od czasu do czasu (lesson 5); od + genitive with hours: lesson 8 */
 lxAdd('dla',{L:1,les:8,pg:70});
 lxAdd('o',{L:1,les:8,pg:70});
 lxAdd('kiedy',{L:1,les:8,pg:72});
@@ -2363,6 +2382,12 @@ const RULES={
  kogo_co:{t:'Kogo? Co? Jaki? Jakiego? Jaką? Jakie?',m:6,L:1,x:'The question word is in the accusative too: Kogo lubisz? (a person) · Co lubisz? (a thing). Jaki? asks for the adjective and agrees with the noun: Jaki dom masz? · Jakiego psa masz? (an animal: -ego) · Jaką kawę lubisz? · Jakie kino lubisz?'},
  nie_juz:{t:'jeszcze nie · teraz nie · już nie',m:6,L:1,pair:['jeszcze','już','teraz'],x:'Jeszcze nie pracuję = I do not work yet (a student). Teraz nie pracuję = I am not working at the moment (unemployed). Już nie pracuję = I no longer work (a pensioner).'},
  /*L05:rules*/
+ /* lesson 5: Co lubisz robić? */
+ lubic5:{t:'lubić + infinitive · lubić + accusative · interesować się + instrumental',m:9,L:1,x:'Three ways to talk about a hobby. lubić + the infinitive = like doing: Lubię czytać książki. lubić + the accusative = like something: Lubię literaturę. Lubię kino. interesować się + the instrumental = be interested in: Interesuję się literaturą, kinem.'},
+ konj5:{t:'the four present-tense families',m:3,L:1,x:'1) -m, -sz: mieszkam, mieszkasz … mieszkają (czytać, grać, oglądać; jeść: jem … jedzą). 2) -ę, -isz / -ysz: mówię, mówisz … mówią (lubić, chodzić, dzwonić, uczyć się). 3) -ę, -esz: piszę, piszesz … piszą (chcieć; móc: mogę, możesz). 4) -ować: -uję, -ujesz: studiuję, podróżujesz, mailują. In every family ty ends in -sz, my in -my, wy in -cie; on / ona has no ending of its own.'},
+ modal5:{t:'chcieć, móc + infinitive',m:3,L:1,x:'chcieć (to want) and móc (can, may) are followed by the infinitive: Chcę studiować ekonomię. Czy może pan mówić wolniej? Both are -ę, -esz verbs; móc changes g → ż: mogę, możesz, może, możemy, możecie, mogą. lubić works the same way: Lubię grać w tenisa.'},
+ czesto5:{t:'Jak często? zawsze … nigdy nie',m:6,L:1,pair:['zawsze','codziennie','zwykle','często','rzadko','nigdy'],x:'zawsze (always), codziennie (every day), zwykle (usually), często (often), od czasu do czasu (from time to time), rzadko (rarely), nigdy nie (never). The adverb usually stands before the verb. nigdy needs nie on the verb: Nigdy nie chodzimy do kina.'},
+ hobby5:{t:'grać w / na · chodzić do / na · jeździć na',m:12,L:1,x:'Learn the hobby phrases whole. grać w + a game (accusative): grać w tenisa, w karty, w piłkę nożną. grać na + an instrument (locative): grać na gitarze. chodzić do + a place (genitive): do kina, do teatru, do kawiarni; chodzić na + an event (accusative): na dyskotekę, na koncert. jeździć na nartach, na rowerze. słuchać + genitive: słuchać muzyki. spotykać się z + instrumental: z kolegami.'},
  /*L05:rules:end*/
  /*L06:rules*/
  /*L06:rules:end*/
@@ -2707,6 +2732,18 @@ function caseWhy(a,A){const R=a.rule&&RULES[a.rule];
  if(R&&R.why)return fill(R.why,a.gov&&a.gov.w);
  return `here it has to be the <b>${CASE_EN[a.an.case]}</b>`}
 /*L05:diagfn*/
+/* lesson 5: the hobby phrases are learnt whole (grać w tenisa, grać na gitarze, jeździć na nartach, chodzić na koncert, po górach);
+   the verb that goes with the preposition is the nearest verb before it in the same clause */
+function hobVerb5(A,j){for(let k=j-1;k>=0&&k>=j-3;k--){const b=A[k];if((b.t.cl||0)!==(A[j].t.cl||0))return null;if(b.an&&b.an.pos==='verb')return b.an.e.lemma}return null}
+function hobWhy5(a,A){const g=a&&a.gov;if(!g||g.k!=='prep'||!a.an)return null;const v=hobVerb5(A,g.j)||'',p=g.e.lemma,c=a.an.case;
+ if(v==='grać'&&p==='w'&&c==='acc')return 'a game goes with <b>grać w</b> + the <b>accusative</b>: grać w tenisa, w karty, w piłkę nożną';
+ if(v==='grać'&&p==='na'&&c==='loc')return 'an instrument goes with <b>grać na</b> + the <b>locative</b>: grać na gitarze, na saksofonie';
+ if(v==='jeździć'&&p==='na'&&c==='loc')return '<b>jeździć na</b> takes the <b>locative</b>: na nartach, na rowerze, na snowboardzie';
+ if(v==='chodzić'&&p==='na'&&c==='acc')return 'an event goes with <b>chodzić na</b> + the <b>accusative</b>: na dyskotekę, na koncert';
+ if(p==='po'&&c==='loc'&&/^(chodzić|surfować|podróżować)$/.test(v))return 'here <b>po</b> means around, all over, and takes the <b>locative</b>: po górach, po internecie, po Polsce';
+ return null}
+/* lubić, chcieć, móc + a second verb in the infinitive (Lubię czytać, Chcę grać, Czy może pan mówić …?) */
+function modOf5(A,i){for(let k=i-1;k>=0&&k>=i-3;k--){const b=A[k];if((b.t.cl||0)!==(A[i].t.cl||0))return null;if(b.an&&b.an.pos==='verb'&&b.an.vf==='fin'&&/^(lubić|chcieć|móc)$/.test(b.an.e.lemma))return b.t.w}return null}
 /*L05:diagfn:end*/
 /*L06:diagfn*/
 /*L06:diagfn:end*/
@@ -2820,7 +2857,7 @@ function spellNote(g,t,a,A){const ta=a&&a.an;const L=ta&&ta.e?lo(ta.e.lemma):'';
  if(ta&&L&&L!==t){let p=0;while(p<L.length&&p<t.length&&L[p]===t[p])p++;
   if(p<L.length&&p<t.length&&g.length>p&&g.slice(0,p+1)===L.slice(0,p+1)&&g.slice(0,p+1)!==t.slice(0,p+1)){
    const what=ta.e.odd&&ta.e.odd[t]?ta.e.odd[t]:L[p]==='ó'&&t[p]==='o'?'ó becomes o':L[p]==='e'&&t[p]===L[p+1]?'the e drops out':L.slice(p,p+2)==='ie'&&t[p]===L[p+2]?'the e drops out (-iec → -c-)':L[p]==='ą'&&t[p]==='ę'?'ą becomes ę':`${L[p]} becomes ${t[p]}`;
-   return ['stem change',`${esc(ta.e.lemma)} changes inside when it takes an ending: ${what} (${esc(ta.e.lemma)} → ${ital(t)}).${a.rule?' '+caseWhy(a,A).replace(/^./,c=>c.toUpperCase())+'.':''}`]}}
+   return ['stem change',`${esc(ta.e.lemma)} changes inside when it takes an ending: ${what} (${esc(ta.e.lemma)} → ${ital(t)}).${a.rule&&ta.case?' '+caseWhy(a,A).replace(/^./,c=>c.toUpperCase())+'.':ta.pos==='verb'&&ta.vf==='fin'?` Here you need the ${PERS_FORM[pi(ta)]}.`:''}`]}}
  if(strip(g)===strip(t)&&g.length===t.length){const fix=[];for(let k=0;k<t.length;k++)if(g[k]!==t[k])fix.push(`${t[k]}, not ${g[k]}`);
   return ['accents',`Check the ogonki: ${[...new Set(fix)].join(' · ')} → ${ital(t)}.`]}
  for(const [x,y,r] of SOUND){const nx=s=>s.split(x).join(y);if(g!==t&&nx(g)===nx(t)&&(g.includes(x)||g.includes(y))){const right=t.includes(x)?x:y,wrong=right===x?y:x;
@@ -2856,6 +2893,12 @@ function explainSub2(g,t,i,A,C,gc,a,ta){
      :T==='dwie'?'feminine nouns take <b>dwie</b>: dwie siostry, dwie córki':/^(jednego|jedną|jedno)$/.test(T)?'jeden agrees with its noun in the accusative: <b>jednego</b> brata, <b>jedną</b> siostrę, <b>jedno</b> dziecko':null;
     if(w)return ['number word',`${ital(t)}, not ${ital(g)}: ${w}.`]}
    /*L05:diag*/
+   /* lesson 5: hobby phrases (grać w tenisa, na gitarze …), tenis → tenisa, lubić / chcieć / móc + infinitive */
+   {const hw=D.includes('case')&&hobWhy5(a,A);
+    if(hw)return ['case',`${ital(g)} is the ${caseLbl(ga)}; ${hw}: ${ital(phraseOf(a,A))}.`+(ta.e.lemma==='tenis'&&ta.case==='acc'?' tenis takes <b>-a</b> in the accusative, like a person or an animal: tenisa.':'')];
+    if(ta.pos==='noun'&&ta.e.lemma==='tenis'&&ta.case==='acc'&&D.includes('case'))return ['case',`${ital(g)} is the ${caseLbl(ga)}; tenis takes <b>-a</b> in the accusative (like a person or an animal): ${ital(phraseOf(a,A))}.`];
+    const mv=ta.pos==='verb'&&ta.vf==='inf'&&ga.pos==='verb'&&ga.vf==='fin'&&modOf5(A,i);
+    if(mv)return ['verb form',`${ital(g)} is the ${PERS_FORM[pi(ga)]}; after <b>${esc(mv)}</b> the second verb stays in the <b>infinitive</b> (dictionary form) → ${ital(t)}.`]}
    /*L05:diag:end*/
    /*L06:diag*/
    /*L06:diag:end*/
@@ -2939,6 +2982,11 @@ const PHRASE_TRAPS=[
  [/\b(na|do|z|dla|u|o) (go|ją|ich|je)\b/,()=>'After a preposition the pronoun takes its n- form: <i>na niego, na nią, na nich</i> (not na go, na ją, na ich).'],
  [/\b(znam|znasz|zna|znamy|znacie|znają) (trochę |dobrze )?po \S+/,()=>'With <b>znać</b> you name the language itself: <i>znam angielski</i> or <i>znam język angielski</i>. <i>po angielsku</i> goes with <b>mówić</b>.'],
  /*L05:traps*/
+ /* lesson 5 */
+ [/\bnigdy (?!nie\b)[a-ząćęłńóśźż]+/,()=>'With <b>nigdy</b> (never) Polish keeps <b>nie</b> on the verb: <i>Nigdy nie chodzę do kina</i>.'],
+ [/\b(grać|gram|grasz|gra|gramy|gracie|grają) na (tenisa|tenis|karty|piłkę|piłka)(?![a-ząćęłńóśźż])/,()=>'A game goes with <b>w</b>: <i>grać w tenisa, w karty, w piłkę nożną</i>. <b>na</b> is for an instrument: <i>grać na gitarze</i>.'],
+ [/\b(grać|gram|grasz|gra|gramy|gracie|grają) w (gitar|saksofon)[a-ząćęłńóśźż]*/,()=>'An instrument goes with <b>na</b> + the locative: <i>grać na gitarze, na saksofonie</i>. <b>w</b> is for a game: <i>grać w tenisa</i>.'],
+ [/\b(lubię|lubisz|lubi|lubimy|lubicie|lubią) (sportem|kinem|muzyką|literaturą|fotografią|teatrem|polityką|historią)(?![a-ząćęłńóśźż])/,()=>'The instrumental (sportem, muzyką) goes with <b>interesować się</b>. After <b>lubić</b> comes the accusative (<i>Lubię sport, Lubię muzykę</i>) or an infinitive (<i>Lubię uprawiać sport</i>).'],
  /*L05:traps:end*/
  /*L06:traps*/
  /*L06:traps:end*/
@@ -3174,6 +3222,7 @@ const DECKS={
  lata:{pl:'Ile masz lat?',en:'numbers 30–199 · rok, lata, lat · e-mail · lekcja 4'},
  biernik:{pl:'Kogo? Co?',en:'the accusative: Mam brata, Kocham cię, Czekam na niego · lekcja 4'},
  /*L05:decks*/
+ hobby:{pl:'Co lubisz robić?',en:'hobby · lubić + infinitive · interesować się · Jak często? · lekcja 5'},
  /*L05:decks:end*/
  /*L06:decks*/
  /*L06:decks:end*/
@@ -3816,6 +3865,137 @@ SENT4.forEach(([pl,en,v,a,more],i)=>add('verbs',`s4:${i}`,()=>{const vv=VERBS[v]
  const q={eyebrow:`${v} · translate the sentence`,prompt:en,en,sub:SENT_WHO(pl),answer:ans,accept:acc,sayAns:ans,note:vv.note};
  q.hints=verbHints(v,vv,ans.replace(new RegExp(`(^|\\s)${a}(?=[\\s.?!,])`,'i'),'$1___'));return q}));
 /*L05:terms*/
+/* ---------- lesson 5 · Co lubisz robić? (podręcznik p. 42–49, zeszyt ćwiczeń p. 30–34) ----------
+   words: hobby phrases (czytać książki, chodzić do kina, grać w tenisa …), the things in them, friends, subjects (-ia, -ka), how often ·
+   patterns: lubić + infinitive, lubić + accusative, interesować się + instrumental, Jak często? (nigdy nie), chcieć / móc + infinitive ·
+   verbs of the four families (KONIUGACJE p. 47): -m, -sz · -ę, -isz · -ę, -esz · -ować, asked from the meaning · whole sentences.
+   Every term carries its textbook page (pg). Everything is asked from English. tańczyć (in the book's table) is in the word list from
+   lesson 10, so it is left out here. */
+const add5=(deck,id,pg,make)=>{add(deck,id,make);ITEMS[ITEMS.length-1].pg=pg};
+const say5=(deck,id,pg,pl,en,pool,eyebrow,x,sub)=>{sayItem(deck,id,pl,en,pool,eyebrow,x,sub);ITEMS[ITEMS.length-1].pg=pg};
+/* hobby phrases (HOBBY p. 42, zeszyt p. 34): [Polish, English, English -ing form (for Lubię …), more accepted] */
+const HOB5=[['czytać książki','to read books','reading books'],['czytać gazety','to read newspapers','reading newspapers'],['chodzić do teatru','to go to the theatre','going to the theatre'],
+ ['chodzić do muzeum','to go to the museum','going to the museum'],['chodzić do kina','to go to the cinema','going to the cinema'],['chodzić do kawiarni','to go to cafés','going to cafés'],
+ ['chodzić do restauracji','to go to restaurants','going to restaurants'],['chodzić do filharmonii','to go to the philharmonic (classical concerts)','going to the philharmonic'],
+ ['chodzić na dyskotekę','to go to the disco','going to the disco',['chodzić do dyskoteki']],['chodzić na koncerty','to go to concerts','going to concerts',['chodzić na koncert']],
+ ['chodzić po górach','to hike in the mountains','hiking in the mountains'],['grać na gitarze','to play the guitar','playing the guitar'],['grać na saksofonie','to play the saxophone','playing the saxophone'],
+ ['grać w tenisa','to play tennis','playing tennis'],['grać w karty','to play cards','playing cards'],['grać w piłkę nożną','to play football','playing football',['grać w piłkę']],
+ ['jeździć na nartach','to ski','skiing'],['jeździć na snowboardzie','to snowboard','snowboarding'],['jeździć na rowerze','to cycle (ride a bike)','cycling'],
+ ['oglądać telewizję','to watch television','watching television'],['robić zdjęcia','to take photos','taking photos'],['robić zakupy','to do the shopping','doing the shopping'],
+ ['słuchać muzyki','to listen to music','listening to music'],['spotykać się z kolegami','to meet up with friends','meeting up with friends',['spotykać się z przyjaciółmi','spotykać się ze znajomymi']],
+ ['surfować po internecie','to surf the internet','surfing the internet',['surfować w internecie']],['uprawiać sport','to do sport','doing sport']];
+const HOB5_NOTE={'grać na gitarze':'grać na + an instrument (locative)','grać na saksofonie':'grać na + an instrument (locative)','grać w tenisa':'grać w + a game (accusative): tenis → tenisa',
+ 'grać w karty':'grać w + a game (accusative)','grać w piłkę nożną':'grać w + a game (accusative): piłka nożna → piłkę nożną','chodzić na dyskotekę':'chodzić na + an event (accusative)',
+ 'chodzić na koncerty':'chodzić na + an event (accusative)','chodzić po górach':'po + locative = around, all over','słuchać muzyki':'słuchać + genitive: muzyka → muzyki',
+ 'spotykać się z kolegami':'spotykać się z + instrumental','surfować po internecie':'po (or w) + locative','jeździć na nartach':'jeździć na + locative','jeździć na snowboardzie':'jeździć na + locative','jeździć na rowerze':'jeździć na + locative'};
+HOB5.forEach(([pl,en,ing,more])=>add5('hobby',`hob5:${pl}`,42,()=>({eyebrow:'Hobby · say it in Polish',prompt:en,en,sub:'as a hobby, the infinitive: Lubię …',answer:pl,accept:[pl,...(more||[])],options:mc(pl,HOB5.map(h=>h[0])),sayAns:pl,
+ note:HOB5_NOTE[pl]||(/^chodzić do /.test(pl)?'chodzić do + a place (genitive)':null)})));
+/* the things in them (p. 42–43), friends (p. 43, zeszyt p. 34) */
+const RZ5=[['teatr','a theatre'],['kawiarnia','a café'],['filharmonia','a philharmonic (concert hall)'],['dyskoteka','a disco'],['koncert','a concert'],['góry','mountains'],['gitara','a guitar'],
+ ['saksofon','a saxophone'],['tenis','tennis'],['karty','cards (the game)'],['piłka nożna','football (the game)'],['narty','skis'],['snowboard','a snowboard'],['rower','a bicycle · a bike'],
+ ['telewizja','television'],['zdjęcie','a photo'],['zakupy','shopping'],['internet','the internet'],['czas','time'],['weekend','a weekend'],['hobby','a hobby']];
+const RZ5_LEX={góry:'góra',karty:'karta','piłka nożna':'piłka',narty:'narta'};
+RZ5.forEach(([pl,en])=>say5('hobby',`rz5:${pl}`,42,pl,en,RZ5,'Hobby · say it in Polish',{note:noteOf(RZ5_LEX[pl]||pl)},/^(góry|karty|narty|zakupy)$/.test(pl)?'plural':''));
+const LIKE5=/^rz5:(teatr|filharmonia|dyskoteka|koncert|gitara|saksofon|tenis|snowboard|telewizja|internet|weekend|hobby)$/;
+const LUD5=[['przyjaciel','a (close) friend (a man)'],['przyjaciółka','a (close) friend (a woman)'],['znajomy','an acquaintance (a man)'],['znajoma','an acquaintance (a woman)']];
+LUD5.forEach(([pl,en])=>say5('hobby',`lud5:${pl}`,43,pl,en,[...LUD5,['kolega','a friend · a colleague (a man)'],['koleżanka','a friend · a colleague (a woman)']],'Ludzie · say it in Polish',{note:noteOf(pl)}));
+/* subjects (p. 44 ex. 6, -ia and -ka, used with lubić and interesować się in ex. 5a): almost English, one card for the set */
+const NAUK5=[['geografia','geography'],['biologia','biology'],['chemia','chemistry'],['filozofia','philosophy'],['psychologia','psychology'],['socjologia','sociology'],['geologia','geology'],
+ ['galeria','a gallery'],['ekonomia','economics'],['matematyka','mathematics'],['gramatyka','grammar'],['informatyka','computer science · IT'],['fizyka','physics'],['statystyka','statistics'],
+ ['botanika','botany'],['anglistyka','English studies'],['polonistyka','Polish studies']];
+NAUK5.forEach(([pl,en])=>say5('hobby',`nauk5:${pl}`,44,pl,en,NAUK5,'Prawie jak po angielsku · say it in Polish',{note:noteOf(pl)}));
+/* how often (JAK CZĘSTO? p. 46, zeszyt p. 34) */
+const JC5W=[['zawsze','always'],['codziennie','every day'],['zwykle','usually'],['często','often'],['od czasu do czasu','from time to time'],['rzadko','rarely'],
+ ['nigdy','never (with nie on the verb)',['nigdy nie']],['jak często','how often?',['jak często?']],['wolny czas','free time',['czas wolny']]];
+JC5W.forEach(([pl,en,more])=>say5('hobby',`jak5:${pl}`,46,pl,en,JC5W,'Jak często? · say it in Polish',{accept:[pl,...(more||[])],note:noteOf(pl)}));
+/* lubić + infinitive · lubić + accusative · interesować się + instrumental (JAK MÓWIMY O HOBBY? p. 44 ex. 5a, zeszyt p. 31 ex. 4–5) */
+const LUB5S=[['(Ja) lubię','I like'],['Czy (ty) lubisz','Do you like'],['Mój brat lubi','My brother likes'],['Moja siostra lubi','My sister likes'],['(My) lubimy','We like'],
+ ['Oni lubią','They like'],['Czy (wy) lubicie','Do you like'],['Ona bardzo lubi','She really likes'],['Pan Kowalski lubi','Mr Kowalski likes']];
+const LUB5N=[['kino','the cinema'],['teatr','the theatre'],['sport','sport'],['muzyka','music'],['literatura','literature'],['fotografia','photography'],['geografia','geography'],['ekonomia','economics'],
+ ['filozofia','philosophy'],['fizyka','physics'],['informatyka','computer science'],['polityka','politics'],['historia','history'],['matematyka','mathematics']];
+const LUBI5S=[['(Ja) interesuję się','I am interested in'],['Czy (ty) interesujesz się','Are you interested in'],['Mój brat interesuje się','My brother is interested in'],['(My) interesujemy się','We are interested in'],
+ ['Oni interesują się','They are interested in'],['Czy (wy) interesujecie się','Are you interested in'],['Ona interesuje się','She is interested in']];
+add5('hobby','lub5:inf',44,()=>{const [s,se]=pick(LUB5S),[h,,ing,more]=pick(HOB5),pl=endQ4(s,`${s} ${h}`),acc=accOf(pl,...(more||[]).map(m=>endQ4(s,`${s} ${m}`))),en=endQ4(s,`${se} ${ing}`);
+ return{eyebrow:'Lubię … · translate',prompt:en,en,sub:[SENT_WHO(s),'lubić + the infinitive'].filter(Boolean).join(' · '),answer:acc[0],accept:acc,sayAns:acc[0],note:'lubić + the infinitive (dictionary form): Lubię czytać książki.'}});
+add5('hobby','lub5:acc',44,()=>{const [s,se]=pick(LUB5S),[n,ne]=pick(LUB5N),A=form(n,'acc'),pl=endQ4(s,`${s} ${A}`),acc=accOf(pl),en=endQ4(s,`${se} ${ne}`);
+ return{eyebrow:'Lubię … · translate',prompt:en,en,sub:[SENT_WHO(s),`noun: ${n}`].filter(Boolean).join(' · '),answer:acc[0],accept:acc,sayAns:acc[0],note:`lubić + the accusative: ${n} → ${A}`}});
+add5('hobby','lub5:ins',44,()=>{const [s,se]=pick(LUBI5S),[n,ne]=pick(LUB5N),I=form(n,'ins'),pl=endQ4(s,`${s} ${I}`),acc=accOf(pl),en=endQ4(s,`${se} ${ne}`);
+ return{eyebrow:'Interesuję się … · translate',prompt:en,en,sub:[SENT_WHO(s),`noun: ${n}`].filter(Boolean).join(' · '),answer:acc[0],accept:acc,sayAns:acc[0],note:`interesować się + the instrumental: ${n} → ${I}`}});
+/* how often, in sentences (p. 46 ex. 8–9, zeszyt p. 30 ex. 3): the adverb before the verb; the verb first is accepted too */
+const ADV5=/(^|\s)(?<!\bjak\s)(zawsze|często|rzadko|codziennie|zwykle) (\p{L}+)( się)?/iu;
+const advAlt5=s=>{const m=s.replace(/\(\p{L}+\) /u,'').match(ADV5);if(!m||!lookup(m[3]).some(x=>x.pos==='verb'))return [];return [s.replace(/\(\p{L}+\) /u,'').replace(ADV5,(x,a,b,c,d)=>`${a}${c}${d||''} ${b.toLowerCase()}`)]};
+const JC5={'jc5:zaw':[['(Ja) zawsze chodzę do kina.','I always go to the cinema.'],['(Ja) często uprawiam sport.','I often do sport.'],['Zwykle w weekend (ja) słucham muzyki.','I usually listen to music at the weekend.',['W weekend (ja) zwykle słucham muzyki.']],
+  ['(On) codziennie gra na gitarze.','He plays the guitar every day.',['(On) gra na gitarze codziennie.']],['Od czasu do czasu (on) gra w tenisa.','From time to time he plays tennis.'],['(My) rzadko chodzimy do teatru.','We rarely go to the theatre.'],
+  ['Andrzej rzadko dzwoni do koleżanki.','Andrzej rarely calls his friend (a woman).'],['Ona często spotyka się z kolegami.','She often meets up with friends.',['Ona często spotyka się z przyjaciółmi.','Ona często spotyka się ze znajomymi.']]],
+ 'jc5:nigdy':[['(My) nigdy nie chodzimy do kina.','We never go to the cinema.'],['(Ja) nigdy nie biegam w weekend.','I never run at the weekend.'],['Ona nigdy nie ogląda telewizji.','She never watches television.'],
+  ['(Ja) nigdy nie gram w karty.','I never play cards.'],['Oni nigdy nie jeżdżą na nartach.','They never ski.'],['(Ja) nigdy nie piszę e-maili.','I never write e-mails.']],
+ 'jc5:jak':[['Jak często (ty) chodzisz do kina?','How often do you go to the cinema?'],['Jak często pan chodzi do teatru?','How often do you go to the theatre?',['Jak często chodzi pan do teatru?']],
+  ['Jak często (ty) oglądasz telewizję?','How often do you watch television?'],['Jak często (wy) chodzicie do restauracji?','How often do you go to restaurants?'],
+  ['Jak często pani uprawia sport?','How often do you do sport?',['Jak często uprawia pani sport?']],['Jak często (ty) surfujesz po internecie?','How often do you surf the internet?',['Jak często (ty) surfujesz w internecie?']]]};
+const JC5_NOTE={'jc5:zaw':'zawsze, codziennie, zwykle, często, od czasu do czasu, rzadko: usually before the verb','jc5:nigdy':'nigdy (never) keeps nie on the verb; after nie the object goes into the genitive (telewizji, e-maili)','jc5:jak':'Jak często? = How often?'};
+Object.entries(JC5).forEach(([id,list])=>add5('hobby',id,46,()=>{const [pl,en,more]=pick(list),acc=accOf4(pl,...(more||[]),...advAlt5(pl));
+ return{eyebrow:'Jak często? · translate',prompt:en,en,...(SENT_WHO(pl)?{sub:SENT_WHO(pl)}:{}),answer:acc[0],accept:acc,sayAns:acc[0],note:JC5_NOTE[id]}}));
+/* chcieć / móc + infinitive (p. 47–48 ex. 10, 14; zeszyt p. 32–33 ex. 7D) */
+const CHCE5S=[['(Ja) chcę','I want'],['Czy (ty) chcesz','Do you want'],['On chce','He wants'],['Ona chce','She wants'],['(My) chcemy','We want'],['Czy (wy) chcecie','Do you want'],['Oni chcą','They want'],['One chcą','They want']];
+const CHCE5V=[['grać w tenisa','to play tennis'],['grać na gitarze','to play the guitar'],['studiować ekonomię','to study economics'],['studiować informatykę','to study computer science'],['mieszkać w Polsce','to live in Poland'],
+ ['pracować w Polsce','to work in Poland'],['dobrze mówić po polsku','to speak Polish well',['mówić dobrze po polsku']],['robić zdjęcia','to take photos'],['oglądać telewizję','to watch television'],
+ ['słuchać muzyki','to listen to music'],['uczyć się polskiego','to learn Polish',['uczyć się języka polskiego','się uczyć polskiego']]];
+add5('verbs','mod5:chce',48,()=>{const [s,se]=pick(CHCE5S),[v,ve,more]=pick(CHCE5V),pl=endQ4(s,`${s} ${v}`),acc=accOf(pl,...(more||[]).map(m=>endQ4(s,`${s} ${m}`))),en=endQ4(s,`${se} ${ve}`);
+ return{eyebrow:'chcieć + infinitive · translate',prompt:en,en,...(SENT_WHO(s)?{sub:SENT_WHO(s)}:{}),answer:acc[0],accept:acc,sayAns:acc[0],note:'chcieć + the infinitive: chcę, chcesz, chce, chcemy, chcecie, chcą + grać, studiować …'}});
+const MOC5S=[['Czy (ty) możesz','Can you','to one friend · ty'],['Czy może pan','Could you','formal, to a man · pan'],['Czy może pani','Could you','formal, to a woman · pani'],['Czy (wy) możecie','Can you','to several friends · wy']];
+const MOC5V=[['mówić wolniej','speak more slowly'],['powtórzyć','repeat that'],['przeliterować','spell that'],['napisać','write that down'],['przeczytać','read that']];
+add5('verbs','mod5:moc',48,()=>{const [s,se,who]=pick(MOC5S),[v,ve]=pick(MOC5V),pl=`${s} ${v}?`,alt=[];
+ if(/ pan| pani/.test(s))alt.push(`Czy ${s.split(' ')[2]} może ${v}?`);if(v!=='mówić wolniej')[pl,...alt].forEach(x=>alt.push(x.replace(` ${v}?`,` to ${v}?`)));
+ const acc=accOf(pl,...alt),en=`${se} ${ve}?`;
+ return{eyebrow:'móc + infinitive · translate',prompt:en,en,sub:who,answer:acc[0],accept:acc,sayAns:acc[0],note:'móc: mogę, możesz, może, możemy, możecie, mogą (g → ż) + the infinitive'}});
+/* phrases (zeszyt p. 34, podręcznik p. 42–49): [Polish, English, page, more accepted] */
+const FR5=[['Co lubisz robić?','What do you like doing? (to a friend)',42],['Co pan / pani lubi robić?','What do you like doing? (formal)',42,['Co lubi pan / pani robić?']],
+ ['Co robisz w wolnym czasie?','What do you do in your free time? (to a friend)',46,['Co robisz w czasie wolnym?']],['Moje hobby to sport.','My hobby is sport.',49],
+ ['To prawda.','That is true.',43],['To nieprawda.','That is not true.',43],['Czy może pan / pani mówić wolniej?','Could you speak more slowly? (formal)',48,['Czy pan / pani może mówić wolniej?','Może pan / pani mówić wolniej?']]];
+FR5.forEach(([pl,en,pg,more],i)=>add5('hobby',`fr5:${i}`,pg,()=>({eyebrow:'Say it in Polish',prompt:en,en,answer:pl,accept:[...acceptOf(pl),...(more||[]).flatMap(acceptOf)],options:mc(pl,FR5.map(c=>c[0])),sayAns:sp(pl)})));
+/* the verbs of lessons 5–8, asked from the meaning like those of lessons 1–4. Family: am (-am / -asz), isz (-ę / -isz), esz (-ować: -uję),
+   ee (-ę / -esz: piszę, chcę, mogę; the word list calls it esz too), irr. The card of each verb is vbCard5() (group vb5:<verb>:sg / :pl). */
+const VFAM5={am:['-am / -asz family','-am / -asz family: -am, -asz, -a, -amy, -acie, -ają'],isz:['-ę / -isz family','-ę / -isz family: -ę, -isz, -i, -imy, -icie, -ą (after cz, sz, rz, ż: -ysz, -y …)'],
+ esz:['-ować: -uję, -ujesz','-ować verbs: -uję, -ujesz, -uje, -ujemy, -ujecie, -ują'],ee:['-ę / -esz family','-ę / -esz family: -ę, -esz, -e, -emy, -ecie, -ą'],irr:['irregular','irregular: learn the six forms together']};
+const famOf5=e=>e.cls==='esz'?(/ować( się)?$/.test(e.lemma)?'esz':'ee'):VFAM5[e.cls]?e.cls:'irr';
+function addVerbs5(list,les,quirk,hint){list.forEach(l=>{const e=LEMMA.get(l),fam=famOf5(e),f=e.f.map(x=>e.refl?x+' się':x);
+  VERBS[l]={en:e.en,f,fam,les,quirk:(quirk||{})[l]||null,hint:(hint||{})[l]||null,note:`${l}: ${f.join(', ')} (${VFAM5[fam][0]}).${(quirk||{})[l]?' '+quirk[l]:''}`}});
+ list.forEach(inf=>{const v=VERBS[inf],pg=LEMMA.get(inf).pg;v.f.forEach((f,i)=>{add('verbs',`v:${inf}:${i}`,()=>{const p=pick(PERS[i]),[s,d]=PRON_EN[p],en=enVerb(inf,s);
+  const acc=[f,`${p} ${f}`];if(f.endsWith(' się'))acc.push(`${p} się ${f.replace(' się','')}`);
+  const others=Object.keys(VERBS).filter(x=>x!==inf&&VERBS[x].les<=v.les).map(x=>VERBS[x].f[i]);
+  const q={eyebrow:`${inf} · ${v.en} · ${VFAM5[v.fam][0]}`,prompt:en,en,sub:d,answer:f,accept:acc,options:shuffle([f,...shuffle(v.f.filter(x=>x!==f)).slice(0,2),pick(others)]),sayAns:`${p} ${f}`,note:v.note};
+  q.hints=[`${inf} · ${v.en}`,v.hint||VFAM5[v.fam][1],firstLetters(f.replace(' się',''))+(f.endsWith(' się')?' się':'')];return q});
+  const it=ITEMS[ITEMS.length-1];it.group=`vb5:${inf}:${i<3?'sg':'pl'}`;if(pg)it.pg=pg})})}
+/* the hint ladder of a sentence: the verb, its family, the sentence with the verb left out */
+const sentHints5=(v,vv,ans,a)=>{const blank=ans.replace(new RegExp(`(^|\\s)${a}(?=[\\s.?!,])`,'i'),'$1___');return vv.les>=5?[`${v} · ${vv.en}`,vv.hint||VFAM5[vv.fam][1],blank]:verbHints(v,vv,blank)};
+/* whole sentences: [Polish, English, verb, the verb's form, more accepted, page] */
+function addSent5(prefix,list){list.forEach(([pl,en,v,a,more,pg],i)=>{add5('verbs',`${prefix}:${i}`,pg,()=>{const vv=VERBS[v],acc=accOf4(pl,...(more||[]),...advAlt5(pl)),ans=acc[0];
+ const q={eyebrow:`${v} · translate the sentence`,prompt:en,en,sub:SENT_WHO(pl),answer:ans,accept:acc,sayAns:ans,note:vv.note};q.hints=sentHints5(v,vv,ans,a);return q})})}
+const VERBS5=['grać','biegać','pływać','śpiewać','oglądać','słuchać','uprawiać','spotykać się','wybierać','chodzić','jeździć','dzwonić','podróżować','surfować','mailować','dyskutować','chcieć','móc','pisać','jeść'];
+addVerbs5(VERBS5,5,{grać:'grać w + a game (w tenisa, w karty); grać na + an instrument (na gitarze).',słuchać:'słuchać + genitive: słucham muzyki.',oglądać:'oglądać telewizję, filmy (accusative).',
+ 'spotykać się':'spotykać się z + instrumental: z kolegami.',uprawiać:'uprawiać sport = to do sport.',chodzić:'chodzić = to go on foot, regularly (chodzę do kina); dz stays in every form: chodzę, chodzą.',
+ jeździć:'jeździć = to go by vehicle regularly, to ride (na nartach, na rowerze); ź → żdż in the ja and oni forms: jeżdżę, jeżdżą.',dzwonić:'dzwonić do + genitive: dzwonię do mamy, do kina.',
+ surfować:'surfować po internecie (or w internecie).',dyskutować:'dyskutować z + instrumental: z profesorem.',chcieć:'chcieć + infinitive: Chcę studiować ekonomię.',
+ móc:'g → ż in the middle forms: mogę, możesz, może, możemy, możecie, mogą; móc + infinitive: Czy może pan mówić wolniej?',pisać:'s → sz in every form: piszę, piszesz, piszą.',
+ jeść:'jem, jesz, je, jemy, jecie, but jedzą (like wiedzieć → wiedzą).',wybierać:'wybierać = to choose: Wybieram nowe kino.'},
+ {jeść:'irregular, close to -m / -sz: jem, jesz, je, jemy, jecie, jedzą',móc:'-ę / -esz family, with g → ż: -ę, -esz, -e, -emy, -ecie, -ą',jeździć:'-ę / -isz family, with ź → żdż in the ja and oni forms'});
+const SENT5=[['Co (wy) lubicie robić w weekend?','What do you like doing at the weekend?','lubić','lubicie',[],42],['(Ja) lubię czytać książki i słuchać muzyki.','I like reading books and listening to music.','lubić','lubię',[],42],
+ ['Czy (wy) biegacie w weekend?','Do you run at the weekend?','biegać','biegacie',[],42],['(Ja) często chodzę do kina.','I often go to the cinema.','chodzić','chodzę',[],46],
+ ['Oni grają w tenisa.','They play tennis.','grać','grają',[],42],['Czy (ty) grasz na gitarze?','Do you play the guitar?','grać','grasz',[],42],['Czy (ty) jeździsz na nartach?','Do you ski?','jeździć','jeździsz',[],42],
+ ['Jak często pani ogląda telewizję?','How often do you watch television?','oglądać','ogląda',['Jak często ogląda pani telewizję?'],46],
+ ['Zwykle w weekend (my) pływamy.','We usually swim at the weekend.','pływać','pływamy',['W weekend (my) zwykle pływamy.','Zwykle pływamy w weekend.','(My) zwykle pływamy w weekend.'],46],
+ ['Czy często pan podróżuje z rodziną?','Do you often travel with your family?','podróżować','podróżuje',['Czy pan często podróżuje z rodziną?'],48],
+ ['Andrzej nigdy nie słucha muzyki.','Andrzej never listens to music.','słuchać','słucha',[],48],
+ ['Od czasu do czasu (ja) spotykam się z kolegami.','From time to time I meet up with friends.','spotykać się','spotykam',['Od czasu do czasu (ja) spotykam się z przyjaciółmi.','Od czasu do czasu (ja) spotykam się ze znajomymi.','(Ja) spotykam się z kolegami od czasu do czasu.'],46],
+ ['One świetnie śpiewają.','They sing very well.','śpiewać','śpiewają',[],42],['(Ja) rzadko uprawiam sport.','I rarely do sport.','uprawiać','uprawiam',[],46],
+ ['Codziennie (my) surfujemy po internecie.','We surf the internet every day.','surfować','surfujemy',['Codziennie (my) surfujemy w internecie.','(My) codziennie surfujemy po internecie.','(My) surfujemy po internecie codziennie.'],48],
+ ['Agnieszka rzadko mailuje.','Agnieszka rarely e-mails.','mailować','mailuje',[],48],
+ ['Dlaczego zawsze (ty) dyskutujesz z profesorem?','Why do you always argue with the professor?','dyskutować','dyskutujesz',['Dlaczego (ty) zawsze dyskutujesz z profesorem?'],48],
+ ['Andrzej często dzwoni do koleżanki.','Andrzej often calls his friend (a woman).','dzwonić','dzwoni',[],48],['(Ja) chcę studiować ekonomię.','I want to study economics.','chcieć','chcę',[],48],
+ ['One chcą mieszkać w Polsce.','They want to live in Poland.','chcieć','chcą',[],48],['Czy (ty) często piszesz e-maile?','Do you often write e-mails?','pisać','piszesz',['Czy często (ty) piszesz e-maile?'],48],
+ ['(Ja) wybieram nowe kino, bo bardzo lubię oglądać filmy.','I choose the new cinema because I really like watching films.','wybierać','wybieram',[],45],
+ ['Jak często (ty) jesz w restauracji?','How often do you eat in a restaurant?','jeść','jesz',[],47],['(On) rzadko chodzi do teatru, bo nie ma czasu.','He rarely goes to the theatre because he has no time.','chodzić','chodzi',[],46]];
+addSent5('s5',SENT5);
 /*L05:terms:end*/
 /*L06:terms*/
 /*L06:terms:end*/
@@ -3891,6 +4071,13 @@ ITEMS.forEach(it=>{let m;
  if(/^accp:/.test(it.id)){it.pattern=1;it.block='cf:accp'}
  if(/^s4:/.test(it.id)){it.pattern=1;it.block='cf:sentence'}
  /*L05:patterns*/
+ /* lesson 5 patterns: one concept card, then straight to writing; words that look like English: one card for the set */
+ if(LIKE5.test(it.id)){it.pattern=1;it.member=1;it.block='like:hob5'}
+ if(/^nauk5:/.test(it.id)){it.pattern=1;it.member=1;it.block='like:nauk5'}
+ if(/^lub5:/.test(it.id)){it.pattern=1;it.block='cf:lub5'}
+ if(/^jc5:/.test(it.id)){it.pattern=1;it.block='cf:jc5'}
+ if(/^mod5:/.test(it.id)){it.pattern=1;it.block='cf:mod5'}
+ if(/^s5:/.test(it.id)){it.pattern=1;it.block='cf:konj5'}
  /*L05:patterns:end*/
  /*L06:patterns*/
  /*L06:patterns:end*/
@@ -3931,6 +4118,8 @@ ITEMS.forEach(it=>{let m;
 const LES_IDS={pre:['nar','zaw','jez','jez3','cz3','ins','insp','tj3','cech','int','nj','fr3','vs3','rod','mail','n4','wiek','pos','acc','accp','kog','fr4','rodz','s4'],
  verbs:['mówić','lubić','robić','uczyć się','znać','interesować się','pracować','studiować','kochać','czekać']};
 /*L05:ids*/
+LES_IDS.pre.push('hob5','rz5','lud5','nauk5','jak5','jc5','lub5','mod5','fr5','s5');
+LES_IDS.verbs.push('grać','biegać','pływać','śpiewać','oglądać','słuchać','uprawiać','spotykać się','wybierać','chodzić','jeździć','dzwonić','podróżować','surfować','mailować','dyskutować','chcieć','móc','pisać','jeść');
 /*L05:ids:end*/
 /*L06:ids*/
 /*L06:ids:end*/
@@ -4001,6 +4190,14 @@ const STAGES=[
  {n:'Kocham cię',en:'mnie, cię, go, ją · czekać na niego',les:4,m:/^accp:/},
  {n:'Moja rodzina · zdania',en:'whole sentences · nie żyje · Naprawdę?',les:4,m:/^(s4:|fr4:([89]|10)$)/},
  /*L05:stages*/
+ /* lesson 5 (after the lesson 4 stages, so no earlier stage number changes) */
+ {n:'Hobby',en:'czytać książki, chodzić do kina, grać w tenisa',les:5,m:/^(hob5:|rz5:|lud5:|fr5:[0-2]$)/},
+ {n:'-am / -asz',en:'grać, biegać, pływać, oglądać, słuchać …',les:5,m:/^v:(grać|biegać|pływać|śpiewać|oglądać|słuchać|uprawiać|spotykać się|wybierać):/},
+ {n:'Lubię … · interesuję się …',en:'lubić + infinitive / accusative · interesować się',les:5,m:/^(lub5:|nauk5:|fr5:3$)/},
+ {n:'-ę / -isz · -ować',en:'chodzić, jeździć, dzwonić · podróżować, surfować, mailować, dyskutować',les:5,m:/^v:(chodzić|jeździć|dzwonić|podróżować|surfować|mailować|dyskutować):/},
+ {n:'Jak często?',en:'zawsze, często, rzadko, nigdy nie',les:5,m:/^(jak5:|jc5:|fr5:[45]$)/},
+ {n:'chcieć · móc · pisać · jeść',en:'-ę / -esz · chcieć, móc + infinitive',les:5,m:/^(v:(chcieć|móc|pisać|jeść):|mod5:|fr5:6$)/},
+ {n:'Co lubisz robić? · zdania',en:'whole sentences · the four families',les:5,m:/^s5:/},
  /*L05:stages:end*/
  /*L06:stages*/
  /*L06:stages:end*/
@@ -4130,6 +4327,8 @@ const ENGINE=(()=>{
   ['adjective',/^(na:|cz:)/,'adjectives (words)'],
   ['describe',/^op:/,'describing people'],
   /*L05:families*/
+  ['hobby5',/^(hob5|rz5|lud5|nauk5|jak5|fr5):/,'hobby words and phrases (lesson 5)'],
+  ['pattern5',/^(lub5|jc5|mod5|s5):/,'lubić, Jak często?, chcieć / móc, sentences (lesson 5)'],
   /*L05:families:end*/
   /*L06:families*/
   /*L06:families:end*/
@@ -5419,6 +5618,15 @@ const BLOCKS={
   +ruleTiles([['person','Kto? → Kogo?','a person'],['thing','Co? → Co?','a thing: no change'],['person','jakiego, jaką, jakie','jaki agrees with the noun',1]])},
  'cf:accp':{eyebrow:'Pattern · Kocham cię',title:'mnie, cię, go, ją …',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>Kto?</th><th>Kocham…</th><th>Czekam…</th></tr></thead><tbody>${[['ja','mnie','na mnie'],['ty','cię','na ciebie'],['on','go','na niego'],['ona','ją','na nią'],['my','nas','na nas'],['wy','was','na was'],['oni','ich','na nich'],['one','je','']].map(r=>`<tr>${r.map(c=>`<td>${c?gl(c):''}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="fam"><p>Right after the verb the short form: <b>Kocham cię. Znam go.</b> After <b>na</b> the long form, with n- for on, ona, oni: <b>Czekam na niego.</b></p><p><span>At the start, or with stress, the long form:</span> ${gl('Jego lubię, ale ciebie nie.')}</p></div>`},
  /*L05:blocks*/
+ /* lesson 5 */
+ ...(Object.assign(DECK_IC,{hobby:'words'}),{}), /* the deck's icon on the home screen (DECK_IC is the shared table; this region adds lesson 5's entry) */
+ 'cf:lub5':{eyebrow:'Pattern · Co lubisz robić?',title:'Lubię sport · Lubię uprawiać sport · Interesuję się sportem',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>lubić + infinitive</th><th>lubić + accusative</th><th>interesować się + instrumental</th></tr></thead><tbody>${[['uprawiać sport','sport','sportem'],['chodzić do kina','kino','kinem'],['czytać książki','literaturę','literaturą'],['robić zdjęcia','fotografię','fotografią'],['słuchać muzyki','muzykę','muzyką']].map(([a,b,c])=>`<tr><td>${gl('Lubię '+a)}</td><td>${gl('Lubię '+b)}</td><td>${gl('Interesuję się '+c)}</td></tr>`).join('')}</tbody></table></div><div class="fam"><p><b>lubić + the infinitive</b> = like doing: Lubię czytać książki. <b>lubić + the accusative</b> = like something: Lubię literaturę. <b>interesować się + the instrumental</b> = be interested in: Interesuję się literaturą.</p></div>`},
+ 'cf:jc5':{eyebrow:'Pattern · Jak często?',title:'zawsze … nigdy nie',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Zawsze chodzę do kina.','always'],['Codziennie gram na gitarze.','every day'],['Zwykle w weekend pływam.','usually'],['Często spotykam się z kolegami.','often'],['Od czasu do czasu gram w tenisa.','from time to time'],['Rzadko chodzę do teatru.','rarely'],['Nigdy nie słucham muzyki.','never: nigdy + nie']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>The adverb usually stands before the verb. <b>nigdy</b> (never) keeps <b>nie</b> on the verb: Nigdy nie chodzimy do kina. Ask with <b>Jak często?</b></p></div>`},
+ 'cf:mod5':{eyebrow:'Pattern · chcieć, móc + infinitive',title:'Chcę grać w tenisa · Czy może pan mówić wolniej?',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th></th><th>chcieć</th><th>móc</th></tr></thead><tbody>${PERS_LBL.map((p,i)=>`<tr><td>${esc(PERS[i][0])}</td><td>${gl(VERBS['chcieć'].f[i])}</td><td>${gl(VERBS['móc'].f[i])}</td></tr>`).join('')}</tbody></table></div><div class="tw"><table class="btab"><tbody>${[['Chcę studiować ekonomię.','I want to study economics.'],['One chcą mieszkać w Polsce.','They want to live in Poland.'],['Czy może pan mówić wolniej?','Could you speak more slowly?'],['Czy możesz powtórzyć?','Can you repeat that?']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>After <b>chcieć</b> and <b>móc</b> (like after lubić) the second verb stays in the <b>infinitive</b>. Both are -ę, -esz verbs; móc changes g → ż: mogę, możesz, mogą.</p></div>`},
+ 'cf:konj5':{eyebrow:'Pattern · koniugacje',title:'Four families of verbs',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>family</th><th>ja · ty · oni</th></tr></thead><tbody>${[['-m, -sz','gram, grasz, grają','grać, oglądać, słuchać · jeść: jem, jedzą'],['-ę, -isz','chodzę, chodzisz, chodzą','lubić, dzwonić, jeździć (jeżdżę)'],['-ę, -esz','piszę, piszesz, piszą','chcieć (chcę), móc (mogę, możesz)'],['-ować','podróżuję, podróżujesz, podróżują','surfować, mailować, dyskutować']].map(([f,a,o])=>`<tr><td>${esc(f)} <span class="muted">· ${esc(o)}</span></td><td>${gl(a)}</td></tr>`).join('')}</tbody></table></div><div class="fam"><p>In every family: ty ends in <b>-sz</b>, my in <b>-my</b>, wy in <b>-cie</b>; on / ona has no ending of its own. From now on you translate the whole sentence: find the verb, then who does it.</p></div>`},
+ 'like:hob5':{eyebrow:'Prawie jak po angielsku · hobby',title:'You know these already',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>English</th><th>po polsku</th></tr></thead><tbody>${RZ5.filter(([pl])=>LIKE5.test('rz5:'+pl)).map(([pl,en])=>ROWSAY(pl,esc(en),`<b class="end">${esc(pl)}</b>`)).join('')}</tbody></table></div><div class="fam"><p>Only the spelling is Polish: <b>th → t</b> (teatr), <b>ph → f</b> (filharmonia, saksofon), <b>c → k</b> (koncert, dyskoteka), <b>-ion → -ja</b> (telewizja). Each one is written next, straight away.</p></div>`},
+ 'like:nauk5':{eyebrow:'Prawie jak po angielsku · przedmioty',title:'-ia and -ka',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>English</th><th>po polsku</th></tr></thead><tbody>${NAUK5.map(([pl,en])=>ROWSAY(pl,esc(en),`<b class="end">${esc(pl)}</b>`)).join('')}</tbody></table></div><div class="fam"><p><b>-y → -ia</b> (geography → geografia, biology → biologia) and <b>-ics → -ka</b> (physics → fizyka, mathematics → matematyka). They are feminine: Lubię geografię. Interesuję się fizyką. Each one is written next, straight away.</p></div>`},
+ ...Object.fromEntries(VERBS5.flatMap(v=>['sg','pl'].map(h=>[`vb5:${v}:${h}`,{eyebrow:`Czasownik · ${VFAM5[VERBS[v].fam][0]}`,title:`${v} · ${VERBS[v].en} · ${h==='sg'?'singular':'plural'}`,html:()=>vbCard5(v,h)}]))),
  /*L05:blocks:end*/
  /*L06:blocks*/
  /*L06:blocks:end*/
@@ -5976,6 +6184,10 @@ const RULE_DRILLS=[
  /*L06:drills*/
  /*L06:drills:end*/
  /*L05:drills*/
+ {k:'lub5',les:5,pl:'Lubię grać · Lubię sport · Interesuję się sportem',en:'lubić + infinitive / accusative · interesować się',ic:'talk',b:['cf:lub5'],m:/^lub5:/},
+ {k:'jc5',les:5,pl:'zawsze · często · nigdy nie',en:'Jak często?',ic:'num',b:['cf:jc5'],m:/^jc5:/},
+ {k:'mod5',les:5,pl:'Chcę grać · Czy może pan …?',en:'chcieć, móc + infinitive',ic:'verb',b:['cf:mod5'],m:/^mod5:/},
+ {k:'konj5',les:5,pl:'gram · chodzę · piszę · podróżuję',en:'the four verb families in sentences',ic:'verb',b:['cf:konj5'],m:/^s5:/},
  /*L05:drills:end*/
  {k:'wiek',les:4,pl:'rok · lata · lat',en:'Ile masz lat?',ic:'num',b:['cf:wiek'],m:/^wiek:/},
  {k:'n4',les:4,pl:'-dzieści · -dziesiąt · sto',en:'numbers 30–199',ic:'num',b:['n4:tens','cf:n4'],m:/^n4:/},
@@ -6097,6 +6309,7 @@ function sheet(){
  ${''+/*L06:sheet*/
  /*L06:sheet:end*/''}
  ${''+/*L05:sheet*/
+ (TL>=5?sheet5(t):'')+
  /*L05:sheet:end*/''}
  ${TL>=4?sheet4(t):''}
  ${TL>=3?sheet3(t):''}
@@ -6162,6 +6375,35 @@ function sheet(){
 }
 
 /*L05:sheetfn*/
+/* lessons 5–8: the card of a new verb (group vb5:<verb>:sg / :pl): the forms with the ending marked, the family, what is special */
+function vbCard5(inf,half){const v=VERBS[inf],idx=half==='sg'?[0,1,2]:[3,4,5];
+ const E={am:['am','asz','a','amy','acie','ają'],isz:['ę','isz','i','imy','icie','ą'],esz:['uję','ujesz','uje','ujemy','ujecie','ują'],ee:['ę','esz','e','emy','ecie','ą']}[v.fam];
+ const mark=i=>{const f=v.f[i],sie=f.endsWith(' się'),core=sie?f.slice(0,-4):f;let e=E&&E[i];if(e&&v.fam==='isz'&&!core.endsWith(e))e=e.replace(/^i/,'y');
+  return (e&&core.endsWith(e)&&core.length>e.length?esc(core.slice(0,-e.length))+`<b class="end">${esc(e)}</b>`:`<b class="end">${esc(core)}</b>`)+(sie?' się':'')};
+ const same=Object.keys(VERBS).filter(x=>x!==inf&&VERBS[x].fam===v.fam&&VERBS[x].les<=v.les&&(v.fam!=='irr'||VERBS[x].les>=5)).slice(-8).map(x=>`<b>${esc(x)}</b>`).join(', ');
+ const fam={am:`<b>Family: -am / -asz.</b> Endings ${AM_END}.`,isz:'<b>Family: -ę / -isz.</b> Endings -ę, -isz, -i, -imy, -icie, -ą (after cz, sz, rz, ż: -ysz, -y, -ymy, -ycie).',
+  esz:'<b>-ować verbs:</b> drop -ować and add -uję, -ujesz, -uje, -ujemy, -ujecie, -ują.',ee:'<b>Family: -ę / -esz.</b> Endings -ę, -esz, -e, -emy, -ecie, -ą.',irr:'<b>Irregular.</b> Learn the six forms together.'}[v.fam]||'';
+ return `<div class="tw"><table class="btab"><tbody>${idx.map(i=>ROWSAY(PERS[i][0]+' '+v.f[i],esc(PERS_LBL[i]),mark(i))).join('')}</tbody></table></div>
+  <div class="fam"><p>${fam}${same&&v.fam!=='irr'?` Same pattern: ${same}.`:''}</p>${v.quirk?`<p>${esc(v.quirk)}</p>`:''}<p>${half==='sg'?'pan / pani take the on / ona form. The plural (my, wy, oni) comes in a later round.':'państwo takes the oni form. Singular: '+esc(v.f.slice(0,3).join(', '))+'.'}</p></div>`}
+/* the cheat sheet for lesson 5, first while it is the lesson you are learning for */
+function sheet5(t){return `<details open><summary>Lekcja 5 · Co lubisz robić?</summary>
+  ${t(['hobby','meaning'],HOB5.map(([pl,en])=>[pl,en.replace(/^to /,'')]),[0])}
+  <p class="tip"><b>grać w</b> + a game (w tenisa, w karty) · <b>grać na</b> + an instrument (na gitarze) · <b>chodzić do</b> + a place (do kina) · <b>chodzić na</b> + an event (na koncert) · <b>jeździć na</b> nartach, rowerze.</p>
+ </details>
+ <details><summary>Lubię … · interesuję się …</summary>
+  ${t(['lubić + infinitive','lubić + accusative','interesować się + instrumental'],[['Lubię uprawiać sport.','Lubię sport.','Interesuję się sportem.'],['Lubię chodzić do kina.','Lubię kino.','Interesuję się kinem.'],['Lubię czytać książki.','Lubię literaturę.','Interesuję się literaturą.'],['Lubię robić zdjęcia.','Lubię fotografię.','Interesuję się fotografią.']],[0,1,2])}
+  ${t(['słowo','meaning'],[...RZ5,...LUD5,...NAUK5],[0])}
+ </details>
+ <details><summary>Jak często?</summary>
+  ${t(['po polsku','meaning'],JC5W.map(([pl,en])=>[pl,en]),[0])}
+  <p class="tip"><b>Nigdy nie chodzimy do kina:</b> nigdy keeps nie on the verb. The adverb usually goes before the verb: Często chodzę do kina.</p>
+ </details>
+ <details><summary>Koniugacje · four families</summary>
+  ${t(['','grać','chodzić','pisać','podróżować'],PERS_LBL.map((p,i)=>[p,...['grać','chodzić','pisać','podróżować'].map(v=>VERBS[v].f[i])]),[1,2,3,4])}
+  ${t(['','chcieć','móc','jeść','jeździć'],PERS_LBL.map((p,i)=>[p,...['chcieć','móc','jeść','jeździć'].map(v=>VERBS[v].f[i])]),[1,2,3,4])}
+  <p class="tip"><b>-m, -sz:</b> gram, grasz … grają · <b>-ę, -isz:</b> chodzę, chodzisz … chodzą · <b>-ę, -esz:</b> piszę, piszesz … piszą · <b>-ować:</b> podróżuję, podróżujesz … podróżują. <b>chcieć, móc + infinitive:</b> Chcę grać w tenisa. Czy może pan mówić wolniej?</p>
+  ${t(['po polsku','meaning'],FR5.map(([pl,en])=>[pl,en]),[0])}
+ </details>`}
 /*L05:sheetfn:end*/
 /*L06:sheetfn*/
 /*L06:sheetfn:end*/

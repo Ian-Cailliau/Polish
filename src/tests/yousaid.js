@@ -39,6 +39,10 @@ const CASES=[
  [Q('This is his wife.',null,'To jest jego żona.'),'To jest jej żona','','meaning','This is her wife.'],
  [{...Q('I have a sister.',null,'Mam siostrę.'),en:'I have a sister.'},'Mam brata','','meaning','I have a brother.'],
  /*L05:ysaid*/
+ // lesson 5
+ [Q('I like music.',null,'Lubię muzykę.'),'Lubię muzyką','','form','Same meaning, only the ending.'],
+ [Q('She never watches television.',null,'Ona nigdy nie ogląda telewizji.'),'Ona nigdy nie ogląda telewizję','','form','Same meaning, only the ending.'],
+ [{...Q('I rarely go to the cinema.',null,'Rzadko chodzę do kina.'),en:'I rarely go to the cinema.'},'Często chodzę do kina','','meaning','I often go to the cinema.'],
  /*L05:ysaid:end*/
  /*L06:ysaid*/
  /*L06:ysaid:end*/
