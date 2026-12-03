@@ -91,4 +91,42 @@ function rightAnswer(core, q) {
 /* the answer-log codec of whichever core is loaded (PolskiCore.engine.log, or the stub's .log) */
 const codecOf = core => core.log || core.engine.log;
 
-module.exports = {fakePage, fakeGist, clock, rightAnswer, codecOf};
+/* The writing pad: a hub (src/pad/hub.js) with a fake PolskiInkPad view attached. write(text) is one stroke that
+   "says" text (the fake recogniser reads it back); pause() is the pen resting for pauseMs (the view's onInk). */
+function fakePad() {
+  const {createPadHub} = require('../src/pad/hub');
+  const hub = createPadHub();
+  const P = {hub, cleared: 0, flushed: 0, strokes: []};
+  hub.attach({clear() { P.cleared++; P.strokes = []; }, flush() { P.flushed++; P.pause('flush'); }});
+  P.write = text => {
+    hub.emitPenDown();
+    P.strokes.push({points: [{x: 10, y: 20, p: 0.5, t: 0}, {x: 40, y: 22, p: 0.6, t: 16}], _text: String(text)});
+  };
+  P.pause = (reason = 'pause') => { if (P.strokes.length) hub.emitInk({strokes: P.strokes.slice(), width: 646, height: 456, reason}); };
+  P.text = () => P.strokes.map(s => s._text).join('');
+  P.ready = (firmware = true) => hub.emitReady({nativeEvent: {firmware}});
+  return P;
+}
+
+/* part B's recogniser: reads back what the fake pad's strokes say, or `read`; `fail` throws a RecognizeError;
+   `hold()` keeps the next reads waiting until release() (a slow engine) */
+function fakeRecognizer({engine = 'sdk'} = {}) {
+  let gate = null, open = null;
+  const R = {calls: [], read: null, fail: null};
+  R.available = async () => ({sdk: true, mlkit: false, order: ['sdk', 'mlkit']});
+  R.recognize = async (strokes, size) => {
+    R.calls.push({n: strokes.length, size});
+    if (gate) await gate;
+    if (R.fail) { const e = new Error(R.fail.message || 'cannot read'); e.name = 'RecognizeError'; e.code = R.fail.code; throw e; }
+    const text = R.read != null ? R.read : strokes.map(s => s._text || '').join('');
+    return {text, candidates: [text], engine, ms: 42};
+  };
+  R.hold = () => { gate = new Promise(r => { open = r; }); };
+  R.release = () => { const o = open; gate = null; open = null; if (o) o(); };
+  return R;
+}
+
+/* let the pending promise chains (recognise, check, save) finish */
+async function settle(n = 20) { for (let i = 0; i < n; i++) await new Promise(r => setImmediate(r)); }
+
+module.exports = {fakePage, fakeGist, clock, rightAnswer, codecOf, fakePad, fakeRecognizer, settle};

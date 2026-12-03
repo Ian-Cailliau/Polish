@@ -1,12 +1,46 @@
 # Polski for the Supernote Nomad (plugin trial)
 
-You answer by writing in Supernote's own **NOTE** app, with its native fast ink. The plugin reads your handwriting with
-the firmware's recogniser (`recognizeElements`), checks it with the shared core (`PolskiCore.check`), and keeps your
-progress in the web app's format, so it syncs through the same private gist.
+You answer by writing **in the Polski panel itself**, on a writing pad under the question (the default since 3 Dec).
+The plugin reads your handwriting, checks it with the shared core (`PolskiCore.check`), shows the result in the same
+screen, and keeps your progress in the web app's format, so it syncs through the same private gist. Writing on a NOTE
+page instead (the first version, below) stays available as a fallback: Więcej › **Pisz w notatce**.
 
-**This is a trial.** It has not run on a device yet. The device test checklist is at the end of this file.
+**This is a trial.** It has not run on a device yet. The device test checklists are at the end of this file.
 
-## How it works
+## The pad (default)
+
+One screen, no jumping between the panel and a note page:
+
+- **Top: the question card** (mode, the English cue, the person or form), with **Nie wiem**.
+- **Under it: the pad.** Write the Polish answer with the pen. When the pen rests for 1.2 s, the answer is read,
+  checked, and **the result replaces the question card in place**: ✓ or ×, what was read (ODCZYTANO, wrong letters
+  underlined), the right answer (POPRAWNIE, missed letters inverted) and the why (tap it for the whole text). No
+  "reading…" screen in between, and the card keeps its size, so nothing else on the screen moves. Your ink stays
+  visible under the result.
+- **Dalej →** records the answer, clears the pad and shows the next question. **Źle odczytane** (only for a near miss
+  on the first answer) counts it as right and logs the misread. **Popraw** clears the pad for the same question;
+  touching the pad with the pen on a result does the same.
+- **The first answer counts**, as in the app: after Popraw the new writing is read and checked (practice), but Dalej
+  records the first result (`x.tries` in the answer log). After **Nie wiem**, Popraw lets you write the answer once;
+  it stays recorded as Nie wiem (wrong).
+- **A pause in the middle of a sentence** does not give away the answer: a wrong reading with fewer words than the
+  answer is held. The card then says *Read so far: „Mam”. Write on, or* **Sprawdź**. Writing on continues the same
+  answer; Sprawdź shows the result at once.
+- **Could not read** (no engine, model missing, nothing read): *Nie mogę odczytać* in the card, with the reason; you
+  stay on the pad. Touch it with the pen to start again on a clean pad. **Pisz w notatce** switches to the page flow.
+- **Bottom bar:** ✕ (close), the round's progress, sync state, Więcej. Więcej shows the pad's ink (firmware or drawn
+  by the view) and the recognition engines; Diagnostyka lists each check with `engine`, `recogMs`, `waitMs`,
+  `totalMs`, `strokes`, `points`, and `hold` / `stale` / `readError` lines.
+
+**Ian has not approved this screen on the design canvas yet** (it follows PAD-CONTRACT part C and the Nomad Question
+and Result artboards, squeezed into one fixed-height card).
+
+Parts: the ink view `PolskiInkPad` (`src/pad/InkPad.js`) and the recogniser (`src/pad/recognize.js`) are built
+separately (PAD-CONTRACT). Until they are merged, `src/pad/stubs.js` stands in for both (the stub view draws its own
+slow ink; the stub recogniser always says *could not read*), through `src/pad/adapter.js`, the only file that imports
+them.
+
+## Pisz w notatce (the page flow, fallback)
 
 1. Open a note. A dedicated "Polski" note is best: the plugin erases its own answers, but never other ink (see step 5).
 2. In the toolbar, tap **Polski** (the ą icon). A panel shows the next question: the mode, the English cue, and the
@@ -51,7 +85,8 @@ shows the answer and records the question as wrong.
 - **Answer log.** Answers go into the app's own answer log (`answers.json` wire form) through the core's log codec
   (`PolskiCore.engine.log`, the app's `ENGINE.log`), so they sync through the gist like the browser's: one `answer`
   event per question, `kind: 'type'`, `mode: 'learn'`, with `x.pen = 1`, `x.read` (what was read), `x.mr = 1` for
-  Źle odczytane and `x.dk = 1` for Nie wiem. If the core has no codec (the stub without `log`), or the log comes from a
+  Źle odczytane and `x.dk = 1` for Nie wiem; from the pad also `x.pad = 1`, and `x.tries` when Popraw was used
+  (`x.read` is then the first, counted reading). If the core has no codec (the stub without `log`), or the log comes from a
   newer app version, answers go to `supernote-answers.json` instead, and the newer log is never written over.
 - **Question variants.** The core draws one of several variants per term (another noun, another person). Each place in
   the round gets a seed, so the question checked is exactly the one shown, also after a restart.
@@ -142,6 +177,9 @@ npm run build:js  # same package WITHOUT native code (no saving on the device): 
 | `src/sync.js` | Gist sync. |
 | `src/storage.js` | `state.json`, export and import files. |
 | `src/device.js` | The only file that touches `sn-plugin-lib`, `react-native-fs` and `XMLHttpRequest`. |
+| `src/pad/hub.js` | The bridge between the pad view on screen and the controller (its events in, clear / flush out). |
+| `src/pad/adapter.js` | The one import point for parts A (ink view) and B (recognition); stubs until they are merged. |
+| `src/pad/stubs.js` | Stand-ins for parts A and B with the contract's interface. Removed from use by the adapter's two lines. |
 | `core-stub.js` | The stand-in for `dist/core.js`. |
 
 ## Device test checklist (Nomad, Chauvet 3.30.45+)
@@ -202,6 +240,45 @@ the device language both English and Polish.
 - [ ] Eksport writes to `EXPORT/Polski/`. Import from `MyStyle/Polski/` merges. `polski-sync.json` is deleted after
       import.
 - [ ] Do `setTimeout` stalls after showing the panel affect anything? (The flow uses none for anything that matters.)
+
+## Device test checklist: the pad screen and flow (part C)
+
+Photograph the screen at each **[photo]**. Note in Więcej which ink the pad got (firmware or view) and which engines
+are listed; with the stubs (before parts A and B are merged) only the layout and the error path can be tested.
+
+**Layout (Papier rules)**
+- [ ] Opening Polski shows the pad screen straight away: question card on top, the empty pad, the bottom bar. **[photo]**
+- [ ] Nothing is grey; the card, pad and bar edges are black; the buttons are big enough to hit with a finger.
+- [ ] A long sentence prompt fits the card (it shrinks rather than being cut). Find a `vs:` sentence. **[photo]**
+- [ ] The bottom bar: ✕, the round's beads, `n/total`, sync state, Więcej all readable on one line.
+
+**The loop** (time each step on a phone stopwatch, or read Diagnostyka)
+- [ ] Write a one-word answer, lift the pen: the result replaces the card after the pause. Count the screen flashes
+      between lifting the pen and the result: the target is one. **[photo of the result with the ink under it]**
+- [ ] The card and the pad do not move or change size when the result appears, nor when the next question comes.
+- [ ] Dalej: the pad is empty and the next question is there, in one change. How long from tap to clean pad?
+- [ ] A sentence written with a pause of 2–3 s in the middle: *Read so far …* appears, and writing on finishes the
+      same answer (the result reads the whole sentence). **[photo of the held card]**
+- [ ] A deliberately wrong short answer to a sentence question: the held card, then Sprawdź shows the result.
+- [ ] Popraw: clean pad, same question; write the right answer; the result says *Poprawka: the first answer counts*.
+- [ ] On a result, touch the pad with the pen: does it go back to the question, and is the stroke you started kept
+      in full, cut, or lost? (Depends on how `clear()` treats a stroke in progress.) **[photo]**
+- [ ] Nie wiem: the answer shows, your ink stays; Dalej moves on.
+- [ ] Źle odczytane appears for a one- or two-letter misread and not otherwise; it shows up in Diagnostyka › MISREADS.
+- [ ] Tap the why: the whole text covers the pad, Zamknij brings the pad back with the ink still there. Does the
+      firmware ink draw over the overlay while it is open? **[photo]**
+- [ ] Finish a round: Koniec rundy, Nowa runda brings back the pad, empty.
+
+**Errors and edges**
+- [ ] With the stub recogniser (or Wi-Fi off before the Polish model is downloaded): *Nie mogę odczytać* with a
+      reason, still on the pad; touching it with the pen clears it. **[photo]**
+- [ ] Pisz w notatce in the error card or in Więcej: the old question panel with *Piszę na stronie*. Więcej › Pisz w
+      panelu brings the pad back. The choice survives closing the note.
+- [ ] Write, and close the panel (✕ or back) before the result: reopening shows the question again, nothing recorded.
+- [ ] Open Więcej and come back: the pad is empty again (the view is remounted). Is that acceptable on a result?
+- [ ] After closing the panel, the note's own pen works normally (the pad released the firmware pen).
+- [ ] Diagnostyka: each pad check shows `engine`, `recogMs`, `waitMs`, `totalMs`. Note the typical `totalMs` for a
+      word and for a sentence, and how much of it is the 1.2 s pause on top.
 
 ## Open questions
 
