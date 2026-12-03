@@ -9,6 +9,7 @@ import React, {useEffect, useState} from 'react';
 import {Pressable, StyleSheet, Text, TextInput, View} from 'react-native';
 import {controller} from './src/instance';
 import {ui} from './src/device';
+import {usePenProbeScreen, openPenProbe} from './src/pad/PenProbe'; // PAD-INK: pen test (Diagnostyka › Test pióra)
 
 const C = controller;
 
@@ -271,6 +272,7 @@ function Diag({v}) {
     <View style={s.page}>
       <View style={s.top}><Text style={s.h1}>Diagnostyka</Text></View>
       <View style={s.menuRow}><Btn flex={1} label="Test szybkości (core)" onPress={() => C.speedTest()} /><Btn flex={1} label="← Wróć" onPress={() => C.go('menu')} /></View>
+      <View style={s.menuRow}><Btn flex={1} label="Test pióra" onPress={openPenProbe} /></View>{/* PAD-INK */}
       {sp ? <Text style={s.small}>check {sp.checkMs} ms · plan {sp.planMs} ms · mergeS {sp.mergeMs} ms · save {sp.saveMs} ms ({sp.items} items, {sp.logEvents} log events)</Text> : null}
       <Text style={s.label}>LAST EVENTS (newest first)</Text>
       {v.diag.slice(0, 14).map((d, i) => <Text key={i} style={s.mono} numberOfLines={2}>{fmt(d)}</Text>)}
@@ -282,6 +284,7 @@ function Diag({v}) {
 
 export default function App() {
   const v = useView();
+  const probe = usePenProbeScreen(); if (probe) return probe; // PAD-INK: the pen test screen over everything while open
   switch (v.name) {
     case 'question': return <Question v={v} />;
     case 'result': return <Result v={v} />;

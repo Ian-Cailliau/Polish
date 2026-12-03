@@ -28,5 +28,6 @@ if (!jsOnly) {
   if (!list.includes('app.npk')) fail('no app.npk: the native build (react-native-fs) did not run. Needs the Android SDK + NDK (CI has them).');
   if (cfg.nativeCodePackage !== '/app.npk') fail('nativeCodePackage is not /app.npk');
   if (!(cfg.reactPackages || []).includes('com.rnfs.RNFSPackage')) fail('reactPackages lacks com.rnfs.RNFSPackage');
+  if (!(cfg.reactPackages || []).includes('com.polskisupernote.pad.InkPadPackage')) fail('reactPackages lacks com.polskisupernote.pad.InkPadPackage (the pen pad)'); // PAD-INK
 }
 console.log(`verify-package: OK ${path.relative(HERE, pkg)} · ${list.length} files · version ${cfg.versionName} (${cfg.versionCode}) · core ${info.stub ? 'STUB' : 'real'} ${info.version}${jsOnly ? ' · JS ONLY (no file storage)' : ' · native app.npk with react-native-fs'}`);

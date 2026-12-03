@@ -57,6 +57,9 @@ export async function pluginDir() {
 
 export async function deviceType() { try { return await PluginManager.getDeviceType(); } catch (e) { return -1; } }
 
+/* PAD-INK: the note's pen ({type, width, color}) that the pad sets back as it gives the pen back; null when unknown */
+export async function notePen() { try { return require('./pad/ink').penOf(await PluginCommAPI.getPenInfo()); } catch (e) { return null; } }
+
 /* react-native-fs in the shape src/storage.js expects */
 export const fs = RNFS ? {
   persistent: true,

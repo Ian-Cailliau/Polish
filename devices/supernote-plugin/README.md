@@ -130,6 +130,30 @@ npm run build:js  # same package WITHOUT native code (no saving on the device): 
 - **CI:** `.github/workflows/supernote-plugin.yml` runs on changes under `devices/supernote-plugin/`, `src/app.html` and
   `src/build.py`. It builds the core when `src/build.py` emits one, tests, builds, verifies and uploads the `.snplg`.
 
+## Pen pad: ink (part A of the pad)
+
+The pad lets you write inside the Polski panel itself, with the Nomad's own fast pen ink. It is a native view,
+`PolskiInkPad` (`src/pad/InkPad.js` wraps it), so the plugin package now always carries native code of its own:
+
+- **Ink.** While the pad is active and on screen it claims the firmware pen through the pen daemon's binder
+  (`service_myservice`), the way sn-canvas (MIT, built on a Nomad) does: the firmware draws the ink as fast as in a
+  note. The ink is limited to the pad's rectangle: the bands of the screen around it are sent as disabled areas
+  (`inkArea="view"`, the default; `"window"` inks anywhere in the panel, as sn-canvas does). Once the pen rests the pad
+  redraws once from its own copy of the strokes, so the writing stays when the firmware's overlay is wiped. Without the
+  firmware service, the pad draws the strokes itself (slower) and `onReady` says `firmware: false`.
+- **Strokes.** The pad records the pen's points itself (pen only, never a finger or a palm; pressure; time; the batched
+  samples between moves) and sends them to JS once per pause (`onInk`, after `pauseMs`, default 1200 ms) or on
+  `flush()`: `strokes: [{t0, points: [{x, y, p, t}]}]` in the pad's dp, origin top-left.
+- **Giving the pen back.** The pen goes back to the note, with the note's own pen set back (read with `getPenInfo`
+  each time the pad turns on) and ink on, the moment the pad is not active, is hidden (the panel closing), or is
+  unmounted. If the panel stays open (the pad went inactive or another screen replaced it), the rest of the panel is
+  left pen-off, as the note itself has it while a plugin shows.
+- **Packaging.** `InkPadPackage` is registered by one line in `MainApplication.kt`; `buildPlugin.sh` reads that line
+  into `reactPackages` in the package's `PluginConfig.json`, next to react-native-fs, and builds `app.npk` with
+  Gradle. The host instantiates the listed packages; it never runs `MainApplication`. `verify-package.js` fails the
+  build when `com.polskisupernote.pad.InkPadPackage` is missing. A `build:js` package has no pad: `<InkPad>` then
+  shows a notice and reports `firmware: false`.
+
 ## Layout
 
 | File | What it does |
@@ -143,6 +167,10 @@ npm run build:js  # same package WITHOUT native code (no saving on the device): 
 | `src/storage.js` | `state.json`, export and import files. |
 | `src/device.js` | The only file that touches `sn-plugin-lib`, `react-native-fs` and `XMLHttpRequest`. |
 | `core-stub.js` | The stand-in for `dist/core.js`. |
+| `src/pad/InkPad.js` | The pen pad component (`<InkPad>`, native view `PolskiInkPad`): firmware-speed ink inside the panel, the strokes to JS after a pause. |
+| `src/pad/ink.js` | The pad's data without React: the `onInk` body, the note's pen, the probe's timing (Node-tested). |
+| `src/pad/PenProbe.js` | Diagnostyka › **Test pióra**: the pad alone, with counters and timing. |
+| `android/…/pad/` | The native pad (Kotlin): `InkPadView` (capture, own copy of the ink, pen claim/release), `FirmwareInk` + `FirmwarePen` (ported from sn-canvas, MIT, see `SN-CANVAS-LICENSE.txt`), `PadArea` (ink only inside the pad), `InkPadViewManager`, `InkPadPackage`. |
 
 ## Device test checklist (Nomad, Chauvet 3.30.45+)
 
@@ -203,8 +231,37 @@ the device language both English and Polish.
       import.
 - [ ] Do `setTimeout` stalls after showing the panel affect anything? (The flow uses none for anything that matters.)
 
+**Pen pad: ink (part A).** Więcej › Diagnostyka › **Test pióra**. The screen shows "Szybki atrament: TAK/NIE",
+the onInk count, strokes, points, and two times per onInk: *most* (native → JS) and *od podniesienia* (pen-up → JS,
+which includes the 1.2 s pause). Photograph the screen after each block.
+- [ ] "Szybki atrament: TAK". If NIE, note the reason shown, and whether the pad still draws (slower) in software.
+- [ ] Write a word fast. Does the ink keep up with the pen like in a note? Compare with the same word in a note.
+- [ ] The ink stays inside the frame: start a stroke inside and leave the frame; write over the info box. With
+      "Obszar: ramka" nothing should ink outside the frame. Then tap "Obszar: cały panel" and repeat (ink everywhere,
+      sn-canvas's way). If "ramka" never inks at all but "cały panel" does, the disabled-area layout is wrong: report.
+- [ ] A finger or a resting palm on the frame never inks; writing with the palm resting still works.
+- [ ] After 1.2 s without the pen, onInk arrives: the count goes up, *most* is a few ms to tens of ms. Note *most* for a
+      word and for a sentence (points count); anything over ~100 ms matters.
+- [ ] After the pause the ink looks the same (the pad redraws its own copy under the firmware ink: a slight change
+      of width is fine). Is there a visible flash?
+- [ ] "Wyczyść" wipes the ink. "Wyślij teraz" sends onInk at once (reason flush in the log line).
+- [ ] "Grubość" changes the pen width for the next stroke.
+- [ ] "Pióro: wył." then writing: nothing inks. Tap buttons with the pen: no ink marks on the panel.
+      "Pióro: wł." again: the pad inks again.
+- [ ] "← Wróć" with ink on the pad, then tap Diagnostyka's buttons **with the pen**: no ink marks on the panel.
+- [ ] **The note after the pad** (most important): close the panel (✕) right after writing in the pad. Then write in
+      the note: does it ink normally, with the same pen (type, width, grey) as before? Check with the needle, the ink
+      pen and the calligraphy pen. Also lasso and eraser. Do the same after closing with the back gesture.
+- [ ] No strokes from the pad landed in the note page underneath (look at the page; undo history).
+- [ ] Turn the Nomad to landscape (if the plugin allows it) and repeat the frame test.
+- [ ] If anything goes wrong: `adb logcat -s PolskiInkPad` shows each claim, area and release.
+
 ## Open questions
 
+- Pen pad: whether the disabled-area list (left, top, width, height, 0 in natural pixels; from the sn-plugins
+  reference, not used by sn-canvas) limits the firmware ink to the pad; whether the note's pen and ink come back after
+  the panel closes in every way (✕, back, switching notes); whether `clearAll` (second int 0, as sn-canvas sends it;
+  another reference sends 1 on the A6 X2) wipes the ink on the Nomad.
 - Which language `recognizeElements` uses, and whether it keeps ogonki and mistakes. This decides the trial: if it is not
   Polish, use Route A or C from the research.
 - Whether the plugin's own folder survives a plugin update.
