@@ -2058,6 +2058,7 @@ ADJ('łatwy','easy','łatwi',{les:17});
 ADJ('codzienny','daily · everyday','codzienni',{les:17});
 ADJ('agresywny','aggressive','agresywni',{les:17});
 lxAdd('jedenaście',{}).forms.push(['jedenastu',17]);
+lxAdd('przegrywać',{s3:'loses (a game)'});lxAdd('przegrać',{s3:'loses (a game)'});
 /*L17:lex:end*/
 /*L18:lex*/
 /* lesson 18 · Czy lubisz uczyć się języka polskiego? (podręcznik p. 160–165, zeszyt ćwiczeń p. 106–110) */
@@ -2387,6 +2388,12 @@ const RULES={
  /*L16:rules*/
  /*L16:rules:end*/
  /*L17:rules*/
+ /* lesson 17: Sport to zdrowie? */
+ grac_w:{t:'grać w + accusative · jeździć na + locative',m:12,L:1,x:'A game or a ball sport: grać w + the accusative: grać w tenisa, w piłkę nożną, w koszykówkę, w siatkówkę, w szachy. A sport on skis, a board or a bike: jeździć na + the locative: na nartach, na snowboardzie, na rowerze; a horse: jeździć konno. Swimming and running have their own verbs: pływać, biegać. In general: uprawiać sport.',why:'a game goes with <b>grać w</b> + the <b>accusative</b>',gl:'accusative: grać w + accusative (a game)'},
+ sport_fem:{t:'piłkarz → piłkarka (sportswomen)',m:2,L:1,x:'-arz → -arka: piłkarz → piłkarka, koszykarz, siatkarz, narciarz. -ista → -istka: tenisista → tenisistka, szachista, snowboardzista. -acz, -ak → -aczka: biegacz → biegaczka, pływak → pływaczka. zawodnik → zawodniczka. The -ista words end in -a but are masculine: On jest tenisistą.'},
+ vn17:{t:'pływanie, robienie, mycie: nouns from verbs',m:5,L:1,x:'A verb becomes a neuter noun (“…ing”). -ać, -ować, -eć → -nie: pływać → pływanie, podróżować → podróżowanie, rozumieć → rozumienie. -ić, -yć → -enie: robić → robienie, tańczyć → tańczenie (chodzić → chodzenie, jeździć → jeżdżenie). Short verbs and -ąć → -cie: myć → mycie, pić → picie, zamknąć → zamknięcie. Some verbs have an everyday noun instead: praca, podróż, choroba, jazda. The noun is neuter singular: Pływanie jest zdrowe.'},
+ zajmuje:{t:'Coś zajmuje mi … (it takes me …)',m:11,L:1,x:'What takes the time is the subject of zajmuje; the person is in the dative (mi, ci, panu, pani); the time is in the accusative: Praca zajmuje mi dużo czasu. Sprzątanie zajmuje mi godzinę. Ile czasu zajmuje ci bieganie? Co zajmuje panu najwięcej czasu?',why:'with <b>zajmuje</b> the person is in the <b>dative</b>: zajmuje mi (me), ci (you), panu, pani',gl:'dative: zajmuje mi = (it) takes me'},
+ polite17:{t:'Chciałbym się dowiedzieć, … (polite questions)',m:6,L:1,x:'Put a polite opening before the question, then a comma and the question word: Chciałbym (a man) / Chciałabym (a woman) się dowiedzieć, kiedy zaczyna się kurs. Chciałbym zapytać, czy siłownia jest otwarta. Proszę mi powiedzieć, ile kosztuje bilet. Czy może mi pan / pani powiedzieć, ile kosztuje kurs? The question itself does not change.'},
  /*L17:rules:end*/
  /*L18:rules*/
  /*L18:rules:end*/
@@ -2512,6 +2519,8 @@ function analyse(toks){
  /* verbs first: the reflexive one (nazywać się, mieć się) when się is in the sentence */
  A.forEach(a=>{const v=a.c.filter(x=>x.pos==='verb');
   if(v.length&&a.c.some(x=>x.pos==='pron')&&A.some(b=>b!==a&&same(b,a)&&b.c.length&&b.c.every(x=>x.pos==='verb')))return;
+  /* right after a number or a verb, a word that is also a noun is that noun (Mam 24 lata, Ile masz lata?: years, not latać) */
+  {const p=A[a.i-1];if(v.length&&a.c.some(x=>x.pos==='noun')&&p&&same(p,a)&&!p.t.hint&&p.c.length&&(P(a.i-1).has('num')||p.c.every(x=>x.pos==='verb')))return}
   if(v.length)a.an=v.find(x=>!!x.e.refl===sie(a.t.cl||0))||v.find(x=>!x.e.refl)||v[0]});
  A.forEach(a=>{if(!a.an&&a.c.length&&a.c.every(x=>x.pos===a.c[0].pos)&&!NOMINAL(a.c[0])&&a.c[0].pos!=='adj')a.an=a.c[0]});
  const govOf=i=>govL(i)||govR(i);
@@ -2553,6 +2562,8 @@ function analyse(toks){
  /* czekać na: the preposition right after czekać (Czekam na ciebie) */
  const czNa=g=>g&&g.k==='prep'&&g.e.lemma==='na'&&g.j>0&&A[g.j-1].an&&A[g.j-1].an.pos==='verb'&&A[g.j-1].an.e.lemma==='czekać';
  const RANK={noun:0,name:1,pron:2,wh:3,adj:4};
+ /* on a tie, a word of lessons 0–4 comes first, then the later lessons in order (lata: rok before lato) */
+ const LESR=x=>x.e.les>4?x.e.les:0;
  const ruleOf=(g,an)=>{if(!g)return null;
   if(g.k==='prep')return czNa(g)&&an.case==='acc'?'czekac_na':g.e.lemma==='na'&&an.case==='acc'&&/^(imię|nazwisko)$/.test(an.e.lemma)?'na_imie':g.e.cases[an.case]||null;
   if(g.k==='num')return g.vir?'num_vir':g.coll?'num_coll':an.e.lemma==='rok'?(an.case==='gen'?'wiek5':'wiek24'):an.case==='gen'?'num5':'num24';
@@ -2570,7 +2581,7 @@ function analyse(toks){
   const g=govOf(a.i)||(nom.every(x=>x.pos==='pron')?govClitic(a.i):null)||(nom.some(x=>x.pos==='wh')||A[a.i-1]&&same(A[a.i-1],a)&&A[a.i-1].c.some(x=>x.pos==='adj'&&x.e.wh)?govWh(a.i):null),E=want(g),m=E?nom.filter(x=>fits(x,E)):[];
   if(!m.length&&adjFit.length&&(A[a.i+1]&&same(A[a.i+1],a)&&!A[a.i+1].t.hint&&P(a.i+1).has('noun')||A[a.i-1]&&same(A[a.i-1],a)&&P(a.i-1).has('noun')))return; // an adjective after all (decided below)
   const ord=x=>E?E.findIndex(w=>w.case===x.case):0;
-  const pool=(m.length?m:nom).slice().sort((x,y)=>(RANK[x.pos]-RANK[y.pos])||(m.length?ord(x)-ord(y):0)||((x.case==='voc')-(y.case==='voc'))||((x.num==='sg'?0:1)-(y.num==='sg'?0:1))||(CASES.indexOf(x.case)-CASES.indexOf(y.case)));
+  const pool=(m.length?m:nom).slice().sort((x,y)=>(RANK[x.pos]-RANK[y.pos])||(m.length?ord(x)-ord(y):0)||(LESR(x)-LESR(y))||((x.case==='voc')-(y.case==='voc'))||((x.num==='sg'?0:1)-(y.num==='sg'?0:1))||(CASES.indexOf(x.case)-CASES.indexOf(y.case)));
   a.an=pool[0];a.gov=g;if(m.length)a.rule=ruleOf(g,a.an)});
  /* adjectives and jaki: the form that agrees with their noun */
  const isN=(j,i)=>A[j]&&same(A[j],A[i])&&!A[j].t.hint&&A[j].an&&(A[j].an.pos==='noun'&&A[j].an.e.para!=='pan'||A[j].an.pos==='name');
@@ -2731,6 +2742,15 @@ function caseWhy(a,A){const R=a.rule&&RULES[a.rule];
 /*L16:diagfn*/
 /*L16:diagfn:end*/
 /*L17:diagfn*/
+/* lesson 17: grać w + accusative, jeździć na + locative, zajmuje mi (dative), jedenastu (a group of men) */
+function diag17(g,t,a,A,ga,ta,D){const lem=k=>A[k]&&A[k].an&&A[k].an.e?A[k].an.e.lemma:'';
+ if(D.includes('case')&&a.gov&&a.gov.k==='prep'&&(ta.pos==='noun'||ta.pos==='name')){const j=a.gov.j,p=a.gov.e.lemma,v=lem(j-1);
+  if(p==='w'&&v==='grać'&&ta.case==='acc')return ['case',`${ital(g)} is the ${caseLbl(ga)}; a game goes with <b>grać w</b> + the <b>accusative</b>: ${ital(phraseOf(a,A))}.`+(ta.e.lemma==='tenis'?' tenis takes -a, like a person or an animal: w tenisa.':accEnd(ga,ta,t))];
+  if(p==='na'&&v==='jeździć'&&ta.case==='loc')return ['case',`${ital(g)} is the ${caseLbl(ga)}; a sport on skis, a board or a bike goes with <b>jeździć na</b> + the <b>locative</b>: ${ital(phraseOf(a,A))}.`]}
+ if(D.includes('case')&&ta.case==='dat'&&(ta.pos==='pron'||ta.e.para==='pan')&&A.some(b=>b.an&&b.an.e&&b.an.e.lemma==='zajmować'))
+  return ['case',`${ital(g)} is the ${CASE_EN[ga.case]||'nominative'}; ${RULES.zajmuje.why}: ${ital('zajmuje '+t)}.`];
+ if(ta.pos==='num'&&/u$/.test(lo(t))&&lo(g)!==lo(t))return ['number word',`${ital(t)}, not ${ital(g)}: a group of men is counted with the -u form: <b>jedenastu</b> zawodników, <b>pięciu</b> braci.`];
+ return null}
 /*L17:diagfn:end*/
 /*L18:diagfn*/
 /*L18:diagfn:end*/
@@ -2836,6 +2856,8 @@ function spellNote(g,t,a,A){const ta=a&&a.an;const L=ta&&ta.e?lo(ta.e.lemma):'';
  if(d<=2&&t.length>=4)return ['spelling',`Close: check the spelling of ${ital(t)}.`];
  return ['different word',`${ital(g)} is not a word from the course; here you need ${ital(t)}${ta&&ta.e&&ta.e.en?` (“${esc(anMean(ta))}”)`:''}.`]}
 function explainSub(g,t,i,A,C){if(g===t)return null;const a=A[i],ta=a&&a.an;let gc=lookup(g),fold=null;
+ /* the right word without its ogonki is a spelling slip, even when it happens to spell another word (maja for mają) */
+ if(ta&&ta.e&&gc.length&&strip(g)===strip(t)&&g.length===t.length&&!gc.some(x=>x.e===ta.e||(x.e.para&&x.e.para===ta.e.para)))return spellNote(g,t,a,A);
  if(!gc.length&&ta&&ta.e){const f=foldLookup(g).filter(x=>x.e===ta.e||(x.e.para&&x.e.para===ta.e.para));if(f.length&&strip(lo(f[0].e.lemma))!==strip(t)){if(f.some(x=>x===ta||diffs(x,ta).length===0))return spellNote(g,t,a,A);gc=f;fold=f[0]}}
  const r=explainSub2(g,t,i,A,C,gc,a,ta);
  if(r&&fold){let w=surfaceOf(fold,g);if(w&&/^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(fold.e.lemma))w=w[0].toUpperCase()+w.slice(1);if(w&&w!==g)r[1]+=` (Also check the ogonki: <i>${esc(w)}</i>.)`}
@@ -2880,6 +2902,7 @@ function explainSub2(g,t,i,A,C,gc,a,ta){
    /*L16:diag*/
    /*L16:diag:end*/
    /*L17:diag*/
+   {const r17=diag17(g,t,a,A,ga,ta,D);if(r17)return r17}
    /*L17:diag:end*/
    /*L18:diag*/
    /*L18:diag:end*/
@@ -2963,6 +2986,10 @@ const PHRASE_TRAPS=[
  /*L16:traps*/
  /*L16:traps:end*/
  /*L17:traps*/
+ /* lesson 17 */
+ [/\b(gram|grasz|gra|gramy|gracie|grają|grać) na (tenisa|tenis|piłkę|piłka|koszykówkę|koszykówka|siatkówkę|siatkówka|szachy|szachach)\b/,()=>'A game takes <b>grać w</b> + the accusative: <i>gram w tenisa, w szachy</i>. <b>grać na</b> is for an instrument (grać na gitarze).'],
+ [/^(pływać|biegać|czytać|pisać|palić|uprawiać|sprzątać|oglądać|robić|mówić|chodzić) (jest|zajmuje|szkodzi|to)\b/,()=>'When an activity is the subject, Polish uses the noun made from the verb: <i>pływać → pływanie</i>, <i>palić → palenie</i>: <i>Pływanie jest zdrowe.</i>'],
+ [/\bzajmuje (mnie|ja|ty|ciebie|cię)\b/,()=>'With <b>zajmuje</b> the person is in the dative: <i>zajmuje mi</i> (me), <i>ci</i> (you), <i>panu / pani</i>: <i>Praca zajmuje mi dużo czasu.</i>'],
  /*L17:traps:end*/
  /*L18:traps*/
  /*L18:traps:end*/
@@ -3020,6 +3047,7 @@ function litOf(A,i){const a=A[i];if(!a||a.t.hint)return '';const an=a.an,nx=A[i+
  /* the word for a man or for a woman (Polak / Polka): English often has one word, so the reading says which */
  if(an.pos==='noun'&&!e.kin&&(e.fem||isFemOf(e)))return enClean(anMean(an))+(e.fem?' [a man]':' [a woman]');
  if(an.pos==='prep'){if(a.t.w==='po'&&nx&&nx.an&&nx.an.pos==='lang')return 'in';
+  if(a.t.w==='w'&&pv&&pv.an&&pv.an.e&&pv.an.e.lemma==='grać')return ''; /* grać w tenisa = play tennis */
   if(a.t.w==='na'&&nx&&/^(imię|nazwisko)$/.test(nx.t.w))return 'as';
   const c=nx&&nx.an&&nx.gov&&nx.gov.j===i&&nx.rule?nx.an.case:null;
   return enClean(c&&e.mean&&e.mean[c]||(e.mean?Object.values(e.mean)[0]:e.en))}
@@ -3198,6 +3226,8 @@ const DECKS={
  /*L16:decks*/
  /*L16:decks:end*/
  /*L17:decks*/
+ sport17:{pl:'Sport',en:'sports, places, players · grać w, jeździć na · lekcja 17'},
+ czas17:{pl:'Zajmuje mi …',en:'pływanie, robienie, mycie · Ile czasu zajmuje ci …? · Chciałbym się dowiedzieć · lekcja 17'},
  /*L17:decks:end*/
  /*L18:decks*/
  /*L18:decks:end*/
@@ -3840,6 +3870,150 @@ SENT4.forEach(([pl,en,v,a,more],i)=>add('verbs',`s4:${i}`,()=>{const vv=VERBS[v]
 /*L16:terms*/
 /*L16:terms:end*/
 /*L17:terms*/
+/* ---------- lesson 17 · Sport to zdrowie? (podręcznik p. 152–159, zeszyt ćwiczeń p. 102–105) ----------
+   words: sports, places, players and the word for a woman (piłkarz → piłkarka), results, what sport teaches, sport phrases ·
+   patterns: grać w + accusative / jeździć na + locative, być + instrumental with the new players, verbal nouns (-nie, -enie,
+   -cie; praca, podróż, choroba, jazda), Coś zajmuje mi + time, polite questions (Chciałbym się dowiedzieć, …) · verbs trenować,
+   wygrywać, przegrywać from the meaning · whole sentences. Everything is asked from English (no Polish → English cards).
+   Lesson 5 already asks grać w tenisa, jeździć na nartach … as phrases, so here they come back only in sentences.
+   Each term carries its textbook page (pg); words only in the workbook get the lesson's first page (152). */
+const PG17=p=>{ITEMS[ITEMS.length-1].pg=p};
+/* words and phrases from English: [Polish, English, page, more accepted, note] */
+const say17=(deck,pre,list,eyebrow,sub)=>list.forEach(([pl,en,pg,more,note])=>{add(deck,`${pre}:${pl}`,()=>({eyebrow,prompt:en,en,...(sub?{sub}:{}),answer:pl,accept:[pl,...(more||[])],
+ options:mc(pl,list.map(x=>x[0])),sayAns:pl,note:note||(/ /.test(pl)?null:noteOf(pl))}));PG17(pg)});
+/* hints for a verb in a sentence: the verb, its family (or its past), then the sentence with the verb left out */
+const FAMT17={am:'-am / -asz family: -am, -asz, -a, -amy, -acie, -ają',em:'-em / -esz family: -em, -esz, -e, -emy, -ecie, -eją',isz:'-ę / -isz family: -ę, -isz, -i, -imy, -icie, -ą (after cz, sz, rz, ż: -ysz, -y, -ymy, -ycie)'};
+const PAST17=/(ł|ła|ło|li|ły|łem|łam|łeś|łaś|liśmy|liście)$/;
+const famT17=(inf,w)=>{const e=LEMMA.get(inf);if(PAST17.test(w)&&e.past)return `past tense: ${e.past.split(' ').join(', ')} (on, ona, oni) · ja / ty + -em / -eś (a man), -am / -aś (a woman)`;
+ if(/ować( się)?$/.test(inf))return '-ować verbs: -uję, -ujesz, -uje, -ujemy, -ujecie, -ują';return FAMT17[e.cls]||`learn its forms: ${e.f.slice(0,3).join(', ')} …`};
+const hint17=(inf,ans,w)=>[`${inf} · ${LEMMA.get(inf).en}`,famT17(inf,w),ans.replace(new RegExp(`(^|\\s)${w}(?=[\\s.?!,])`,'i'),'$1___')];
+/* whole sentences: [Polish, English, verb, the verb's form, more accepted, sub-line, page] */
+const sent17=(deck,pre,list,eyebrow)=>list.forEach(([pl,en,v,w,more,sub,pg],i)=>{add(deck,`${pre}:${i}`,()=>{const acc=accOf(pl,...(more||[])).filter(x=>!/^(Mi|Ci|Się|Go|Mu) /.test(x)),ans=acc[0];
+ const q={eyebrow:v?`${v} · translate the sentence`:(eyebrow||'Translate the sentence'),prompt:en,en,sub:sub!=null?sub:SENT_WHO(pl),answer:ans,accept:acc,sayAns:ans};
+ if(v){q.hints=hint17(v,ans,w);q.note=LEMMA.get(v).vnote||LEMMA.get(v).note||null}return q});PG17(pg)});
+
+/* sports (p. 152–153 ex. 1a–1c, zeszyt p. 102–104) */
+const SP17=[['dyscyplina sportowa','a sport (a sports discipline)',152],['siatkówka','volleyball',152],['koszykówka','basketball',152],['szachy','chess',152,[],'plural only: grać w szachy'],
+ ['narciarstwo','skiing (the sport)',152,[],'jeździć na nartach = to ski'],['pływanie','swimming',152,[],'from pływać (to swim)'],['bieganie','running',154,[],'from biegać (to run)'],['boks','boxing',152],
+ ['łyżwiarstwo','skating (the sport)',152],['jazda konna','horse riding',152,[],'jeździć konno = to ride a horse'],['jazda na rowerze','cycling',154,[],'jeździć na rowerze = to ride a bike'],['skoki narciarskie','ski jumping',153]];
+say17('sport17','sp17',SP17,'Dyscypliny sportowe · say it in Polish');
+/* places (p. 156 ex. 8a, p. 157 ex. 10, zeszyt p. 102 ex. 2a) */
+const MSC17=[['siłownia','a gym',156],['basen','a swimming pool',152,[],'chodzić na basen = to go swimming'],['pływalnia','a swimming baths (indoor pool)',157,[],'na pływalni'],['lodowisko','an ice rink',156],
+ ['boisko','a sports field, a pitch',152],['kort','a (tennis) court',152,[],'na kortach = on the courts'],['stadion','a stadium',156]];
+say17('sport17','msc17',MSC17,'Gdzie? · say it in Polish');
+/* players, fans, teams (p. 152–153 ex. 1c, 4a, zeszyt p. 104–105): the men's words; the women's words are made from them (os17f) */
+const OS17=[['zawodnik','a competitor, a player (a man)',153],['piłkarz','a footballer (a man)',152],['koszykarz','a basketball player (a man)',153],['siatkarz','a volleyball player (a man)',153],
+ ['pływak','a swimmer (a man)',153],['tenisista','a tennis player (a man)',153,[],'ends in -a but is masculine, like artysta'],['narciarz','a skier (a man)',153],['biegacz','a runner (a man)',152],
+ ['szachista','a chess player (a man)',152,[],'ends in -a but is masculine, like artysta'],['snowboardzista','a snowboarder (a man)',152,[],'ends in -a but is masculine'],['gracz','a player (in a game)',153],
+ ['kibic','a fan, a supporter',153,[],'kibice = fans'],['drużyna','a team',153],['mistrz świata','a world champion',153,[],'świat (world) → świata: “champion of the world”']];
+say17('sport17','os17',OS17,'Zawodnicy · say it in Polish');
+/* results (p. 153 ex. 4a–4b, p. 154 ex. 5–6, zeszyt p. 102 ex. 2b) */
+const WYN17=[['mecz','a match',153],['wynik','a result, a score',153],['medal','a medal',152],['rekord','a record',152],['reguła','a rule (of a game)',154,[],'reguły gry = the rules of the game']];
+say17('sport17','wyn17',WYN17,'Mecz, wynik · say it in Polish');
+/* what sport teaches, and what goes wrong in sport (p. 153 ex. 2a–2b, zeszyt p. 104) */
+const CECH17=[['koncentracja','concentration',153],['silna wola','willpower',153,[],'silny (strong) + wola (will)'],['wytrzymałość','endurance, stamina',153],['samodyscyplina','self-discipline',153],
+ ['praca w grupie','teamwork',153,[],'“work in a group”'],['rywalizacja','competition, rivalry',153],['doping','doping',153],['korupcja','corruption',153]];
+say17('sport17','cech17',CECH17,'Czego uczy sport? · say it in Polish');
+/* sport phrases (p. 152–153, zeszyt p. 102 ex. 2b); grać w tenisa / w piłkę nożną, jeździć na nartach … are lesson 5 phrases */
+const GRA17=[['grać w koszykówkę','to play basketball',153],['grać w siatkówkę','to play volleyball',153],['grać w szachy','to play chess',152],['jeździć konno','to ride a horse',152,[],'konno = on horseback'],
+ ['wygrać mecz','to win a match',153,[],'wygrać / wygrywać + accusative'],['zdobyć medal','to win a medal',152,[],'zdobyć = to win, to gain (something)'],['pobić rekord','to break a record',152],
+ ['zająć pierwsze miejsce','to take first place',152,[],'zająć (to take) + pierwsze miejsce in the accusative']];
+say17('sport17','gra17',GRA17,'Sport · say it in Polish','the infinitive (dictionary form)');
+
+/* the word for a woman (zeszyt p. 105 ZAWODNICY I ZAWODNICZKI, p. 153 ex. 1c) */
+const OS17F=[['piłkarz','piłkarka'],['koszykarz','koszykarka'],['siatkarz','siatkarka'],['narciarz','narciarka'],['pływak','pływaczka'],['biegacz','biegaczka'],['tenisista','tenisistka'],['szachista','szachistka'],['snowboardzista','snowboardzistka'],['zawodnik','zawodniczka']];
+const OS17F_HOW={piłkarz:'-arz → -arka',koszykarz:'-arz → -arka',siatkarz:'-arz → -arka',narciarz:'-arz → -arka',pływak:'-ak → -aczka',biegacz:'-acz → -aczka',tenisista:'-ista → -istka',szachista:'-ista → -istka',snowboardzista:'-ista → -istka',zawodnik:'-ik → -iczka'};
+OS17F.forEach(([m,f])=>{add('sport17',`os17f:${m}`,()=>({eyebrow:'Zawodniczka · the word for a woman',prompt:`${m} → ___`,en:enOf(f),sub:`${enOf(m).replace(/ \(a man\)/,'')}: the word for a woman`,answer:f,accept:[f],
+ options:mc(f,OS17F.map(x=>x[1])),sayAns:f,note:`${m} → ${f}: ${OS17F_HOW[m]}`}));PG17(m==='biegacz'||m==='snowboardzista'?152:153)});
+/* być + instrumental with the new words (p. 153 ex. 1c; lesson 3: Jestem Polakiem) */
+const KTO17={'kto17:m':['piłkarz','koszykarz','siatkarz','narciarz','pływak','biegacz','tenisista','szachista','snowboardzista','zawodnik'],'kto17:f':OS17F.map(x=>x[1])};
+const KTO17_EN={piłkarz:'a footballer',koszykarz:'a basketball player',siatkarz:'a volleyball player',narciarz:'a skier',pływak:'a swimmer',biegacz:'a runner',tenisista:'a tennis player',szachista:'a chess player',snowboardzista:'a snowboarder',zawodnik:'a competitor'};
+OS17F.forEach(([m,f])=>{KTO17_EN[f]=KTO17_EN[m]});
+Object.entries(KTO17).forEach(([id,list])=>{add('sport17',id,()=>{const n=pick(list),fem=id==='kto17:f',ins=form(n,'ins');
+ const [pp,pe,who]=pick(INS_WHO[fem?'f':'m']),q=/^Czy/.test(pp),pl=`${pp} ${ins}${q?'?':'.'}`,en=`${pe} ${KTO17_EN[n]}${q?'?':'.'}`,acc=accOf(pl);
+ return{eyebrow:'Kim on jest? · translate',prompt:en,en,sub:[who,`noun: ${n}`].filter(Boolean).join(' · '),answer:acc[0],accept:acc,sayAns:acc[0],note:`${n} → ${ins} (${fem?'-a → -ą':/a$/.test(n)?'a man in -a: -ą, like artysta → artystą':/k$/.test(n)?'-iem after k':'-em'})`}});PG17(153)});
+
+/* grać w + accusative · jeździć na + locative (p. 152–153 ex. 1a–1c, zeszyt p. 103 ex. 3) */
+const SUBJ17=[['(Ja)','I',0],['On','He',2],['Ona','She',2],['(My)','We',3],['Czy (ty)','Do you',1,'to one friend · ty'],['Oni','They',5,'men, or a mixed group']];
+const endQ17=(s,t)=>/^Czy/.test(s)?t+'?':t+'.';
+const GW17W=[['w tenisa','tennis','tenis → tenisa: like a man or an animal, -a'],['w piłkę nożną','football','piłka nożna → piłkę nożną (-ę, -ą)'],['w koszykówkę','basketball','koszykówka → koszykówkę'],['w siatkówkę','volleyball','siatkówka → siatkówkę'],['w szachy','chess','szachy: plural only, no change']];
+const GW17N=[['na nartach','ski','skis','narty → na nartach (locative plural)'],['na snowboardzie','snowboard','snowboards','snowboard → na snowboardzie (locative)'],['na rowerze','ride a bike','rides a bike','rower → na rowerze (locative)'],['konno','ride a horse','rides a horse','konno = on horseback (an adverb, no na)']];
+add('sport17','gw17:w',()=>{const [s,se,k,who]=pick(SUBJ17),[o,oe,how]=pick(GW17W),v=LEMMA.get('grać').f[k],pl=endQ17(s,`${s} ${v} ${o}`),acc=accOf(pl),en=endQ17(s,`${se} ${k===2?'plays':'play'} ${oe}`);
+ return{eyebrow:'grać w + biernik · translate',prompt:en,en,sub:[who,'grać w …'].filter(Boolean).join(' · '),answer:acc[0],accept:acc,sayAns:acc[0],note:`grać w + accusative: ${how}`}});PG17(152);
+add('sport17','gw17:na',()=>{const [s,se,k,who]=pick(SUBJ17),[o,b,b3,how]=pick(GW17N),v=LEMMA.get('jeździć').f[k],pl=endQ17(s,`${s} ${v} ${o}`),acc=accOf(pl),en=endQ17(s,`${se} ${k===2?b3:b}`);
+ return{eyebrow:'jeździć na + miejscownik · translate',prompt:en,en,sub:[who,'jeździć …'].filter(Boolean).join(' · '),answer:acc[0],accept:acc,sayAns:acc[0],note:`jeździć na + locative: ${how}`}});PG17(153);
+
+/* verbal nouns (p. 155 ex. 7d–7f and the grammar box, zeszyt p. 102 ex. 1a and key): one term per ending */
+const VN17={'vn17:anie':[['pisać','pisanie'],['czytać','czytanie'],['słuchać','słuchanie'],['oglądać','oglądanie'],['pływać','pływanie'],['biegać','bieganie'],['śpiewać','śpiewanie'],['uprawiać','uprawianie'],
+  ['szukać','szukanie'],['wstawać','wstawanie'],['spać','spanie'],['sprzątać','sprzątanie'],['kochać','kochanie'],['mieszkać','mieszkanie']],
+ 'vn17:owanie':[['podróżować','podróżowanie'],['interesować się','interesowanie się']],
+ 'vn17:ienie':[['rozumieć','rozumienie'],['myśleć','myślenie'],['leżeć','leżenie']],
+ 'vn17:enie':[['robić','robienie'],['mówić','mówienie'],['lubić','lubienie'],['palić','palenie'],['dzwonić','dzwonienie'],['chodzić','chodzenie'],['jeździć','jeżdżenie'],['tańczyć','tańczenie'],['zrobić','zrobienie']],
+ 'vn17:cie':[['myć','mycie'],['pić','picie'],['być','bycie'],['zamknąć','zamknięcie'],['wejść','wejście'],['wyjść','wyjście']]};
+const VN17_HOW={'vn17:anie':'-ać → -anie','vn17:owanie':'-ować → -owanie','vn17:ienie':'-eć → -enie (rozumie-nie)','vn17:enie':'-ić, -yć → -enie','vn17:cie':'short verbs and -ąć → -cie'};
+const VN17_ALL=Object.values(VN17).flat().map(x=>x[1]);
+const VN17_NOTE={chodzić:'dzi → dz: chodzenie',jeździć:'dzi → dż: jeżdżenie (also jazda, the everyday word)',mieszkać:'mieszkanie also means a flat',kochać:'Kochanie! also means Darling!',zamknąć:'ą → ę: zamknięcie',
+ wejść:'wejście also means an entrance',wyjść:'wyjście also means an exit','interesować się':'się stays: interesowanie się',palić:'palenie = smoking'};
+Object.entries(VN17).forEach(([id,list])=>{add('czas17',id,()=>{const [v,n]=pick(list);
+ return{eyebrow:'Rzeczownik odczasownikowy · the noun from the verb',prompt:`${v} → ___`,en:enOf(n.replace(/ się$/,'')),sub:`${enOf(v).replace(/^to /,'')}: the -nie / -enie / -cie noun`,answer:n,accept:[n],options:mc(n,VN17_ALL),sayAns:n,
+  note:`${v} → ${n}: ${VN17_HOW[id]}${VN17_NOTE[v]?' · '+VN17_NOTE[v]:''}`}});PG17(155)});
+/* the everyday nouns instead of -nie (p. 155 UWAGA!, zeszyt key p. 136 “Inne formy”) */
+const VN17X=[['pracować','praca','pracowanie'],['podróżować','podróż','podróżowanie'],['chorować','choroba','chorowanie'],['jeździć','jazda','jeżdżenie']];
+VN17X.forEach(([v,n,alt])=>{add('czas17',`vn17x:${v}`,()=>({eyebrow:'Rzeczownik · the everyday noun',prompt:`${v} → ___`,en:enOf(n),sub:`${enOf(v).replace(/^to /,'')}: the everyday noun, not ${alt}`,answer:n,accept:[n],options:mc(n,VN17X.map(x=>x[1])),sayAns:n,
+ note:`${v} → ${n} (the -nie form ${alt} exists, but ${n} is the usual word)`}));PG17(155)});
+
+/* Coś zajmuje mi … (p. 154 ex. 7a, p. 155 ex. 7c, zeszyt p. 104): the activity is the subject, the person in the dative, the time in the accusative */
+const ZAJ17A=[['sprzątanie','Cleaning'],['praca','Work'],['oglądanie telewizji','Watching TV'],['uprawianie sportu','Doing sport'],['czytanie książek','Reading books'],['robienie zakupów','Shopping'],['bieganie','Running'],['pływanie','Swimming']];
+const ZAJ17T=[['godzinę','an hour'],['dwie godziny','two hours'],['pół godziny','half an hour'],['dużo czasu','a lot of time'],['mało czasu','little time'],['najwięcej czasu','the most time']];
+const cap17=s=>s[0].toUpperCase()+s.slice(1);
+add('czas17','zaj17:mi',()=>{const [a,ae]=pick(ZAJ17A),[t,te]=pick(ZAJ17T),pl=`${cap17(a)} zajmuje mi ${t}.`,acc=accOf(pl,`${cap17(a)} mi zajmuje ${t}.`,...(t==='najwięcej czasu'?[`Najwięcej czasu zajmuje mi ${a}.`]:[]));
+ return{eyebrow:'Zajmuje mi … · translate',prompt:`${ae} takes me ${te}.`,en:`${ae} takes me ${te}.`,sub:'zajmować (to take time)',answer:acc[0],accept:acc,sayAns:acc[0],note:'what takes the time is the subject (zajmuje), the person is in the dative (mi), the time in the accusative (godzinę)'}});PG17(155);
+const ZAJ17Q=[['ci','you','to one friend · ty'],['panu','you','formal, to a man · pan'],['pani','you','formal, to a woman · pani']];
+add('czas17','zaj17:ile',()=>{const [d,de,who]=pick(ZAJ17Q);let pl,more,en;
+ if(Math.random()<.35){pl=`Co zajmuje ${d} najwięcej czasu?`;more=[`Co ${d} zajmuje najwięcej czasu?`];en='What takes you the most time?'}
+ else{const [a,ae]=pick(ZAJ17A);pl=`Ile czasu zajmuje ${d} ${a}?`;more=[`Ile czasu ${d} zajmuje ${a}?`];en=`How much time does ${ae.toLowerCase()} take you?`}
+ const acc=accOf(pl,...more);return{eyebrow:'Ile czasu zajmuje ci …? · translate',prompt:en,en,sub:who,answer:acc[0],accept:acc,sayAns:acc[0],note:'the person in the dative: ci (a friend), panu (a man, formal), pani (a woman, formal)'}});PG17(154);
+
+/* polite questions (p. 158 ex. 11b, zeszyt p. 104 “pytanie o informację”; the swimming pool call, p. 157 ex. 10): [man's form, English, more, page] */
+const PYT17=[['Chciałbym się dowiedzieć, kiedy zaczyna się kurs pływania.','I would like to find out when the swimming course starts.',['Chciałbym dowiedzieć się, kiedy zaczyna się kurs pływania.','Chciałbym się dowiedzieć, kiedy się zaczyna kurs pływania.'],158],
+ ['Chciałbym zapytać, czy w weekend siłownia jest otwarta.','I would like to ask whether the gym is open at the weekend.',['Chciałbym zapytać, czy siłownia jest otwarta w weekend.','Chciałbym zapytać, czy w weekend jest otwarta siłownia.'],158],
+ ['Proszę mi powiedzieć, ile kosztuje bilet ulgowy na mecz.','Please tell me how much a reduced ticket for the match costs.',['Proszę mi powiedzieć, ile kosztuje ulgowy bilet na mecz.'],158],
+ ['Czy może mi pan powiedzieć, ile kosztuje kurs?','Could you tell me how much the course costs?',['Może mi pan powiedzieć, ile kosztuje kurs?','Czy pan może mi powiedzieć, ile kosztuje kurs?'],158],
+ ['Chciałbym się dowiedzieć, ile razy w tygodniu są zajęcia.','I would like to find out how many times a week the classes are.',['Chciałbym dowiedzieć się, ile razy w tygodniu są zajęcia.'],157]];
+PYT17.forEach(([pl0,en,more,pg],i)=>{add('czas17',`pyt17:${i}`,()=>{const fem=Math.random()<.5,f=s=>{let x=s.replace(/^Chciałbym/,fem?'Chciałabym':'Chciałbym');if(/ pan /.test(x)&&fem)x=x.replace(/ pan /,' pani ');return x};
+ const pl=f(pl0),acc=accOf(pl,...more.map(f)),sub=/Chciał/.test(pl0)?(fem?'a woman speaking':'a man speaking'):/ pan /.test(pl0)?(fem?'formal, to a woman · pani':'formal, to a man · pan'):'';
+ return{eyebrow:'Pytanie o informację · translate',prompt:en,en,sub,answer:acc[0],accept:acc,sayAns:acc[0],note:'a polite opening, a comma, then the question word: kiedy, czy, ile …'}});PG17(pg)});
+
+/* the lesson 17 verbs: trenować (-ować), wygrywać and przegrywać (-am / -asz), asked from the meaning */
+const VERBS17=['trenować','wygrywać','przegrywać'];
+VERBS17.forEach(l=>{const e=LEMMA.get(l),fam=/ować$/.test(l)?'esz':'am';VERBS[l]={en:e.en,f:e.f.slice(),fam,les:17,stem:fam==='am'?e.f[0].slice(0,-2):l.replace(/ować$/,''),note:e.vnote||e.note}});
+VERBS17.forEach(inf=>{const v=VERBS[inf];v.f.forEach((f,i)=>{add('verbs',`v:${inf}:${i}`,()=>{const p=pick(PERS[i]),[s,d]=PRON_EN[p],en=enVerb(inf,s);
+ const others=Object.keys(VERBS).filter(x=>x!==inf&&VERBS[x].les<=v.les).map(x=>VERBS[x].f[i]);
+ const q={eyebrow:`${inf} · ${v.en} · ${FAM_LBL[v.fam]}`,prompt:en,en,sub:d,answer:f,accept:[f,`${p} ${f}`],options:shuffle([f,...shuffle(v.f.filter(x=>x!==f)).slice(0,2),pick(others)]),sayAns:`${p} ${f}`,note:v.note};
+ q.hints=verbHints(inf,v,firstLetters(f));return q});PG17(inf==='trenować'?152:153);
+ ITEMS[ITEMS.length-1].group=`verb:${inf}:${i<3?'sg':'pl'}`})});
+
+/* whole sentences (zeszyt p. 103 ex. 3, p. 153 ex. 4b, p. 154 ex. 6–7, p. 155 ex. 7f, p. 157 ex. 10): [Polish, English, verb, form, more, sub, page] */
+const SENT17=[['(Ja) bardzo lubię grać w tenisa.','I really like playing tennis.','lubić','lubię',['Lubię bardzo grać w tenisa.'],'',152],
+ ['(Ja) trenuję dwa razy w tygodniu.','I train twice a week.','trenować','trenuję',[],'',152],
+ ['Czy (ty) uprawiasz sport?','Do you do sport?','uprawiać','uprawiasz',[],'to one friend · ty',152],
+ ['Jak często (ty) grasz w piłkę nożną?','How often do you play football?','grać','grasz',[],'to one friend · ty',154],
+ ['W zimie (ja) jeżdżę na nartach.','In winter I ski.','jeździć','jeżdżę',['Zimą (ja) jeżdżę na nartach.','(Ja) jeżdżę na nartach w zimie.','(Ja) jeżdżę zimą na nartach.'],'',152],
+ ['W soboty (ja) chodzę na basen.','I go to the swimming pool on Saturdays.','chodzić','chodzę',['(Ja) chodzę na basen w soboty.','Na basen (ja) chodzę w soboty.'],'',152],
+ ['(Ja) robię to dla przyjemności i dla zdrowia.','I do it for pleasure and for my health.','robić','robię',['(Ja) robię to dla przyjemności i zdrowia.'],'',152],
+ ['W drużynie jest jedenastu zawodników.','There are eleven players in a team.','być','jest',['W drużynie jest 11 zawodników.','Jest jedenastu zawodników w drużynie.','Jest 11 zawodników w drużynie.'],'',154],
+ ['Wisła wygrała mecz trzy do jednego.','Wisła won the match three to one.','wygrać','wygrała',['Wisła wygrała mecz 3:1.','Wisła wygrała mecz 3 do 1.'],'Wisła = a football club',153],
+ ['(Ty) oglądałeś mecz w telewizji? Jaki był wynik?','Did you watch the match on TV? What was the score?','oglądać','oglądałeś',['Czy (ty) oglądałeś mecz w telewizji? Jaki był wynik?'],'to one friend, a man',153],
+ ['Pływanie jest zdrowe.','Swimming is healthy.','być','jest',[],'',155],
+ ['Palenie szkodzi zdrowiu.','Smoking harms your health.','szkodzić','szkodzi',[],'zdrowie (health) in the dative',155],
+ ['Bieganie jest dobrą metodą na relaks.','Running is a good way to relax.','być','jest',[],'a good method (metoda) for relaxation',155],
+ ['Pisanie po polsku jest bardzo łatwe.','Writing in Polish is very easy.','być','jest',[],'',155],
+ ['Uprawianie sportu jest świetnym hobby.','Doing sport is a great hobby.','być','jest',[],'',155],
+ ['Codzienne sprzątanie zajmuje mi godzinę.','Daily cleaning takes me an hour.','zajmować','zajmuje',['Codzienne sprzątanie mi zajmuje godzinę.'],'',155],
+ ['Tenis to mój ukochany sport.','Tennis is my favourite sport.','',null,['Tenis jest moim ukochanym sportem.'],'ukochany = beloved, favourite',152],
+ ['Kurs zaczyna się w następny wtorek.','The course starts next Tuesday.','zaczynać się','zaczyna',['Kurs się zaczyna w następny wtorek.','W następny wtorek zaczyna się kurs.'],'',157],
+ ['Ile razy w tygodniu są zajęcia?','How many times a week are the classes?','być','są',[],'',157]];
+sent17('verbs','vs17',SENT17);
 /*L17:terms:end*/
 /*L18:terms*/
 /*L18:terms:end*/
@@ -3915,6 +4089,11 @@ ITEMS.forEach(it=>{let m;
  /*L16:patterns*/
  /*L16:patterns:end*/
  /*L17:patterns*/
+ /* lesson 17 patterns: one concept card, then straight to writing */
+ if((m=it.id.match(/^(gw17|kto17|os17f|zaj17|pyt17):/))){it.pattern=1;it.block='cf:'+m[1]}
+ if(/^vn17:/.test(it.id)){it.pattern=1;it.block='cf:vn17'}
+ if(/^vn17x:/.test(it.id)){it.pattern=1;it.block='cf:vn17x'}
+ if(/^vs17:/.test(it.id)){it.pattern=1;it.block='cf:sentence'}
  /*L17:patterns:end*/
  /*L18:patterns*/
  /*L18:patterns:end*/
@@ -3955,6 +4134,7 @@ const LES_IDS={pre:['nar','zaw','jez','jez3','cz3','ins','insp','tj3','cech','in
 /*L16:ids*/
 /*L16:ids:end*/
 /*L17:ids*/
+LES_IDS.pre.push('sp17','msc17','os17','wyn17','cech17','gra17','os17f','kto17','gw17','vn17','vn17x','zaj17','pyt17','vs17');LES_IDS.verbs.push('trenować','wygrywać','przegrywać');
 /*L17:ids:end*/
 /*L18:ids*/
 /*L18:ids:end*/
@@ -4025,6 +4205,14 @@ const STAGES=[
  /*L16:stages*/
  /*L16:stages:end*/
  /*L17:stages*/
+ /* lesson 17 */
+ {n:'Dyscypliny sportowe',en:'sports · grać w, jeździć na',les:17,m:/^(sp17:|gra17:|gw17:)/},
+ {n:'Zawodnicy',en:'players · piłkarz → piłkarka',les:17,m:/^(os17:|os17f:|kto17:)/},
+ {n:'Mecz, wynik, stadion',en:'places, results, what sport teaches',les:17,m:/^(msc17:|wyn17:|cech17:)/},
+ {n:'trenować · wygrywać · przegrywać',en:'three verbs',les:17,m:/^v:(trenować|wygrywać|przegrywać):/},
+ {n:'Pływanie, czytanie …',en:'nouns from verbs: -nie, -enie, -cie',les:17,m:/^vn17x?:/},
+ {n:'Zajmuje mi godzinę',en:'Coś zajmuje mi … · Chciałbym się dowiedzieć, …',les:17,m:/^(zaj17:|pyt17:)/},
+ {n:'Sport to zdrowie · zdania',en:'whole sentences',les:17,m:/^vs17:/},
  /*L17:stages:end*/
  /*L18:stages*/
  /*L18:stages:end*/
@@ -4154,6 +4342,8 @@ const ENGINE=(()=>{
   /*L16:families*/
   /*L16:families:end*/
   /*L17:families*/
+  ['sport17',/^(sp17|msc17|os17|wyn17|cech17|gra17):/,'sport words (lesson 17)'],
+  ['vn17',/^vn17x?:/,'nouns from verbs (lesson 17)'],
   /*L17:families:end*/
   /*L18:families*/
   /*L18:families:end*/
@@ -4454,7 +4644,7 @@ const LES_IN_APP=[...new Set(STAGES.map(s=>+s.les||1))].sort((a,b)=>a-b);
    LESSON_PAGES: each lesson's pages in both books, lessons 0–20, from the tables of contents (podręcznik p. 3–4, zeszyt
    ćwiczeń p. 3). Lesson 20 of the textbook ends on p. 177 (the transcripts start on p. 178). */
 const LESSON_PAGES={
- podr:[[6,9],[10,15],[16,23],[24,31],[32,41],[42,49],[50,61],[62,69],[70,81],[82,91],[92,99],[100,107],[108,115],[116,125],[126,131],[132,141],[142,151],[152,155],[156,165],[166,171],[172,177]],
+ podr:[[6,9],[10,15],[16,23],[24,31],[32,41],[42,49],[50,61],[62,69],[70,81],[82,91],[92,99],[100,107],[108,115],[116,125],[126,131],[132,141],[142,151],[152,159],[160,165],[166,171],[172,177]],
  zesz:[[4,7],[8,11],[12,17],[18,23],[24,29],[30,34],[35,39],[40,47],[48,53],[54,58],[59,65],[66,70],[71,75],[76,83],[84,89],[90,94],[95,101],[102,105],[106,110],[111,114],[115,118]]};
 /* the textbook page each term is first taught on, keyed by term id or by family (the id up to a ':'; the longest prefix
    wins, an exact id beats its family). Lessons 3–4: from the sources of the lesson data (“podr. p.NN”; words only in the
@@ -5443,6 +5633,14 @@ const BLOCKS={
  /*L16:blocks*/
  /*L16:blocks:end*/
  /*L17:blocks*/
+ /* lesson 17 */
+ 'cf:os17f':{eyebrow:'Pattern · zawodnik → zawodniczka',title:'piłkarz → piłkarka',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${OS17F.map(([m,f])=>ROWSAY(f,`${gl(m)} <span class="muted">· ${esc(OS17F_HOW[m])}</span>`,`<b class="end">${esc(f)}</b>`)).join('')}</tbody></table></div><div class="fam"><p>The word for a woman: <b>-arz → -arka</b>, <b>-ista → -istka</b>, <b>-acz, -ak → -aczka</b>, <b>-ik → -iczka</b>. The -ista words end in -a but are masculine, like artysta.</p></div>`},
+ 'cf:kto17':{eyebrow:'Pattern · Kim on jest?',title:'On jest siatkarzem · Ona jest siatkarką',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['On jest siatkarzem.','-em'],['Ona jest siatkarką.','-a → -ą'],['On jest pływakiem.','-iem after k'],['Ona jest pływaczką.','-a → -ą'],['On jest tenisistą.','a man in -a: -ą'],['Ona jest tenisistką.','-a → -ą']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>As in lesson 3 (Jestem Polakiem): after <b>jestem, jest …</b> the noun goes into the instrumental.</p></div>`},
+ 'cf:gw17':{eyebrow:'Pattern · grać w · jeździć na',title:'Gram w tenisa · Jeżdżę na nartach',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Gram w tenisa.','a game: w + accusative'],['Gram w piłkę nożną.','piłka nożna → piłkę nożną'],['Gram w szachy.','szachy: no change'],['Jeżdżę na nartach.','skis, a board, a bike: na + locative'],['Jeżdżę na rowerze.','rower → na rowerze'],['Jeżdżę konno.','a horse: konno, no na']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>${gl('Pływam.')} ${gl('Biegam.')} <span>Swimming and running have their own verbs. In general:</span> ${gl('Uprawiam sport.')}</p></div>`},
+ 'cf:vn17':{eyebrow:'Pattern · rzeczowniki odczasownikowe',title:'pływanie, robienie, mycie',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['pisać','pisanie','-ać → -anie'],['podróżować','podróżowanie','-ować → -owanie'],['rozumieć','rozumienie','-eć → -enie'],['robić','robienie','-ić → -enie'],['tańczyć','tańczenie','-yć → -enie'],['chodzić','chodzenie','dzi → dz'],['jeździć','jeżdżenie','dzi → dż'],['myć','mycie','a short verb: -cie'],['zamknąć','zamknięcie','-ąć → -ęcie']].map(([v,n,e])=>ROWSAY(n,`${gl(v)} <span class="muted">· ${esc(e)}</span>`,`<b class="end">${esc(n)}</b>`)).join('')}</tbody></table></div><div class="fam"><p><span>The noun is neuter:</span> ${gl('Pływanie jest zdrowe.')} ${gl('Palenie szkodzi zdrowiu.')}</p><p><span>With się, się stays:</span> ${gl('interesowanie się')}</p></div>`},
+ 'cf:vn17x':{eyebrow:'Pattern · the everyday noun',title:'praca, podróż, choroba, jazda',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${VN17X.map(([v,n,alt])=>ROWSAY(n,`${gl(v)} <span class="muted">· not only ${esc(alt)}</span>`,`<b class="end">${esc(n)}</b>`)).join('')}</tbody></table></div><div class="fam"><p>Some verbs have an everyday noun next to the -nie form. Learn these four.</p></div>`},
+ 'cf:zaj17':{eyebrow:'Pattern · Coś zajmuje mi …',title:'Praca zajmuje mi dużo czasu',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Praca zajmuje mi dużo czasu.','work takes me a lot of time'],['Sprzątanie zajmuje mi godzinę.','cleaning takes me an hour'],['Najwięcej czasu zajmuje mi bieganie.','running takes me the most time'],['Ile czasu zajmuje ci pływanie?','to a friend: ci'],['Co zajmuje panu najwięcej czasu?','formal: panu, pani']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>What takes the time is the subject of <b>zajmuje</b>; the person is in the dative (<b>mi, ci, panu, pani</b>); the time is in the accusative (godzinę, dwie godziny, dużo czasu).</p></div>`},
+ 'cf:pyt17':{eyebrow:'Pattern · pytanie o informację',title:'Chciałbym się dowiedzieć, …',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Chciałbym się dowiedzieć, kiedy zaczyna się kurs.','a man'],['Chciałabym zapytać, czy siłownia jest otwarta.','a woman'],['Proszę mi powiedzieć, ile kosztuje bilet.',''],['Czy może mi pani powiedzieć, ile kosztuje kurs?','formal']].map(([a,e])=>ROWSAY(a,`${gl(a)}${e?` <span class="muted">· ${esc(e)}</span>`:''}`,'')).join('')}</tbody></table></div><div class="fam"><p>A polite opening, a comma, then the question word: <b>kiedy, czy, ile, jak długo</b>. The question itself does not change.</p></div>`},
  /*L17:blocks:end*/
  /*L18:blocks*/
  /*L18:blocks:end*/
@@ -5952,6 +6150,11 @@ const RULE_DRILLS=[
  /*L18:drills*/
  /*L18:drills:end*/
  /*L17:drills*/
+ {k:'gw17',les:17,pl:'Gram w tenisa · Jeżdżę na nartach',en:'grać w + accusative, jeździć na + locative',ic:'talk',b:['cf:gw17'],m:/^gw17:/},
+ {k:'os17f',les:17,pl:'piłkarz → piłkarka',en:'sportsmen and sportswomen · On jest siatkarzem',ic:'fem',b:['cf:os17f','cf:kto17'],m:/^(os17f|kto17):/},
+ {k:'vn17',les:17,pl:'pływanie · robienie · mycie',en:'nouns from verbs',ic:'lamp',b:['cf:vn17','cf:vn17x'],m:/^vn17x?:/},
+ {k:'zaj17',les:17,pl:'Zajmuje mi godzinę',en:'Coś zajmuje mi … · Ile czasu zajmuje ci …?',ic:'num',b:['cf:zaj17'],m:/^zaj17:/},
+ {k:'pyt17',les:17,pl:'Chciałbym się dowiedzieć, …',en:'polite questions',ic:'talk',b:['cf:pyt17'],m:/^pyt17:/},
  /*L17:drills:end*/
  /*L16:drills*/
  /*L16:drills:end*/
@@ -6073,6 +6276,7 @@ function sheet(){
  ${''+/*L18:sheet*/
  /*L18:sheet:end*/''}
  ${''+/*L17:sheet*/
+ (TL>=17?sheet17(t):'')+
  /*L17:sheet:end*/''}
  ${''+/*L16:sheet*/
  /*L16:sheet:end*/''}
@@ -6186,6 +6390,27 @@ function sheet(){
 /*L16:sheetfn*/
 /*L16:sheetfn:end*/
 /*L17:sheetfn*/
+/* the cheat sheet for lesson 17 */
+function sheet17(t){const S17=[['piłka nożna','piłkarz','piłkarka','gra w piłkę nożną'],['koszykówka','koszykarz','koszykarka','gra w koszykówkę'],['siatkówka','siatkarz','siatkarka','gra w siatkówkę'],['tenis','tenisista','tenisistka','gra w tenisa'],
+  ['szachy','szachista','szachistka','gra w szachy'],['narciarstwo','narciarz','narciarka','jeździ na nartach'],['snowboard','snowboardzista','snowboardzistka','jeździ na snowboardzie'],['pływanie','pływak','pływaczka','pływa'],['bieganie','biegacz','biegaczka','biega']];
+ return `<details open><summary>Lekcja 17 · Sport to zdrowie?</summary>
+  ${t(['dyscyplina','zawodnik','zawodniczka','co robi?'],S17,[0,1,2,3])}
+  <p class="tip"><b>grać w + biernik:</b> w tenisa, w piłkę nożną, w szachy · <b>jeździć na + miejscownik:</b> na nartach, na rowerze · jeździć konno. On jest siatkarzem, ona jest siatkarką.</p>
+  ${t(['słowo','meaning'],[...MSC17,...WYN17,...CECH17].map(([pl,en])=>[pl,en.replace(/^an? /,'')]),[0])}
+ </details>
+ <details><summary>Rzeczowniki odczasownikowe · -nie, -enie, -cie</summary>
+  ${t(['-nie','-enie','-cie'],[['pływanie','robienie','mycie'],['czytanie','mówienie','picie'],['podróżowanie','chodzenie','bycie'],['rozumienie','jeżdżenie','zamknięcie']],[0,1,2])}
+  ${t(['czasownik','rzeczownik'],VN17X.map(([v,n])=>[v,n]),[0,1])}
+  <p class="tip"><b>-ać, -ować, -eć → -nie · -ić, -yć → -enie · myć, pić, -ąć → -cie.</b> The noun is neuter: Pływanie jest zdrowe.</p>
+ </details>
+ <details><summary>Zajmuje mi … · Chciałbym się dowiedzieć, …</summary>
+  ${t(['po polsku','meaning'],[['Praca zajmuje mi dużo czasu.','Work takes me a lot of time.'],['Sprzątanie zajmuje mi godzinę.','Cleaning takes me an hour.'],['Ile czasu zajmuje ci bieganie?','How much time does running take you?'],['Co zajmuje panu najwięcej czasu?','What takes you the most time? (formal)'],
+   ['Chciałbym się dowiedzieć, kiedy zaczyna się kurs pływania.','I would like to find out when the swimming course starts.'],['Proszę mi powiedzieć, ile kosztuje bilet ulgowy na mecz.','Please tell me how much a reduced ticket for the match costs.']],[0])}
+ </details>
+ <details><summary>Czasowniki · trenować, wygrywać, przegrywać</summary>
+  ${t(['','trenować','wygrywać','przegrywać'],PERS_LBL.map((p,i)=>[p,...VERBS17.map(v=>VERBS[v].f[i])]),[1,2,3])}
+  ${t(['po polsku','meaning'],GRA17.map(([pl,en])=>[pl,en]),[0])}
+ </details>`}
 /*L17:sheetfn:end*/
 /*L18:sheetfn*/
 /*L18:sheetfn:end*/

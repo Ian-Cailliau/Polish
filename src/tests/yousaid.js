@@ -63,6 +63,9 @@ const CASES=[
  /*L16:ysaid*/
  /*L16:ysaid:end*/
  /*L17:ysaid*/
+ // lesson 17
+ [Q('She is a tennis player.',null,'Ona jest tenisistką.'),'Ona jest tenisistą','','meaning','She is a tennis player [a man].'],
+ [Q('I play tennis.',null,'Gram w tenisa.'),'Gram w tenis','','form','Same meaning, only the ending.'],
  /*L17:ysaid:end*/
  /*L18:ysaid*/
  /*L18:ysaid:end*/

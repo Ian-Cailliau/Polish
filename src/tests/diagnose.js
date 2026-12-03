@@ -85,6 +85,18 @@ const TERMS=[
  /*L16:dterms*/
  /*L16:dterms:end*/
  /*L17:dterms*/
+ /* lesson 17 */
+ ['gw17:w','Gram w tenis.','Gram w tenisa','^case$','tenis is the nominative.*grać w.*accusative.*tenis takes -a'],
+ ['gw17:na','Jeżdżę na narty.','Jeżdżę na nartach','^case$','jeździć na.*locative'],
+ ['kto17:f','Ona jest siatkarka.','Ona jest siatkarką','^case$','instrumental'],
+ ['kto17:f','Ona jest siatkarzem.','Ona jest siatkarką','man / woman','word for a man'],
+ ['zaj17:mi','Sprzątanie zajmuje mnie godzinę.','Sprzątanie zajmuje mi godzinę','^phrase$','dative'],
+ ['zaj17:mi','Sprzątanie zajmuje mi godzina.','Sprzątanie zajmuje mi godzinę','^case$','godzina is the nominative.*accusative'],
+ ['zaj17:ile','Co zajmuje pan najwięcej czasu?','Co zajmuje panu','^case$','zajmuje.*dative'],
+ ['v:trenować:0','trenujesz','','verb person','ty-form trenujesz'],
+ ['v:przegrywać:5','przegrywa','','verb (person|number)','on / ona-form przegrywa.*oni / one-form'],
+ ['vs17:10','Pływać jest zdrowe.','','^phrase$','pływanie'],
+ ['vs17:7','W drużynie jest jedenaście zawodników.','jedenastu','number word','jedenastu'],
  /*L17:dterms:end*/
  /*L18:dterms*/
  /*L18:dterms:end*/
@@ -239,6 +251,13 @@ const SYN=[
  /*L16:dsyn*/
  /*L16:dsyn:end*/
  /*L17:dsyn*/
+ // lesson 17: grać w / jeździć na, the word for a woman, verbal nouns, zajmuje mi
+ [S('He plays chess.','On gra w szachy.'),'On gra szachy','missing w','w'],
+ [S('I play tennis.','Gram w tenisa.'),'Gram na tenisa','^phrase$','grać na.*instrument'],
+ [S('She is a volleyball player.','Ona jest siatkarką.'),'Ona jest siatkarzem','man / woman','word for a man'],
+ [S('Swimming is healthy.','Pływanie jest zdrowe.'),'Pływanie jest zdrowy','^gender$','neuter'],
+ [S('Smoking harms your health.','Palenie szkodzi zdrowiu.'),'Palić szkodzi zdrowiu','^phrase$','palenie'],
+ [S('Work takes me a lot of time.','Praca zajmuje mi dużo czasu.'),'Praca zajmuje ja dużo czasu','^phrase$','dative'],
  /*L17:dsyn:end*/
  /*L18:dsyn*/
  /*L18:dsyn:end*/

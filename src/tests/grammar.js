@@ -81,6 +81,9 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    /*L16:gltexts*/
    /*L16:gltexts:end*/
    /*L17:gltexts*/
+   /* lesson 17 */...SP17.map(t=>t[0]),...MSC17.map(t=>t[0]),...OS17.map(t=>t[0]),...WYN17.map(t=>t[0]),...CECH17.map(t=>t[0]),...GRA17.map(t=>t[0]),...OS17F.flat(),...Object.values(VN17).flat().flat(),...VN17X.flatMap(t=>[t[0],t[1]]),
+   ...Object.values(KTO17).flat().map(n=>`Jestem ${form(n,'ins')}.`),...GW17W.map(t=>'Gram '+t[0]),...GW17N.map(t=>'Jeżdżę '+t[0]),...ZAJ17A.map(t=>`${cap17(t[0])} zajmuje mi ${ZAJ17T[0][0]}.`),...ZAJ17T.map(t=>`Praca zajmuje mi ${t[0]}.`),
+   ...PYT17.map(t=>t[0]),...SENT17.map(t=>t[0]),
    /*L17:gltexts:end*/
    /*L18:gltexts*/
    /*L18:gltexts:end*/
@@ -118,6 +121,7 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    /*L16:glcards*/
    /*L16:glcards:end*/
    /*L17:glcards*/
+   /* lesson 17 */'cf:os17f','cf:kto17','cf:gw17','cf:vn17','cf:vn17x','cf:zaj17','cf:pyt17',...VERBS17.flatMap(v=>[`verb:${v}:sg`,`verb:${v}:pl`]),
    /*L17:glcards:end*/
    /*L18:glcards*/
    /*L18:glcards:end*/
@@ -152,6 +156,7 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    /*L16:glsheets*/
    /*L16:glsheets:end*/
    /*L17:glsheets*/
+   +sheet17(T)
    /*L17:glsheets:end*/
    /*L18:glsheets*/
    /*L18:glsheets:end*/
