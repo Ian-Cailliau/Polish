@@ -91,6 +91,12 @@ const TERMS=[
  ['s10:18','Kiedy byłem szesnaście lat, chciałem być muzykiem.','','^phrase$','mieć'],
  /*L10:dterms:end*/
  /*L11:dterms*/
+ /* lesson 11 */
+ ['vfb11:0','będziesz','','verb person','future of być'],
+ ['vf11:ja','Będę robię zakupy.','robić zakupy','future','infinitive'],
+ ['vfm11:móc:1','będę mogę','','future','past form'],
+ ['s11:13','W niedzielę odpoczywam.','odpoczywać','future','future needs'],
+ ['s11:4','Przepraszam, ale nie jestem dziś na imprezie.','','future','present.*future'],
  /*L11:dterms:end*/
  /*L12:dterms*/
  /*L12:dterms:end*/
@@ -269,6 +275,14 @@ const SYN=[
  [S('He could not sleep.','On nie mógł spać.'),'On nie mogłem spać','past tense','ja \\(a man\\).*on'],
  /*L10:dsyn:end*/
  /*L11:dsyn*/
+ // lesson 11: the future (będę …, będę + the infinitive, będę mógł / mogła), za + time, lata after a number
+ [S('I will be at home.','Będę w domu.'),'Będziesz w domu','verb person','future of być for ty-form'],
+ [S('She will work at home.','Ona będzie pracować w domu.','Ona będzie pracowała w domu.'),'Ona będzie pracuje w domu','future','infinitive'],
+ [S('She will work at home.','Ona będzie pracowała w domu.'),'Ona będzie pracował w domu','future','subject is Ona'],
+ [S('I will be able to work. (a woman)','Będę mogła pracować.'),'Będę mogę pracować','future','past form'],
+ [S('I will be able to work. (a man)','Będę mógł pracować.'),'Będę móc pracować','^phrase$','będę mógł'],
+ [S('I am 24.','Mam dwadzieścia cztery lata.','Mam 24 lata.'),'Mam dwadzieścia cztery lat','^case$','after dwadzieścia cztery the years are lata'],
+ [S('Three years ago we lived in Gdańsk.','Trzy lata temu mieszkaliśmy w Gdańsku.'),'Trzy lat temu mieszkaliśmy w Gdańsku','^case$','lata'],
  /*L11:dsyn:end*/
  /*L12:dsyn*/
  /*L12:dsyn:end*/

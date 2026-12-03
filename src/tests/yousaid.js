@@ -57,6 +57,8 @@ const CASES=[
  [Q('They had a problem.',null,'Oni mieli problem.'),'Oni miały problem','','form','Same meaning, only the form.'],
  /*L10:ysaid:end*/
  /*L11:ysaid*/
+ // lesson 11
+ [Q('I will clean.',null,'Będę sprzątać.'),'Będziesz sprzątać','','meaning','You will clean.'],
  /*L11:ysaid:end*/
  /*L12:ysaid*/
  /*L12:ysaid:end*/

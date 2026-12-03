@@ -1492,6 +1492,10 @@ ADJ('miesięczny','monthly','miesięczni',{les:11});
 W('darmo','adv','free (za darmo = for free)',{les:11,pg:105,note:'za darmo = for free'});
 N('tekst','m3','text','tekst tekstu tekstowi tekst tekstem tekście tekście','teksty tekstów tekstom teksty tekstami tekstach',{les:11});
 lxAdd('być',{fut:'będę będziesz będzie będziemy będziecie będą'});
+/* lesson 11 · za + the accusative for “in (time from now)”: za tydzień, za dwa lata (keeps any case another lesson gave za) */
+{const e=LEX.find(x=>x.lemma==='za'&&x.pos==='prep');e.cases={acc:'za_czas11',...e.cases}}
+/* lesson 11 · the English the verb drills ask */
+lxAdd('kłócić się',{s3:'quarrels'},'verb');lxAdd('potrzebować',{s3:'needs'},'verb');lxAdd('odpoczywać',{s3:'rests'},'verb');lxAdd('sprzątać',{vb:'clean · tidy up',s3:'cleans · tidies up'},'verb');
 /*L11:lex:end*/
 /*L12:lex*/
 /* lesson 12 · Gdzie jesteś? (podręcznik p. 108–115, zeszyt ćwiczeń p. 71–75) */
@@ -2398,6 +2402,13 @@ const RULES={
  dlugo10:{t:'Jak długo? jedną godzinę, dwie godziny, pięć godzin',m:8,L:1,x:'How long something took is in the accusative: jedną godzinę, jedną minutę. 2, 3, 4 (22–24 …): dwie godziny, trzy minuty. 5–21 (25–31 …): pięć godzin, dwadzieścia minut. Half an hour: pół godziny; an hour and a half: półtorej godziny. From … to …: od ósmej do ósmej.'},
  /*L10:rules:end*/
  /*L11:rules*/
+ /* lesson 11: Jakie masz plany? */
+ fut_byc11:{t:'the future of być: będę, będziesz …',m:3,L:1,x:'być has its own future: będę, będziesz, będzie, będziemy, będziecie, będą. On its own it means “will be”: Będę w domu o szóstej. O której będziesz w domu? Nie goes before it: Nie będę dziś na imprezie.'},
+ fut11:{t:'the future: będę + the infinitive',m:3,L:1,x:'What you will be doing: the future of być + the infinitive of the verb: będę robić, będziesz pracować, będziemy odpoczywać. Only będę changes for the person; the infinitive stays the same. Also correct: będę + the on / ona / oni / one past form (będę robił, będę robiła, będziemy robili). Nie goes before będę, and the object after nie is in the genitive: Nie będę jeść słodyczy.',why:'after <b>{w}</b> the verb stays in the <b>infinitive</b> (or takes the on / ona / oni past form)',gl:'the future: będę + the infinitive'},
+ fut_modal11:{t:'będę mógł / mogła · będę musiał · będę chciał',m:3,L:1,x:'móc makes the future with będę + its past form, which shows the gender: będę mógł (a man), będę mogła (a woman), będziemy mogli (men or mixed), będziemy mogły (women only). The book does the same with musieć and chcieć: będę musiał, będę chciała (będę musieć, będę chcieć are correct too).'},
+ kiedy11:{t:'Kiedy? jutro, za tydzień, w przyszłym roku',m:10,L:1,x:'jutro, pojutrze, wkrótce; za + the time from now (the accusative): za tydzień, za dwa tygodnie, za miesiąc, za rok, za dwa lata, za pół godziny; w przyszłym tygodniu / miesiącu / roku, w przyszłości. Now: teraz, dzisiaj, obecnie, w tym momencie. Past: wczoraj, przedwczoraj, w zeszłym roku, w przeszłości.'},
+ za_czas11:{t:'za + accusative (in … time)',m:10,L:1,x:'za + the time from now: za tydzień (in a week), za dwa tygodnie, za miesiąc, za rok, za pół godziny. Będziemy za pięć minut.',why:'after <b>za</b> (in, from now) the time is in the <b>accusative</b>',gl:'accusative: za + time from now (in a week)'},
+ postan11:{t:'Postanowiłem / postanowiłam, że …',m:3,L:1,x:'New Year’s resolutions: the past of postanowić (to decide), then the future: Postanowiłem (a man) / Postanowiłam (a woman), że w przyszłym roku będę uprawiać sport. Postanowiłem, że nie będę palić papierosów.'},
  /*L11:rules:end*/
  /*L12:rules*/
  /*L12:rules:end*/
@@ -2819,6 +2830,56 @@ function pastNote10(g,t,ga,ta,a,A){const L=ta.e.lemma,sie=t=>t;
  const m=enClean(pastMean10(a.an));return shownSubj?m.replace(/^(I|you|he|she|it|we|they) /,''):m}}
 /*L10:diagfn:end*/
 /*L11:diagfn*/
+/* lesson 11: the future. będę … reads as “I will (be)” in glosses and in “you said”, gets its subject like a present form; the
+   verb after it is the infinitive (or the past form) of the future. lata after a number (24 lata, trzy lata temu) stays the plural
+   of rok now that latać (he flies: lata) is in the app. za + a time is “in (time from now)”; za + anything else gets no rule. */
+const TIME11=/^(tydzień|miesiąc|rok|dzień|godzina|minuta|semestr|weekend)$/;
+const LATA11=(FORMS.get('lata')||[]).filter(x=>x.e.lemma==='latać');
+const futPrev11=(A,a)=>{for(let j=a.i-1;j>=0&&j>=a.i-2;j--){const b=A[j];if((b.t.cl||0)!==(a.t.cl||0))return null;if(b.an&&b.an.pos==='verb'&&b.an.vf==='fut')return b;if(b.t.w!=='się')return null}return null};
+{const base11=analyse;analyse=function(toks){
+  const k=toks.findIndex((t,j)=>t.w==='lata'&&((j>0&&(/^\d+$/.test(toks[j-1].w)||(FORMS.get(toks[j-1].w)||[]).some(x=>x.pos==='num')))||(toks[j+1]&&toks[j+1].w==='temu')));
+  let A;if(k>=0&&LATA11.length){const all=FORMS.get('lata');FORMS.set('lata',all.filter(x=>!LATA11.includes(x)));try{A=base11(toks)}finally{FORMS.set('lata',all)}}else A=base11(toks);
+  A.forEach(a=>{const an=a.an;if(!an||!an.e)return;
+   if(an.pos==='verb'&&an.vf==='fut'&&!a.subj){a.subj=subjOf(A,a.i);a.rule=a.subj&&a.subj.kind==='formal'?'formal':'subj'}
+   if(an.pos==='verb'&&(an.vf==='inf'||an.vf==='past')){const b=futPrev11(A,a);if(b){a.fut11=b.i;if(an.vf==='inf')a.rule='fut11'}}
+   if(a.gov&&a.gov.k==='prep'&&a.gov.e.lemma==='za'&&a.rule==='za_czas11'&&!(an.pos==='noun'&&TIME11.test(an.e.lemma))){a.rule=null;a.gov=null}});
+  A.forEach(a=>{if(a.fut11!=null){const b=A[a.fut11];b.aux11=1}});
+  return A}}
+const subjEn11=an=>an.num==='pl'?['we','you (all)','they'][(an.pers||3)-1]:['I','you','he / she'][(an.pers||3)-1];
+{const m0=anMean;anMean=an=>an&&an.pos==='verb'&&an.vf==='fut'?`${subjEn11(an)} will be`:m0(an)}
+{const f0=formLbl;formLbl=an=>an&&an.pos==='verb'&&an.vf==='fut'?`${an.e.lemma}, the future: ${PERS_FORM[pi(an)]}`:f0(an)}
+/* glosses: będę before a verb is the helper of the future; the infinitive after it is the future of that verb */
+{const g0=glossAt;glossAt=function(A,i){const r=g0(A,i),a=A[i];if(!r||!a||!a.an||a.an.pos!=='verb')return r;const p=r.split('|');
+ if(a.an.vf==='fut'&&a.aux11){p[0]=`${subjEn11(a.an)} will (+ the verb after it)`;p[2]='the future: będę, będziesz … + the infinitive (będę robić = I will do)'}
+ else if(a.an.vf==='fut'){p[2]='the future of być: będę, będziesz, będzie, będziemy, będziecie, będą'}
+ else if(a.an.vf==='inf'&&a.fut11!=null){p[2]=`after ${A[a.fut11].t.w}: the future (${A[a.fut11].t.w} ${a.t.w} = ${subjEn11(A[a.fut11].an)} will ${a.an.e.en.replace(/^to /,'').split(' · ')[0]})`}
+ else if(a.an.vf==='past'&&a.fut11!=null){p[2]=`after ${A[a.fut11].t.w}: the future with the past form (${PAST_SLOT10[pastSlot10(a.an)]}); ${A[a.fut11].t.w} + the infinitive is the same`}
+ else return r;return p.map(x=>String(x).replace(/\|/g,'/')).join('|')}}
+/* “you said”: będę + verb = “I will …” */
+{const l0=litOf;litOf=function(A,i){const a=A[i];if(!a||a.t.hint||!a.an||a.an.pos!=='verb')return l0(A,i);const an=a.an;
+ if(an.vf==='fut'){const cl=a.t.cl||0,s=a.subj||{kind:'none'},shown=s.kind!=='none'&&!s.hint||A.some(b=>b!==a&&!b.t.hint&&(b.t.cl||0)===cl&&b.an&&b.an.pos==='pron'&&b.an.case==='nom'&&b.an.e.lemma!=='się');
+  const m=enClean(`${subjEn11(an).replace(' / she','')} will${a.aux11?'':' be'}`);return shown?m.replace(/^(I|you|he|we|they) /,''):m}
+ if((an.vf==='inf'||an.vf==='past')&&a.fut11!=null)return enClean(an.e.vb||an.e.en).replace(/^to /,'');
+ return l0(A,i)}}
+/* a wrong future: the person of będę, the present instead of the future, a present form after będę, will be able to … */
+const GEN11={0:'a man',1:'a man',2:'a man',3:'a woman',4:'a woman',5:'a woman',6:'ono',7:'men, or a mixed group',8:'men, or a mixed group',9:'men, or a mixed group',10:'women only',11:'women only',12:'women only'};
+function futNote11(g,t,ga,ta,a,A){const b=a.fut11!=null?A[a.fut11]:null;
+ if(ta.vf==='fut'&&ga.vf==='fut')return ['verb person',`${ital(g)} is the future of być for ${PERS_FORM[pi(ga)]}; ${subjWhy(a,ta)} → ${ital(t)}.`];
+ if(ta.vf==='fut'&&ga.vf==='fin'&&ta.e===ga.e)return ['future',`${ital(g)} is the present (${PERS_FORM[pi(ga)]}); this is about the future, so <b>${esc(t)}</b> (${PERS_FORM[pi(ta)]} of będę).`];
+ if(b&&ta.vf==='inf'&&ga.vf==='fin')return ['future',`After <b>${esc(b.t.w)}</b> the verb stays in the <b>infinitive</b> (${ital(b.t.w+' '+t)}); only będę changes for the person.`];
+ if(b&&ta.vf==='past'&&ga.vf==='fin')return ['future',`After <b>${esc(b.t.w)}</b>, ${esc(ta.e.lemma)} takes its past form, which shows the gender (${GEN11[pastSlot10(ta)]}): ${ital(b.t.w+' '+t)} (będę mógł, a man · będę mogła, a woman).`];
+ if(b&&ta.vf==='past'&&ga.vf==='inf'&&ta.e.lemma==='móc')return ['future',`The book makes the future of móc with the past form: ${ital(b.t.w+' '+t)} (będę mógł, a man · będę mogła, a woman).`];
+ return null}
+/* in the future (będę + the past form) a wrong past form is explained as the future, not as “about the past” */
+{const p0=pastNote10;pastNote10=function(g,t,ga,ta,a,A){if(a.fut11!=null&&ta.vf==='past'&&ga.vf==='past'){const b=A[a.fut11],sl=pastSlot10(ta),s=a.subj&&a.subj.kind!=='none'?a.subj:null;
+  return ['future',`${ital(g)} is the form for <b>${PAST_SLOT10[pastSlot10(ga)]}</b>; here it is <b>${PAST_SLOT10[sl]}</b>${s?` (the subject is ${esc(shown(s.raw||s.word))})`:''}: ${ital(b.t.w+' '+t)}.`]}
+ if(a.fut11!=null&&ta.vf==='past'&&ga.vf!=='past')return futNote11(g,t,ga,ta,a,A)||p0(g,t,ga,ta,a,A);
+ if(a.fut11!=null&&ta.vf==='inf'&&ga.vf==='past'){const b=A[a.fut11],s=b.subj||{},gg=s.kind==='group'?(s.vir?'vir':'nonvir'):s.g==='m1'||s.g==='m'?'m':s.g==='f'?'f':s.g==='vir'||s.g==='nonvir'?s.g:null;
+  const sl=gg?({m:2,f:5,vir:9,nonvir:12})[gg]:null,fit=sl!=null&&ta.e.past?pastForms(ta.e)[sl][0]:null;
+  return ['future',`${ital(g)} is the form for <b>${PAST_SLOT10[pastSlot10(ga)]}</b>; after ${ital(b.t.w)} use the infinitive ${ital(t)}${fit&&lo(fit)!==lo(g)?` or the form for ${GEN11[sl]}: ${ital(fit)}`:''}${s.kind&&s.kind!=='none'?` (the subject is ${esc(shown(s.raw||s.word))})`:''}.`]}
+ return p0(g,t,ga,ta,a,A)}}
+/* będę missing before the verb: the future needs it */
+{const x0=explainMissing;explainMissing=function(t,i,A,C){const a=A[i];if(a&&a.an&&a.an.pos==='verb'&&a.an.vf==='fut'&&a.aux11)return ['future',`The future needs <b>${esc(t)}</b> (${subjEn11(a.an)} will) + the infinitive: ${ital(A.slice(i,i+2).map(b=>b.t.w).join(' '))}.`];return x0(t,i,A,C)}}
 /*L11:diagfn:end*/
 /*L12:diagfn*/
 /*L12:diagfn:end*/
@@ -2976,6 +3037,8 @@ function explainSub2(g,t,i,A,C,gc,a,ta){
    if(ta.pos==='verb'&&(ta.vf==='past'||ga.vf==='past')&&lo(g)!==lo(t)){const r=pastNote10(g,t,ga,ta,a,A);if(r)return r}
    /*L10:diag:end*/
    /*L11:diag*/
+   /* lesson 11: the future (będę …, będę + the infinitive, będę mógł) */
+   if(ta.pos==='verb'&&(ta.vf==='fut'||a.fut11!=null)&&lo(g)!==lo(t)){const r=futNote11(g,t,ga,ta,a,A);if(r)return r}
    /*L11:diag:end*/
    /*L12:diag*/
    /*L12:diag:end*/
@@ -3071,6 +3134,8 @@ const PHRASE_TRAPS=[
  [/\bwidzi(ę|ą)(?![a-ząćęłńóśźż])/,()=>'widzieć: <b>dzi → dz</b> before -ę and -ą: <i>widzę, widzą</i> (but widzisz, widzi).'],
  /*L10:traps:end*/
  /*L11:traps*/
+ /* lesson 11 */
+ [/\b(będę|będziesz|będzie|będziemy|będziecie|będą) móc\b/,()=>'The book makes the future of móc with its past form: <i>będę mógł</i> (a man), <i>będę mogła</i> (a woman), <i>będziemy mogli / mogły</i>.'],
  /*L11:traps:end*/
  /*L12:traps*/
  /*L12:traps:end*/
@@ -3309,6 +3374,7 @@ const DECKS={
  przeszly:{pl:'To już było!',en:'the past tense: byłem, byłam, byliśmy · months · Kiedy? Jak długo? · lekcja 10'},
  /*L10:decks:end*/
  /*L11:decks*/
+ przyszly:{pl:'Jakie masz plany?',en:'the future: będę, będę robić, będę mógł · za tydzień · lekcja 11'},
  /*L11:decks:end*/
  /*L12:decks*/
  /*L12:decks:end*/
@@ -4266,6 +4332,118 @@ function pastBlock10(v,h){const rows=VP10S(v).filter(sl=>VP10H(sl)===h).map(sl=>
  return `<div class="tw"><table class="btab"><tbody>${rows}</tbody></table></div><div class="fam"><p>${h==='m'?'A man: <b>-łem, -łeś, -ł</b>.':h==='f'?'A woman: <b>-łam, -łaś, -ła</b>'+(v==='być'?'; ono: <b>-ło</b> (było).':'.'):h==='vir'?'Men, or a mixed group: <b>-liśmy, -liście, -li</b>.':'Women only (and things, animals): <b>-łyśmy, -łyście, -ły</b>.'} ${esc(x)}</p><p>The ending shows the person, so ja, ty, my, wy are usually left out.</p></div>`}
 /*L10:terms:end*/
 /*L11:terms*/
+/* ---------- lesson 11 · Jakie masz plany? (podręcznik p. 100–107, zeszyt ćwiczeń p. 66–70) ----------
+   the future: będę, będziesz … (być), będę + the infinitive (będę robić; będę robił / robiła is accepted too), will not +
+   the genitive, będę mógł / mogła, będę chciał, będę musiał · Kiedy? jutro, za tydzień, w przyszłym roku · words: plans and
+   resolutions, buying a mobile phone · the new verbs in the present (one term each) · past, present and future side by side ·
+   whole sentences · phrases. Where the English does not say who speaks, both the man's and the woman's form count. */
+const pg11=p=>{ITEMS[ITEMS.length-1].pg=p};
+const add11=(deck,id,p,make)=>{add(deck,id,make);pg11(p)};
+const BEDE11=LEMMA.get('być').fut.split(' ');
+/* every correct way to write a future verb: będę + the infinitive, or będę + the past form of the genders allowed (m, f, v = men or
+   mixed, n = women only); się before or after the verb */
+const FUT_RE11=/\b(będę|będziesz|będzie|będziemy|będziecie|będą)( się)? ([a-ząćęłńóśźż]+[ćc])( się)?(?=[\s.,?!]|$)/i;
+function futAlts11(s,gs){const m=s.match(FUT_RE11);if(!m)return [s];const [all,b,s1,inf,s2]=m,sie=!!(s1||s2),e=sie?LEMMA.get(inf+' się'):LEMMA.get(inf);if(!e||!e.past)return [s];
+ const P=pastForms(e),out=new Set([s]),slots=[...(gs||'')].map(g=>({m:2,f:5,v:9,n:12})[g]);
+ if(sie){out.add(s.replace(all,`${b} się ${inf}`));out.add(s.replace(all,`${b} ${inf} się`))}
+ slots.forEach(k=>{const f=P[k][0];out.add(s.replace(all,`${b}${sie?' się':''} ${f}`));if(sie)out.add(s.replace(all,`${b} ${f} się`))});return [...out]}
+const futAcc11=(pl,gs,...more)=>[...new Set([pl,...more].flatMap(x=>accOf(x)).flatMap(x=>futAlts11(x,gs)))];
+/* the future of być (p. 101 ex. 3): a set per half, with its card */
+BEDE11.forEach((f,i)=>{add11('przyszly',`vfb11:${i}`,101,()=>{const p=pick(PERS[i]),[s,d]=PRON_EN[p],en=`${s} will be`;
+ const q={eyebrow:'być · the future',konj:1,prompt:en,en,sub:d,answer:f,accept:[f,`${p} ${f}`],options:shuffle([f,...shuffle(BEDE11.filter(x=>x!==f)).slice(0,3)]),sayAns:`${p} ${f}`,note:'być has its own future: będę, będziesz, będzie, będziemy, będziecie, będą',
+  hints:['być · to be · the future','będ- + -ę, -ziesz, -zie, -ziemy, -ziecie, -ą',firstLetters(f)]};return q});
+ ITEMS[ITEMS.length-1].group=`vfb11:${i<3?'sg':'pl'}`});
+/* będę + the infinitive, one term per person, each drawing a verb (p. 100–102 ex. 1a, 3–5): [verb, English, the rest in Polish, in English] */
+const VF11=[['sprzątać','clean','',''],['odpoczywać','rest','',''],['zarabiać','earn','pieniądze','money'],['płacić','pay','kartą','by card'],['kłócić się','quarrel','z sąsiadem','with the neighbour'],
+ ['latać','fly','',''],['uczyć się','study','polskiego','Polish'],['pracować','work','w domu','at home'],['czytać','read','książki','books'],['podróżować','travel','',''],['uprawiać','do','sport','sport'],
+ ['potrzebować','need','nowego telefonu','a new phone'],['robić','do','zakupy','the shopping'],['gotować','cook','obiad','dinner'],['spać','sleep','do południa','till noon'],['oglądać','watch','telewizję','TV']];
+const VF11P={'vf11:ja':[0,'(Ja)','I','mf','you are a man or a woman: both count'],'vf11:ty':[1,'Czy (ty)','you','mf','to one friend'],'vf11:on':[2,'On','he','m',''],'vf11:ona':[2,'Ona','she','f',''],
+ 'vf11:my':[3,'(My)','we','vn','men or women: both count'],'vf11:wy':[4,'Czy (wy)','you','vn','to several friends'],'vf11:oni':[5,'Oni','they','v','men, or a mixed group'],'vf11:one':[5,'One','they','n','women only']};
+Object.entries(VF11P).forEach(([id,[i,s,se,gs,who]])=>add11('przyszly',id,102,()=>{const [v,en,r,re]=pick(VF11),q=/^Czy/.test(s),b=BEDE11[i];
+ const pl=`${s} ${b} ${v}${r?' '+r:''}${q?'?':'.'}`.replace(' się ',' się ').replace(/ (\S+) się (\S)/,' $1 się $2'),acc=futAcc11(pl,gs);
+ const E=`${q?'Will':''}${q?' '+se:se[0].toUpperCase()+se.slice(1)}${q?'':' will'} ${en}${re?' '+re:''}${q?'?':'.'}`;
+ return{eyebrow:'Co będziesz robić? · translate',prompt:E,en:E,...(who?{sub:who}:{}),answer:acc[0],accept:acc,sayAns:acc[0],note:`${b} + the infinitive: ${b} ${v} (also ${b} ${pastForms(LEMMA.get(v))[{m:2,f:5,v:9,n:12}[gs[0]]][0]}${v.endsWith(' się')?'':''})`,
+  hints:[`${v} · ${LEMMA.get(v).en}`,`the future: ${b} + the infinitive`,acc[0].split(' ').map(w=>w.length>3?w.slice(0,2)+'…':w).join(' ')]}}));
+/* nie będę + the genitive (p. 100 ex. 1a, p. 101 ex. 1b–1c) */
+const VFN11=[['Nie będę jeść słodyczy.','I won’t eat sweets.','słodycze → słodyczy'],['Nie będę palić papierosów.','I won’t smoke cigarettes.','papierosy → papierosów'],['Nie będę pić piwa.','I won’t drink beer.','piwo → piwa'],
+ ['Nie będę oglądać telewizji.','I won’t watch TV.','telewizja → telewizji'],['Nie będę jeść mięsa.','I won’t eat meat.','mięso → mięsa'],['Nie będę pić kawy.','I won’t drink coffee.','kawa → kawy']];
+add11('przyszly','vf11:nie',100,()=>{const [pl,en,n]=pick(VFN11),acc=futAcc11(pl,'mf',`Ja ${lo(pl[0])}${pl.slice(1)}`);
+ return{eyebrow:'Postanowienia · translate',prompt:en,en,sub:'a man or a woman: both count',answer:pl,accept:acc,sayAns:pl,note:`after nie the object is in the genitive: ${n}`}});
+/* będę mógł / mogła, będę chciał, będę musiał (p. 103–104 ex. 8a–8e): 8 forms each */
+const VFM11=['móc','chcieć','musieć'],VFM11S=[[0,2,'I','you are a man'],[0,5,'I','you are a woman'],[2,2,'he',''],[2,5,'she',''],[3,9,'we','men, or a mixed group'],[3,12,'we','women only'],[5,9,'they','men, or a mixed group'],[5,12,'they','women only']];
+const VFM11E={móc:'will be able to',chcieć:'will want',musieć:'will have to'};
+VFM11.forEach(v=>VFM11S.forEach(([i,sl,se,who],k)=>{add11('przyszly',`vfm11:${v}:${k}`,104,()=>{const f=pastForms(LEMMA.get(v))[sl][0],b=BEDE11[i],ans=`${b} ${f}`,acc=[ans,`${PERS[i][0]==='on'?(sl===5?'ona':'on'):PERS[i][0]==='oni'?(sl===12?'one':'oni'):PERS[i][0]} ${ans}`];
+ if(v!=='móc')acc.push(`${b} ${v}`,`${acc[1].split(' ')[0]} ${b} ${v}`);
+ const en=`${se} ${VFM11E[v]}`,others=VFM11.filter(x=>x!==v).map(x=>`${b} ${pastForms(LEMMA.get(x))[sl][0]}`);
+ return{eyebrow:`${v} · the future`,konj:1,prompt:en,en,...(who?{sub:who}:{}),answer:ans,accept:acc,options:shuffle([ans,...others,`${b} ${pastForms(LEMMA.get(v))[sl===2?5:sl===5?2:sl===9?12:9][0]}`]),sayAns:acc[1],
+  note:v==='móc'?'będę + the past form of móc: będę mógł (a man), będę mogła (a woman), będziemy mogli / mogły':`będę + the past form (${b} ${f}); ${b} ${v} is correct too`,hints:[`${v} · ${LEMMA.get(v).en}`,`${b} + the on / ona / oni / one past form (-ł, -ła, -li, -ły)`,firstLetters(ans)]}});
+ ITEMS[ITEMS.length-1].group=`vfm11:${v}:${k<4?'sg':'pl'}`}));
+/* Kiedy? (p. 102, p. 107, zeszyt p. 66 ex. 1a): words, then za + time and w przyszłym … */
+const KD11=[['pojutrze','the day after tomorrow',102],['przyszły','next (przyszły tydzień = next week)',102],['wkrótce','soon',107],['obecnie','currently · nowadays',107],['w tym momencie','at the moment',100],
+ ['przedwczoraj','the day before yesterday',100],['przyszłość','the future',107],['przeszłość','the past',107],['na pewno','for sure · definitely',102]];
+KD11.forEach(([pl,en,p])=>{sayItem('przyszly',`kd11:${pl}`,pl,en,KD11,'Kiedy? · say it in Polish',{note:noteOf(pl)},pl==='przyszły'?'masculine form':'');pg11(p)});
+const JD11={'jd11:za':[['za tydzień','in a week','za + the accusative: tydzień'],['za dwa tygodnie','in two weeks','za dwa tygodnie','za 2 tygodnie'],['za miesiąc','in a month','za miesiąc'],['za rok','in a year','za rok'],
+  ['za dwa lata','in two years','2 lata','za 2 lata'],['za pół godziny','in half an hour','pół godziny'],['za pięć minut','in five minutes','5 minut','za 5 minut']],
+ 'jd11:przyszly':[['w przyszłym tygodniu','next week','w + the locative: przyszły tydzień → w przyszłym tygodniu'],['w przyszłym miesiącu','next month','w przyszłym miesiącu'],['w przyszłym roku','next year','w przyszłym roku'],
+  ['w przyszłości','in the future','przyszłość → w przyszłości'],['w przeszłości','in the past','przeszłość → w przeszłości']]};
+Object.entries(JD11).forEach(([id,list])=>add11('przyszly',id,102,()=>{const [pl,en,n,dg]=pick(list);
+ return{eyebrow:'Kiedy? · translate',prompt:en,en,answer:pl,accept:[pl,...(dg?[dg]:[])],sayAns:pl,note:n}}));
+/* words (p. 100–107): plans and resolutions, buying a mobile phone */
+const W11=[['postanowienie','a resolution · a decision',100],['noworoczny','New Year’s',100],['słodycze','sweets',100],['papieros','a cigarette',100],['kontrola','a check-up',100],['zabawa','fun · a party',101],
+ ['pieniądze','money',103],['bogaty','rich',103],['szybki','fast',103],['dorosły','grown-up · adult',103],['świat','the world',107]];
+W11.forEach(([pl,en,p])=>{sayItem('przyszly',`w11:${pl}`,pl,en,W11,'Słowa · say it in Polish',{note:noteOf(pl)},/^(noworoczny|bogaty|szybki|dorosły)$/.test(pl)?'masculine form':'');pg11(p)});
+const TEL11=[['taryfa','a tariff · a price plan'],['abonament','a (monthly) plan · a subscription'],['sieć','a network'],['rozmowa','a call · a conversation'],['dostęp','access'],['SMS','a text message'],['oferta','an offer'],
+ ['semestr','a semester'],['nielimitowany','unlimited'],['nowoczesny','modern'],['tradycyjny','traditional'],['firmowy','business (a company’s)'],['prywatny','private']];
+TEL11.forEach(([pl,en])=>{sayItem('przyszly',`tel11:${pl}`,pl,en,TEL11,'Telefon komórkowy · say it in Polish',{note:noteOf(pl)},/y$/.test(pl)?'masculine form':'');pg11(105)});
+/* the new verbs in the present, one term each (a person drawn each time) */
+const VN11=['sprzątać','kłócić się','zarabiać','latać','potrzebować','odpoczywać'];
+VN11.forEach(v=>add11('verbs',`vn11:${v}`,LEMMA.get(v).pg||102,()=>{const e=LEMMA.get(v),i=Math.random()*6|0,p=pick(PERS[i]),[s,d]=PRON_EN[p],f=e.f[i]+(e.refl?' się':''),en=enVerb(v,s);
+ const acc=[f,`${p} ${f}`];if(e.refl)acc.push(`${p} się ${e.f[i]}`);
+ return{eyebrow:`${v} · ${e.en} · the present`,konj:1,prompt:en,en,sub:d,answer:f,accept:acc,sayAns:`${p} ${f}`,note:e.note||FAMN10[e.cls],hints:[`${v} · ${e.en}`,FAMN10[e.cls]+(v==='kłócić się'?' · t → c: kłócę, kłócą':''),firstLetters(e.f[i])+(e.refl?' się':'')]}}));
+/* past, present and future side by side (zeszyt p. 67 ex. 5a, p. 107): [Polish, English, who, genders for the future] */
+const CZ11=[['W zeszłym roku one mieszkały w Warszawie.','Last year they lived in Warsaw.','two women','',['W zeszłym roku mieszkały w Warszawie.']],['W tym roku one mieszkają w Krakowie.','This year they live in Kraków.','two women','',['W tym roku mieszkają w Krakowie.']],
+ ['W przyszłym roku one będą mieszkać w Gdańsku.','Next year they will live in Gdańsk.','two women','n',['W przyszłym roku będą mieszkać w Gdańsku.']],
+ ['Wczoraj Anna spała do siódmej.','Yesterday Anna slept until seven.','','',['Anna spała wczoraj do siódmej.']],['Jutro Anna będzie spać do dziewiątej.','Tomorrow Anna will sleep until nine.','','f',['Anna jutro będzie spać do dziewiątej.']],
+ ['Wczoraj pisałem e-mail po polsku.','Yesterday I wrote an e-mail in Polish.','you are a man','',['Pisałem wczoraj e-mail po polsku.']],['Jutro będę pisać e-mail po polsku.','Tomorrow I will write an e-mail in Polish.','','mf',['Jutro będę pisać po polsku e-mail.']],
+ ['W przeszłości kobiety nie mogły być politykami. Teraz mogą.','In the past women could not be politicians. Now they can.','',''],['W przyszłości kobiety też będą mogły być politykami.','In the future women will also be able to be politicians.','','']];
+add11('przyszly','cz11:',107,()=>{const [pl,en,who,gs,more]=pick(CZ11),acc=futAcc11(pl,gs||'',...(more||[]));
+ return{eyebrow:'Było · jest · będzie · translate',prompt:en,en,...(who?{sub:who}:{}),answer:acc[0],accept:acc,sayAns:acc[0],note:'past (mieszkały) · present (mieszkają) · future (będą mieszkać)'}});
+/* whole sentences (p. 100–107): [Polish, English, page, who, genders for the future, words to recall, note, more accepted] */
+const S11=[['Co będziesz robić jutro?','What will you do tomorrow?',102,'to one friend','mf','robić · jutro','będziesz + the infinitive',['Co jutro będziesz robić?','Co będziesz jutro robić?']],
+ ['Jutro będę uczyć się polskiego.','Tomorrow I will study Polish.',102,'','mf','uczyć się + the genitive','będę + the infinitive; się before or after it',['Jutro będę się uczyć polskiego.']],
+ ['O której będziesz w domu?','What time will you be at home?',101,'to one friend','','o której · w domu','będziesz = you will be',['O której godzinie będziesz w domu?']],
+ ['W przyszłym tygodniu będziemy w Krakowie.','We will be in Kraków next week.',101,'','','w przyszłym tygodniu · w Krakowie','będziemy = we will be',['Będziemy w Krakowie w przyszłym tygodniu.']],
+ ['Przepraszam, ale nie będę dziś na imprezie.','Sorry, but I won’t be at the party today.',101,'','','nie będę · na imprezie','nie goes before będę',['Przepraszam, ale nie będę dzisiaj na imprezie.','Przepraszam, ale dziś nie będę na imprezie.','Przepraszam, ale dzisiaj nie będę na imprezie.']],
+ ['Będziemy za pół godziny.','We will be there in half an hour.',101,'','','za pół godziny','za + the time from now',['Za pół godziny będziemy.','Będziemy tam za pół godziny.']],
+ ['Szkoda! Na pewno będzie dobra zabawa.','Pity! It will surely be good fun.',101,'','','szkoda · na pewno · zabawa','będzie = it will be',['Szkoda! Na pewno będzie fajna zabawa.']],
+ ['W przyszłym roku będę uprawiać sport.','Next year I will do sport.',100,'','mf','uprawiać sport','będę + the infinitive',['Będę uprawiać sport w przyszłym roku.']],
+ ['Postanowiłem, że w przyszłym roku będę regularnie uczyć się angielskiego.','I have decided that next year I will study English regularly.',101,'you are a man','m','postanowić → postanowiłem · regularnie · uczyć się + the genitive','Postanowiłem, że … + the future',
+  ['Postanowiłem, że w przyszłym roku będę regularnie się uczyć angielskiego.','Postanowiłem, że w przyszłym roku będę się regularnie uczyć angielskiego.','Postanowiłem, że w przyszłym roku będę uczyć się regularnie angielskiego.']],
+ ['Postanowiłam, że nie będę palić papierosów.','I have decided that I won’t smoke cigarettes.',101,'you are a woman','f','postanowić → postanowiłam · nie + the genitive','papierosy → papierosów after nie'],
+ ['Kiedy będę bardzo bogata, będę mogła robić to, co będę chciała.','When I am very rich, I will be able to do what I want.',103,'you are a woman','','bogaty · będę mogła · będę chciała','Polish uses the future after kiedy too: kiedy będę bogata',['Kiedy będę bardzo bogata, będę mogła robić to, co będę chcieć.']],
+ ['Nie będziemy musieli gotować w domu.','We won’t have to cook at home.',103,'men, or a mixed group','','musieć · gotować · w domu','będziemy musieli (men or mixed)',['Nie będziemy musieć gotować w domu.']],
+ ['Czy będziecie sprzątać w sobotę?','Will you clean on Saturday?',102,'to several friends','vn','sprzątać · w sobotę','będziecie + the infinitive',['Czy w sobotę będziecie sprzątać?']],
+ ['W niedzielę będę odpoczywać.','On Sunday I will rest.',102,'','mf','odpoczywać · w niedzielę','będę + the infinitive',['Będę odpoczywać w niedzielę.']],
+ ['Ile będę musiał płacić za abonament?','How much will I have to pay for the plan?',105,'you are a man','','musieć · płacić za abonament','będę musiał (a man) + the infinitive płacić',['Ile będę musieć płacić za abonament?']],
+ ['Chciałbym kupić telefon komórkowy.','I would like to buy a mobile phone.',105,'you are a man','','chciałbym (I would like) · kupić','chciałbym (a man), chciałabym (a woman)'],
+ ['Muszę się jeszcze zastanowić.','I still have to think it over.',105,'','','musieć · zastanowić się · jeszcze','muszę + the infinitive',['Muszę jeszcze się zastanowić.']],
+ ['Za dwa lata będę studiować w Krakowie.','In two years I will study in Kraków.',102,'','mf','za dwa lata · studiować','za + the time from now',['Za 2 lata będę studiować w Krakowie.','Będę studiować w Krakowie za dwa lata.']]];
+S11.forEach(([pl,en,p,who,gs,h1,n,more],i)=>add11('przyszly',`s11:${i}`,p,()=>{const acc=futAcc11(pl,gs,...(more||[])),ans=acc[0];
+ return{eyebrow:'Jakie masz plany? · translate the sentence',prompt:en,en,...(who?{sub:who}:gs==='mf'?{sub:'a man or a woman: both count'}:{}),answer:ans,accept:acc,sayAns:ans,note:n,hints:[h1,n,ans.split(' ').map(w=>w.length>3?w.slice(0,2)+'…':w).join(' ')]}}));
+/* phrases (p. 100–105, zeszyt p. 66–69): [Polish, English, page, more accepted] */
+const FR11=[['Jakie masz plany?','What are your plans? (to a friend)',100,['Jakie ty masz plany?']],['Co będziesz robić w weekend?','What will you do at the weekend? (to a friend)',102,['Co będziesz robił w weekend?','Co będziesz robiła w weekend?','Co w weekend będziesz robić?']],
+ ['Co będziesz robić po kursie polskiego?','What will you do after the Polish course? (to a friend)',102,['Co będziesz robił po kursie polskiego?','Co będziesz robiła po kursie polskiego?']],
+['Już jedziemy. Będziemy za pięć minut.','We’re on our way. We’ll be there in five minutes.',101,['Już jedziemy. Będziemy za 5 minut.']],
+ ['Czekamy.','We’re waiting.',101],
+ ['W czym mogę pomóc?','How can I help?',105],
+ ['Czy to będzie telefon firmowy czy prywatny?','Will it be a business or a private phone?',105,['To będzie telefon firmowy czy prywatny?']],['nielimitowane rozmowy do wszystkich sieci','unlimited calls to all networks',105],
+ ['nielimitowany dostęp do internetu','unlimited internet access',105],['Ile kosztuje miesięczny abonament?','How much is the monthly plan?',105],['Dziękuję bardzo za informacje.','Thank you very much for the information.',105,['Bardzo dziękuję za informacje.']],
+ ['chodzić na kontrolę do dentysty','to go for check-ups at the dentist’s',100],['kłócić się z sąsiadem','to quarrel with the neighbour',102]];
+FR11.forEach(([pl,en,p,more],i)=>add11('przyszly',`fr11:${i}`,p,()=>({eyebrow:'Say it in Polish',prompt:en,en,answer:pl,accept:[...acceptOf(pl),...(more||[]).flatMap(acceptOf)],options:mc(pl,FR11.map(c=>c[0])),sayAns:sp(pl)})));
+/* the cards of the future sets: będę … (być) and będę mógł / chciał / musiał */
+function futBlock11(id){const [k,v,h]=id.split(':');
+ if(k==='vfb11'){const ix=h==='sg'?[0,1,2]:[3,4,5];return `<div class="tw"><table class="btab"><tbody>${ix.map(i=>ROWSAY(`${PERS[i][0]} ${BEDE11[i]}`,esc(PERS_LBL[i]),`będ<b class="end">${esc(BEDE11[i].slice(4))}</b>`)).join('')}</tbody></table></div><div class="fam"><p>być has its own future. On its own: “will be” (Będę w domu o szóstej). Before a verb it makes the future: będę robić.</p></div>`}
+ const ks=h==='sg'?[0,1,2,3]:[4,5,6,7];return `<div class="tw"><table class="btab"><tbody>${ks.map(n=>{const [i,sl,se,who]=VFM11S[n],f=`${BEDE11[i]} ${pastForms(LEMMA.get(v))[sl][0]}`;return ROWSAY(f,esc(`${se} ${VFM11E[v]}`+(who?` (${who})`:'')),gl(f))}).join('')}</tbody></table></div><div class="fam"><p>będę + the <b>past form</b> of ${esc(v)} (on / ona / oni / one), so it shows the gender: ${esc(pastForms(LEMMA.get(v))[2][0])} (a man), ${esc(pastForms(LEMMA.get(v))[5][0])} (a woman), ${esc(pastForms(LEMMA.get(v))[9][0])} (men or mixed), ${esc(pastForms(LEMMA.get(v))[12][0])} (women only).${v==='móc'?'':` (będę ${esc(v)} is correct too.)`}</p></div>`}
 /*L11:terms:end*/
 /*L12:terms*/
 /*L12:terms:end*/
@@ -4356,6 +4534,12 @@ ITEMS.forEach(it=>{let m;
  if(/^s10:/.test(it.id)){it.pattern=1;it.block='cf:sentence'}
  /*L10:patterns:end*/
  /*L11:patterns*/
+ /* lesson 11 patterns: one concept card, then straight to writing */
+ if(/^vf11:/.test(it.id)){it.pattern=1;it.block=it.id==='vf11:nie'?'cf:postan11':'cf:fut11'}
+ if(/^jd11:/.test(it.id)){it.pattern=1;it.block='cf:kiedy11'}
+ if(/^vn11:/.test(it.id)){it.pattern=1;it.block='cf:vn11'}
+ if(/^cz11:/.test(it.id)){it.pattern=1;it.block='cf:cz11'}
+ if(/^s11:/.test(it.id)){it.pattern=1;it.block='cf:sentence'}
  /*L11:patterns:end*/
  /*L12:patterns*/
  /*L12:patterns:end*/
@@ -4398,6 +4582,7 @@ LES_IDS.pre.push('sk9','ms9','jd9','ub9','kl9','op9','zk9','st9','ile9','nm9','n
 LES_IDS.pre.push('vp10','vn10','mies10','mc10','kd10','jd10','w10','pt10','s10','fr10');LES_IDS.verbs.push('musieć','widzieć','leżeć','myśleć');
 /*L10:ids:end*/
 /*L11:ids*/
+LES_IDS.pre.push('vfb11','vf11','vfm11','kd11','jd11','w11','tel11','vn11','cz11','s11','fr11');
 /*L11:ids:end*/
 /*L12:ids*/
 /*L12:ids:end*/
@@ -4488,6 +4673,14 @@ const STAGES=[
  {n:'To już było! · zdania',en:'whole sentences · phrases',les:10,m:/^(s10:|fr10:)/},
  /*L10:stages:end*/
  /*L11:stages*/
+ /* lesson 11 (after the lesson 10 stages) */
+ {n:'Będę, będziesz …',en:'the future of być',les:11,m:/^(vfb11:|s11:[2-6]$|fr11:[34]$)/},
+ {n:'Co będziesz robić?',en:'będę + the infinitive (będę robił / robiła)',les:11,m:/^(vf11:(ja|ty|on|ona|my|wy|oni|one)$|s11:[01]$|fr11:[0-2]$)/},
+ {n:'Kiedy? jutro, za tydzień',en:'future time words · za + time · w przyszłym roku',les:11,m:/^(kd11:|jd11:|s11:17$)/},
+ {n:'Postanowienia',en:'resolutions · nie będę + the genitive · new verbs',les:11,m:/^(vf11:nie$|w11:|vn11:|s11:([7-9]|1[23])$|fr11:1[12]$)/},
+ {n:'Będę mógł / mogła',en:'the future of móc, chcieć, musieć',les:11,m:/^(vfm11:|s11:1[01]$)/},
+ {n:'Telefon komórkowy',en:'buying a mobile phone',les:11,m:/^(tel11:|s11:1[4-6]$|fr11:([5-9]|10)$)/},
+ {n:'Było · jest · będzie',en:'past, present and future side by side',les:11,m:/^cz11:/},
  /*L11:stages:end*/
  /*L12:stages*/
  /*L12:stages:end*/
@@ -4621,6 +4814,7 @@ const ENGINE=(()=>{
   ['time10',/^(mc10|jd10):/,'months, Kiedy? Jak długo?'],
   /*L10:families:end*/
   /*L11:families*/
+  ['future',/^(vfb11|vf11|vfm11):/,'the future: będę, będę robić, będę mógł'],
   /*L11:families:end*/
   /*L12:families*/
   /*L12:families:end*/
@@ -5933,6 +6127,13 @@ const BLOCKS={
   +ruleTiles([['thing','jedną godzinę','one: the accusative'],['thing','dwie godziny','2, 3, 4 (22–24 …)'],['thing','pięć godzin','5–21, 25–31 …'],['thing','półtorej godziny','pół godziny: half an hour',1]])},
  /*L10:blocks:end*/
  /*L11:blocks*/
+ /* lesson 11 */
+ ...Object.fromEntries([['vfb11:sg','być · the future · singular'],['vfb11:pl','być · the future · plural'],...VFM11.flatMap(v=>[[`vfm11:${v}:sg`,`${v} · the future · ja, on, ona`],[`vfm11:${v}:pl`,`${v} · the future · my, oni, one`]])].map(([k,t])=>[k,{eyebrow:'Czas przyszły',title:t,html:()=>futBlock11(k.replace(/^vfb11:/,'vfb11::'))}])),
+ 'cf:fut11':{eyebrow:'Pattern · the future',title:'będę robić · będziesz pracować',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Jutro będę sprzątać.','I will clean tomorrow.'],['Co będziesz robić w weekend?','What will you do at the weekend?'],['Ona będzie pracować w domu.','She will work at home.'],['Będziemy odpoczywać.','We will rest.'],['One będą czytać książki.','They will read books.']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p><b>będę, będziesz, będzie, będziemy, będziecie, będą</b> + the <b>infinitive</b>: only będę changes for the person.</p><p><span>Also correct: będę + the past form of the verb, with the gender:</span> ${gl('będę robił')} <span>(a man),</span> ${gl('będę robiła')} <span>(a woman),</span> ${gl('będziemy robili')}<span>.</span></p></div>`},
+ 'cf:postan11':{eyebrow:'Pattern · resolutions',title:'Nie będę jeść słodyczy',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Postanowiłem, że będę uprawiać sport.','a man'],['Postanowiłam, że nie będę palić papierosów.','a woman · papierosy → papierosów'],['Nie będę jeść słodyczy.','słodycze → słodyczy'],['Nie będę pić piwa.','piwo → piwa']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p><b>Postanowiłem</b> (a man) / <b>postanowiłam</b> (a woman), że … + the future. Nie goes before będę, and after nie the object is in the <b>genitive</b>.</p></div>`},
+ 'cf:kiedy11':{eyebrow:'Pattern · Kiedy? (the future)',title:'za tydzień · w przyszłym roku',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['jutro','tomorrow'],['pojutrze','the day after tomorrow'],['za tydzień','in a week'],['za dwa lata','in two years'],['za pół godziny','in half an hour'],['w przyszłym tygodniu','next week'],['w przyszłym roku','next year'],['w przyszłości','in the future']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p><b>za</b> + the time from now (the accusative): za tydzień, za miesiąc, za rok. <b>w przyszłym</b> + the locative: tygodniu, miesiącu, roku. Past: w zeszłym roku, dwa lata temu.</p></div>`},
+ 'cf:vn11':{eyebrow:'Pattern · new verbs, the present',title:'sprzątam, kłócę się, potrzebuję',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${VN11.map(v=>{const e=LEMMA.get(v),f=x=>x+(e.refl?' się':'');return ROWSAY(f(e.f[0]),`${gl(v)} <span class="muted">· ${esc(e.en)}</span>`,gl(f(e.f[0])+', '+f(e.f[1])))}).join('')}</tbody></table></div><div class="fam"><p>-am / -asz like czytać (sprzątam, zarabiam, latam, odpoczywam); -ować like pracować (potrzebuję); kłócić się: t → c in kłócę, kłócą.</p></div>`},
+ 'cf:cz11':{eyebrow:'Pattern · past, present, future',title:'mieszkały · mieszkają · będą mieszkać',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['W zeszłym roku mieszkały w Warszawie.','past'],['W tym roku mieszkają w Krakowie.','present'],['W przyszłym roku będą mieszkać w Gdańsku.','future']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>Past: wczoraj, w zeszłym roku, dawniej · present: teraz, dzisiaj, obecnie · future: jutro, w przyszłym roku, w przyszłości.</p></div>`},
  /*L11:blocks:end*/
  /*L12:blocks*/
  /*L12:blocks:end*/
@@ -6466,6 +6667,9 @@ const RULE_DRILLS=[
  /*L12:drills*/
  /*L12:drills:end*/
  /*L11:drills*/
+ {k:'fut11',les:11,pl:'będę robić · będziesz pracować',en:'the future: będę + the infinitive',ic:'verb',b:['cf:fut11','cf:postan11'],m:/^vf11:/},
+ {k:'vfm11',les:11,pl:'będę mógł · będę mogła',en:'the future of móc, chcieć, musieć',ic:'verb',b:['vfm11:móc:sg','vfm11:móc:pl'],m:/^vfm11:/},
+ {k:'kiedy11',les:11,pl:'za tydzień · w przyszłym roku',en:'Kiedy? (the future)',ic:'num',b:['cf:kiedy11'],m:/^jd11:/},
  /*L11:drills:end*/
  /*L10:drills*/
  {k:'past10',les:10,pl:'byłem · byłam · byliśmy · były',en:'the past tense: men, women, groups',ic:'verb',b:['cf:past10','cf:pt10'],m:/^(pt10:(ja|ty|on|my|oni)|vp10:[^:]+)$/},
@@ -6595,6 +6799,7 @@ function sheet(){
  ${''+/*L12:sheet*/
  /*L12:sheet:end*/''}
  ${''+/*L11:sheet*/
+ (TL>=11?sheet11(t):'')+
  /*L11:sheet:end*/''}
  ${''+/*L10:sheet*/
  (TL>=10?sheet10(t):'')+
@@ -6716,6 +6921,18 @@ function sheet10(t){
  </details>`}
 /*L10:sheetfn:end*/
 /*L11:sheetfn*/
+/* the cheat sheet for lesson 11, first while it is the lesson you are learning for */
+Object.assign(DECK_IC,{przyszly:'verbs'});
+function sheet11(t){
+ return `<details open><summary>Lekcja 11 · Jakie masz plany? · czas przyszły</summary>
+  ${t(['','być','robić'],PERS_LBL.map((p,i)=>[p,BEDE11[i],`${BEDE11[i]} robić`]),[1,2])}
+  <p class="tip"><b>będę + the infinitive</b>: będę robić, będzie pracować (also będę robił / robiła). <b>Nie</b> before będę, then the genitive: Nie będę jeść słodyczy. <b>móc</b>: będę mógł (a man), będę mogła (a woman), będziemy mogli / mogły; also będę chciał, będę musiał.</p>
+  ${t(['po polsku','meaning'],[['jutro','tomorrow'],['pojutrze','the day after tomorrow'],['za tydzień','in a week'],['za dwa lata','in two years'],['za pół godziny','in half an hour'],['w przyszłym tygodniu','next week'],['w przyszłym roku','next year'],['wkrótce','soon'],['w przyszłości','in the future'],['obecnie','nowadays'],['w tym momencie','at the moment'],['przedwczoraj','the day before yesterday'],['w przeszłości','in the past'],['na pewno','for sure']],[0])}
+ </details>
+ <details><summary>Postanowienia · telefon komórkowy</summary>
+  ${t(['po polsku','meaning'],[...W11,...TEL11].map(([pl,en])=>[pl,en]),[0])}
+  ${t(['po polsku','meaning'],FR11.map(([pl,en])=>[pl,en]),[0])}
+ </details>`}
 /*L11:sheetfn:end*/
 /*L12:sheetfn*/
 /*L12:sheetfn:end*/
