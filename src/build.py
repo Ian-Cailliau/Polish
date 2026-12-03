@@ -5,6 +5,7 @@ import json, sys, re, os
 from PIL import Image
 HERE=os.path.dirname(os.path.abspath(__file__))+'/'
 OUT=os.path.abspath(sys.argv[1] if len(sys.argv)>1 else HERE+'..')+'/'
+os.makedirs(OUT,exist_ok=True)
 src=open(HERE+'app.html').read()
 # optional one-off import of progress (not needed any more: every device already merged it)
 SEEDF=HERE+'seed.json'
