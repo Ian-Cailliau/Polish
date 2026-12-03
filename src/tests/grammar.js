@@ -81,6 +81,8 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    ...Object.values(SLW14).flat().map(t=>`${t[0]} ${t[1]} ${t[2]}.`),...Object.values(PP14).flat().map(([S,P,n,num])=>`${S} jest ${P} ${form(n,PPC14[P],num)}.`),...MIE14.map(([S,a,b])=>`${S} stoi między ${form(a,'ins')} a ${form(b,'ins')}.`),...SR14.map(t=>t[0]),
    /*L14:gltexts:end*/
    /*L15:gltexts*/
+   /* lesson 15 */...[...POG15,...PR15,...JAK15W,...CIAL15,...LEK15].map(t=>t[0]),...Object.values(ADV15).flat().map(t=>t[1]),...JAK15S.map(t=>t[0]),...PADA15.map(t=>t[0]),...PR15S.map(t=>t[0]),...BOLK15.map(t=>t[0]),
+   ...BOL15S.map(([n])=>`Boli mnie ${n}.`),...BOL15P.map(([n])=>`Bolą mnie ${n}.`),...RADA15.map(t=>t[0]),...FR15.map(t=>t[0]),...SENT15.map(t=>t[0]),...W15.map(([a])=>`Jutro będzie ${a}.`),
    /*L15:gltexts:end*/
    /*L16:gltexts*/
    /*L16:gltexts:end*/
@@ -120,6 +122,7 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    /* lesson 14 */'cf:lm14','cf:lma14','cf:slw14','cf:pp14','cf:pg14',...VERBS14.flatMap(v=>[`${VALT[v]?'valt':'verb'}:${v}:sg`,`${VALT[v]?'valt':'verb'}:${v}:pl`]),
    /*L14:glcards:end*/
    /*L15:glcards*/
+   /* lesson 15 */'cf:adv15','cf:pog15','cf:bol15','cf:lek15',...VERBS15.flatMap(v=>[`${VIRR[v]?'virr':'verb'}:${v}:sg`,`${VIRR[v]?'virr':'verb'}:${v}:pl`]),
    /*L15:glcards:end*/
    /*L16:glcards*/
    /*L16:glcards:end*/
@@ -156,6 +159,7 @@ const {chromium}=require('playwright-core');const PORT=process.argv[2]||'8765';
    +sheet14(T)
    /*L14:glsheets:end*/
    /*L15:glsheets*/
+   +sheet15(T)
    /*L15:glsheets:end*/
    /*L16:glsheets*/
    /*L16:glsheets:end*/

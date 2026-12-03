@@ -108,6 +108,16 @@ const TERMS=[
  ['s14:6','Książki stoi na regale.','','verb','stoją'],
  /*L14:dterms:end*/
  /*L15:dterms*/
+ /* lesson 15: adverb, weather, boli / bolą, symptoms */
+ ['pog15:jest','Dziś jest zimny.','Dziś jest zimno','^phrase$','adverb.*Jest zimno'],
+ ['jak15:s','Mój mąż jeździ bardzo szybki.','szybko','szybki / szybko','adjective.*adverb szybko'],
+ ['bol15:pl','Boli mnie oczy.','Bolą mnie oczy','boli / bolą','oczy is plural.*bolą'],
+ ['bol15:sg','Boli mnie głowę.','głowa','^case$','nominative: głowa'],
+ ['bol15:sg','Moja głowa boli.','głowa','^phrase$','Boli mnie głowa'],
+ ['lek15:mam','Mam gorączka.','Mam gorączkę','^case$','gorączka is the nominative.*mieć.*accusative'],
+ ['lek15:nie','Nie mam grypę.','grypy','^case$','grypę is the accusative.*nie.*genitive'],
+ ['v:czuć się:0','czujesz się','','verb person','ty-form czujesz.*ja-form'],
+ ['pr15:kiedy','W grudzień jest zimno.','W grudniu','^case$','grudzień is the nominative.*w.*locative'],
  /*L15:dterms:end*/
  /*L16:dterms*/
  /*L16:dterms:end*/
@@ -270,6 +280,9 @@ const SYN=[
  [S('The lamp is above the table.','Lampa jest nad stołem.'),'Lampa jest nad stół.','^case$','nad.*instrumental'],
  /*L14:dsyn:end*/
  /*L15:dsyn*/
+ /* lesson 15 */
+ [S('It is sunny today.','Dziś jest słonecznie.'),'Dziś jest słoneczny.','^phrase$','adverb'],
+ [S('Mum has a headache.','Mamę boli głowa.'),'Mama boli głowa.','^case$','mama is the nominative.*accusative'],
  /*L15:dsyn:end*/
  /*L16:dsyn*/
  /*L16:dsyn:end*/

@@ -66,6 +66,9 @@ const CASES=[
  [Q('The lamp is hanging from the ceiling.',null,'Lampa wisi na suficie.'),'Lampa stoi na suficie','','meaning','Lamp stands on ceiling.'],
  /*L14:ysaid:end*/
  /*L15:ysaid*/
+ // lesson 15
+ [Q('It is cold today.',null,'Dziś jest zimno.'),'Dziś jest ciepło','','meaning','It is warm today.'],
+ [Q('My head hurts.',null,'Boli mnie głowa.'),'Boli mnie noga','','meaning','My leg hurts.'],
  /*L15:ysaid:end*/
  /*L16:ysaid*/
  /*L16:ysaid:end*/

@@ -1829,6 +1829,8 @@ W('interesująco','adv','interestingly',{les:15,adj:'interesujący'});
 ADJ('ostatni','last','ostatni',{les:15,note:'a soft adjective: ostatni, ostatnia, ostatnie; w ostatni weekend'});
 lxAdd('pomagać',{L:1,les:15});
 /* od pięciu do piętnastu stopni: genitive forms, taught in this lesson ([form, lesson]) */ lxAdd('pięć',{}).forms.push(['pięciu',15]);lxAdd('piętnaście',{}).forms.push(['piętnastu',15]);
+/* lesson 15: the adverbs of older adjectives get their adjective, so szybki / szybko mix-ups are named */
+lxAdd('szybko',{adj:'szybki'},'adv');lxAdd('blisko',{adj:'bliski'},'adv');
 /*L15:lex:end*/
 /*L16:lex*/
 /* lesson 16 · Urodziłem się w Polsce (podręcznik p. 142–151, zeszyt ćwiczeń p. 95–101) */
@@ -2402,6 +2404,13 @@ const RULES={
  naprz_gen:{t:'naprzeciwko + genitive (opposite)',m:8,L:1,x:'naprzeciwko (opposite) takes the genitive: naprzeciwko okna, naprzeciwko telewizora.',why:'after <b>naprzeciwko</b> (opposite) you need the <b>genitive</b>',gl:'genitive because of naprzeciwko (opposite)'},
  /*L14:rules:end*/
  /*L15:rules*/
+ /* lesson 15: Jest zimno i wszystko mnie boli! */
+ adv15:{t:'Jaki? or Jak? (zimny or zimno)',m:5,L:1,x:'An adjective (Jaki? Jaka? Jakie?) goes with a noun and agrees with it: zimny dzień, zimna woda, szybki samochód. An adverb (Jak?) goes with a verb, or says what the weather or a place is like, and never changes: Jest zimno, Mój mąż jeździ szybko, Ładnie wyglądasz. Most adverbs end in -o (zimno, szybko, tanio, daleko), many -ny adjectives give -nie (ładnie, słonecznie, pięknie, świetnie); dobry → dobrze, zły → źle.'},
+ pogoda15:{t:'Jest zimno · było zimno · będzie zimno',m:5,L:1,x:'The weather is jest + an adverb, with no subject: Jest zimno. Jest słonecznie. In the past było, in the future będzie: Wczoraj było gorąco. Jutro będzie pochmurno. Rain and snow fall: pada deszcz, pada śnieg; the wind blows: wieje wiatr; the sun shines: świeci słońce. Temperatures: Jest 25 stopni, Jest minus 15 stopni.'},
+ pory15:{t:'wiosną, latem, jesienią, zimą · w grudniu',m:9,L:1,x:'In a season: the season in the instrumental, with no preposition: wiosną, latem, jesienią, zimą (also w zimie). In a month: w + locative: w grudniu, w lipcu, we wrześniu.'},
+ boli15:{t:'Boli mnie głowa · Bolą mnie oczy',m:4,L:1,x:'Polish says “the head hurts me”: what hurts is the subject (nominative), the person is in the accusative. One thing: boli (Boli mnie głowa, Boli go ucho); more than one, or plecy: bolą (Bolą mnie oczy, Bolą mnie plecy). With a name: Mamę boli głowa, Marka bolą oczy. Ask: Co cię boli? Co panu / pani dolega?'},
+ objaw15:{t:'Mam gorączkę · Nie mam grypy',m:4,L:1,x:'Symptoms go with mieć + accusative: Mam gorączkę (gorączka → gorączkę), katar, kaszel, dreszcze, grypę. After nie the genitive: Nie mam grypy, gorączki, kataru. Jestem przeziębiony / przeziębiona = I have a cold.'},
+ rada15:{t:'można · trzeba · nie wolno + infinitive',m:3,L:1,x:'można (one can, it is allowed), trzeba (one has to) and nie wolno (one must not) never change and take the infinitive: Trzeba pić mleko. Można dużo spacerować. Nie wolno palić. To one person, formally: Musi pan / pani + infinitive: Musi pani uprawiać sport.'},
  /*L15:rules:end*/
  /*L16:rules*/
  /*L16:rules:end*/
@@ -2920,6 +2929,11 @@ function explainSub2(g,t,i,A,C,gc,a,ta){
     return ['number',`${ital(g)} is singular; after ${ital(A[i-1].t.w)} it is more than one, so the plural: ${ital(t)} (${how}). For things the plural accusative is the same: Mam dwie sofy.`]}
    /*L14:diag:end*/
    /*L15:diag*/
+   /* lesson 15: boli for one thing, bolą for more (Bolą mnie oczy); what hurts stays in the nominative (Boli mnie głowa) */
+   if(ta.pos==='verb'&&ta.e.lemma==='boleć'&&ga.e===ta.e&&ga.vf==='fin'&&ga.pers===3&&ga.num!==ta.num){const n=A.find(b=>b.an&&b.an.pos==='noun'&&b.an.case==='nom');
+    return ['verb number · boli / bolą',`${ital(g)} is for ${ga.num==='sg'?'one thing':'more than one thing'}; ${n?`${ital(n.t.w)} is ${n.an.num==='pl'?'plural':'one thing'}`:'here'}, so ${ital(t)}: what hurts is the subject (Boli mnie głowa · Bolą mnie oczy).`]}
+   if(ta.pos==='noun'&&ta.case==='nom'&&ga.case!=='nom'&&A.some(b=>b.an&&b.an.pos==='verb'&&b.an.e.lemma==='boleć'))
+    return ['case',`${ital(g)} is the ${caseLbl(ga)}; with <b>boli / bolą</b> what hurts is the subject, in the <b>nominative</b>: ${ital(t)}. The person is in the accusative: Boli mnie ${esc(t)}.`];
    /*L15:diag:end*/
    /*L16:diag*/
    /*L16:diag:end*/
@@ -3010,6 +3024,10 @@ const PHRASE_TRAPS=[
  /*L14:traps*/
  /*L14:traps:end*/
  /*L15:traps*/
+ /* lesson 15: “my head hurts” word for word (Moja głowa boli) */
+ [/\b(moja|mój|moje|moi) \S+ (boli|bolą)(?= |$)/,()=>'Polish says “the head hurts <b>me</b>”: <i>Boli mnie głowa</i>, <i>Bolą mnie oczy</i>: what hurts is the subject, the person is in the accusative (mnie, cię, go, ją).'],
+ /* the weather with an adjective (Jest zimny) */
+ [/^(dziś |dzisiaj |wczoraj |jutro )?(jest|było|będzie) (dziś |dzisiaj |wczoraj |jutro )?(zimny|zimna|ciepły|ciepła|gorący|gorąca|słoneczny|słoneczna|pochmurny|pochmurna|deszczowy|ciemny)$/,()=>'The weather goes with the <b>adverb</b> (Jak?), with no subject: <i>Jest zimno</i>, <i>Jest słonecznie</i>, <i>Było gorąco</i>. The adjective needs a noun: <i>zimny dzień</i>.'],
  /*L15:traps:end*/
  /*L16:traps*/
  /*L16:traps:end*/
@@ -3248,6 +3266,8 @@ const DECKS={
  dom14:{pl:'Szukam mieszkania',en:'rooms, furniture, the plural of things, nad / pod / obok … · lekcja 14'},
  /*L14:decks:end*/
  /*L15:decks*/
+ pogoda15:{pl:'Jaka dziś jest pogoda?',en:'weather, seasons, adjective or adverb · lekcja 15'},
+ zdrowie15:{pl:'Wszystko mnie boli!',en:'the body, at the doctor’s, Boli mnie …, trzeba / nie wolno · lekcja 15'},
  /*L15:decks:end*/
  /*L16:decks*/
  /*L16:decks:end*/
@@ -4131,6 +4151,133 @@ SENT14.forEach(([pl,en,v,a,pg,more],i)=>add14('verbs',`s14:${i}`,pg,()=>{const a
  q.hints=hints13(v,a,ans);return q}));
 /*L14:terms:end*/
 /*L15:terms*/
+/* ---------- lesson 15 · Jest zimno i wszystko mnie boli! (podręcznik p. 132–141, zeszyt ćwiczeń p. 90–94) ----------
+   words: weather, seasons, the body, at the doctor's · patterns: adjective or adverb (zimny / zimno), Jest zimno · było · będzie,
+   pada deszcz, wieje wiatr, temperatures (stopni), wiosną / latem / w grudniu, Boli mnie … / Bolą mnie …, Mam gorączkę /
+   Nie mam grypy, można · trzeba · nie wolno + infinitive · verbs czuć się, stresować się · phrases · whole sentences. */
+const add15=(deck,id,pg,make)=>{add(deck,id,make);ITEMS[ITEMS.length-1].pg=pg};
+const POG15=[['śnieg','snow',132],['wiatr','wind',132],['burza','a storm',132],['stopień','a degree (of temperature)',132],['temperatura','temperature',132],['zimny','cold',134],['pochmurny','cloudy',134],['silny','strong',132],
+ ['prognoza pogody','a weather forecast',132],['parasol','an umbrella',132]];
+const PR15=[['pora roku','a season (of the year)',133],['wiosna','spring',133],['lato','summer',133],['jesień','autumn',133],['zima','winter',133],['wiosną','in spring',133],['jesienią','in autumn',133]];
+const JAK15W=[['daleki','far · distant',134],['bliski','near · close',134],['ciemny','dark',134],['głośny','loud',135],['ciekawy','interesting',134]];
+const CIAL15=[['ciało','the body'],['głowa','a head'],['twarz','a face'],['oko','an eye'],['oczy','eyes'],['ucho','an ear'],['uszy','ears'],['nos','a nose'],['usta','a mouth (plural only)'],['gardło','a throat'],['włosy','hair (on the head)'],
+ ['brew','an eyebrow'],['rzęsa','an eyelash'],['ręka','a hand · an arm'],['ręce','hands · arms'],['ramię','a shoulder · an upper arm'],['dłoń','a palm (of the hand)'],['palec','a finger · a toe'],['paznokieć','a nail (on a finger or toe)'],['brzuch','a belly · a stomach'],
+ ['plecy','a back (plural only)'],['pierś','a breast · a chest'],['noga','a leg'],['kolano','a knee'],['udo','a thigh'],['stopa','a foot'],['pupa','a bottom (colloquial)'],['pośladek','a buttock']].map(x=>[...x,136]);
+const LEK15=[['gorączka','a fever · a (high) temperature',138],['katar','a runny nose',138],['kaszel','a cough',138],['dreszcze','the shivers · chills',138],['grypa','the flu',137],['migrena','a migraine',137],['przeziębiony','having a cold',137],
+ ['lekarstwo','a medicine',138],['recepta','a prescription',139],['termometr','a thermometer',138],['doktor','a doctor (title: panie doktorze)',139],['pacjent','a patient (a man)',139],['pacjentka','a patient (a woman)',139],['przychodnia','an outpatient clinic',139],
+ ['wizyta','a visit · an appointment',139],['rada','a piece of advice',140],['trzeba','one has to · it is necessary',140]];
+const NOTE15={oczy:'plural of oko (irregular)',uszy:'plural of ucho (irregular)',ręce:'plural of ręka (irregular): ręce, rąk',włosy:'plural of włos: włosy = hair',noga:'noga = the whole leg (and, in everyday speech, the foot); stopa = the foot',
+ 'pora roku':'Jaka jest twoja ulubiona pora roku?','prognoza pogody':'prognoza (forecast) + pogody (of the weather)',wiosną:'wiosna → wiosną: “in spring”, the instrumental, no preposition',jesienią:'jesień → jesienią: “in autumn”',
+ przeziębiony:'Jestem przeziębiony / przeziębiona.',stopień:'Jest 25 stopni (after 5 and up: stopni).',trzeba:'trzeba + infinitive: Trzeba pić mleko.'};
+const word15=(deck,pre,list,eyebrow)=>list.forEach(([pl,en,pg])=>{sayItem(deck,`${pre}:${pl}`,pl,en,list,eyebrow,{note:NOTE15[pl]||noteOf(pl)},/^(zimny|pochmurny|silny|daleki|bliski|ciemny|głośny|ciekawy|przeziębiony)$/.test(pl)?'masculine form':'');ITEMS[ITEMS.length-1].pg=pg});
+word15('pogoda15','pog15',POG15,'Pogoda · say it in Polish');
+word15('pogoda15','pr15',PR15,'Pory roku · say it in Polish');
+word15('pogoda15','jak15w',JAK15W,'Jaki? · say it in Polish');
+word15('zdrowie15','cial15',CIAL15,'Ciało · say it in Polish');
+word15('zdrowie15','lek15',LEK15,'U lekarza · say it in Polish');
+
+/* adjective → adverb (p. 134 box, ex. 4b–4f; zeszyt p. 91 ex. 6): [adjective, adverb, English] */
+const ADV15={'jak15:o':[['zimny','zimno','cold · (it is) cold'],['ciepły','ciepło','warmly · (it is) warm'],['mały','mało','little · not much'],['tani','tanio','cheaply'],['stary','staro','old (to look old: wyglądać …)'],['brzydki','brzydko','in an ugly way · badly'],
+  ['niski','nisko','low'],['duży','dużo','a lot · much'],['szybki','szybko','fast · quickly'],['młody','młodo','young (to look young: wyglądać …)'],['wesoły','wesoło','cheerfully'],['wąski','wąsko','narrowly'],['szeroki','szeroko','widely'],['daleki','daleko','far (away)'],
+  ['bliski','blisko','near · close by'],['gorący','gorąco','hot · (it is) hot'],['pochmurny','pochmurno','(it is) cloudy'],['nudny','nudno','boringly · (it is) boring'],['ciemny','ciemno','(it is) dark'],['głośny','głośno','loudly'],['deszczowy','deszczowo','(it is) rainy'],
+  ['interesujący','interesująco','interestingly'],['szczupły','szczupło','slim (to look slim: wyglądać …)'],['gruby','grubo','fat (to look fat: wyglądać …)']],
+ 'jak15:nie':[['ładny','ładnie','nicely'],['słoneczny','słonecznie','(it is) sunny'],['świetny','świetnie','brilliantly · great'],['piękny','pięknie','beautifully'],['modny','modnie','fashionably'],['smaczny','smacznie','tastily'],['ciekawy','ciekawie','interestingly']],
+ 'jak15:irr':[['dobry','dobrze','well'],['zły','źle','badly']]};
+const ADV15_HOW={'jak15:o':'-y → -o','jak15:nie':'-ny → -nie, -wy → -wie','jak15:irr':'irregular: learn it'};
+Object.entries(ADV15).forEach(([id,list])=>add15('pogoda15',id,134,()=>{const [a,adv,en]=pick(list);
+ return{eyebrow:'Jaki? → Jak? · the adverb',prompt:en,en,sub:`the adverb of ${a}`,answer:adv,accept:[adv],options:mc(adv,list.map(x=>x[1])),sayAns:adv,note:`${a} → ${adv} (${ADV15_HOW[id]})`}}));
+/* adjective or adverb in a sentence (p. 134–135 ex. 4c–4f): [Polish, English, more accepted] */
+const JAK15S=[['Dziś jest ciepło, ale wczoraj było zimno.','Today it is warm, but yesterday it was cold.',['Dzisiaj jest ciepło, ale wczoraj było zimno.']],['Polacy mówią bardzo szybko.','Poles speak very fast.'],
+ ['(Ja) mówię już dobrze po polsku.','I already speak Polish well.',['(Ja) już dobrze mówię po polsku.','(Ja) mówię już po polsku dobrze.','(Ja) już mówię dobrze po polsku.','(Ja) dobrze mówię już po polsku.']],['Ta kawa jest bardzo dobra.','This coffee is very good.'],
+ ['On zna dobrze język angielski.','He knows English well.',['On dobrze zna język angielski.','On zna dobrze angielski.','On dobrze zna angielski.']],['(Ja) mieszkam daleko od centrum.','I live far from the centre.'],
+ ['Ten samochód jest bardzo szybki.','This car is very fast.'],['Mój mąż jeździ bardzo szybko.','My husband drives very fast.'],['(Ja) lubię pić gorącą herbatę.','I like to drink hot tea.'],
+ ['W weekend było bardzo gorąco.','At the weekend it was very hot.'],['Bartek świetnie gotuje.','Bartek cooks brilliantly.',['Bartek gotuje świetnie.']],['Ładnie (ty) wyglądasz!','You look nice! (to a friend)',['(Ty) wyglądasz ładnie!']]];
+add15('pogoda15','jak15:s',134,()=>{const [pl,en,more]=pick(JAK15S),acc=accOf(pl,...(more||[]));
+ return{eyebrow:'Jaki? or Jak? · translate',prompt:en,en,...(SENT_WHO(pl)?{sub:SENT_WHO(pl)}:{}),answer:acc[0],accept:acc,sayAns:acc[0],note:'adjective (Jaki?) with a noun: szybki samochód · adverb (Jak?) with a verb or for the weather: jeździ szybko, jest zimno'}});
+
+/* the weather (p. 132–133, zeszyt p. 92 ex. 8a): Jest zimno · było · będzie */
+const T15=[['Dziś','Today','jest','it is','Dzisiaj'],['Wczoraj','Yesterday','było','it was'],['Jutro','Tomorrow','będzie','it will be']];
+const W15=[['zimno','cold'],['ciepło','warm'],['gorąco','hot'],['słonecznie','sunny'],['pochmurno','cloudy'],['brzydko','horrible (weather)'],['deszczowo','rainy']];
+add15('pogoda15','pog15:jest',132,()=>{const [t,te,v,ve,t2]=pick(T15),[a,ae]=pick(W15),pl=`${t} ${v} ${a}.`,en=`${te} ${ve} ${ae}.`,lc=t.toLowerCase();
+ const acc=[pl,`${uc14(v)} ${lc} ${a}.`,...(t2?[`${t2} ${v} ${a}.`,`${uc14(v)} ${t2.toLowerCase()} ${a}.`]:[])];
+ return{eyebrow:'Jaka jest pogoda? · translate',prompt:en,en,answer:pl,accept:acc,sayAns:pl,note:'the weather: jest (było, będzie) + the adverb, with no subject: Jest zimno, not jest zimny'}});
+const PADA15=[['Pada deszcz.','It is raining.',['Pada.','Deszcz pada.']],['Pada śnieg.','It is snowing.',['Śnieg pada.']],['Wieje wiatr.','The wind is blowing.',['Wiatr wieje.']],['Świeci słońce.','The sun is shining.',['Słońce świeci.']],['Jest burza.','There is a storm.'],
+ ['Wczoraj padał deszcz.','Yesterday it rained.',['Wczoraj padało.','Deszcz padał wczoraj.','Wczoraj deszcz padał.']],['Jutro będzie padać.','Tomorrow it will rain.',['Jutro będzie padał deszcz.','Jutro będzie padać deszcz.']],['Latem często świeci słońce.','In summer the sun often shines.',['Latem słońce często świeci.']],
+ ['Jesienią często pada deszcz.','In autumn it often rains.',['Jesienią często pada.']],['Zimą pada śnieg.','In winter it snows.',['W zimie pada śnieg.']]];
+add15('pogoda15','pog15:pada',132,()=>{const [pl,en,more]=pick(PADA15);return{eyebrow:'Jaka jest pogoda? · translate',prompt:en,en,answer:pl,accept:[pl,...(more||[])],sayAns:pl,note:'pada deszcz, pada śnieg (padać) · wieje wiatr (wiać) · świeci słońce (świecić): the verb usually comes first'}});
+const ST15=[5,6,7,8,9,10,11,12,15,17,18,20,21,25,26,28,30];
+add15('pogoda15','pog15:st',132,()=>{const n=pick(ST15),minus=Math.random()<.4,w=numWord(n),pl=`Jest ${minus?'minus ':''}${w} stopni.`,en=`It is ${minus?'minus ':''}${n} degrees.`;
+ return{eyebrow:'Temperatura · translate',prompt:en,en,sub:'the number as a word or in digits',answer:pl,accept:[pl,`Jest ${minus?'minus ':''}${n} stopni.`,...(minus?[]:[`Jest plus ${w} stopni.`,`Jest plus ${n} stopni.`])],sayAns:pl,note:`${n} stopni: after 5 and up the noun is in the genitive plural (stopień → stopni)`}});
+/* seasons and months (p. 133 ex. 3a–3d): [Polish, English, more accepted] */
+const PR15S=[['Zimą jest zimno.','In winter it is cold.',['W zimie jest zimno.','Jest zimno zimą.']],['Latem jest gorąco.','In summer it is hot.',['Jest gorąco latem.']],['Wiosną jest ciepło.','In spring it is warm.',['Jest ciepło wiosną.']],
+ ['W grudniu jest zimno.','In December it is cold.',['Jest zimno w grudniu.']],['W lipcu było gorąco.','In July it was hot.',['Było gorąco w lipcu.']],['We wrześniu zaczyna się jesień.','Autumn begins in September.',['Jesień zaczyna się we wrześniu.']],
+ ['W marcu zaczyna się wiosna.','Spring begins in March.',['Wiosna zaczyna się w marcu.']],['W czerwcu zaczyna się lato.','Summer begins in June.',['Lato zaczyna się w czerwcu.']],['Jesienią jest pochmurno.','In autumn it is cloudy.',['Jest pochmurno jesienią.']]];
+add15('pogoda15','pr15:kiedy',133,()=>{const [pl,en,more]=pick(PR15S);return{eyebrow:'Pory roku · translate',prompt:en,en,answer:pl,accept:[pl,...(more||[])],sayAns:pl,note:'a season: the instrumental, no preposition (wiosną, latem, jesienią, zimą) · a month: w + locative (w grudniu, we wrześniu)'}});
+
+/* Boli mnie … / Bolą mnie … (p. 137 box, ex. 7a–7c; zeszyt p. 91 ex. 5, p. 93 ex. 9) */
+const BOL15S=[['głowa','My head hurts. (I have a headache.)'],['gardło','My throat hurts. (I have a sore throat.)'],['brzuch','My stomach hurts. (I have a stomach ache.)'],['ząb','My tooth hurts. (I have toothache.)'],['ucho','My ear hurts.'],['ręka','My hand hurts.'],['noga','My leg hurts.'],['kolano','My knee hurts.']];
+const BOL15P=[['oczy','My eyes hurt.'],['plecy','My back hurts. (plecy: plural only)'],['nogi','My legs hurt.'],['zęby','My teeth hurt.'],['ręce','My hands hurt.'],['uszy','My ears hurt.']];
+const bolAcc=(who,v,n)=>[`${uc14(v)} ${who} ${n}.`,`${uc14(n)} ${who} ${v}.`,`${uc14(who)} ${v} ${n}.`];
+add15('zdrowie15','bol15:sg',137,()=>{const [n,en]=pick(BOL15S),acc=bolAcc('mnie','boli',n);return{eyebrow:'Co cię boli? · translate',prompt:en,en,sub:n,answer:acc[0],accept:acc,sayAns:acc[0],note:`one thing hurts: boli · the person in the accusative: Boli mnie ${n}.`}});
+add15('zdrowie15','bol15:pl',137,()=>{const [n,en]=pick(BOL15P),acc=bolAcc('mnie','bolą',n);return{eyebrow:'Co cię boli? · translate',prompt:en,en,sub:n,answer:acc[0],accept:acc,sayAns:acc[0],note:`several things (or a plural-only noun) hurt: bolą · Bolą mnie ${n}.`}});
+/* someone else: [Polish, English, sub-line, more accepted] */
+const BOLK15=[['Boli go ucho.','His ear hurts.','',['Ucho go boli.']],['Boli ją ręka.','Her hand hurts.','',['Ręka ją boli.']],['Czy boli cię głowa?','Do you have a headache? (to a friend)','',['Boli cię głowa?','Czy głowa cię boli?','Głowa cię boli?']],
+ ['Czy boli pana gardło?','Do you have a sore throat? (formal, to a man)','',['Boli pana gardło?','Czy pana boli gardło?','Pana boli gardło?']],['Beatę bolą nogi.','Beata’s legs hurt.','Beata',['Bolą Beatę nogi.','Nogi bolą Beatę.']],
+ ['Marka bolą oczy.','Marek’s eyes hurt.','Marek',['Bolą Marka oczy.','Oczy bolą Marka.']],['Bolą nas plecy.','Our backs hurt.','',['Plecy nas bolą.','Nas bolą plecy.']],['Mamę boli głowa.','Mum has a headache.','mama',['Boli mamę głowa.','Głowa boli mamę.']],
+ ['Dziadka bolą nogi.','Grandpa’s legs hurt.','dziadek',['Bolą dziadka nogi.','Nogi bolą dziadka.']],['Co cię boli?','What hurts? (to a friend)','',['Co ciebie boli?']]];
+add15('zdrowie15','bol15:kogo',137,()=>{const [pl,en,sub,more]=pick(BOLK15);return{eyebrow:'Co cię boli? · translate',prompt:en,en,...(sub?{sub}:{}),answer:pl,accept:[pl,...(more||[])],sayAns:pl,note:'the person who hurts is in the accusative: mnie, cię, go, ją, nas · mamę, Marka, dziadka'}});
+
+/* symptoms with mieć (p. 137–139): [subject + mieć, English, who] × symptom; and nie + genitive */
+const MAM15=[['(Ja) mam','I have'],['On ma','He has'],['Ona ma','She has'],['Czy (ty) masz','Do you have','to one friend · ty'],['Czy pani ma','Do you have','formal, to a woman · pani']];
+const SYM15=[['gorączka','a temperature'],['katar','a runny nose'],['kaszel','a cough'],['dreszcze','the shivers'],['grypa','the flu'],['migrena','a migraine']];
+add15('zdrowie15','lek15:mam',138,()=>{const [s,se,who]=pick(MAM15),[n,ne]=pick(SYM15),A=form(n,'acc',LEMMA.get(n).g==='pl'?'pl':'sg'),q=/^Czy/.test(s),pl=`${s} ${A}${q?'?':'.'}`,acc=accOf(pl,...(/pani/.test(s)?[`Czy ma pani ${A}?`,`Ma pani ${A}?`]:[])),en=`${se} ${ne}${q?'?':'.'}`;
+ return{eyebrow:'U lekarza · translate',prompt:en,en,...(who?{sub:who}:{}),answer:acc[0],accept:acc,sayAns:acc[0],note:`mieć + accusative: ${n} → ${A}`}});
+const NIE15=[['grypa','the flu'],['gorączka','a temperature'],['katar','a runny nose'],['kaszel','a cough']];
+add15('zdrowie15','lek15:nie',137,()=>{const [n,ne]=pick(NIE15),G=form(n,'gen'),pl=`(Ja) nie mam ${G}.`,acc=accOf(pl);
+ return{eyebrow:'U lekarza · translate',prompt:`I do not have ${ne}.`,en:`I do not have ${ne}.`,answer:acc[0],accept:acc,sayAns:acc[0],note:`after nie the object goes into the genitive: ${n} → nie mam ${G}`}});
+/* advice (p. 140 ex. 9a–9b): można · trzeba · nie wolno + infinitive */
+const RADA15=[['Trzeba pić mleko.','You should drink milk. (one has to)'],['Można dużo spacerować.','You can walk a lot. (one can)'],['Nie wolno palić.','You must not smoke. (it is not allowed)'],['Nie wolno tłusto jeść.','You must not eat fatty food. (it is not allowed)',['Nie wolno jeść tłusto.']],
+ ['Trzeba uprawiać sport.','You should do sport. (one has to)'],['Trzeba dużo spać.','You should sleep a lot. (one has to)',['Trzeba spać dużo.']],['Nie wolno się stresować.','You must not get stressed. (it is not allowed)',['Nie wolno stresować się.']],
+ ['Można jeść owoce i warzywa.','You can eat fruit and vegetables. (one can)'],['Musi pani jeść owoce i warzywa.','You must eat fruit and vegetables. (formal, to a woman)',['Pani musi jeść owoce i warzywa.']],['Musi pan dużo pić.','You must drink a lot. (formal, to a man)',['Pan musi dużo pić.','Musi pan pić dużo.']]];
+add15('zdrowie15','rada15:0',140,()=>{const [pl,en,more]=pick(RADA15);return{eyebrow:'Proszę o radę · translate',prompt:en,en,answer:pl,accept:[pl,...(more||[])],sayAns:pl,note:'można (one can), trzeba (one has to), nie wolno (one must not) + the infinitive; they never change'}});
+
+/* phrases (p. 132–140, zeszyt p. 94): [Polish, English, page, more accepted] */
+const FR15=[['Jaka dziś jest pogoda?','What is the weather like today?',132,['Jaka jest dziś pogoda?','Jaka jest dzisiaj pogoda?','Jaka dzisiaj jest pogoda?','Jaka jest pogoda dzisiaj?','Jaka jest pogoda dziś?']],['Ale dziś zimno!','It is so cold today!',132,['Ale dzisiaj zimno!','Ale dziś jest zimno!','Ale dzisiaj jest zimno!']],
+ ['Jest pochmurno i zaraz będzie padać.','It is cloudy and it is going to rain any minute.',132,['Jest pochmurno i zaraz będzie deszcz.']],['Proszę pamiętać o parasolach!','Remember your umbrellas! (in a forecast)',132],
+ ['Jaka jest twoja ulubiona pora roku?','What is your favourite season? (to a friend)',133,['Jaka jest twoja ulubiona pora roku?']],['Moim zdaniem …','In my opinion …',136],['Co o tym myślisz?','What do you think about it? (to a friend)',136,['Co ty o tym myślisz?']],
+ ['Jak się czujesz?','How do you feel? (to a friend)',139,['Jak ty się czujesz?']],['Źle się czuję.','I feel bad. (unwell)',139,['Czuję się źle.']],['Co panu dolega?','What seems to be the problem? (doctor to a man)',139],
+ ['Czy ma pani gorączkę?','Do you have a temperature? (formal, to a woman)',139,['Ma pani gorączkę?','Czy pani ma gorączkę?']],['Jestem przeziębiona.','I have a cold. (a woman)',137],['Nie mam grypy, jestem tylko przeziębiony.','I do not have the flu, I just have a cold. (a man)',137],
+ ['Ma pan grypę.','You have the flu. (formal, to a man)',139,['Pan ma grypę.']],['Muszę panią zbadać.','I must examine you. (doctor to a woman)',139],['Proszę się rozebrać.','Please get undressed.',139],['Proszę leżeć w łóżku.','Please stay in bed.',139],
+ ['Złamałem rękę.','I have broken my arm. (a man)',137],['Chciałbym zarejestrować się do doktora Nowaka.','I would like to make an appointment with Doctor Nowak. (a man)',139,['Chciałbym się zarejestrować do doktora Nowaka.']],
+ ['Na którą godzinę?','For what time?',139],['Na jakie nazwisko?','Under what name?',139],['Dzień dobry, panie doktorze.','Good morning, doctor. (to a man)',139],['Proszę o radę.','I am asking for advice.',140],
+ ['karnet miesięczny','a monthly pass',140],['stały klient','a regular customer',140]];
+FR15.forEach(([pl,en,pg,more],i)=>add15('zdrowie15',`fr15:${i}`,pg,()=>({eyebrow:'Say it in Polish',prompt:en,en,answer:pl,accept:[...acceptOf(pl),...(more||[]).flatMap(acceptOf)],options:mc(pl,FR15.map(c=>c[0])),sayAns:sp(pl)})));
+
+/* the lesson 15 verbs: czuć się (-ę / -esz: czuję, czujesz), stresować się (-ować) */
+const VERBS15=['czuć się','stresować się'];
+/* verbs the usual card would call irregular: their own line instead (VIRR) */
+const VIRR={'czuć się':'-ę / -esz on the stem czuj-: czuję, czujesz, czuje, czujemy, czujecie, czują (+ się), like pić: piję, pijesz'};
+VERBS15.forEach(l=>{const e=LEMMA.get(l);VERBS[l]={en:e.en,f:e.f.map(x=>x+' się'),fam:/ować/.test(l)?'esz':'irr',les:15,stem:/ować/.test(l)?l.replace(/ować się$/,''):'czu',note:e.vnote||e.note}});
+VERBS15.forEach(inf=>{const v=VERBS[inf];v.f.forEach((f,i)=>{add15('verbs',`v:${inf}:${i}`,LEMMA.get(inf).pg||139,()=>{const p=pick(PERS[i]),[s,d]=PRON_EN[p],en=enVerb(inf,s),g=f.replace(' się','');
+ const others=Object.keys(VERBS).filter(x=>x!==inf&&VERBS[x].les<=v.les).map(x=>VERBS[x].f[i]);
+ const q={eyebrow:`${inf} · ${v.en} · ${v.fam==='esz'?FAM_LBL.esz:'-ę / -esz: czuję, czujesz'}`,prompt:en,en,sub:d,answer:f,accept:[f,`${p} ${f}`,`się ${g}`,`${p} się ${g}`],options:shuffle([f,...shuffle(v.f.filter(x=>x!==f)).slice(0,2),pick(others)]),sayAns:`${p} ${f}`,note:v.note};
+ q.hints=[`${inf} · ${v.en}`,v.fam==='esz'?FAMH13.ow:FAMH13.esz+' (czuję, czujesz …)',firstLetters(g)+' się'];return q});
+ ITEMS[ITEMS.length-1].group=`${VIRR[inf]?'virr':'verb'}:${inf}:${i<3?'sg':'pl'}`})});
+/* whole sentences (p. 132–141, zeszyt p. 90–94): [Polish, English, verb, the verb's form, page, more accepted] */
+const SENT15=[['Dziś jest zimno.','It is cold today.','być','jest',132,['Dzisiaj jest zimno.','Jest dziś zimno.','Jest dzisiaj zimno.']],['Pada deszcz i wieje wiatr.','It is raining and the wind is blowing.','padać','pada',132,['Wieje wiatr i pada deszcz.']],
+ ['Dziś jest pochmurno, ale wczoraj było słonecznie.','Today it is cloudy, but yesterday it was sunny.','być','było',132,['Dzisiaj jest pochmurno, ale wczoraj było słonecznie.']],
+ ['Zimą w Polsce jest bardzo zimno i często pada śnieg.','In winter it is very cold in Poland and it often snows.','padać','pada',133,['W Polsce zimą jest bardzo zimno i często pada śnieg.','W zimie w Polsce jest bardzo zimno i często pada śnieg.']],
+ ['Jest minus piętnaście stopni.','It is minus fifteen degrees.','być','jest',132,['Jest minus 15 stopni.']],
+ ['Bolą mnie oczy, bo wczoraj za długo oglądałem telewizję.','My eyes hurt, because yesterday I watched television for too long. (a man)','boleć','bolą',137,['Bolą mnie oczy, bo wczoraj oglądałem za długo telewizję.','Oczy mnie bolą, bo wczoraj za długo oglądałem telewizję.']],
+ ['Co pani dolega?','What seems to be the problem? (doctor to a woman)','dolegać','dolega',139],['(Ja) mam gorączkę, katar i kaszel.','I have a temperature, a runny nose and a cough.','mieć','mam',138],
+ ['Nie mam grypy, jestem tylko przeziębiona.','I do not have the flu, I just have a cold. (a woman)','być','jestem',137],['Proszę się rozebrać. Zbadam pana.','Please get undressed. I will examine you. (doctor to a man)','zbadać','zbadam',139],
+ ['Ma pan grypę. Proszę leżeć w łóżku.','You have the flu. Please stay in bed. (formal, to a man)','leżeć','leżeć',139,['Pan ma grypę. Proszę leżeć w łóżku.']],['Złamałam nogę.','I have broken my leg. (a woman)','złamać','złamałam',137],
+ ['Trzeba uprawiać sport i nie stresować się.','You should do sport and not get stressed. (one has to)','stresować się','stresować',140,['Trzeba uprawiać sport i się nie stresować.']],
+ ['Jak (ty) się czujesz?','How do you feel? (to a friend)','czuć się','czujesz',139],['Dziadek czuje się dobrze.','Grandpa feels well.','czuć się','czuje',139,['Dziadek dobrze się czuje.','Dziadek czuje się dobrze.']],
+ ['(My) się nie stresujemy.','We do not get stressed.','stresować się','stresujemy',140,['(My) nie stresujemy się.']]];
+SENT15.forEach(([pl,en,v,a,pg,more],i)=>add15('verbs',`s15:${i}`,pg,()=>{const acc=accOf(pl,...(more||[])),ans=acc[0];
+ const q={eyebrow:`${v} · translate the sentence`,prompt:en,en,sub:SENT_WHO(pl),answer:ans,accept:acc,sayAns:ans,note:(VERBS[v]&&VERBS[v].note)||noteOf(v)};
+ q.hints=hints13(v,a,ans);return q}));
 /*L15:terms:end*/
 /*L16:terms*/
 /*L16:terms:end*/
@@ -4218,6 +4365,12 @@ ITEMS.forEach(it=>{let m;
  if(/^s14:/.test(it.id)){it.pattern=1;it.block='cf:sentence'}
  /*L14:patterns:end*/
  /*L15:patterns*/
+ /* lesson 15 patterns */
+ if(/^jak15:(o|nie|irr|s)$/.test(it.id)){it.pattern=1;it.block='cf:adv15'}
+ if(/^(pog15:(jest|pada|st)|pr15:kiedy)$/.test(it.id)){it.pattern=1;it.block='cf:pog15'}
+ if(/^bol15:/.test(it.id)){it.pattern=1;it.block='cf:bol15'}
+ if(/^(lek15:(mam|nie)|rada15:0)$/.test(it.id)){it.pattern=1;it.block='cf:lek15'}
+ if(/^s15:/.test(it.id)){it.pattern=1;it.block='cf:sentence'}
  /*L15:patterns:end*/
  /*L16:patterns*/
  /*L16:patterns:end*/
@@ -4260,6 +4413,7 @@ LES_IDS.pre.push('ur13','noc13','bag13','dw13','poz13','gd13','dk13','urq13','fr
 LES_IDS.pre.push('pk14','mb14','wy14','lm14','slw14','pp14','fr14','s14');LES_IDS.verbs.push(...VERBS14);
 /*L14:ids:end*/
 /*L15:ids*/
+LES_IDS.pre.push('pog15','pr15','jak15w','jak15','cial15','lek15','bol15','rada15','fr15','s15');LES_IDS.verbs.push(...VERBS15);
 /*L15:ids:end*/
 /*L16:ids*/
 /*L16:ids:end*/
@@ -4349,6 +4503,15 @@ const STAGES=[
  {n:'Szukam mieszkania · zdania',en:'whole sentences',les:14,m:/^s14:/},
  /*L14:stages:end*/
  /*L15:stages*/
+ /* lesson 15 */
+ {n:'Jaka dziś jest pogoda?',en:'weather words · Jest zimno · pada deszcz',les:15,m:/^(pog15:|fr15:[0-3]$)/},
+ {n:'Pory roku',en:'seasons and months · wiosną, w grudniu',les:15,m:/^(pr15:|fr15:4$)/},
+ {n:'Jaki? → Jak?',en:'adjective or adverb',les:15,m:/^(jak15w:|jak15:|fr15:[56]$)/},
+ {n:'Części ciała',en:'parts of the body',les:15,m:/^cial15:/},
+ {n:'Boli mnie … / Bolą mnie …',en:'saying what hurts',les:15,m:/^bol15:/},
+ {n:'U lekarza',en:'at the doctor’s · czuć się',les:15,m:/^(lek15:|v:czuć się:|fr15:([7-9]|1\d|2[0-2])$)/},
+ {n:'Trzeba · nie wolno',en:'advice · stresować się',les:15,m:/^(rada15:0$|v:stresować się:|fr15:2[3-9]$)/},
+ {n:'Wszystko mnie boli! · zdania',en:'whole sentences',les:15,m:/^s15:/},
  /*L15:stages:end*/
  /*L16:stages*/
  /*L16:stages:end*/
@@ -4487,6 +4650,12 @@ const ENGINE=(()=>{
   ['sentence14',/^s14:/,'sentences (lesson 14)'],
   /*L14:families:end*/
   /*L15:families*/
+  ['adverb15',/^jak15:/,'adjective or adverb (lesson 15)'],
+  ['weather15',/^(pog15:(jest|pada|st)|pr15:kiedy)$/,'the weather in sentences (lesson 15)'],
+  ['hurt15',/^(bol15:|lek15:(mam|nie)$|rada15:0$)/,'boli mnie · mam gorączkę · trzeba (lesson 15)'],
+  ['word15',/^(pog15|pr15|jak15w|cial15|lek15):/,'weather and body words (lesson 15)'],
+  ['phrase15',/^fr15:/,'phrases (lesson 15)'],
+  ['sentence15',/^s15:/,'sentences (lesson 15)'],
   /*L15:families:end*/
   /*L16:families*/
   /*L16:families:end*/
@@ -5788,6 +5957,13 @@ const BLOCKS={
  'cf:pg14':{eyebrow:'Pattern · obok, naprzeciwko, przy, w, na',title:'obok domu · przy oknie',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['obok domu','next to: genitive'],['naprzeciwko okna','opposite: genitive'],['przy ścianie','by: locative'],['w szafie','in: locative'],['na biurku','on: locative'],['na środku pokoju','in the middle of the room'],['po prawej stronie','on the right']].map(([a,e])=>ROWSAY(a,gl(a),esc(e))).join('')}</tbody></table></div><div class="fam"><p><b>obok</b>, <b>naprzeciwko</b> + genitive. <b>przy</b>, <b>w</b>, <b>na</b> + locative (as in lesson 12).</p></div>`},
  /*L14:blocks:end*/
  /*L15:blocks*/
+ /* lesson 15 */
+ 'cf:adv15':{eyebrow:'Pattern · Jaki? or Jak?',title:'zimny dzień · jest zimno',concept:1,html:()=>`<div class="tw"><table class="btab"><thead><tr><th>Jaki?</th><th>Jak?</th></tr></thead><tbody>${[['zimny','zimno'],['szybki','szybko'],['tani','tanio'],['daleki','daleko'],['ładny','ładnie'],['słoneczny','słonecznie'],['ciekawy','ciekawie'],['dobry','dobrze'],['zły','źle']].map(([a,b])=>`<tr><td class="say" data-say="${esc(a)}">${gl(a)}</td><td class="say" data-say="${esc(b)}">${gl(b)}</td></tr>`).join('')}</tbody></table></div><div class="fam"><p>The adjective goes with a noun: <b>szybki samochód</b>. The adverb with a verb or for the weather: <b>jeździ szybko</b>, <b>jest zimno</b>. Most adverbs: <b>-o</b>; -ny often <b>-nie</b>; dobry → <b>dobrze</b>, zły → <b>źle</b>.</p></div>`},
+ 'cf:pog15':{eyebrow:'Pattern · the weather',title:'Jest zimno · Pada deszcz',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Dziś jest zimno.','Today it is cold.'],['Wczoraj było gorąco.','Yesterday it was hot.'],['Jutro będzie słonecznie.','Tomorrow it will be sunny.'],['Pada deszcz. Pada śnieg.','It is raining. It is snowing.'],['Wieje wiatr. Świeci słońce.','The wind blows. The sun shines.'],['Jest dwadzieścia pięć stopni.','It is 25 degrees.'],['Zimą jest zimno. W lipcu jest gorąco.','In winter it is cold. In July it is hot.']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>The weather: <b>jest / było / będzie</b> + the adverb, no subject. Seasons in the instrumental: wiosną, latem, jesienią, zimą; months with <b>w</b>: w grudniu.</p></div>`},
+ 'cf:bol15':{eyebrow:'Pattern · Co cię boli?',title:'Boli mnie głowa · Bolą mnie oczy',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Boli mnie głowa.','one thing: boli'],['Bolą mnie oczy.','more than one: bolą'],['Bolą mnie plecy.','plecy: plural only'],['Boli go ucho.','go: him'],['Mamę boli głowa.','mama → mamę'],['Marka bolą oczy.','Marek → Marka']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>What hurts is the subject (nominative); the person is in the accusative: mnie, cię, go, ją, nas, was, ich.</p></div>`},
+ 'cf:lek15':{eyebrow:'Pattern · u lekarza',title:'Mam gorączkę · Trzeba dużo pić',concept:1,html:()=>`<div class="tw"><table class="btab"><tbody>${[['Mam gorączkę i katar.','mieć + accusative'],['Nie mam grypy.','nie + genitive'],['Jestem przeziębiony.','I have a cold (a man)'],['Trzeba pić mleko.','one has to'],['Można dużo spacerować.','one can'],['Nie wolno palić.','one must not'],['Musi pani uprawiać sport.','you must (formal)']].map(([a,e])=>ROWSAY(a,`${gl(a)} <span class="muted">· ${esc(e)}</span>`,'')).join('')}</tbody></table></div><div class="fam"><p>można, trzeba, nie wolno never change: they take the infinitive.</p></div>`},
+ /* verbs the usual card calls irregular (VIRR): the usual card with their own line */
+ ...Object.fromEntries(Object.keys(VIRR).flatMap(v=>['sg','pl'].map(h=>{const B=verbBlock(`${v}:${h}`);return [`virr:${v}:${h}`,{eyebrow:B.eyebrow.replace('irregular verb','-ę / -esz verb'),title:B.title,html:()=>verbBlock(`${v}:${h}`).html.replace(/<p><b>Irregular\.<\/b>[^<]*<\/p>/,`<p>${esc(VIRR[v])}.</p>`)}]}))),
  /*L15:blocks:end*/
  /*L16:blocks*/
  /*L16:blocks:end*/
@@ -6305,6 +6481,10 @@ const RULE_DRILLS=[
  /*L16:drills*/
  /*L16:drills:end*/
  /*L15:drills*/
+ {k:'adv15',les:15,pl:'zimny → zimno',en:'adjective or adverb',ic:'adj',b:['cf:adv15'],m:/^jak15:/},
+ {k:'pog15',les:15,pl:'Jest zimno · Pada deszcz',en:'the weather, seasons, temperatures',ic:'lamp',b:['cf:pog15'],m:/^(pog15:(jest|pada|st)|pr15:kiedy)$/},
+ {k:'bol15',les:15,pl:'Boli mnie głowa',en:'boli / bolą + the person in the accusative',ic:'person',b:['cf:bol15'],m:/^bol15:/},
+ {k:'lek15',les:15,pl:'Mam gorączkę · Trzeba …',en:'symptoms and advice',ic:'talk',b:['cf:lek15'],m:/^(lek15:(mam|nie)|rada15:0)$/},
  /*L15:drills:end*/
  /*L14:drills*/
  {k:'lm14',les:14,pl:'sofy · stoliki · fotele · lustra',en:'the plural of things',ic:'thing',b:['cf:lm14','cf:lma14'],m:/^lm14:/},
@@ -6432,6 +6612,7 @@ function sheet(){
  ${''+/*L16:sheet*/
  /*L16:sheet:end*/''}
  ${''+/*L15:sheet*/
+ (TL>=15?sheet15(t):'')+
  /*L15:sheet:end*/''}
  ${''+/*L14:sheet*/
  (TL>=14?sheet14(t):'')+
@@ -6563,6 +6744,16 @@ function sheet14(t){return `<details open><summary>Lekcja 14 · Szukam mieszkani
  </details>`}
 /*L14:sheetfn:end*/
 /*L15:sheetfn*/
+/* the cheat sheet for lesson 15 */
+function sheet15(t){return `<details open><summary>Lekcja 15 · Jest zimno i wszystko mnie boli!</summary>
+  ${t(['Jaki?','Jak?'],Object.values(ADV15).flat().slice(0,12).map(([a,b])=>[a,b]).concat([['dobry','dobrze'],['zły','źle']]),[0,1])}
+  ${t(['pogoda','meaning'],[['Jest zimno · ciepło · gorąco','it is cold · warm · hot'],['Jest słonecznie · pochmurno','it is sunny · cloudy'],['Pada deszcz · śnieg','it is raining · snowing'],['Wieje wiatr · Świeci słońce','the wind blows · the sun shines'],['Wczoraj było zimno · Jutro będzie ciepło','it was · it will be'],['Jest 25 stopni · minus 15 stopni','25 degrees · minus 15'],['wiosną · latem · jesienią · zimą','in spring · summer · autumn · winter']],[0])}
+ </details>
+ <details><summary>Ciało · u lekarza</summary>
+  ${t(['zwrot','meaning'],[['Boli mnie głowa.','my head hurts'],['Bolą mnie oczy · plecy.','my eyes · my back hurt'],['Co cię boli? · Co panu dolega?','what hurts? · what is the problem?'],['Mam gorączkę, katar, kaszel.','I have a temperature, a runny nose, a cough'],['Nie mam grypy.','I do not have the flu'],['Jestem przeziębiony / przeziębiona.','I have a cold'],['Trzeba · Można · Nie wolno','one has to · one can · one must not (+ the infinitive)']],[0])}
+  ${t(['po polsku','meaning'],CIAL15.map(([pl,en])=>[pl,en]),[0])}
+  ${t(['',...VERBS15],PERS_LBL.map((p,i)=>[p,...VERBS15.map(v=>VERBS[v].f[i])]),[1,2])}
+ </details>`}
 /*L15:sheetfn:end*/
 /*L16:sheetfn*/
 /*L16:sheetfn:end*/
