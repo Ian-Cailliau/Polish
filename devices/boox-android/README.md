@@ -75,7 +75,8 @@ Choosing the page: `PolskiPen.setSource('live')` / `('bundled')` from the page (
 
     adb shell am start -n app.polski.boox/.MainActivity --es source live
 
-If the live site cannot be reached and its service worker has not cached it yet, the shell falls back to the
+The default is **live**: the app updates itself from GitHub Pages and its service worker keeps it for offline use
+(the first launch needs Wi-Fi). If the live site cannot be reached and its service worker has not cached it yet, the shell falls back to the
 bundled copy. Debug builds can be inspected from a computer's Chrome at `chrome://inspect` (console, storage).
 
 ## The bridge: `window.PolskiPen`

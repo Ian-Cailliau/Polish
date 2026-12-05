@@ -8,7 +8,7 @@ plugins {
 // (`python3 src/build.py` writes them into the repository root), so nothing is forked here.
 val webDir: File = rootProject.file(providers.gradleProperty("polskiWebDir").getOrElse("../.."))
 val liveUrl: String = providers.gradleProperty("polskiLiveUrl").getOrElse("https://ian-cailliau.github.io/Polish/")
-val defaultSource: String = providers.gradleProperty("polskiSource").getOrElse("bundled")
+val defaultSource: String = providers.gradleProperty("polskiSource").getOrElse("live")
 
 android {
     namespace = "app.polski.boox"
