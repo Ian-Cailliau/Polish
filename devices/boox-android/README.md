@@ -6,14 +6,15 @@ forked: the APK carries a copy of the built GitHub Pages files (`index.html`, `s
 cannot do well on e-ink: a **writing pad with fast firmware ink** (Onyx Pen SDK) and **offline Polish handwriting
 recognition** (Google ML Kit Digital Ink, model `pl`), offered to the page as `window.PolskiPen`.
 
-The web app does not call the pen yet; nothing visible changes until it does (pen-mode screens are designed on
-the canvas first).
+The web app uses the bridge: inside the shell it switches to **pen mode** (every written answer is written with the
+pen on the native pad; multiple choice stays tap) and to the **Papier** e-ink look for the round screens; see
+[The page in the shell](#the-page-in-the-shell-pen-mode-papier-updates) below. Without the shell nothing changes.
 
 | | |
 |---|---|
 | Package | `app.polski.boox`, Kotlin, one Activity, no AppCompat |
 | Android | minSdk 29 (Android 10+: covers the Go 10.3 on Android 12 and the Gen II on Android 15), target/compile SDK 36 |
-| Page | bundled copy at `https://appassets.androidplatform.net/assets/web/index.html` (default), or the live site `https://ian-cailliau.github.io/Polish/` |
+| Page | the live site `https://ian-cailliau.github.io/Polish/` (default: updates itself, offline through its service worker), or the bundled copy at `https://appassets.androidplatform.net/assets/web/index.html` |
 | Pen | Onyx `TouchHelper` raw drawing on a Boox; a plain Android canvas pad anywhere else (emulator, phone) or if the SDK fails |
 | Recognition | ML Kit Digital Ink `pl`, ~20 MB, downloaded once on first launch (Wi-Fi), offline afterwards |
 
@@ -70,8 +71,9 @@ Keep `polski.keystore` out of the repository (it is in `.gitignore`).
 5. In the web app, set up sync with the gist as on any new device (paste the token). The bundled page and the live
    page are different origins, so each keeps its own storage and needs the token once.
 
-Choosing the page: `PolskiPen.setSource('live')` / `('bundled')` from the page (or the WebView console via
-`chrome://inspect`), or over adb:
+Choosing the page: in the app, **Ustawienia › Wersja aplikacji** (*z sieci* = live / *wbudowana* = bundled; it syncs
+first when a token is set, because the two keep separate storage), or `PolskiPen.setSource('live')` / `('bundled')`
+from the WebView console via `chrome://inspect`, or over adb:
 
     adb shell am start -n app.polski.boox/.MainActivity --es source live
 
@@ -114,32 +116,53 @@ Callbacks (each also fires a `polskipen:<type>` event with the same object in `e
 `{w, h, s: [[x, y, t, x, y, t, …], …]}`: one flat array per stroke, x/y in CSS pixels inside the box (one
 decimal), t in ms since the first point.
 
-### Snippet for the web app (later, in pen mode)
+## The page in the shell: pen mode, Papier, updates
 
-```js
-// Pen answers when running in the Boox shell; elsewhere the normal text field is used.
-const PEN = window.PolskiPen && window.PolskiPen.available ? window.PolskiPen : null;
+What `src/app.html` does with the bridge (tests: `src/tests/boox.js`, with a fake `window.PolskiPen`):
 
-function penAnswer(box, expected, show, submit) {
-  if (!PEN) return false;
-  window.onPenResult = r => {
-    if (r.error === 'model-not-ready') { show('', 'Pobieram model pisma…'); return; }
-    const read = r.candidates[0] || '';
-    // Never let the recogniser "fix" the answer: grade what was read (top-1). If the expected answer is
-    // only further down the list, offer "Źle odczytane" instead of silently accepting it.
-    const misread = read !== expected && r.candidates.slice(1, 5).includes(expected);
-    if (r.final) { PEN.close(); submit(read, {misread, ink: r.ink}); }
-    else show(read);                                // live "read as: …" line
-  };
-  window.onPenClose = () => {};                     // Back or rotation closed the pad: show the field again
-  PEN.open(box, 'pl', {pauseMs: 900});
-  return true;
-}
-```
-
-Notes for the page: the pad covers the answer box, so the box should be in the top half and clear of the
-buttons' 68 px strip under it; call `close()` (or `open()` again) before anything moves the box (scrolling, the
-next question). Text input still works as before (also with the Boox keyboard's handwriting input).
+- **Detection.** `window.PolskiPen.available` (or `__PolskiPenNative`, already there at document start) → the page
+  sets `data-shell` and `data-paper` on `<html>` before the first paint. A late `polskipen:ready` (WebViews without
+  document-start scripts) switches both on and gives the open question its pad.
+- **Pen mode** (Ustawienia › Pisanie › *Pole do pisania*, on by default; `localStorage['pl-pen'] = '0'` turns it
+  off on this device). Every question with a text field (and each line of the copybook, *Napisz 3×* / *Nie wiem*)
+  gets a frame in the page: right under the question card, 230 px high in Papier, with a 68 px strip under it for
+  the shell's Wyczyść / Gotowe (the strip's left part holds the status line and **⌨ Klawiatura**). The frame is in
+  the top half of the 1248 px screen; the copybook's frame sits under its lines (lower down, still on screen).
+  - `open(frame, 'pl', {pauseMs: 900 | 0})`: `pauseMs` is 0 when *Odczytaj po przerwie* is off. No `preContext`
+    by default (it pulls towards likely words, i.e. it can turn a mistake into the right form); for the device test,
+    `localStorage['pl-pen-ctx'] = '1'` (WebView console) sends the Polish just before a gap.
+  - Every non-final result (`onPenResult`, `final: false`) puts top-1 in the answer box: the live "read as" line.
+  - Gotowe, or the page's **Sprawdź** (which calls `done()`), gives the final result: its top-1 goes into the answer
+    box and the form is submitted exactly as if it had been typed (`judge()`), so the recogniser never decides the
+    grade. If no final result arrives within 5 s, the newest reading counts.
+  - **Źle odczytane** on the result, only when the answer was not right and one of candidates 2–5 is a right
+    answer: it counts as right (like *Była dobra*) and the log gets an `amend` event with
+    `x: {mr: 1, rd: <what was read>, ok: <the right candidate>}`, so it syncs; the answer event of a pen answer has
+    `x.pen = 1`. The result also shows the ink (redrawn from `ink`; the ink itself is not stored).
+  - **⌨ Klawiatura**: closes the pad and brings back the text field and the ogonki keys for this one answer (for
+    the rest of the copybook); the next question uses the pen again.
+  - `onPenStatus({model})`: `checking` / `downloading` → "Pobieram model pisma… Na razie: ⌨ Klawiatura.",
+    `failed` → "Model pisma nie jest pobrany…", `ready` → the usual line; `error: 'model-not-ready'` on Gotowe
+    submits nothing and shows the same message. Typing always works meanwhile.
+  - `onPenClose({reason: 'back'})` → "Pole zamknięte · dotknij ramki…" (tapping the frame opens it again);
+    `'layout'` → the page opens the pad again where the frame is now.
+  - The page calls `close()` before anything moves the frame: on every result, when the frame leaves the page (next
+    question, home: a MutationObserver), and when the page scrolls or resizes (it then opens the pad again, empty,
+    where the frame is, 250 ms after it settles).
+- **Papier** (`:root[data-paper]` in the CSS): black on white, no grey fills for states (thick or dashed borders),
+  no transitions or animations, the round's progress as a segmented bar, prompts 40 px, answer box 88 px, buttons
+  76 px, the result laid out in the page under the question (not a sliding sheet), missed letters boxed, wrong
+  letters with a wavy underline. On in the shell and on any screen `device()` calls e-ink; Ustawienia › Motyw
+  (*Papier* / *Kraków*, `pl-paper`) overrides it on this device. The phone and laptop look is unchanged.
+- **Ustawienia in the shell**: Motyw; Pisanie (pen mode, *Odczytaj po przerwie*, the model's state and engine, the
+  number of misreads logged); **Wersja aplikacji** *z sieci (aktualizuje się) / wbudowana (offline)* with the note
+  that the two keep separate storage and sync brings progress over: with a token it runs a sync first (and does
+  not switch if the sync fails, unless tapped again), without one it warns once; then `setSource()`. It says so
+  when the live site was chosen but the bundled copy is open (the fallback), and offers *Odśwież* when the service
+  worker has a new version (`swUpdateReady`).
+- **Offline**: none of this needs the network. After the first visit the live page comes from its service worker
+  (stale-while-revalidate; a new build shows after the next start or *Odśwież*); `boox.js` checks a pen answer in
+  Papier with the network off.
 
 ## Device test checklist (Go 10.3)
 
@@ -158,7 +181,7 @@ Write down the answers; the first three decide whether anything needs changing.
       answer among the candidates?
 - [ ] **Deliberate mistakes are not "fixed":** write *Krakowe*, *mieszkąm*, *z Polska*, *prosze*, *dziekuje*,
       *jestem student*: top-1 must be exactly what was written. Note every case where the correct form comes back
-      instead (that is the main risk for learning). Also try with and without `preContext`.
+      instead (that is the main risk for learning). Also try with and without `preContext` (`localStorage['pl-pen-ctx'] = '1'` in the WebView console, then a gap question).
 - [ ] **Pause:** with 900 ms, does recognition start before a word is finished (e.g. between ł and ó)? Note a
       better `pauseMs`.
 - [ ] **WebView storage survives restarts:** set up the gist sync, answer a few questions, force-stop, then reboot
@@ -174,9 +197,38 @@ Write down the answers; the first three decide whether anything needs changing.
 - [ ] **Comparison:** the Boox keyboard's handwriting input in a normal text field: is Polish there, how does it
       compare in speed and accuracy?
 
+### Pen mode in the web app (Go 10.3)
+
+- [ ] **It switches on:** Ustawienia shows Motyw = Papier, Pisanie (Pole do pisania on, model *gotowy · Onyx*) and
+      Wersja aplikacji with the copy that is open. Rounds are black on white, no animations.
+- [ ] **The frame and the pad line up:** on a written question the pad lies exactly over the frame under the
+      question card; Wyczyść / Gotowe sit in the strip under it, right of ⌨ Klawiatura and the status line, and
+      cover nothing else. Try a short word, a long sentence (does it fit on one line of the frame?), a gap sentence.
+- [ ] **Live line while writing:** after a pause the answer box shows the reading. Does the WebView redraw that line
+      while raw drawing is on (the Onyx SDK may hold back screen updates outside the pad)? If not, note it.
+- [ ] **Gotowe and Sprawdź:** both grade what was read; the pad closes and the result appears in one redraw, with
+      no ghost of the ink (else try `refreshOnClose`). Dalej → the next question opens the pad again.
+- [ ] **Źle odczytane:** write something the pad tends to misread (ogonki, ł, ó); when the right answer is among the
+      other candidates the result offers Źle odczytane, it counts as right, Ustawienia's misread count goes up,
+      and after a sync the other devices have the answer as right.
+- [ ] **Deliberate mistakes stay mistakes:** *Krakowe*, *mieszkąm*, *jestem student* are graded wrong (and, with
+      the right form among the candidates, only *offered* Źle odczytane).
+- [ ] **⌨ Klawiatura:** the Boox keyboard comes up, the ogonki keys are back, the next question is pen again.
+- [ ] **First launch without the model** (clear the app's data, start offline): the strip says *Pobieram model
+      pisma…*, Gotowe submits nothing, ⌨ Klawiatura works; on Wi-Fi the line changes by itself once it is ready.
+- [ ] **Back / rotation:** Back closes the pad (*Pole zamknięte*; tap the frame to write again); rotating closes it
+      and the page opens it again in the new place.
+- [ ] **Copybook:** *Nie wiem* → three lines written with the pen (the frame under the lines), Przerwij works.
+- [ ] **Wersja aplikacji:** with sync set up, switching syncs first and the other copy shows the same progress
+      after its own sync; without a token it warns first. In flight mode the live copy still opens and pen mode
+      works (service worker).
+
+
 ## Known limits
 
 - The page's file downloads (e.g. Model pamięci › download the log) do nothing in the WebView yet.
+- The ink is shown on the result but not stored (a word is a few kB of points; the log and the gist stay small).
+- The frame is one line high: ML Kit reads one line of writing best, so long sentences must be written small.
 - Android WebView has no `speechSynthesis`, so the listen buttons stay hidden (as the page already does without a
   Polish voice).
 - The Onyx SDK is poorly documented; the pad follows Notable (onyxsdk-pen 1.5.9) and Onyx's demo. It needs the

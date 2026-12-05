@@ -1,7 +1,11 @@
 <title>Polski</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <script>/* the look chosen in Ustawienia → Wygląd (jasny / ciemny), set before the page is drawn; without one the system decides */
-try{const t=localStorage.getItem('pl-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+try{const t=localStorage.getItem('pl-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}
+/* Papier (e-ink) inside the Boox shell, before the first paint: the shell's native bridge is there from the start of the page
+   (applyPaper() below also switches it on for any other e-ink screen; Ustawienia → Motyw can override it, 'pl-paper') */
+try{const r=document.documentElement,sh=!!(window.__PolskiPenNative||window.PolskiPen&&window.PolskiPen.available),p=localStorage.getItem('pl-paper');
+ if(sh)r.dataset.shell='1';if(p==='1'||p!=='0'&&sh)r.dataset.paper='1'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Lato:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Poltawski+Nowy:ital,wght@0,400..700;1,400..700&display=swap">
@@ -420,6 +424,126 @@ details.later{margin-top:12px;background:var(--paper)}
 .nav button{flex:1;max-width:220px;background:none;border:0;padding:12px 8px 14px;font-weight:700;font-size:15.5px;color:var(--muted);border-top:3px solid transparent}
 .nav button[aria-current="page"]{color:var(--blue);border-top-color:var(--blue)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+
+/* pen mode (Boox shell, window.PolskiPen): the frame the native writing pad is laid over, the strip its two buttons
+   (Wyczyść, Gotowe; right-aligned, 8 px under the frame, 60 px high) sit in, the line that shows what was read */
+.penbox{position:relative;box-sizing:border-box;height:190px;border:3px solid var(--ink);border-radius:14px;background:var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;
+ background-image:linear-gradient(to bottom,transparent calc(72% - 1px),var(--line) calc(72% - 1px),var(--line) 72%,transparent 72%)}
+.penbox .pbh{font-size:15px;color:var(--muted);pointer-events:none}
+.penbox.open .pbh{visibility:hidden}
+.penstrip{height:68px;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding-right:270px;margin-top:-10px}
+.penstrip .kbd{flex:none;padding:8px 12px;font-size:15px;color:var(--ink)}
+.penmsg{font-size:15px;line-height:1.3;color:var(--muted)}.penmsg.warn{color:var(--ink);font-weight:700}
+.typed.pen .tiw input{cursor:default}
+.cbox .penbox{height:160px}
+.penres{display:flex;flex-direction:column;gap:10px;border:2px dashed var(--line);border-radius:12px;padding:12px 14px}
+.penres .prw2{display:flex;gap:14px;align-items:center}.penres svg.ink{flex:none;width:200px;height:72px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.penres .prt2{display:flex;flex-direction:column;gap:3px;min-width:0}.penres .prt2 small{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.penres .prt2 b{font-size:16.5px}.penres .prt2 span{font-size:14.5px;color:var(--muted);line-height:1.35}
+.penres .misr{align-self:flex-end;display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);font-weight:700;font-size:17px;padding:10px 16px}
+.penres .misr svg{width:20px;height:20px}.penres svg.ink polyline{vector-effect:non-scaling-stroke}
+.setc .swr{display:flex;justify-content:space-between;align-items:center;gap:14px}.setc .swr>span{display:flex;flex-direction:column;gap:2px;min-width:0}.setc .swr small{font-size:13.5px;color:var(--muted);line-height:1.35}
+.setc .swr input{width:24px;height:24px;flex:none;accent-color:var(--blue)}
+.setc .kv{display:flex;justify-content:space-between;gap:12px;font-size:15px;border-top:1px solid var(--line);padding-top:8px}
+
+/* ---------- Papier: the e-ink look (Boox shell, any e-ink screen; Ustawienia → Motyw) ----------
+   Black on white, greys never carry meaning, no fills for states (thick borders instead), no transitions or animations
+   (each change is one redraw), targets ≥ 54 px, body 19–21 px, prompts 36 px and up. Only under :root[data-paper]:
+   the phone and laptop look is untouched. Doubled attribute selectors so these win over the light / dark blocks. */
+:root[data-paper][data-paper]{--paper:#FFFFFF;--slate:#FFFFFF;--card:#FFFFFF;--ink:#000000;--muted:#000000;--line:#000000;
+ --blue:#000000;--blue-soft:#FFFFFF;--on-blue:#FFFFFF;--pen:#000000;--pen-soft:#FFFFFF;--ok:#000000;--ok-soft:#FFFFFF;
+ --btn:#000000;--on-btn:#FFFFFF;--tile:#000000;--on-tile:#FFFFFF;--bead:#000000;--bead-off:#FFFFFF;--shade:transparent;color-scheme:light}
+:root[data-paper][data-paper] .app[data-mode]{--mc:#000000;--ms:#FFFFFF}
+:root[data-paper] *,:root[data-paper] *::before,:root[data-paper] *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+:root[data-paper] body{font-size:20px;-webkit-font-smoothing:none}
+:root[data-paper] .app{max-width:864px;gap:22px}
+:root[data-paper] .card,:root[data-paper] .go2,:root[data-paper] .fb.sheet,:root[data-paper] #tip{box-shadow:none}
+:root[data-paper] .eyebrow,:root[data-paper] .note,:root[data-paper] .lede,:root[data-paper] .muted{font-size:18px}
+/* the round: top bar, the question card, the answer */
+:root[data-paper] .qtop{gap:18px}
+:root[data-paper] .qx{width:60px;height:60px;border:2px solid #000;border-radius:12px;font-size:24px;font-weight:700}
+:root[data-paper] .beads{height:16px;gap:4px}
+:root[data-paper] .beads i{max-width:none;aspect-ratio:auto;height:16px;border-radius:0;box-sizing:border-box;border:1px solid #000;background:#FFF}
+:root[data-paper] .beads i.on{background:#000}:root[data-paper] .beads i.now{background:#FFF;border:3px solid #000;box-shadow:none}
+:root[data-paper] .bar{height:16px;border:2px solid #000;border-radius:0;background:#FFF}:root[data-paper] .bar i{background:#000}
+:root[data-paper] .count{font-size:21px;font-weight:700}
+:root[data-paper] .card{border:2px solid #000;border-radius:12px;padding:20px 28px 24px;gap:12px}
+:root[data-paper] .app[data-mode] .qtop+.card{border-top:8px solid #000}
+:root[data-paper] .mode{background:none;padding:0;font-size:16px;font-weight:900;letter-spacing:.12em}
+:root[data-paper] .mode svg{width:24px;height:24px}
+:root[data-paper] .mdet,:root[data-paper] .mx{font-size:15px;background:none;border:1px solid #000;padding:3px 9px}
+:root[data-paper] .prompt{font-size:40px;font-weight:700;line-height:1.15}:root[data-paper] .prompt.big{font-size:64px}
+:root[data-paper] .sub{font-size:20px}
+:root[data-paper] .plate{border:2px solid #000;background:#FFF}
+:root[data-paper] .blank{border-bottom-width:4px}
+:root[data-paper] .spk{width:54px;height:54px;border:2px solid #000;background:#FFF}
+:root[data-paper] .hint{font-family:var(--f-body);font-size:22px;font-weight:700}
+:root[data-paper] .typed{gap:14px}
+:root[data-paper] .typed input,:root[data-paper] .app[data-mode] .typed input{height:88px;border:4px solid #000;border-radius:12px;padding:0 24px;font-size:38px;font-weight:700}
+:root[data-paper] .tiw input{padding-right:110px}
+:root[data-paper] .hbin{height:64px;min-width:84px;border:2px solid #000;border-radius:10px;color:#000;right:12px}.hbin .hn{font-size:18px}
+:root[data-paper] .keys button,:root[data-paper] .keys.k1 button{height:58px;max-width:none;border:2px solid #000;border-radius:10px;font-size:24px}
+:root[data-paper] .check,:root[data-paper] .next,:root[data-paper] .cta{min-height:76px;border-radius:12px;font-size:26px}
+:root[data-paper] .two2 .dunno,:root[data-paper] .cbstop,:root[data-paper] .next.alt{min-height:76px;background:#FFF;border:2px solid #000;color:#000;font-size:21px}
+:root[data-paper] .penbox{height:230px;border:3px solid #000;background-color:#FFF}
+:root[data-paper] .penbox .pbh{font-size:18px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+:root[data-paper] .penmsg{font-size:18px}:root[data-paper] body.has-sheet #fbk,:root[data-paper] body.has-sheet #nav[hidden]~#fbk{bottom:12px}:root[data-paper] .penstrip .kbd{font-size:19px;font-weight:700}
+:root[data-paper] .opt{border:2px solid #000;border-radius:12px;padding:16px 20px;min-height:64px;font-size:22px}
+:root[data-paper] .opt.right{border-width:5px;background:#FFF;color:#000}
+:root[data-paper] .opt.wrong{border-style:dashed;background:#FFF;color:#000}
+:root[data-paper] .opt.khit{background:#FFF;border-width:4px}
+/* the result: in the page under the question (not a sheet sliding up), one redraw */
+:root[data-paper] .fb{border:2px solid #000;border-radius:12px}
+:root[data-paper] .fb.sheet{position:static;max-width:none;margin:0;max-height:none;overflow:visible;border:0;border-top:3px solid #000;border-radius:0;padding:18px 0 8px;gap:16px}
+:root[data-paper] .fb.sheet .grip,:root[data-paper] .fbpad{display:none}
+:root[data-paper] body.has-sheet .card .prompt{font-size:28px}
+:root[data-paper] body.has-sheet .typed.pen .penbox,:root[data-paper] body.has-sheet .typed.pen .penstrip{display:none}
+:root[data-paper] .mark,:root[data-paper] .fb.sheet .mark{font-family:var(--f-display);font-size:52px;font-weight:700;display:flex;align-items:center;gap:16px}
+:root[data-paper] .fb.sheet .mark::before{content:'✓';flex:none;width:60px;height:60px;box-sizing:border-box;border:4px solid #000;border-radius:50%;display:grid;place-items:center;font:700 32px/1 var(--f-body)}
+:root[data-paper] .fb.sheet.w .mark::before,:root[data-paper] .fb.sheet.a .mark::before{content:'✗';background:#000;color:#FFF}
+:root[data-paper] .ansline p,:root[data-paper] .fb.sheet .ansline p{font-size:36px;font-weight:700;line-height:1.25}
+:root[data-paper] .ansline ins,:root[data-paper] .mir ins,:root[data-paper] .done-typed ins{background:none;border:3px solid #000;border-radius:0;padding:0 4px;margin:0 2px;text-decoration:none}
+:root[data-paper] .yourans{font-size:24px}:root[data-paper] .yourans del{background:none;text-decoration:underline wavy #000 2px;text-underline-offset:6px}
+:root[data-paper] .diff del,:root[data-paper] .dkey del{background:none;text-decoration:underline wavy;text-decoration-thickness:2px}
+:root[data-paper] .diff ins,:root[data-paper] .dkey ins,:root[data-paper] .cbl.fix mark,:root[data-paper] .cbw mark,:root[data-paper] .cb mark{background:none;border:2px solid #000;color:#000}
+:root[data-paper] .yb .box{background:none;border-top:4px solid #000;border-radius:0;padding:12px 0 0;font-size:20px}
+:root[data-paper] .yb .box small,:root[data-paper] .yb .yr small{font-size:15px;font-weight:900;letter-spacing:.12em}
+:root[data-paper] .yb .said,:root[data-paper] .yb .want{font-size:21px}
+:root[data-paper] .acts{gap:14px;margin-top:0}
+:root[data-paper] .act{flex-direction:row;justify-content:center;gap:8px;min-height:60px;border:1px solid #000;border-radius:12px;font-size:19px;color:#000}
+:root[data-paper] .act svg{color:#000}:root[data-paper] .act:hover{background:#FFF}
+:root[data-paper] .heard{border:2px solid #000;background:#FFF}:root[data-paper] .heard .hic{border:2px solid #000;background:#FFF}
+:root[data-paper] .penres{border:3px dashed #000;padding:18px 22px}
+:root[data-paper] .penres svg.ink{width:300px;height:100px}
+:root[data-paper] .penres .prt2 small{font-size:15px;font-weight:900}:root[data-paper] .penres .prt2 b{font-size:21px}:root[data-paper] .penres .prt2 span{font-size:18px}
+:root[data-paper] .penres .misr{min-height:62px;border-width:3px;font-size:21px}
+/* the copybook, intro cards, tables */
+:root[data-paper] .cb{background-image:none;border:2px solid #000}
+:root[data-paper] .cbl{height:64px;border-bottom:1px solid #000}
+:root[data-paper] .cbl input,:root[data-paper] .cbmir{font-size:30px;height:54px;line-height:54px}
+:root[data-paper] .cbw{font-family:var(--f-body);font-size:28px}
+:root[data-paper] .cbhid{background:repeating-linear-gradient(45deg,#000 0 2px,#FFF 2px 6px);border:1px solid #000}
+:root[data-paper] .cbmir .n,:root[data-paper] .cbmir .g.tr{background:none;text-decoration:underline wavy}
+:root[data-paper] .cbmir .g{opacity:1;color:#000;text-decoration:underline dotted}
+:root[data-paper] .jb{border:2px solid #000}:root[data-paper] .jrow button{height:72px;font-size:21px}
+:root[data-paper] .tl{border:2px solid #000}:root[data-paper] .tl.on,:root[data-paper] .tl.lit{background:#FFF;border-width:4px;transform:none}
+:root[data-paper] .ttab input{font-size:24px;height:58px;border:2px solid #000}
+:root[data-paper] .ttab input.ok{border-width:4px;background:#FFF;color:#000}
+:root[data-paper] .ttab input.almost,:root[data-paper] .ttab input.bad{border-style:dashed;background:#FFF;color:#000}
+:root[data-paper] .gw.on{background:#FFF;outline:2px solid #000}
+:root[data-paper] .rv-back{min-height:54px}
+/* round end, home, settings, nav: the colours come from the tokens; sizes for the pen */
+:root[data-paper] .score{font-size:96px}
+:root[data-paper] .miss li,:root[data-paper] .setc,:root[data-paper] .deck,:root[data-paper] details,:root[data-paper] .stage,:root[data-paper] .today2,:root[data-paper] .pill3{border:2px solid #000}
+:root[data-paper] .cta2{min-height:64px;background:#FFF;border:2px solid #000;color:#000;font-size:21px}
+:root[data-paper] .ghost{min-height:54px;border:2px solid #000;color:#000;font-size:18px}
+:root[data-paper] .seg button{min-height:54px;border:2px solid #000}
+:root[data-paper] .stp button{width:44px;height:44px;border:2px solid #000}
+:root[data-paper] .nav{border-top:2px solid #000}
+:root[data-paper] .nav button{font-size:18px;min-height:64px;color:#000}
+:root[data-paper] .nav button[aria-current="page"]{background:#000;color:#FFF;border-top-color:#000}
+:root[data-paper] .pill2,:root[data-paper] .pill{border:2px solid #000;background:#FFF;color:#000}
+:root[data-paper] .ring .r0{stroke:#FFF}:root[data-paper] .meter{border:1px solid #000;background:#FFF}:root[data-paper] .meter i{background:#000}
 </style>
 
 <!--CLAUDE-ONLY--><div class="moved" id="moved"><b>This copy no longer syncs with your phone.</b> Use the app at <a href="https://ian-cailliau.github.io/Polish/" target="_blank" rel="noopener">ian-cailliau.github.io/Polish</a> on every device. Your progress from here has been copied into it.</div><!--/CLAUDE-ONLY-->
@@ -7693,6 +7817,132 @@ function deviceLearn(){try{const d=navigator.userAgentData;if(!d||!d.getHighEntr
  return d.getHighEntropyValues(['model','platformVersion']).then(v=>{if(v&&v.model){try{localStorage.setItem('pl-device-model',v.model)}catch(e){}}return v||null},()=>null)}catch(e){return Promise.resolve(null)}}
 /*DEVICE:END*/
 deviceLearn();
+/* ---------- pen mode: written answers with the pen, on the Boox shell's native pad (window.PolskiPen) ----------
+   Only when the shell is there (PolskiPen.available, also after a late 'polskipen:ready') and Ustawienia → Pisanie leaves it on
+   ('pl-pen' ≠ '0'). A screen with a written answer calls penField(): a frame in the page (top half, with a 68 px strip under it
+   for the shell's Wyczyść / Gotowe), over which the shell lays its pad. While writing, every pause gives a reading (the live
+   line); Gotowe (or Sprawdź, which asks the shell for it) gives the final one, and its top-1 text is put in the answer box and
+   graded like typed text: the recogniser never "fixes" the answer. When the expected answer is only further down the candidates,
+   the result offers Źle odczytane (finish()). The pad is closed before anything moves its frame: when the frame leaves the page,
+   when the page scrolls or resizes (it opens again where the frame is now, empty), on every result. Nothing here needs the network. */
+const PEN=(()=>{
+ const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}};
+ let cur=null,model=null,watching=false,moveT=null,doneT=null;
+ const api=()=>{const p=typeof window!=='undefined'&&window.PolskiPen;return p&&p.available?p:null};
+ const on=()=>!!api()&&ls('pl-pen')!=='0';
+ const pauseMs=()=>ls('pl-pen-pause')==='0'?0:900;
+ const info=()=>{const p=api();if(!p||typeof p.info!=='function')return {};try{return p.info()||{}}catch(e){return {}}};
+ const modelState=()=>model||info().model||'unknown';
+ /* what the strip under the frame says: the model's state first (typing works meanwhile), else how to write */
+ function statusMsg(){const m=modelState();
+  if(m==='downloading'||m==='checking')return [L('Pobieram model pisma…','downloading the handwriting model (once, about 20 MB, on Wi-Fi)','pobierać = to download')+' '+L('Na razie: ⌨ Klawiatura.','meanwhile, type the answer: ⌨ Klawiatura','na razie = for now'),1];
+  if(m==='failed')return [L('Model pisma nie jest pobrany.','the handwriting model could not be downloaded: connect to Wi-Fi, it retries by itself','pobrany = downloaded')+' '+L('Na razie: ⌨ Klawiatura.','meanwhile, type the answer: ⌨ Klawiatura','na razie = for now'),1];
+  if(m==='unsupported')return [L('Brak modelu pisma po polsku.','no Polish handwriting model on this device: type the answer','brak + genitive = no …'),1];
+  return [L('Pisz rysikiem w ramce · Gotowe = sprawdź','write with the pen in the frame; Gotowe checks it','pisać = to write · rysik = stylus'),0]}
+ const rectOf=el=>{const r=el.getBoundingClientRect();return {x:r.left,y:r.top,w:r.width,h:r.height}};
+ const moved=s=>{if(!s||!s.box.isConnected)return true;const a=s.rect,b=rectOf(s.box);return !a||Math.abs(a.x-b.x)>1||Math.abs(a.y-b.y)>1||Math.abs(a.w-b.w)>1||Math.abs(a.h-b.h)>1};
+ function watch(){if(watching)return;watching=true;
+  /* the frame left the page (next question, home, a re-drawn copybook line): close the pad */
+  try{new MutationObserver(()=>{if(cur&&!cur.box.isConnected)stop()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+  /* scrolling or a new size moves the frame: close at once, open again where it is once it settles */
+  const settle=()=>{if(!cur)return;if(cur.open){hide(cur)}clearTimeout(moveT);moveT=setTimeout(()=>{if(cur&&!cur.open&&cur.box.isConnected&&!cur.shut)open(cur)},250)};
+  addEventListener('scroll',settle,{passive:true});addEventListener('resize',settle);
+  try{new ResizeObserver(()=>{if(cur&&cur.open&&moved(cur))settle()}).observe(document.body)}catch(e){}}
+ function hide(s){s.open=false;s.box.classList.remove('open');try{const p=api();if(p)p.close()}catch(e){}}
+ function open(s){const p=api();if(!p||!s||!s.box.isConnected)return false;if(cur&&cur!==s)stop();cur=s;watch();
+  /* opened again (after Back, a rotation, scrolling): the pad starts empty, so the old reading goes too */
+  if(s.opened){s.last=null;s.live('',null)}s.opened=true;
+  s.rect=rectOf(s.box);s.open=true;s.shut=false;s.box.classList.add('open');
+  try{p.open(s.box,'pl',{pauseMs:pauseMs(),...(s.preContext?{preContext:s.preContext}:{})})}catch(e){s.open=false;s.box.classList.remove('open');s.msg(L('Pióro nie odpowiada.','the pen pad did not open: use ⌨ Klawiatura'),1);return false}
+  return true}
+ function stop(){clearTimeout(moveT);clearTimeout(doneT);if(!cur)return;const s=cur;cur=null;if(s.open)hide(s)}
+ /* Sprawdź / Gotowe: ask the shell for the final reading; then submit (after: true). If none comes in 5 s, the newest reading counts */
+ function done(s,after){const p=api();if(!p||!s)return;s.after=!!after;clearTimeout(doneT);
+  if(!s.open){if(s.last)s.final(s.last);else if(after&&s.empty)s.empty();else open(s);return}
+  try{p.done()}catch(e){}
+  doneT=setTimeout(()=>{if(cur!==s||!s.after)return;if(s.last)s.final(s.last);else if(s.empty)s.empty()},5000)}
+ /* the shell's callbacks */
+ function onResult(r){const s=cur;if(!s||!r)return;
+  if(r.error){clearTimeout(doneT);s.after=false;
+   if(r.error==='model-not-ready'){if(model==='ready'||!model)model='downloading';s.msg(...statusMsg())}
+   else s.msg(L('Nie udało się odczytać. Napisz jeszcze raz albo ⌨ Klawiatura.','the writing could not be read: write it again, or type it'),1);return}
+  const cands=(r.candidates||[]).map(c=>String(c==null?'':c).replace(/[\r\n]+/g,' ').trim()).filter(Boolean),res={read:cands[0]||'',cands,ink:r.ink||null,scores:r.scores||null};
+  if(!r.final){if(res.read){s.last=res;s.live(res.read,res)}return}
+  clearTimeout(doneT);
+  if(!res.read){if(s.after&&s.empty){s.empty();return}s.msg(L('Najpierw napisz odpowiedź rysikiem.','write the answer with the pen first'),1);s.after=false;return}
+  s.last=res;s.final(res)}
+ function onStatus(d){if(!d)return;if(d.model){model=d.model}
+  if(cur&&d.model){const [m,w]=statusMsg();cur.msg(m,w)}
+  const el=document.getElementById('pen-model');if(el)el.innerHTML=modelLine()}
+ function onClose(d){const s=cur;if(!s)return;s.open=false;s.box.classList.remove('open');
+  if(d&&d.reason==='layout'){clearTimeout(moveT);moveT=setTimeout(()=>{if(cur===s&&s.box.isConnected)open(s)},350);return}
+  s.shut=true;s.msg(L('Pole zamknięte · dotknij ramki, żeby pisać dalej.','the pad was closed: tap the frame to write again','dotknąć = to touch · ramka = frame'),1)}
+ function modelLine(){const m=modelState(),i=info();
+  return (m==='ready'?L('polski · gotowy · offline','Polish model on this device: works without Wi-Fi'):m==='downloading'||m==='checking'?L('pobieranie…','downloading (about 20 MB, once)'):m==='failed'?L('nie pobrany','not downloaded: needs Wi-Fi once'):esc(m))+(i.engine?` · ${esc(i.engine==='onyx'?'Onyx':'canvas')}`:'')}
+ function install(){if(typeof window==='undefined')return;window.onPenResult=onResult;window.onPenStatus=onStatus;window.onPenClose=onClose}
+ install();
+ return {api,on,info,open,stop,done,install,statusMsg,modelLine,pauseMs,cur:()=>cur,
+  misreads:()=>{try{return AL.events().filter(e=>e.ev==='amend'&&e.x&&e.x.mr).length}catch(e){return 0}}}})();
+/* a frame for the pen in the page, before the element `before`, with the strip under it (the message, ⌨ Klawiatura).
+   o: {before, preContext, live(read, res), final(res), empty(), kbd(), cls}. Returns the session (box, strip, msg, done) */
+function penField(o){
+ const box=document.createElement('div');box.className='penbox'+(o.cls?' '+o.cls:'');box.innerHTML=`<span class="pbh">${L('Pisz tutaj rysikiem','write here with the pen','pisać = to write · rysik = stylus')}</span>`;
+ const strip=document.createElement('div');strip.className='penstrip';
+ strip.innerHTML=`<span class="penmsg" aria-live="polite"></span>`;
+ if(o.kbd){const k=document.createElement('button');k.type='button';k.className='ghost kbd';k.innerHTML='⌨ '+L('Klawiatura','type this answer instead','klawiatura = keyboard');k.onclick=()=>{PEN.stop();box.remove();strip.remove();o.kbd()};strip.prepend(k)}
+ o.before.parentNode.insertBefore(box,o.before);o.before.parentNode.insertBefore(strip,o.before);
+ const m=strip.querySelector('.penmsg');
+ const s={box,strip,preContext:o.preContext||'',last:null,open:false,
+  msg:(h,w)=>{m.innerHTML=h||'';m.classList.toggle('warn',!!w)},
+  live:(read,res)=>{if(o.live)o.live(read,res)},
+  final:res=>{s.after=false;o.final(res)},
+  empty:o.empty?()=>{s.after=false;o.empty()}:null,
+  done:after=>PEN.done(s,after)};
+ s.msg(...PEN.statusMsg());
+ box.onclick=()=>{if(!s.open)PEN.open(s)};
+ /* open once the screen has its final layout (fonts, scrolling into view) */
+ setTimeout(()=>{if(box.isConnected&&!s.open)PEN.open(s)},60);
+ return s}
+/* a written question (ask()) in pen mode: the frame goes under the question card, above the answer box, which now shows
+   what was read; Sprawdź and the shell's Gotowe both ask for the final reading, which is submitted as if typed */
+function penType(cur,q,ti){const f=ti.form,tiw=f.querySelector('.tiw'),keys=f.querySelector('.keys'),chk=f.querySelector('.check'),st={kbd:false};
+ f.classList.add('pen');if(keys)keys.hidden=true;ti.setAttribute('inputmode','none');ti.placeholder='odczytane z pisma…';ti.blur();
+ /* preContext (the Polish just before a gap) helps word boundaries but pulls towards likely words, i.e. it can "fix" a
+    mistake: off unless localStorage 'pl-pen-ctx' = '1' (for the device test) */
+ const ctxOn=(()=>{try{return localStorage.getItem('pl-pen-ctx')==='1'}catch(e){return false}})();
+ const pre=ctxOn&&String(q.prompt||'').includes('___')?String(q.prompt).split('___')[0].split('→').pop().replace(/^\s+/,'').slice(-20):'';
+ const okAlt=c=>{try{return judge(q,c).res==='right'}catch(e){return false}};
+ st.s=penField({before:tiw,preContext:pre.trim()?pre:'',
+  live:read=>{if(!ti.readOnly)ti.value=read},
+  final:res=>{if(ti.readOnly||!ti.isConnected||st.kbd)return;ti.value=res.read;
+   /* the reading is graded as it is; Źle odczytane only when the right answer is among the other candidates */
+   cur.pen={read:res.read,cands:res.cands.slice(0,5),ink:res.ink,alt:okAlt(res.read)?null:res.cands.slice(1,5).find(okAlt)||null};
+   f.requestSubmit()},
+  kbd:()=>{st.kbd=true;cur.pen=null;f.classList.remove('pen');if(keys)keys.hidden=false;ti.removeAttribute('inputmode');ti.placeholder='Napisz po polsku…';ti.value='';ti.focus()}});
+ chk.addEventListener('click',e=>{if(st.kbd||ti.readOnly)return;e.preventDefault();st.s.done(true)});
+ return st}
+/* the ink of an answer, redrawn small (result: “Twoje pismo”); ink = {w, h, s: [[x, y, t, …], …]} from the shell */
+function inkSVG(ink){if(!ink||!Array.isArray(ink.s)||!ink.s.length)return '';let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+ ink.s.forEach(st=>{for(let i=0;i+1<st.length;i+=3){const x=+st[i],y=+st[i+1];if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}});
+ if(!(x1>=x0))return '';const pad=8,w=Math.max(20,x1-x0)+2*pad,h=Math.max(20,y1-y0)+2*pad;
+ const lines=ink.s.map(st=>{const p=[];for(let i=0;i+1<st.length;i+=3)p.push((+st[i]-x0+pad).toFixed(1)+','+(+st[i+1]-y0+pad).toFixed(1));return p.length?`<polyline points="${p.join(' ')}"/>`:''}).join('');
+ return `<svg class="ink" viewBox="0 0 ${w.toFixed(0)} ${h.toFixed(0)}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">${lines}</g></svg>`}
+/* the result of a wrong pen answer: the ink, what it was read as, and Źle odczytane when the right answer was among the
+   other readings (finish() binds #misr) */
+function penResHTML(p){const IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3-1 5-3 7-6l9-9a2 2 0 0 0-3-3l-9 9c-3 2-5 4-6 7z"/></svg>';
+ return `<div class="penres"><div class="prw2">${inkSVG(p.ink)}<div class="prt2"><small>${L('Twoje pismo','your handwriting','pismo = writing')}</small><b>${L('Odczytane jako','read as','odczytać = to read (out)')} „${esc(p.read)}”</b>
+  <span>${p.alt?`Wrote „${esc(p.alt)}” and the pad read it wrong? Then it counts as right, and the misread is logged.`:'Graded as it was read.'}</span></div></div>
+  ${p.alt?`<button class="misr" id="misr">${IC}${L('Źle odczytane','misread: I wrote it right','źle = wrongly · odczytane = read (past participle)')}</button>`:''}</div>`}
+/* Papier on: chosen in Ustawienia → Motyw ('pl-paper' '1' / '0'), else automatically in the Boox shell or on any e-ink screen */
+function paperAuto(){if(PEN.api())return true;try{return !!device().eink}catch(e){return false}}
+function applyPaper(){const r=document.documentElement;let p=null;try{p=localStorage.getItem('pl-paper')}catch(e){}
+ if(PEN.api())r.dataset.shell='1';if(p==='1'||p!=='0'&&paperAuto())r.dataset.paper='1';else delete r.dataset.paper}
+applyPaper();
+/* scrolling in Papier jumps (one redraw) instead of gliding */
+const SB=()=>document.documentElement.dataset.paper?'auto':'smooth';
+/* the shell's bridge can arrive after the page (WebViews without document-start scripts): switch on what depends on it */
+addEventListener('polskipen:ready',()=>{PEN.install();applyPaper();const f=PEN.pending;PEN.pending=null;if(typeof f==='function'&&PEN.on())f();
+ else if(typeof view!=='undefined'&&view==='set'&&!sess&&typeof settingsView==='function')settingsView()});
 function say(t,rate){if(!canSpeak||!t)return;try{const u=new SpeechSynthesisUtterance(t);u.lang='pl-PL';if(plVoice)u.voice=plVoice;u.rate=rate||.88;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 const spkBtn=t=>canSpeak&&t?`<button class="spk" data-say="${esc(t)}" aria-label="Play audio">${SPK}</button>`:'';
@@ -8079,6 +8329,7 @@ function settingsView(){
  ${canSpeak?`<section class="setc"><h2>${L('Głos','voice','głos = voice')}</h2>${plVoices.length?`<div style="display:flex;gap:8px;align-items:center"><select id="voicesel" data-filled="1" aria-label="Polish voice" style="flex:1;min-width:0;font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)">${plVoices.map(v=>`<option value="${esc(v.voiceURI)}" ${plVoice&&plVoice.voiceURI===v.voiceURI?'selected':''}>${esc(v.name)}${voiceRank(v)>=3?' ★':''}</option>`).join('')}</select><button class="ghost" id="voicetry" type="button">${L('Posłuchaj','listen','posłuchać, imperative')}</button></div>`:`<p class="note" id="voicesel">No Polish voice found on this device yet. Download one in Settings → Accessibility → Read &amp; Speak → Voices → Polish.</p>`}</section>`:''}
  ${canSpeak?`<section class="setc"><label class="toggle"><input type="checkbox" id="aud" ${autoAudio?'checked':''}> ${L('Czytaj odpowiedź na głos','read the answer aloud','czytać, imperative · na głos = aloud')}</label></section>`:''}
  <section class="setc"><h2>${L('Wygląd','look','wygląd = appearance')}</h2><div class="seg theme-seg" role="group" aria-label="Look">${[['light','Jasny','light'],['dark','Ciemny','dark'],['system','Systemowy','like the phone']].map(([k,pl,en])=>`<button type="button" data-theme-k="${k}" aria-pressed="${themeGet()===k}">${L(pl,en)}</button>`).join('')}</div></section>
+ ${devPrefsHTML()}
  <section class="setc"><h2>${L('Język menu','menu language','język = language')}</h2><div class="seg theme-seg" role="group" aria-label="Menu language">${[['pl','Polski','Polish'],['en','English','English']].map(([k,pl,en])=>`<button type="button" data-ui-k="${k}" aria-pressed="${(UI_EN?'en':'pl')===k}">${esc(k==='en'?'English':'Polski')}</button>`).join('')}</div><p class="note">${UI_EN?'Buttons and labels in English; hold one to see the Polish. The words you learn stay Polish.':'Przyciski po polsku; przytrzymaj, żeby zobaczyć angielski. Buttons in Polish; hold one for the English.'}</p></section>
  <section class="setc"><h2>${L('Synchronizacja','sync between devices')}</h2><p class="note" id="sync"></p></section>
  ${hid.length?`<section class="setc"><details class="hidl"><summary>${L(`Ukryte słowa (${hid.length})`,`hidden terms (${hid.length})`,'ukryty = hidden','They stay out of your rounds and counts. Tap one to bring it back.')}</summary><div class="hidrow">${hid.map(it=>{const q=it.make();return `<button class="ghost" data-show="${esc(it.id)}">${esc((q.mcAnswer||q.answer||'').replace(/^For example: /,''))} <span class="muted">· ${esc(q.prompt.replace('___','…'))}</span></button>`}).join('')}</div></details></section>`:''}
@@ -8087,6 +8338,7 @@ function settingsView(){
  updSync();
  const a=$('#aud');if(a)a.onchange=()=>{autoAudio=a.checked;try{localStorage.setItem('pl-test1-audio',a.checked?'1':'0')}catch(e){}};
  app.querySelectorAll('[data-theme-k]').forEach(b=>b.onclick=()=>{themeSet(b.dataset.themeK);settingsView()});
+ devPrefsBind();
  const vs=$('#voicesel');if(vs&&vs.tagName==='SELECT')vs.onchange=()=>{try{localStorage.setItem('pl-voice',vs.value)}catch(e){}loadVoices();say('Dzień dobry! Jak się masz?')};
  const vt=$('#voicetry');if(vt)vt.onclick=()=>say('Dzień dobry! To jest książka, a to są drzwi.');
  app.querySelectorAll('[data-ui-k]').forEach(b=>b.onclick=()=>{UI_EN=b.dataset.uiK==='en';try{localStorage.setItem('pl-ui',UI_EN?'en':'pl')}catch(e){}drawNav();settingsView()});
@@ -8096,6 +8348,46 @@ function settingsView(){
  const r=$('#reset');r.onclick=()=>{if(r.classList.contains('armed')){S={_z:Date.now(),...keepOnReset(S)};save();AL.reset();MEM.clear();home()}else{r.classList.add('armed');r.innerHTML=L('Dotknij jeszcze raz, aby wszystko usunąć','tap again to erase all progress','dotknąć, imperative · usunąć = to delete')}};
 }
 
+/* Ustawienia for the Boox shell and e-ink screens (nothing of this shows on a phone or laptop):
+   Motyw (Papier / Kraków) on e-ink, Pisanie (pen mode, reading after a pause, the model, misreads) and Wersja aplikacji
+   (the live site, which updates itself, or the copy bundled in the app; each keeps its own storage, so a sync runs first) */
+function devPrefsHTML(){const P=PEN.api(),r=document.documentElement;let pp=null;try{pp=localStorage.getItem('pl-paper')}catch(e){}
+ const showTheme=!!P||paperAuto()||pp!=null;if(!showTheme)return '';const paper=!!r.dataset.paper;
+ let h=`<section class="setc"><h2>${L('Motyw','e-ink look','motyw = theme')}</h2><div class="seg theme-seg" role="group" aria-label="E-ink look">${[['1','Papier · e-ink','black on white, no animations'],['0','Kraków','the colours of the phone app']].map(([k,pl,en])=>`<button type="button" data-paper-k="${k}" aria-pressed="${paper===(k==='1')}">${L(pl,en)}</button>`).join('')}</div>
+  <p class="note">${paperAuto()?'Chosen automatically on this device; switch it here.':'For e-ink screens.'}</p></section>`;
+ if(!P)return h;
+ const i=PEN.info(),penOn=PEN.on(),pauseOn=PEN.pauseMs()>0,actual=/^appassets\.androidplatform\.net$/.test(location.hostname)?'bundled':'live',src=i.source==='bundled'||i.source==='live'?i.source:actual;
+ h+=`<section class="setc" id="pen-set"><h2>${L('Pisanie','answers with the pen','pisanie = writing')}</h2>
+  <label class="swr"><span><b>${L('Pole do pisania','writing pad','pole = field · do pisania = for writing')}</b><small>Written answers on the app's own pad, with the pen (Onyx ink, read on the device). Off: the keyboard.</small></span><input type="checkbox" id="pen-on" ${penOn?'checked':''}></label>
+  <label class="swr"><span><b>${L('Odczytaj po przerwie','read after a pause','odczytać = to read · przerwa = pause')}</b><small>Shows what was read 1 s after the pen lifts, while you write. Off: only on Gotowe.</small></span><input type="checkbox" id="pen-pause" ${pauseOn?'checked':''}></label>
+  <p class="kv"><span>${L('Rozpoznawanie','handwriting recognition','rozpoznawanie = recognition')}</span><b id="pen-model">${PEN.modelLine()}</b></p>
+  <p class="kv"><span>${L('Źle odczytane, zapisane','misreads logged','źle odczytane = misread · zapisane = saved')}</span><b>${PEN.misreads()}</b></p></section>
+ <section class="setc" id="src-set"><h2>${L('Wersja aplikacji','which copy of the app','wersja = version')}</h2>
+  <div class="seg theme-seg" role="group" aria-label="App version">${[['live','z sieci','from the web: updates itself'],['bundled','wbudowana','built into the app: offline']].map(([k,pl,en])=>`<button type="button" data-src-k="${k}" aria-pressed="${src===k}">${L(pl,en)}</button>`).join('')}</div>
+  <p class="note">${L('z sieci (aktualizuje się) / wbudowana (offline)','live site, updates itself (offline after the first visit) / the copy in the app, offline')}. The two keep separate storage on this device; sync brings your progress over, so it syncs first.</p>
+  ${src==='live'&&actual==='bundled'?`<p class="note"><b>The live site could not be reached, so the built-in copy is open.</b></p>`:''}
+  ${window.swUpdateReady?`<p class="kv"><span>${L('Nowa wersja','a new version is ready')}</span><button class="ghost" id="sw-up">${L('Odśwież','reload','odświeżyć = to refresh')}</button></p>`:''}
+  <p class="note" id="src-msg" aria-live="polite"></p></section>`;
+ return h}
+function devPrefsBind(){
+ app.querySelectorAll('[data-paper-k]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('pl-paper',b.dataset.paperK)}catch(e){}applyPaper();settingsView()});
+ const po=$('#pen-on');if(po)po.onchange=()=>{try{localStorage.setItem('pl-pen',po.checked?'1':'0')}catch(e){}};
+ const pp=$('#pen-pause');if(pp)pp.onchange=()=>{try{localStorage.setItem('pl-pen-pause',pp.checked?'1':'0')}catch(e){}};
+ const su=$('#sw-up');if(su)su.onclick=()=>{if(window.swUpdate)window.swUpdate()};
+ let armed=null;
+ app.querySelectorAll('[data-src-k]').forEach(b=>b.onclick=async()=>{const k=b.dataset.srcK,P=PEN.api(),m=$('#src-msg');if(!P||b.getAttribute('aria-pressed')==='true'||b.dataset.busy)return;
+  const note=t=>{if(m)m.innerHTML=t};const again=armed===k;armed=null;
+  const si=typeof window.syncInfo==='function'?window.syncInfo():null;
+  if(si&&si.on&&typeof window.syncNow==='function'){b.dataset.busy=1;note(L('Synchronizuję przed przełączeniem…','syncing first, so your progress comes along','synchronizować = to sync'));
+   for(let n=0;n<120&&window.syncInfo().busy;n++)await new Promise(r=>setTimeout(r,250));
+   try{await window.syncNow()}catch(e){}
+   for(let n=0;n<120&&window.syncInfo().busy;n++)await new Promise(r=>setTimeout(r,250));
+   delete b.dataset.busy;const s2=window.syncInfo();
+   if(s2.msg&&!again){armed=k;note(`Sync did not work: ${esc(s2.msg)} Tap again to switch anyway (answers since the last sync stay in this copy).`);return}}
+  else if(!again){armed=k;note('Sync is not set up: your progress stays in this copy. Tap again to switch anyway.');return}
+  try{save()}catch(e){}
+  note(L('Przełączam…','switching','przełączać = to switch'));P.setSource(k)});
+}
 /* an unfinished round is kept on this device, so stopping (✕, closing the app) resumes at the same exercise */
 const SK='pl-test1-round';
 function saveSess(){if(!sess)return;try{localStorage.setItem(SK,JSON.stringify({title:sess.title,test:!!sess.test,nut:!!sess.nut,drill:!!sess.drill,i:sess.i,answeredAt:sess.answeredAt,fresh:sess.fresh,stage0:sess.stage0,
@@ -8562,10 +8854,14 @@ function ask(){hideTip();sheetOff();delete app.dataset.mode;
    $('#fb').innerHTML=`<div class="fb"><div class="ansline"><p>${esc(q.answer)}</p>${spkBtn(q.sayAns)}</div><p class="note">${L('Wiedziałeś?','did you know it?','wiedzieć (to know), past tense, masculine')}</p><div class="two"><button class="next" id="kn">${L('Tak','yes')}</button><button class="next alt" id="dk">${L('Jeszcze nie','not yet')}</button></div></div>`;
    if(autoAudio)say(q.sayAns);
    $('#kn').onclick=()=>finish('right','',null,true);$('#dk').onclick=()=>finish('wrong','',null,true)}}
- else{const ti=$('#ti');ti.focus();
+ else{const ti=$('#ti');cur.pen=null;
+   /* pen mode (Boox shell): the answer is written on the pad; ⌨ Klawiatura types this one answer instead */
+   let penUI=PEN.on()?penType(cur,q,ti):null;
+   if(!penUI){ti.focus();if(PEN.api()===null)PEN.pending=()=>{if(ti.isConnected&&!ti.readOnly&&!ti.value)penUI=penType(cur,q,ti)}}
+   const typing=()=>!penUI||penUI.kbd;
    app.querySelectorAll('.keys button').forEach(k=>k.onclick=()=>{const s=ti.selectionStart??ti.value.length,e=ti.selectionEnd??s;ti.value=ti.value.slice(0,s)+k.dataset.k+ti.value.slice(e);ti.focus();ti.setSelectionRange(s+1,s+1)});
    const hb=$('#hb');if(hb)hb.onclick=()=>{usedHint=true;hintN=Math.min(HINTS_N,hintN+1);cur.hintN=hintN;const hx=$('#hintx');hx.hidden=false;hx.innerHTML=visualHint(q,hintN);
-    const left=HINTS_N-hintN;if(left<=0)hb.hidden=true;else{hb.querySelector('.hn').textContent=left;hb.setAttribute('aria-label',`Podpowiedź (hint), ${left} left`)}ti.focus()};
+    const left=HINTS_N-hintN;if(left<=0)hb.hidden=true;else{hb.querySelector('.hn').textContent=left;hb.setAttribute('aria-label',`Podpowiedź (hint), ${left} left`)}if(typing())ti.focus()};
    $('#tf').onsubmit=e=>{e.preventDefault();if(ti.readOnly){next();return}if(!ti.value.trim())return;
      const r=judge(q,ti.value);
      if(usedHint&&r.res==='right')r.res='hint';
@@ -8577,13 +8873,16 @@ function ask(){hideTip();sheetOff();delete app.dataset.mode;
 const MARKS={hint:['Dobrze, z podpowiedzią.'],right:['Dobrze!','Bardzo dobrze!','Świetnie!','Brawo!'],accent:['Prawie! Uwaga na ogonki.'],wrong:['Niestety…','Jeszcze nie.']};
 function finish(res,given,msg,quick){
  const cur=sess.queue[sess.i],q=cur.q,id=cur.it.id;
+ /* pen mode: the pad closes before the result is drawn (pen = this answer was read from the pad) */
+ PEN.stop();app.querySelectorAll('#tf .penbox,#tf .penstrip').forEach(x=>x.hidden=true);const pen=q.kind==='type'&&cur.pen&&cur.pen.read===given?cur.pen:null;
  const prev=S[id]?{...S[id]}:null,prevDay=S._d?{...S._d}:null;
  sess.done=sess.done||new Set();
  const warmup=q.kind==='mc'&&!sess.test&&!q.choose,counts=!warmup&&!cur.retry&&!sess.done.has(id)&&!cur.it.tmp&&!cur.practice;if(counts)sess.done.add(id);
  if(counts)record(id,res,given);else{S._d={d:dayKey(),n:todayCount()+1};save()}
  const entry={it:cur.it,q,res,given,retry:cur.retry,counts,firstTry:!warmup&&!cur.retry,slot:cur.slot};sess.log.push(entry);
  /* the answer log gets every answer to a real term (practice cases made up on the spot are not terms) */
- if(!cur.it.tmp){const ev=AL.add({term:id,ev:'answer',kind:q.table?'table':q.kind,res,sid:sess.sid,att:AL.answersIn(sess.sid,id)+1,mode:sess.mode,...(res==='hint'&&cur.hintN?{x:{h:cur.hintN}}:{})});if(ev)entry.eid=ev.id}
+ const x0={...(res==='hint'&&cur.hintN?{h:cur.hintN}:{}),...(pen?{pen:1}:{})};
+ if(!cur.it.tmp){const ev=AL.add({term:id,ev:'answer',kind:q.table?'table':q.kind,res,sid:sess.sid,att:AL.answersIn(sess.sid,id)+1,mode:sess.mode,...(Object.keys(x0).length?{x:x0}:{})});if(ev)entry.eid=ev.id}
  const placed=requeueAfter(cur,res,warmup);
  sess.answeredAt=sess.i;saveSess();
  if(quick===true)return next();
@@ -8642,6 +8941,7 @@ function finish(res,given,msg,quick){
   ${rows.length?`<div class="yb"><div class="box">${rows.map(([l,h])=>`<div class="yr">${l?`<small>${l}</small>`:''}${h}</div>`).join('')}</div></div>`:''}
   ${notes.map(n=>`<p class="note">${n}</p>`).join('')}
   ${res!=='right'&&res!=='hint'?hookHTML(id):''}
+  ${pen&&res!=='right'&&res!=='hint'?penResHTML(pen):''}
   <button class="next" id="nx">${L('Dalej','next','lit. “further”')} →</button>
   ${acts.length?`<div class="acts" style="--n:${acts.length}">${acts.join('')}</div>`:''}</div><div class="fbpad" aria-hidden="true"></div>`;
  $('#nx').onclick=next;const hb2=$('#hideit');if(hb2)hb2.onclick=()=>hideAndSkip(id);
@@ -8652,13 +8952,18 @@ function finish(res,given,msg,quick){
  const ov=$('#ov');if(ov)ov.onclick=()=>{if(prev)S[id]=prev;else delete S[id];if(prevDay)S._d=prevDay;record(id,'right');entry.res='right';
   if(entry.eid)AL.add({term:id,ev:'amend',ref:entry.eid,res:'right',sid:sess.sid,mode:sess.mode});
   unplace(placed);requeueAfter(cur,'right',false);saveSess();next()};
+ /* “Źle odczytane” (pen mode): the pad read something else than what was written, and the right answer was among its other
+    readings: it counts as right (like Była dobra) and the log keeps it as a misread (x.mr, the reading, the right candidate) */
+ const mr=$('#misr');if(mr)mr.onclick=()=>{if(counts){if(prev)S[id]=prev;else delete S[id];if(prevDay)S._d=prevDay;record(id,'right')}entry.res='right';
+  if(entry.eid)AL.add({term:id,ev:'amend',ref:entry.eid,res:'right',sid:sess.sid,mode:sess.mode,x:{mr:1,rd:pen.read,ok:pen.alt}});
+  unplace(placed);requeueAfter(cur,'right',false);saveSess();next()};
  /* the sheet sits over the bottom of the screen: leave room under the answer so nothing is hidden behind it */
  const sh=app.querySelector('#fb .sheet'),pad=app.querySelector('#fb .fbpad');
  const fit=()=>{if(pad&&sh&&sh.isConnected){pad.style.height=sh.offsetHeight+'px';document.body.classList.add('has-sheet');document.documentElement.style.setProperty('--sheet-h',sh.offsetHeight+'px')}};fit();
  if(window.ResizeObserver&&sh){new ResizeObserver(fit).observe(sh)}
  const ti=$('#ti');if(ti&&matchMedia('(pointer:coarse)').matches)ti.blur();
  if(q.kind!=='type'||matchMedia('(pointer:coarse)').matches)$('#nx').focus({preventScroll:true});
- requestAnimationFrame(()=>{if(pad)pad.scrollIntoView({block:'end',behavior:'smooth'})});
+ requestAnimationFrame(()=>{if(document.documentElement.dataset.paper){if(sh&&sh.isConnected)sh.scrollIntoView({block:'nearest'})}else if(pad)pad.scrollIntoView({block:'end',behavior:'smooth'})});
  if(autoAudio)say(q.sayAns);
 }
 /* what comes back after an answer. Returns the entry it put back in the queue (so “Była dobra” can take it out again), or null.
@@ -8717,7 +9022,7 @@ function soundView(t,q,id,onWrite,onStop){const fb=$('#fb'),one=!/\s/.test(t.tri
   if(n%2===1){say(q.sayAns);all(true);T.push(setTimeout(()=>all(false),900));$('#lsub2').innerHTML=L('po kawałku → napisz','part by part, then write it');return}
   slowRun(t,q.sayAns||t,tl,write)};
  $('#napisz2').onclick=write;$('#stop2').onclick=()=>{stop();onStop()};
- fb.scrollIntoView({block:'nearest',behavior:'smooth'})}
+ fb.scrollIntoView({block:'nearest',behavior:SB()})}
 const OGON_KEYS=()=>'ąćęłńóśźż'.split('').map(c=>`<button type="button" data-k="${c}">${c}</button>`).join('');
 /* the words of the answer that were typed wrong: a word-level match (longest common subsequence) between what was typed and the answer */
 function wrongWords(t,given){const a=norm(t).split(' '),g=norm(given||'').split(' ').filter(Boolean);if(!g.length)return a.map((w,i)=>i);
@@ -8794,7 +9099,7 @@ function diffHTML(t,given){const a=[...t],g=[...String(given||'').toLowerCase()]
 function drill0(t,q,given,opt){opt=opt||{};sheetOff();const trouble=troubleOf(t,given),trap=trapIdx(t);
  /* copying just the wrong word: writing more of its sentence around it is right too (stary dom for stary) */
  const inCtx=v=>{if(!opt.ctx)return false;const V=norm(v),C=' '+norm(opt.ctx)+' ';return !!V&&C.includes(' '+V+' ')&&(' '+V+' ').includes(' '+norm(t)+' ')};
- const partCtx=v=>{if(!opt.ctx)return false;const V=norm(v),C=norm(opt.ctx);return !!V&&V.length>=1&&C.includes(V)&&(V.includes(norm(t))||norm(t).startsWith(V.split(' ').pop()))};const fb=$('#fb'),done=opt.onDone||next;let good=0,copy=true,started=false;const rows=[];
+ const partCtx=v=>{if(!opt.ctx)return false;const V=norm(v),C=norm(opt.ctx);return !!V&&V.length>=1&&C.includes(V)&&(V.includes(norm(t))||norm(t).startsWith(V.split(' ').pop()))};const fb=$('#fb'),done=opt.onDone||next;let good=0,copy=true,started=false,penKbd=false;const rows=[];
  const id=sess&&sess.queue[sess.i]?sess.queue[sess.i].it.id:'',intro=!!app.querySelector('.card.intro');
  const hideAnswer=()=>{app.querySelectorAll('.card.intro .iw').forEach(x=>x.hidden=true);
   const pe=app.querySelector('.card:not(.intro) .prompt');if(pe&&q.prompt.includes('___'))pe.outerHTML=promptHTML(q)};
@@ -8811,7 +9116,7 @@ function drill0(t,q,given,opt){opt=opt||{};sheetOff();const trouble=troubleOf(t,
     :`<form id="df" class="typed cbf"><div class="keys k1">${OGON_KEYS()}</div><div class="two2"><button type="button" class="cbsnd" id="dsnd" aria-label="Posłuchaj: back to the sounds">${SPK_IC}</button><button class="check" type="submit">${L('Sprawdź','check','sprawdzić, imperative')}</button><button type="button" class="cbstop" id="dskip">${L('Przerwij','stop and continue','przerwać (to interrupt), imperative')}</button></div></form>`}</div>`;
   if(opt.ctx)fb.querySelectorAll('.ansline .gw').forEach(g=>{if(norm(g.textContent)===norm(t))g.classList.add('cbtgt')});
   if(fin){if(autoAudio&&!opt.ctx)say(q.sayAns);setTimeout(done,1000);return}
-  const di=$('#di');di.focus({preventScroll:true});
+  const di=$('#di');const penD=PEN.on()&&!penKbd;if(!penD)di.focus({preventScroll:true});
   if(copy){const mir=fb.querySelector('.cbmir'),T=[...t];
    const paint=()=>{const v=[...di.value];
     if(v.length&&partCtx(di.value)&&!norm(t).startsWith(norm(di.value))){mir.innerHTML=`<span class="y">${esc(di.value)}</span>`;mir.scrollLeft=di.scrollLeft;di.style.borderBottomColor='var(--ok)';return}
@@ -8827,7 +9132,14 @@ function drill0(t,q,given,opt){opt=opt||{};sheetOff();const trouble=troubleOf(t,
    if(!started){started=true;hideAnswer()}draw()};
   $('#df').onsubmit=e=>{e.preventDefault();submit()};
   di.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit()}});
-  fb.scrollIntoView({block:'nearest',behavior:'smooth'})};
+  fb.scrollIntoView({block:'nearest',behavior:SB()});
+  /* pen mode (Boox shell): each line is written on the pad (the frame under the lines); the reading fills the line */
+  const penLine=()=>{const df=$('#df'),ks=df.querySelector('.keys');di.setAttribute('inputmode','none');if(ks)ks.hidden=true;
+   const s=penField({before:df,cls:'cbp',live:read=>{di.value=read;di.dispatchEvent(new Event('input'))},
+    final:res=>{if(!di.isConnected)return;di.value=res.read;di.dispatchEvent(new Event('input'));submit()},
+    kbd:()=>{penKbd=true;di.removeAttribute('inputmode');if(ks)ks.hidden=false;di.focus()}});
+   df.querySelector('.check').addEventListener('click',e=>{if(penKbd||!di.isConnected)return;e.preventDefault();s.done(true)})};
+  if(penD)penLine();else if(!penKbd&&PEN.api()===null)PEN.pending=()=>{if(di.isConnected&&!penKbd)penLine()}};
  draw()}
 
 /* one question with its correct answer, as listed after a round */
